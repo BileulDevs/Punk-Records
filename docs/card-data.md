@@ -127,3 +127,20 @@ Chaque `npm run import` se termine par un rapport, affiché dans la console et e
 - **compteurs** : cartes créées, mises à jour, inchangées, conservées `MANUAL`, et rejetées à la dernière normalisation (`data/rejects/`) ;
 - **cartes `MANUAL`** en base, avec la raison de `data/corrections.json`, ou « edited in the database » pour une carte modifiée directement en base ;
 - **écarts entre impressions d'un même numéro** sur les champs de jeu (type, couleurs, coût, vie, puissance, counter), avec la valeur de chaque impression. C'est ce contrôle qui a révélé l'erreur d'EB01-023_p1 : un écart signale le plus souvent une erreur de la liste officielle, à corriger dans `data/corrections.json`.
+
+## Jeu de données de test
+
+[`test/fixtures/normalized/`](../test/fixtures/normalized/) contient 12 vraies impressions réparties sur 5 sets, au format de `data/normalized/`, avec leur [`corrections.json`](../test/fixtures/corrections.json). Elles couvrent les cas particuliers :
+
+| Impression(s)             | Cas                                         |
+| ------------------------- | ------------------------------------------- |
+| `OP01-001`, `OP01-001_p1` | Leader et sa variante parallèle             |
+| `OP01-006`, `OP01-006_r1` | Réimpression                                |
+| `OP01-037`                | Character avec counter et trigger           |
+| `OP02-068`                | Event à coût 0 (« - » sur le site)          |
+| `OP02-024`                | Stage                                       |
+| `EB01-023`, `_p1`, `_p2`  | Variante corrigée à la main (`MANUAL`)      |
+| `ST11-005`                | Carte de base corrigée à la main (`MANUAL`) |
+| `P-001`                   | Promo                                       |
+
+Les tests `db` ([`test/db/`](../test/db/)) chargent ce jeu dans une base séparée, `TEST_DATABASE_URL` (voir `.env.example`), jamais dans la base de développement : `loadFixtures()` vide la base puis lance le vrai import. La base est créée et migrée au lancement des tests ; en local, seul le conteneur Docker doit tourner. La CI démarre un service PostgreSQL pour ces tests.

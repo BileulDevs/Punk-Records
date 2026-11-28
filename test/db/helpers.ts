@@ -1,0 +1,44 @@
+// Test database helpers: a separate PostgreSQL database (TEST_DATABASE_URL) loaded with the
+// small dataset of test/fixtures/, never the development database.
+import 'dotenv/config'
+import { fileURLToPath } from 'node:url'
+import { PrismaPg } from '@prisma/adapter-pg'
+import { PrismaClient } from '../../server/generated/prisma/client'
+import { type ImportPaths, importCards } from '../../scripts/import'
+import type { ImportReport } from '../../scripts/import-report'
+
+const fixture = (path: string): string =>
+  fileURLToPath(new URL(`../fixtures/${path}`, import.meta.url))
+
+/** The test dataset: a dozen real prints over five sets (see docs/card-data.md). */
+export const FIXTURE_PATHS: ImportPaths = {
+  normalizedDir: fixture('normalized'),
+  rejectsDir: fixture('rejects'),
+  correctionsFile: fixture('corrections.json'),
+}
+
+/** TEST_DATABASE_URL, checked so a test can never wipe the development database. */
+export function testDatabaseUrl(): string {
+  const url = process.env.TEST_DATABASE_URL
+  if (!url) throw new Error('TEST_DATABASE_URL is not set (see .env.example)')
+  if (url === process.env.DATABASE_URL) {
+    throw new Error('TEST_DATABASE_URL must not be the DATABASE_URL database')
+  }
+  return url
+}
+
+export function createTestClient(): PrismaClient {
+  return new PrismaClient({
+    adapter: new PrismaPg({ connectionString: testDatabaseUrl() }),
+  })
+}
+
+/** Empty the test database and import the test dataset into it. */
+export async function loadFixtures(
+  prisma: PrismaClient,
+): Promise<ImportReport> {
+  await prisma.$executeRawUnsafe(
+    'TRUNCATE "Card", "CardSet" RESTART IDENTITY CASCADE',
+  )
+  return importCards(prisma, FIXTURE_PATHS)
+}
