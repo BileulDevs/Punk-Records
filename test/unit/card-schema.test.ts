@@ -31,6 +31,7 @@ const leader: CardInput = {
     'https://en.onepiece-cardgame.com/images/cardlist/card/OP01-001.png',
   set: 'OP-01',
   obtainedFrom: ['-ROMANCE DAWN- [OP01]'],
+  sourceUrl: 'https://en.onepiece-cardgame.com/cardlist/?freewords=OP01-001',
   source: 'SCRAPED',
 }
 
@@ -40,7 +41,7 @@ const event: CardInput = {
   name: 'Gum-Gum Rain',
   type: 'Event',
   rarity: 'C',
-  cost: null,
+  cost: 0,
   life: null,
   power: null,
   attribute: [],
@@ -78,11 +79,12 @@ describe('CardInputSchema: valid cards', () => {
       set: 'P',
       obtainedFrom: [],
       source: 'MANUAL',
+      sourceUrl: null,
     }
     expect(issuesOf(vanilla)).toEqual([])
   })
 
-  it('accepts an Event printed without cost and a block "X" card', () => {
+  it('accepts a 0-cost Event and a block "X" card', () => {
     expect(issuesOf(event)).toEqual([])
     expect(issuesOf({ ...leader, block: 'X' })).toEqual([])
   })
@@ -100,6 +102,11 @@ describe('CardInputSchema: invalid cards', () => {
     ['a decimal counter', { counter: 1000.5 }, 'counter'],
     ['an unknown keyword', { keywords: ['Flying'] }, 'keywords.0'],
     ['an http image URL', { imageUrl: 'http://example.com/a.png' }, 'imageUrl'],
+    [
+      'an http source URL',
+      { sourceUrl: 'http://example.com/OP01-001' },
+      'sourceUrl',
+    ],
     ['a malformed set', { set: 'OP01' }, 'set'],
     ['an OCR source, dropped from v1', { source: 'OCR' }, 'source'],
     ['an unexpected field', { verified: true }, ''],
@@ -127,13 +134,19 @@ describe('CardInputSchema: invalid cards', () => {
     ])
   })
 
-  it('checks other types: no life, a cost except for Events, no power on Event and Stage', () => {
+  it('requires a cost on an Event, which normalization sets to 0 when printed "-"', () => {
+    expect(issuesOf({ ...event, cost: null })).toEqual([
+      'cost: Event cards have a cost',
+    ])
+  })
+
+  it('checks other types: no life, a cost, no power on Event and Stage', () => {
     expect(
       issuesOf({ ...leader, type: 'Stage', cost: null, life: 5, power: 1000 }),
     ).toEqual([
       'life: only a Leader has life',
-      'cost: a Stage has a cost',
-      'power: a Stage has no power',
+      'cost: Stage cards have a cost',
+      'power: Stage cards have no power',
     ])
   })
 

@@ -48,7 +48,7 @@ Tous les champs sont lisibles en texte sur la liste officielle : le **scraping e
 | Champ        | Méthode  | Origine sur la liste officielle                  |
 | ------------ | -------- | ------------------------------------------------ |
 | `code`       | Scraping | `id` du bloc et en-tête de la carte              |
-| `artVariant` | Scraping | Suffixe `_pN` de l'`id` (absent = 0)             |
+| `artVariant` | Scraping | Suffixe `_pN` ou `_rN` de l'`id` (absent = null) |
 | `name`       | Scraping | Nom de la carte                                  |
 | `type`       | Scraping | En-tête (LEADER, CHARACTER, EVENT, STAGE, DON!!) |
 | `colors`     | Scraping | Ligne « Color », séparée par `/`                 |

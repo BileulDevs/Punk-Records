@@ -1,14 +1,18 @@
-// Normalize the parsed cards (data/parsed/*.json) and validate each one with CardInputSchema.
+// Normalize the parsed cards (data/parsed/*.json), apply the manual corrections
+// (data/corrections.json) and validate each card with CardInputSchema.
 // Valid cards go to data/normalized/<set>.json, invalid ones to data/rejects/<set>.json
 // with the detailed Zod issues. Usage: npm run normalize
+import { existsSync } from 'node:fs'
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { z } from 'zod'
 import { type CardInput, CardInputSchema } from '../shared/schemas/card.ts'
 
 const ROOT = join(import.meta.dirname, '..')
 const PARSED_DIR = join(ROOT, 'data', 'parsed')
 const NORMALIZED_DIR = join(ROOT, 'data', 'normalized')
 const REJECTS_DIR = join(ROOT, 'data', 'rejects')
+const CORRECTIONS_FILE = join(ROOT, 'data', 'corrections.json')
 
 export interface Reject {
   card: unknown
@@ -16,6 +20,50 @@ export interface Reject {
 }
 
 type Raw = Record<string, unknown>
+
+const CARD_FIELDS = Object.keys(CardInputSchema.shape)
+
+/** A fix for an error of the official card list, applied to one print. */
+export const CorrectionSchema = z.strictObject({
+  code: z.string(),
+  artVariant: z.string().nullable(),
+  fields: z
+    .record(z.string(), z.unknown())
+    .refine((fields) => Object.keys(fields).length > 0, 'nothing to correct')
+    .refine(
+      (fields) => Object.keys(fields).every((key) => CARD_FIELDS.includes(key)),
+      'unknown card field',
+    ),
+  reason: z.string().trim().min(1),
+})
+export type Correction = z.infer<typeof CorrectionSchema>
+
+const printKey = (code: unknown, artVariant: unknown): string =>
+  `${String(code)}_${String(artVariant ?? '')}`
+
+/**
+ * Apply each correction to the print it targets; a corrected card becomes MANUAL.
+ * Returns the corrections that matched no card, so a typo never goes unnoticed.
+ */
+export function applyCorrections(
+  cards: Raw[],
+  corrections: Correction[],
+): { cards: Raw[]; unmatched: Correction[] } {
+  const byPrint = new Map(
+    corrections.map((c) => [printKey(c.code, c.artVariant), c]),
+  )
+  const matched = new Set<Correction>()
+  const corrected = cards.map((card) => {
+    const correction = byPrint.get(printKey(card.code, card.artVariant))
+    if (!correction) return card
+    matched.add(correction)
+    return { ...card, ...correction.fields, source: 'MANUAL' }
+  })
+  return {
+    cards: corrected,
+    unmatched: corrections.filter((c) => !matched.has(c)),
+  }
+}
 
 /** "red" / "RED" -> "Red", "rush: character" -> "Rush: Character" */
 export function titleCase(value: string): string {
@@ -58,6 +106,8 @@ export function cleanList(
 
 /** Bring a parsed card to the CardInputSchema format, without validating it. */
 export function normalizeCard(card: Raw): Raw {
+  const type = typeof card.type === 'string' ? titleCase(card.type) : card.type
+  const cost = cleanNumber(card.cost)
   return {
     ...card,
     code:
@@ -65,13 +115,14 @@ export function normalizeCard(card: Raw): Raw {
         ? card.code.trim().toUpperCase()
         : card.code,
     name: cleanText(card.name),
-    type: typeof card.type === 'string' ? titleCase(card.type) : card.type,
+    type,
     rarity:
       typeof card.rarity === 'string'
         ? card.rarity.trim().toUpperCase()
         : card.rarity,
     colors: cleanList(card.colors, titleCase),
-    cost: cleanNumber(card.cost),
+    // The official list prints "-" for 0-cost Events (e.g. OP02-068 Gum-Gum Rain).
+    cost: type === 'Event' && cost === null ? 0 : cost,
     life: cleanNumber(card.life),
     power: cleanNumber(card.power),
     counter: cleanNumber(card.counter),
@@ -125,6 +176,13 @@ async function main(): Promise<void> {
   if (files.length === 0)
     throw new Error(`No parsed set in ${PARSED_DIR}: run npm run parse first`)
 
+  const corrections = existsSync(CORRECTIONS_FILE)
+    ? z
+        .array(CorrectionSchema)
+        .parse(JSON.parse(await readFile(CORRECTIONS_FILE, 'utf8')))
+    : []
+  const pending = new Set(corrections)
+
   await rm(NORMALIZED_DIR, { recursive: true, force: true })
   await rm(REJECTS_DIR, { recursive: true, force: true })
   await mkdir(NORMALIZED_DIR, { recursive: true })
@@ -132,9 +190,11 @@ async function main(): Promise<void> {
   let validCount = 0
   let rejectCount = 0
   for (const file of files) {
-    const cards = JSON.parse(
+    const parsed = JSON.parse(
       await readFile(join(PARSED_DIR, file), 'utf8'),
     ) as Raw[]
+    const { cards, unmatched } = applyCorrections(parsed, corrections)
+    for (const c of corrections) if (!unmatched.includes(c)) pending.delete(c)
     const { valid, rejects } = normalizeCards(cards)
     validCount += valid.length
     rejectCount += rejects.length
@@ -150,10 +210,13 @@ async function main(): Promise<void> {
       }
     }
   }
+  for (const c of pending) {
+    console.log(`unmatched correction  ${printKey(c.code, c.artVariant)}`)
+  }
   console.log(
-    `${validCount} valid cards in ${NORMALIZED_DIR}, ${rejectCount} rejected${rejectCount ? ` (see ${REJECTS_DIR})` : ''}`,
+    `${validCount} valid cards in ${NORMALIZED_DIR}, ${rejectCount} rejected${rejectCount ? ` (see ${REJECTS_DIR})` : ''}, ${corrections.length - pending.size} corrected`,
   )
-  if (rejectCount > 0) process.exitCode = 1
+  if (rejectCount > 0 || pending.size > 0) process.exitCode = 1
 }
 
 if (import.meta.main) {

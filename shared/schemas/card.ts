@@ -104,6 +104,8 @@ export const CardInputSchema = z
       .string()
       .regex(/^([A-Z]+-\d{2}|P)$/, 'expected a set code like OP-01 or P'),
     obtainedFrom: z.array(text),
+    /** Where the card is on the official list; null for a card entered by hand that it lacks. */
+    sourceUrl: z.url({ protocol: /^https$/ }).nullable(),
     source: z.enum(SOURCES),
   })
   .superRefine((card, ctx) => {
@@ -115,16 +117,13 @@ export const CardInputSchema = z
       if (card.cost !== null) issue('cost', 'a Leader has no cost')
     } else {
       if (card.life !== null) issue('life', 'only a Leader has life')
-      // Some Events print "-" as cost on the official list (e.g. OP02-068 Gum-Gum Rain).
-      if (card.cost === null && card.type !== 'Event') {
-        issue('cost', `a ${card.type} has a cost`)
-      }
+      if (card.cost === null) issue('cost', `${card.type} cards have a cost`)
     }
     if (
       (card.type === 'Event' || card.type === 'Stage') &&
       card.power !== null
     ) {
-      issue('power', `a ${card.type} has no power`)
+      issue('power', `${card.type} cards have no power`)
     }
     if (
       card.effectText === null &&
