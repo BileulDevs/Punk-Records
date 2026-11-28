@@ -21,3 +21,25 @@ La réponse reprend les champs de la carte (`set` est le code du set), avec en p
 - `variants` : variantes du même numéro, sans l'impression de base (`["p1", "p2"]`).
 
 Le type `CardResponse` est dans [`shared/schemas/card.ts`](../shared/schemas/card.ts).
+
+## `GET /api/cards`
+
+Toutes les impressions (bases et variantes), page par page, triées par `id` : chaque impression de base est suivie de ses variantes.
+
+| Paramètre | Défaut | Valeurs           |
+| --------- | -----: | ----------------- |
+| `page`    |      1 | Entier ≥ 1        |
+| `limit`   |     20 | Entier de 1 à 100 |
+
+```json
+{
+  "data": [
+    { "id": "EB01-001", "code": "EB01-001", "artVariant": null, "…": "…" }
+  ],
+  "meta": { "page": 1, "limit": 20, "total": 5118 }
+}
+```
+
+- Chaque élément a le format de `/api/cards/:code`, sans `variants`.
+- Une page au-delà de la fin renvoie `data: []`.
+- Une valeur invalide (`page=0`, `limit=101`, `limit=abc`) renvoie une erreur 400 qui détaille le paramètre en cause.
