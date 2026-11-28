@@ -257,3 +257,17 @@ describe('API cache and CORS headers', () => {
     expect(page.headers.get('access-control-allow-origin')).toBeNull()
   })
 })
+
+describe('GET /api/openapi.json', () => {
+  it('serves the OpenAPI document with the card fields the API returns', async () => {
+    const doc = await $fetch<{
+      openapi: string
+      components: { schemas: { CardDetail: { required: string[] } } }
+    }>('/api/openapi.json')
+    expect(doc.openapi).toBe('3.1.0')
+    const card = await $fetch<Record<string, unknown>>('/api/cards/OP01-001')
+    expect(Object.keys(card).sort()).toEqual(
+      [...doc.components.schemas.CardDetail.required].sort(),
+    )
+  })
+})

@@ -23,6 +23,8 @@ export default defineNuxtConfig({
     // stale-while-revalidate; errors are never cached) and open them to any origin.
     // A fresh import is visible after at most API_CACHE_SECONDS.
     '/api/**': { swr: API_CACHE_SECONDS, cors: true },
+    // Built from the request host for its curl examples; the route cache hides that header.
+    '/api/openapi.json': { cache: false },
   },
   hooks: {
     // API errors first (server/error.ts), then Nuxt's own handler for the pages.

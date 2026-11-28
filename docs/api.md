@@ -2,6 +2,20 @@
 
 API publique en lecture seule, sous `/api` (sans numéro de version). Les champs d'une carte sont décrits dans [card-data.md](card-data.md).
 
+## OpenAPI
+
+La description OpenAPI 3.1 de toutes les routes publiques est servie sur [`/api/openapi.json`](http://localhost:3000/api/openapi.json) : paramètres, réponses, erreurs et un exemple `curl` par route (`x-codeSamples`, lu par Scalar, Redoc ou Swagger UI). Elle est construite dans [`server/utils/openapi.ts`](../server/utils/openapi.ts) : le schéma des cartes et les listes de valeurs (types, couleurs, raretés…) viennent des schémas Zod partagés, et un test vérifie qu'elle décrit chaque route de `server/api`. Les exemples utilisent l'hôte qui sert le document ; cette route n'est donc pas mise en cache.
+
+Exemples :
+
+```sh
+curl "http://localhost:3000/api/cards?color=Red&type=Leader&variant=none"
+curl "http://localhost:3000/api/cards?q=luffy&sort=power&order=desc&limit=5"
+curl "http://localhost:3000/api/cards/OP01-001?variant=p1"
+curl "http://localhost:3000/api/sets"
+curl "http://localhost:3000/api/sets/OP-01/cards?costMin=8"
+```
+
 ## Cache et CORS
 
 Les réponses de `/api` sont mises en cache par le serveur (règle `swr` de `routeRules` dans [`nuxt.config.ts`](../nuxt.config.ts)) :
