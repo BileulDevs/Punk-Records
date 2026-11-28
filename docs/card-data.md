@@ -32,6 +32,15 @@ Une impression peut varier de sa base :
 
 Le texte et les stats d'une variante restent donc stockés par impression, sans être recopiés depuis la base.
 
+## En base
+
+Le modèle Prisma ([`prisma/schema.prisma`](../prisma/schema.prisma)) a deux tables :
+
+- **`CardSet`** : un set par code (`OP-01`, `P`…), avec son nom de produit.
+- **`Card`** : une ligne par impression, rattachée à son set. Les champs reprennent ceux du schéma Zod ci-dessous ; `type`, `colors` et `source` sont des enums PostgreSQL, `effects` est en JSON.
+
+L'unicité d'une impression repose sur **`printId`**, l'identifiant officiel (`OP01-001`, `OP01-001_p1`) : une contrainte unique sur `(code, artVariant)` laisserait passer deux impressions de base, puisque PostgreSQL considère deux `null` comme différents. Il n'y a pas de champ `verified` : il servait à relire les cartes issues de l'OCR, abandonné en v1.
+
 ## Champs
 
 | Champ              | Format                                                                         | Cas particuliers                                                                                                                                                                                                                                     |
