@@ -4,15 +4,24 @@
 // A MANUAL card in the database is never overwritten by a SCRAPED one; no card is deleted.
 import 'dotenv/config'
 import { existsSync } from 'node:fs'
-import { readFile, readdir } from 'node:fs/promises'
+import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
 import { z } from 'zod'
 import { type CardInput, CardInputSchema } from '../shared/schemas/card.ts'
+import {
+  findDiscrepancies,
+  formatReport,
+  GAME_FIELDS,
+  type ImportReport,
+} from './import-report.ts'
 import { parseSeries, type Series } from './scrape.ts'
 
 const ROOT = join(import.meta.dirname, '..')
 const NORMALIZED_DIR = join(ROOT, 'data', 'normalized')
+const REJECTS_DIR = join(ROOT, 'data', 'rejects')
+const CORRECTIONS_FILE = join(ROOT, 'data', 'corrections.json')
+const REPORTS_DIR = join(ROOT, 'data', 'reports')
 const SCRAPED_INDEX = join(ROOT, 'data', 'raw', 'scraped', 'index.html')
 const SET_TIMEOUT_MS = 60_000
 
@@ -131,16 +140,75 @@ async function main(): Promise<void> {
 
       for (const action of Object.keys(totals) as Action[])
         totals[action] += counts[action]
-      console.log(
-        `${setCode.padEnd(7)} ${counts.create} created, ${counts.update} updated, ${counts.unchanged} unchanged, ${counts.keepManual} kept MANUAL`,
-      )
+      // Only sets where something happened, to keep the console readable.
+      if (counts.unchanged < cards.length) {
+        console.log(
+          `${setCode.padEnd(7)} ${counts.create} created, ${counts.update} updated, ${counts.unchanged} unchanged, ${counts.keepManual} kept MANUAL`,
+        )
+      }
     }
+
+    // Report on what the database now holds, MANUAL edits included.
+    const reasons = new Map(
+      (
+        await readJsonArray<{
+          code: string
+          artVariant: string | null
+          reason: string
+        }>(CORRECTIONS_FILE)
+      ).map((c) => [cardId(c), c.reason]),
+    )
+    const manual = await prisma.card.findMany({
+      where: { source: 'MANUAL' },
+      select: { id: true, name: true },
+      orderBy: { id: 'asc' },
+    })
+    const prints = await prisma.card.findMany({
+      select: {
+        id: true,
+        code: true,
+        artVariant: true,
+        ...Object.fromEntries(GAME_FIELDS.map((field) => [field, true])),
+      },
+    })
+    const report: ImportReport = {
+      finishedAt: new Date().toISOString(),
+      counts: { ...totals, rejected: await countRejects() },
+      manualCards: manual.map((m) => ({
+        ...m,
+        reason: reasons.get(m.id) ?? null,
+      })),
+      discrepancies: findDiscrepancies(
+        prints as Parameters<typeof findDiscrepancies>[0],
+      ),
+    }
+    await mkdir(REPORTS_DIR, { recursive: true })
+    const file = join(
+      REPORTS_DIR,
+      `import-${report.finishedAt.replace(/[:.]/g, '-')}.json`,
+    )
+    await writeFile(file, `${JSON.stringify(report, null, 2)}\n`)
+    console.log(`\n${formatReport(report, file)}`)
   } finally {
     await prisma.$disconnect()
   }
-  console.log(
-    `\n${totals.create} created, ${totals.update} updated, ${totals.unchanged} unchanged, ${totals.keepManual} kept MANUAL`,
+}
+
+async function readJsonArray<T>(file: string): Promise<T[]> {
+  return existsSync(file)
+    ? (JSON.parse(await readFile(file, 'utf8')) as T[])
+    : []
+}
+
+/** Cards set aside by the last normalization (data/rejects/<set>.json). */
+async function countRejects(): Promise<number> {
+  const files = (await readdir(REJECTS_DIR).catch(() => [])).filter((f) =>
+    f.endsWith('.json'),
   )
+  let count = 0
+  for (const file of files)
+    count += (await readJsonArray(join(REJECTS_DIR, file))).length
+  return count
 }
 
 if (import.meta.main) {
