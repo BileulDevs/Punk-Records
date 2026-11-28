@@ -60,4 +60,16 @@ describe('GET /api/sets/:code/cards', () => {
   it('answers 404 for an unknown set', async () => {
     expect((await fetch('/api/sets/OP-99/cards')).status).toBe(404)
   })
+
+  it('answers 400 for a malformed code or an invalid filter', async () => {
+    for (const path of [
+      '/api/sets/op01/cards',
+      '/api/sets/OP-01/cards?limit=0',
+      '/api/sets/OP-01/cards?color=Pink',
+    ]) {
+      const response = await fetch(path)
+      expect(response.status).toBe(400)
+      expect((await response.json()).error.code).toBe('BAD_REQUEST')
+    }
+  })
 })
