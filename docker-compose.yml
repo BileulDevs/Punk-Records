@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: punk
+      POSTGRES_PASSWORD: punk
+      POSTGRES_DB: punk_records
+    ports:
+      - '5432:5432'
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U punk -d punk_records']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  db-data:
