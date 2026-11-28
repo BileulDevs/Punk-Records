@@ -8,6 +8,7 @@ import {
   COLORS,
   RARITIES,
 } from './card'
+import { searchKey } from '../search'
 
 export const MAX_LIMIT = 100
 
@@ -36,6 +37,13 @@ const list = <T extends z.ZodType>(item: T) =>
 const bound = z.coerce.number().int().min(0).optional()
 
 export const CardListQuerySchema = PaginationSchema.extend({
+  /** Search in the name, ignoring case, accents and punctuation. */
+  q: z
+    .string()
+    .max(100)
+    .transform(searchKey)
+    .pipe(z.string().min(1, 'expected letters or digits to search for'))
+    .optional(),
   set: list(
     z
       .string()

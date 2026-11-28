@@ -10,6 +10,7 @@ import { isDeepStrictEqual } from 'node:util'
 import { z } from 'zod'
 import type { PrismaClient } from '../server/generated/prisma/client.ts'
 import { type CardInput, CardInputSchema } from '../shared/schemas/card.ts'
+import { searchKey } from '../shared/search.ts'
 import {
   findDiscrepancies,
   formatReport,
@@ -40,17 +41,26 @@ const DATA_PATHS: ImportPaths = {
 
 export type Action = 'create' | 'update' | 'unchanged' | 'keepManual'
 
-export type CardData = Omit<CardInput, 'set'> & { id: string; setId: number }
+export type CardData = Omit<CardInput, 'set'> & {
+  id: string
+  setId: number
+  searchName: string
+}
 
 /** Official print id: "OP01-001" for the base print, "OP01-001_p1" for a variant. */
 export function cardId(card: Pick<CardInput, 'code' | 'artVariant'>): string {
   return card.artVariant ? `${card.code}_${card.artVariant}` : card.code
 }
 
-/** Database row for a card: the set code becomes a relation to the set row. */
+/** Database row for a card: the set code becomes a relation to the set row, plus the search key. */
 export function toCardData(card: CardInput, setId: number): CardData {
   const { set: _set, ...fields } = card
-  return { id: cardId(card), ...fields, setId }
+  return {
+    id: cardId(card),
+    ...fields,
+    setId,
+    searchName: searchKey(card.name),
+  }
 }
 
 /** What the import does with a card, given the row already in the database (if any). */

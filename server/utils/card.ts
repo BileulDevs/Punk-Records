@@ -17,6 +17,7 @@ export function toCardItem(row: CardRow): CardItem {
     setId: _setId,
     createdAt: _c,
     updatedAt: _u,
+    searchName: _s,
     ...fields
   } = row
   // Parsed with the shared schema so the response always has the documented shape.
@@ -30,6 +31,7 @@ export async function cardWhere(
   const range = (min?: number, max?: number) =>
     min === undefined && max === undefined ? undefined : { gte: min, lte: max }
   return {
+    searchName: query.q && { contains: query.q },
     set: query.set && { code: { in: query.set } },
     type: query.type && { in: query.type },
     rarity: query.rarity && { in: query.rarity },

@@ -121,6 +121,12 @@ describe('GET /api/cards filters and sort', () => {
     ['attribute=Special,Strike', ['OP01-006', 'OP01-006_r1', 'P-001']],
     ['trait=land of wano', ['OP01-006', 'OP01-006_r1', 'OP01-037']],
     ['trait=Nobody', []],
+    ['q=zoro', ['OP01-001', 'OP01-001_p1']],
+    ['q=ZÓRO', ['OP01-001', 'OP01-001_p1']],
+    ['q=monkey d. luffy', ['P-001']],
+    ['q=gum gum', ['OP02-068']],
+    ['q=im invincible', ['ST11-005']],
+    ['q=a&type=Character&variant=none', ['EB01-023', 'OP01-006', 'OP01-037']],
     [
       'costMin=3&costMax=4',
       ['EB01-023', 'EB01-023_p1', 'EB01-023_p2', 'ST11-005'],
@@ -175,6 +181,8 @@ describe('GET /api/cards filters and sort', () => {
     'sort=rarity',
     'order=up',
     'color=',
+    'q=!!!',
+    'q=a&q=b',
   ])('answers 400 for %s', async (query) => {
     expect((await fetch(`/api/cards?${query}`)).status).toBe(400)
   })

@@ -48,17 +48,18 @@ Toutes les impressions (bases et variantes), page par page, triées par `id` : c
 
 Tous optionnels, combinés entre eux (ET) et avec la pagination ; `meta.total` compte les cartes filtrées. Une liste s'écrit `a,b` ou en répétant le paramètre (`color=Red&color=Green`) : la carte doit correspondre à au moins une valeur.
 
-| Paramètre              | Exemple                | Règle                                                                                     |
-| ---------------------- | ---------------------- | ----------------------------------------------------------------------------------------- |
-| `set`                  | `set=OP-01,ST-11`      | Codes de set                                                                              |
-| `type`                 | `type=Leader`          | `Leader`, `Character`, `Event`, `Stage`                                                   |
-| `rarity`               | `rarity=SR,SEC`        | Raretés du schéma (`SP CARD` avec son espace)                                             |
-| `color`                | `color=Red,Green`      | Au moins une de ces couleurs                                                              |
-| `attribute`            | `attribute=Slash`      | Au moins un de ces attributs                                                              |
-| `trait`                | `trait=Straw Hat Crew` | Trait exact, insensible à la casse                                                        |
-| `costMin`, `costMax`   | `costMin=3&costMax=5`  | Bornes incluses ; les cartes sans coût (Leaders) sont exclues dès qu'une borne est donnée |
-| `powerMin`, `powerMax` | `powerMin=6000`        | Idem pour la puissance                                                                    |
-| `variant`              | `variant=none`         | `none` : impressions de base seulement ; `p1`, `r1`… : cette variante                     |
+| Paramètre              | Exemple                | Règle                                                                                                                       |
+| ---------------------- | ---------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `q`                    | `q=monkey d luffy`     | Recherche dans le nom, sans tenir compte de la casse, des accents ni de la ponctuation (`Monkey.D.Luffy`, `Don’t` → `dont`) |
+| `set`                  | `set=OP-01,ST-11`      | Codes de set                                                                                                                |
+| `type`                 | `type=Leader`          | `Leader`, `Character`, `Event`, `Stage`                                                                                     |
+| `rarity`               | `rarity=SR,SEC`        | Raretés du schéma (`SP CARD` avec son espace)                                                                               |
+| `color`                | `color=Red,Green`      | Au moins une de ces couleurs                                                                                                |
+| `attribute`            | `attribute=Slash`      | Au moins un de ces attributs                                                                                                |
+| `trait`                | `trait=Straw Hat Crew` | Trait exact, insensible à la casse                                                                                          |
+| `costMin`, `costMax`   | `costMin=3&costMax=5`  | Bornes incluses ; les cartes sans coût (Leaders) sont exclues dès qu'une borne est donnée                                   |
+| `powerMin`, `powerMax` | `powerMin=6000`        | Idem pour la puissance                                                                                                      |
+| `variant`              | `variant=none`         | `none` : impressions de base seulement ; `p1`, `r1`… : cette variante                                                       |
 
 ### Tri
 
