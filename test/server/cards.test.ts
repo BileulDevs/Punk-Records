@@ -2,11 +2,11 @@ import { fileURLToPath } from 'node:url'
 import { $fetch, fetch, setup } from '@nuxt/test-utils/e2e'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import type { CardListResponse, CardResponse } from '../../shared/schemas/card'
-import { createTestClient, loadFixtures, testDatabaseUrl } from '../db/helpers'
+import { createTestClient, loadFixtures, serverEnv } from '../db/helpers'
 
 await setup({
   rootDir: fileURLToPath(new URL('../..', import.meta.url)),
-  env: { DATABASE_URL: testDatabaseUrl() },
+  env: serverEnv(),
 })
 
 const prisma = createTestClient()

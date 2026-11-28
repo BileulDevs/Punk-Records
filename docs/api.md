@@ -21,6 +21,21 @@ Temps de réponse mesurés le 2026-11-28 sur un build de production local (base 
 | `/api/cards/OP01-001`          |               3,1 ms |               1,0 ms |
 | `/api/sets`                    |               2,7 ms |               1,0 ms |
 
+## Limitation du débit
+
+Les requêtes sont comptées par adresse IP, sur une fenêtre fixe d'une minute ([`server/middleware/rate-limit.ts`](../server/middleware/rate-limit.ts)) :
+
+| Chemin          | Limite par défaut                   |
+| --------------- | ----------------------------------- |
+| `/api/**`       | 120 requêtes/minute                 |
+| `/api/admin/**` | 20 requêtes/minute, compteur séparé |
+
+- Chaque réponse porte `RateLimit-Limit`, `RateLimit-Remaining` et `RateLimit-Reset` (secondes avant la fin de la fenêtre). Les réponses servies depuis le cache comptent aussi.
+- Au-delà : `429` (`RATE_LIMITED`) avec `Retry-After` en secondes.
+- Les compteurs sont en mémoire : ils valent pour un seul processus serveur et repartent à zéro au redémarrage. Avec plusieurs instances, il faudra un stockage partagé ; le CDN ajoutera ses propres limites (US-44).
+
+Réglages (`runtimeConfig.rateLimit`) : `NUXT_RATE_LIMIT_MAX`, `NUXT_RATE_LIMIT_ADMIN_MAX`, `NUXT_RATE_LIMIT_WINDOW_SECONDS`. Par défaut l'IP est celle de la connexion ; `NUXT_RATE_LIMIT_TRUST_PROXY=true` la lit dans `X-Forwarded-For`, à n'activer que derrière un proxy ou un CDN qui remplit cet en-tête (sinon un client peut changer d'IP à volonté).
+
 ## Erreurs
 
 Toute erreur de l'API renvoie du JSON au même format :
