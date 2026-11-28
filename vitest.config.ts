@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
@@ -5,6 +6,12 @@ export default defineConfig({
     projects: [
       // Pure functions (schemas, normalizers, scripts): fast, no Nuxt.
       {
+        // Nuxt's #shared alias, for server utils tested without Nuxt.
+        resolve: {
+          alias: {
+            '#shared': fileURLToPath(new URL('./shared', import.meta.url)),
+          },
+        },
         test: {
           name: 'unit',
           sequence: { groupOrder: 0 },
