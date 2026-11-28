@@ -2,6 +2,32 @@
 
 API publique en lecture seule, sous `/api` (sans numéro de version). Les champs d'une carte sont décrits dans [card-data.md](card-data.md).
 
+## Erreurs
+
+Toute erreur de l'API renvoie du JSON au même format :
+
+```json
+{
+  "error": {
+    "code": "BAD_REQUEST",
+    "message": "Invalid request parameters",
+    "details": [
+      { "path": "limit", "message": "Too big: expected number to be <=100" }
+    ]
+  }
+}
+```
+
+| Statut | `code`               | Cas                                                                                                 |
+| -----: | -------------------- | --------------------------------------------------------------------------------------------------- |
+|    400 | `BAD_REQUEST`        | Paramètre invalide ; `details` liste chaque paramètre en cause (`path` et `message`)                |
+|    404 | `NOT_FOUND`          | Carte, variante ou set inconnu, ou route `/api` inexistante                                         |
+|    405 | `METHOD_NOT_ALLOWED` | Autre méthode que `GET` : l'API publique est en lecture seule                                       |
+|    429 | `RATE_LIMITED`       | Trop de requêtes                                                                                    |
+|    500 | `INTERNAL_ERROR`     | Erreur du serveur ; le message est toujours « Internal server error », la cause reste dans les logs |
+
+`details` vaut `null` sauf pour un 400. Le type `ApiErrorBody` est dans [`shared/schemas/error.ts`](../shared/schemas/error.ts).
+
 ## `GET /api/cards/:code`
 
 Une impression par son numéro de carte : l'impression de base par défaut, ou une variante avec `?variant=`.
@@ -42,7 +68,7 @@ Toutes les impressions (bases et variantes), page par page, triées par `id` : c
 
 - Chaque élément a le format de `/api/cards/:code`, sans `variants`.
 - Une page au-delà de la fin renvoie `data: []`.
-- Une valeur invalide (`page=0`, `limit=101`, `limit=abc`) renvoie une erreur 400 qui détaille le paramètre en cause.
+- Une valeur invalide (`page=0`, `limit=101`, `limit=abc`) renvoie une erreur 400 (voir [Erreurs](#erreurs)).
 
 ### Filtres
 
