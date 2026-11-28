@@ -43,3 +43,27 @@ Toutes les impressions (bases et variantes), page par page, triées par `id` : c
 - Chaque élément a le format de `/api/cards/:code`, sans `variants`.
 - Une page au-delà de la fin renvoie `data: []`.
 - Une valeur invalide (`page=0`, `limit=101`, `limit=abc`) renvoie une erreur 400 qui détaille le paramètre en cause.
+
+### Filtres
+
+Tous optionnels, combinés entre eux (ET) et avec la pagination ; `meta.total` compte les cartes filtrées. Une liste s'écrit `a,b` ou en répétant le paramètre (`color=Red&color=Green`) : la carte doit correspondre à au moins une valeur.
+
+| Paramètre              | Exemple                | Règle                                                                                     |
+| ---------------------- | ---------------------- | ----------------------------------------------------------------------------------------- |
+| `set`                  | `set=OP-01,ST-11`      | Codes de set                                                                              |
+| `type`                 | `type=Leader`          | `Leader`, `Character`, `Event`, `Stage`                                                   |
+| `rarity`               | `rarity=SR,SEC`        | Raretés du schéma (`SP CARD` avec son espace)                                             |
+| `color`                | `color=Red,Green`      | Au moins une de ces couleurs                                                              |
+| `attribute`            | `attribute=Slash`      | Au moins un de ces attributs                                                              |
+| `trait`                | `trait=Straw Hat Crew` | Trait exact, insensible à la casse                                                        |
+| `costMin`, `costMax`   | `costMin=3&costMax=5`  | Bornes incluses ; les cartes sans coût (Leaders) sont exclues dès qu'une borne est donnée |
+| `powerMin`, `powerMax` | `powerMin=6000`        | Idem pour la puissance                                                                    |
+| `variant`              | `variant=none`         | `none` : impressions de base seulement ; `p1`, `r1`… : cette variante                     |
+
+### Tri
+
+- `sort` : `id` (défaut), `name`, `cost`, `power` ou `set` ; `order` : `asc` (défaut) ou `desc`.
+- À valeur égale, les cartes sont départagées par `id`, pour que les pages restent stables.
+- Avec `cost` ou `power`, les cartes sans valeur passent en fin de liste.
+
+Une valeur inconnue (`color=Pink`, `sort=rarity`) ou des bornes inversées (`costMin=5&costMax=3`) renvoient 400.

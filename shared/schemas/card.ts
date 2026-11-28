@@ -149,17 +149,3 @@ export type CardResponse = CardItem & {
   /** Variants of this card number, base print excluded: ["p1", "p2", "r1"]. */
   variants: string[]
 }
-
-export const MAX_LIMIT = 100
-
-/** Query of a paginated list: ?page=1&limit=20, at most MAX_LIMIT per page. */
-export const PaginationSchema = z.object({
-  page: z.coerce.number().int().min(1).default(1),
-  limit: z.coerce.number().int().min(1).max(MAX_LIMIT).default(20),
-})
-
-/** GET /api/cards: one page of prints. */
-export interface CardListResponse {
-  data: CardItem[]
-  meta: { page: number; limit: number; total: number }
-}
