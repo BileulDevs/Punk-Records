@@ -7,6 +7,7 @@ import {
   type CardItem,
   COLORS,
   RARITIES,
+  SetCodeSchema,
 } from './card'
 import { searchKey } from '../search'
 
@@ -44,11 +45,7 @@ export const CardListQuerySchema = PaginationSchema.extend({
     .transform(searchKey)
     .pipe(z.string().min(1, 'expected letters or digits to search for'))
     .optional(),
-  set: list(
-    z
-      .string()
-      .regex(/^([A-Z]+-\d{2}|P)$/, 'expected a set code like OP-01 or P'),
-  ),
+  set: list(SetCodeSchema),
   type: list(z.enum(CARD_TYPES)),
   rarity: list(z.enum(RARITIES)),
   color: list(z.enum(COLORS)),

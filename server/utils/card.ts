@@ -1,5 +1,5 @@
 import type { Prisma } from '../generated/prisma/client.ts'
-import type { CardListQuery } from '#shared/schemas/card-list'
+import type { CardListQuery, CardListResponse } from '#shared/schemas/card-list'
 import { type CardItem, CardInputSchema } from '#shared/schemas/card'
 
 /** Relation to load with a card: its set code, which the API returns instead of setId. */
@@ -76,4 +76,25 @@ export function cardOrderBy(
         ? { set: { code: order } }
         : { [sort]: order }
   return sort === 'id' ? [first] : [first, { id: 'asc' }]
+}
+
+/** One page of prints matching the list query: GET /api/cards and /api/sets/:code/cards. */
+export async function listCards(
+  query: CardListQuery,
+): Promise<CardListResponse> {
+  const where = await cardWhere(query)
+  const [rows, total] = await prisma.$transaction([
+    prisma.card.findMany({
+      where,
+      include: CARD_INCLUDE,
+      orderBy: cardOrderBy(query),
+      skip: (query.page - 1) * query.limit,
+      take: query.limit,
+    }),
+    prisma.card.count({ where }),
+  ])
+  return {
+    data: rows.map(toCardItem),
+    meta: { page: query.page, limit: query.limit, total },
+  }
 }

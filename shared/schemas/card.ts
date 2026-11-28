@@ -71,6 +71,10 @@ export const CardCodeSchema = z
   .string()
   .regex(/^[A-Z]+\d*-\d{3}$/, 'expected a card code like OP01-001 or P-001')
 
+export const SetCodeSchema = z
+  .string()
+  .regex(/^([A-Z]+-\d{2}|P)$/, 'expected a set code like OP-01 or P')
+
 /** Official id suffix: "p1" alternate art, "r1" reprint. */
 export const ArtVariantSchema = z
   .string()
@@ -101,9 +105,7 @@ export const CardInputSchema = z
       .regex(/^([1-9]|X)$/)
       .nullable(),
     imageUrl: z.url({ protocol: /^https$/ }).nullable(),
-    set: z
-      .string()
-      .regex(/^([A-Z]+-\d{2}|P)$/, 'expected a set code like OP-01 or P'),
+    set: SetCodeSchema,
     obtainedFrom: z.array(text),
     /** Where the card is on the official list; null for a card entered by hand that it lacks. */
     sourceUrl: z.url({ protocol: /^https$/ }).nullable(),
@@ -148,4 +150,13 @@ export type CardItem = CardInput & {
 export type CardResponse = CardItem & {
   /** Variants of this card number, base print excluded: ["p1", "p2", "r1"]. */
   variants: string[]
+}
+
+/** A set as the API returns it: GET /api/sets and /api/sets/:code. */
+export interface SetResponse {
+  code: string
+  /** Product name on the official list; null if unknown. */
+  name: string | null
+  /** Number of prints in the set, variants included. */
+  cardCount: number
 }
