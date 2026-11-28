@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'node:url'
 import { $fetch, fetch, setup } from '@nuxt/test-utils/e2e'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import type { CardResponse } from '../../shared/schemas/card'
+import type { CardListResponse, CardResponse } from '../../shared/schemas/card'
 import { createTestClient, loadFixtures, testDatabaseUrl } from '../db/helpers'
 
 await setup({
@@ -48,6 +48,60 @@ describe('GET /api/cards/:code', () => {
   it('answers 400 for a malformed code or variant', async () => {
     for (const path of ['/api/cards/op01-1', '/api/cards/OP01-001?variant=x']) {
       expect((await fetch(path)).status).toBe(400)
+    }
+  })
+})
+
+describe('GET /api/cards', () => {
+  it('returns the first 20 prints by default, sorted by id', async () => {
+    const { data, meta } = await $fetch<CardListResponse>('/api/cards')
+    expect(meta).toEqual({ page: 1, limit: 20, total: 12 })
+    expect(data.map((c) => c.id)).toEqual([
+      'EB01-023',
+      'EB01-023_p1',
+      'EB01-023_p2',
+      'OP01-001',
+      'OP01-001_p1',
+      'OP01-006',
+      'OP01-006_r1',
+      'OP01-037',
+      'OP02-024',
+      'OP02-068',
+      'P-001',
+      'ST11-005',
+    ])
+    expect(data[0]).toMatchObject({ set: 'EB-01', name: 'Edward Weevil' })
+    expect(data[0]).not.toHaveProperty('setId')
+  })
+
+  it('pages with page and limit', async () => {
+    const { data, meta } = await $fetch<CardListResponse>(
+      '/api/cards?page=2&limit=5',
+    )
+    expect(meta).toEqual({ page: 2, limit: 5, total: 12 })
+    expect(data.map((c) => c.id)).toEqual([
+      'OP01-006',
+      'OP01-006_r1',
+      'OP01-037',
+      'OP02-024',
+      'OP02-068',
+    ])
+  })
+
+  it('returns an empty page past the end', async () => {
+    const { data } = await $fetch<CardListResponse>('/api/cards?page=4&limit=5')
+    expect(data).toEqual([])
+  })
+
+  it('answers 400 for an invalid page or limit', async () => {
+    for (const query of [
+      'page=0',
+      'page=1.5',
+      'limit=0',
+      'limit=101',
+      'limit=abc',
+    ]) {
+      expect((await fetch(`/api/cards?${query}`)).status).toBe(400)
     }
   })
 })

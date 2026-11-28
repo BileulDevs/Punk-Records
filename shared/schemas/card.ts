@@ -138,10 +138,28 @@ export type CardInput = z.infer<typeof CardInputSchema>
 export type Effect = z.infer<typeof EffectSchema>
 export type Timing = Effect['timing']
 
-/** GET /api/cards/:code: one print, with the variants of the same card number. */
-export type CardResponse = CardInput & {
+/** A print as the API returns it. */
+export type CardItem = CardInput & {
   /** Official print id: "OP01-001", "OP01-001_p1". */
   id: string
+}
+
+/** GET /api/cards/:code: one print, with the variants of the same card number. */
+export type CardResponse = CardItem & {
   /** Variants of this card number, base print excluded: ["p1", "p2", "r1"]. */
   variants: string[]
+}
+
+export const MAX_LIMIT = 100
+
+/** Query of a paginated list: ?page=1&limit=20, at most MAX_LIMIT per page. */
+export const PaginationSchema = z.object({
+  page: z.coerce.number().int().min(1).default(1),
+  limit: z.coerce.number().int().min(1).max(MAX_LIMIT).default(20),
+})
+
+/** GET /api/cards: one page of prints. */
+export interface CardListResponse {
+  data: CardItem[]
+  meta: { page: number; limit: number; total: number }
 }

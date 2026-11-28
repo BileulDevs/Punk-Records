@@ -3,7 +3,6 @@ import { z } from 'zod'
 import {
   ArtVariantSchema,
   CardCodeSchema,
-  CardInputSchema,
   type CardResponse,
 } from '#shared/schemas/card'
 
@@ -16,7 +15,7 @@ export default defineEventHandler(async (event): Promise<CardResponse> => {
 
   const prints = await prisma.card.findMany({
     where: { code },
-    include: { set: { select: { code: true } } },
+    include: CARD_INCLUDE,
   })
   const print = prints.find((p) => p.artVariant === (variant ?? null))
   if (!print) {
@@ -29,18 +28,8 @@ export default defineEventHandler(async (event): Promise<CardResponse> => {
     })
   }
 
-  const {
-    id,
-    set,
-    setId: _setId,
-    createdAt: _c,
-    updatedAt: _u,
-    ...fields
-  } = print
   return {
-    // Parsed with the shared schema so the response always has the documented shape.
-    ...CardInputSchema.parse({ ...fields, set: set.code }),
-    id,
+    ...toCardItem(print),
     variants: prints
       .flatMap((p) => (p.artVariant ? [p.artVariant] : []))
       .sort((a, b) => a.localeCompare(b, 'en', { numeric: true })),
