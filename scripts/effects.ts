@@ -1,31 +1,14 @@
 // Split a card's official effect text into keywords and structured effects.
 // One effect per ability; ability tags are only read at the start of an ability,
 // so a card name in brackets inside the text ("[Monkey.D.Luffy]") stays in the text.
+// The Effect shape and the keyword list come from the shared card schema.
+import {
+  KEYWORDS as KEYWORD_LIST,
+  type Effect,
+  type Timing,
+} from '../shared/schemas/card.ts'
 
-export type Timing =
-  | 'passive'
-  | 'onPlay'
-  | 'whenAttacking'
-  | 'activateMain'
-  | 'main'
-  | 'counter'
-  | 'onKO'
-  | 'endOfYourTurn'
-  | 'onYourOpponentsAttack'
-  | 'onBlock'
-  | 'trigger'
-
-export interface Effect {
-  /** "passive" when the ability has no trigger tag (continuous effect, or a trigger written in prose). */
-  timing: Timing
-  /** [DON!! xN] */
-  don?: number
-  /** [Your Turn] / [Opponent's Turn] */
-  turn?: 'yours' | 'opponents'
-  /** [Once Per Turn] */
-  oncePerTurn?: true
-  text: string
-}
+export type { Effect, Timing }
 
 export interface ParsedEffects {
   keywords: string[]
@@ -47,14 +30,7 @@ const TIMINGS: Record<string, Timing> = {
   Trigger: 'trigger',
 }
 
-const KEYWORDS = new Set([
-  'Blocker',
-  'Rush',
-  'Rush: Character',
-  'Double Attack',
-  'Banish',
-  'Unblockable',
-])
+const KEYWORDS = new Set<string>(KEYWORD_LIST)
 
 const TURNS: Record<string, 'yours' | 'opponents'> = {
   'Your Turn': 'yours',
