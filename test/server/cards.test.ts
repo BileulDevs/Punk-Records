@@ -216,3 +216,44 @@ describe('API errors', () => {
     expect((await post.json()).error.code).toBe('METHOD_NOT_ALLOWED')
   })
 })
+
+describe('API cache and CORS headers', () => {
+  it('caches responses with Cache-Control and ETag, answering 304 when unchanged', async () => {
+    const first = await fetch('/api/cards/OP01-001')
+    expect(first.headers.get('cache-control')).toBe(
+      's-maxage=3600, stale-while-revalidate',
+    )
+    const etag = first.headers.get('etag')
+    expect(etag).toBeTruthy()
+    const again = await fetch('/api/cards/OP01-001', {
+      headers: { 'If-None-Match': etag! },
+    })
+    expect(again.status).toBe(304)
+  })
+
+  it('never caches an error', async () => {
+    const response = await fetch('/api/cards/OP01-999')
+    expect(response.headers.get('cache-control')).toBeNull()
+    expect(response.headers.get('etag')).toBeNull()
+  })
+
+  it('opens /api to any origin, preflight included, but not the pages', async () => {
+    const api = await fetch('/api/sets', {
+      headers: { Origin: 'https://example.com' },
+    })
+    expect(api.headers.get('access-control-allow-origin')).toBe('*')
+    const preflight = await fetch('/api/cards', {
+      method: 'OPTIONS',
+      headers: {
+        Origin: 'https://example.com',
+        'Access-Control-Request-Method': 'GET',
+      },
+    })
+    expect(preflight.status).toBe(204)
+    expect(preflight.headers.get('access-control-allow-origin')).toBe('*')
+    const page = await fetch('/', {
+      headers: { Origin: 'https://example.com' },
+    })
+    expect(page.headers.get('access-control-allow-origin')).toBeNull()
+  })
+})
