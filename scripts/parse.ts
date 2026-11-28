@@ -39,6 +39,8 @@ export interface ParsedCard {
   set: string
   /** Products the print comes from, as written on the official list (one print can be in several). */
   obtainedFrom: string[]
+  /** The card on the official list (a search by number: shows the print and its variants). */
+  sourceUrl: string
 }
 
 export interface ParseError {
@@ -102,6 +104,16 @@ export function imageUrl(src: string): string {
   return url.href
 }
 
+/**
+ * Link to a card on the official list. The site has no page per card (cards open in a
+ * modal), so this is a search by card number, which lists the print and its variants.
+ */
+export function sourceUrl(code: string): string {
+  const url = new URL(SITE_URL)
+  url.searchParams.set('freewords', code)
+  return url.href
+}
+
 /** Inner HTML of `<div class="name"><h3>…</h3>VALUE</div>`. */
 function field(block: string, name: string): string | undefined {
   return new RegExp(
@@ -155,6 +167,7 @@ export function parseCardBlock(block: string): ParsedCard {
     obtainedFrom: [
       toText(/<div class="getInfo"><h3>[^<]*<\/h3>([^<]*)/.exec(block)?.[1]),
     ].filter((product) => product !== null),
+    sourceUrl: sourceUrl(code),
   }
 }
 

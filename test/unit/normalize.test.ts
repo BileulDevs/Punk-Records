@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import {
+  applyCorrections,
   cleanList,
   cleanNumber,
   cleanText,
+  CorrectionSchema,
   normalizeCard,
   normalizeCards,
   titleCase,
@@ -38,6 +40,7 @@ const parsed = {
     'https://en.onepiece-cardgame.com/images/cardlist/card/OP01-001.png',
   set: 'OP-01',
   obtainedFrom: ['-ROMANCE DAWN- [OP01]'],
+  sourceUrl: 'https://en.onepiece-cardgame.com/cardlist/?freewords=OP01-001',
 }
 
 describe('case', () => {
@@ -142,5 +145,63 @@ describe('normalizeCards', () => {
     expect(rejects).toHaveLength(1)
     expect(rejects[0]?.card).toMatchObject({ code: 'OP01-002' })
     expect(rejects[0]?.issues.map((i) => i.path)).toEqual(['colors.0', 'power'])
+  })
+})
+
+describe('0-cost Events', () => {
+  it('sets cost 0 on an Event printed with "-" (OP02-068 Gum-Gum Rain)', () => {
+    const event = {
+      ...parsed,
+      type: 'Event',
+      cost: null,
+      life: null,
+      power: null,
+    }
+    expect(normalizeCard(event).cost).toBe(0)
+    expect(normalizeCard({ ...event, cost: '-' }).cost).toBe(0)
+  })
+
+  it('leaves a missing cost on other types for the schema to reject', () => {
+    expect(
+      normalizeCard({ ...parsed, type: 'Stage', cost: null }).cost,
+    ).toBeNull()
+  })
+})
+
+describe('corrections', () => {
+  const traits = {
+    code: 'OP01-001',
+    artVariant: null,
+    fields: { traits: ['Supernovas'] },
+    reason: 'test',
+  }
+
+  it('applies a correction to its print only and marks it MANUAL', () => {
+    const variant = { ...parsed, artVariant: 'p1' }
+    const { cards, unmatched } = applyCorrections([parsed, variant], [traits])
+    expect(unmatched).toEqual([])
+    expect(cards[0]).toMatchObject({ traits: ['Supernovas'], source: 'MANUAL' })
+    expect(cards[1]).toBe(variant)
+  })
+
+  it('reports a correction that matches no card', () => {
+    const typo = { ...traits, code: 'OP01-999' }
+    expect(applyCorrections([parsed], [typo]).unmatched).toEqual([typo])
+  })
+
+  it('validates corrected cards like any other', () => {
+    const bad = { ...traits, fields: { power: -1 } }
+    const { cards } = applyCorrections([parsed], [bad])
+    expect(normalizeCards(cards).rejects[0]?.issues[0]?.path).toBe('power')
+  })
+
+  it.each([
+    ['an unknown field', { fields: { powr: 6000 } }],
+    ['no field', { fields: {} }],
+    ['no reason', { reason: ' ' }],
+  ])('rejects a correction with %s', (_, patch) => {
+    expect(CorrectionSchema.safeParse({ ...traits, ...patch }).success).toBe(
+      false,
+    )
   })
 })

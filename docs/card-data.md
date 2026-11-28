@@ -1,0 +1,102 @@
+# Données des cartes
+
+Format figé le 2026-11-28 à partir des données réelles : 5 118 impressions, 62 pages de la liste officielle anglaise (voir [sources.md](sources.md)). Le schéma de référence est `CardInputSchema` dans [`shared/schemas/card.ts`](../shared/schemas/card.ts) ; ce document en explique les choix.
+
+## Chaîne de traitement
+
+```text
+npm run scrape -- --all   pages HTML brutes        data/raw/scraped/
+npm run parse             JSON par set              data/parsed/
+npm run normalize         JSON validé par set       data/normalized/  (rejets : data/rejects/)
+```
+
+`data/` est ignoré par git, sauf [`data/corrections.json`](../data/corrections.json).
+
+## Une entrée = une impression
+
+Une carte est identifiée par `code` + `artVariant`. Le même code (par exemple `OP01-001`) existe en plusieurs impressions :
+
+| `artVariant` | Sens                                             | Nombre |
+| ------------ | ------------------------------------------------ | -----: |
+| `null`       | Impression de base                               |  2 969 |
+| `p1` … `p10` | Illustration alternative (parallèle)             |  1 737 |
+| `r1`, `r2`…  | Réimpression dans un autre produit (même numéro) |    412 |
+
+Le suffixe officiel est gardé tel quel : il est lisible, identique au nom des images du site, et sépare les deux familles. Toute variante a son impression de base.
+
+Une impression peut varier de sa base :
+
+- **rareté** : 159 variantes sont `SP CARD` ou `TR` ;
+- **block icon** : 107 réimpressions récentes ont un autre bloc, dont `X` ;
+- **mise en forme du texte** : retours à la ligne différents (les `effects` structurés restent identiques).
+
+Le texte et les stats d'une variante restent donc stockés par impression, sans être recopiés depuis la base.
+
+## Champs
+
+| Champ              | Format                                                                         | Cas particuliers                                                                                                                                                                                                                                     |
+| ------------------ | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `code`             | `OP01-001`, `P-001`                                                            | Les promos ont un numéro sans set (`P-001`).                                                                                                                                                                                                         |
+| `set`              | `OP-01`, `ST-15`, `PRB-01`, `P`                                                | Tiré du numéro de carte. Une carte d'OP-01 réimprimée dans un PRB reste dans `OP-01`.                                                                                                                                                                |
+| `type`             | `Leader`, `Character`, `Event`, `Stage`                                        | Aucune carte DON!! dans la liste officielle.                                                                                                                                                                                                         |
+| `rarity`           | `L C UC R SR SEC P SP CARD TR`                                                 | `SP CARD` et `TR` n'existent que sur des variantes.                                                                                                                                                                                                  |
+| `colors`           | Liste, au moins une                                                            | 170 cartes bicolores, toutes des Leaders.                                                                                                                                                                                                            |
+| `cost`             | Entier ≥ 0                                                                     | Absent (`null`) pour les Leaders, obligatoire sinon. Le site affiche « - » pour 43 Events à coût 0 : la normalisation les met à **0**.                                                                                                               |
+| `life`             | Entier                                                                         | Leaders seulement (le site le met dans la case « Cost »).                                                                                                                                                                                            |
+| `power`, `counter` | Entier ou `null`                                                               | Pas de puissance pour les Events et les Stages ; 1 071 Characters n'ont pas de counter.                                                                                                                                                              |
+| `attribute`        | Liste                                                                          | `?` est imprimé sur Imu (OP13-079) et Saint Gunko (OP18-065). Quelques cartes ont deux attributs.                                                                                                                                                    |
+| `traits`           | Liste                                                                          | Casse d'origine conservée (noms propres : `SMILE`, `FILM`).                                                                                                                                                                                          |
+| `block`            | `"1"` à `"9"` ou `"X"`                                                         | Texte, car certaines cartes affichent `X`. Une impression d'OP-15 n'en a pas.                                                                                                                                                                        |
+| `keywords`         | `Blocker`, `Rush`, `Rush: Character`, `Double Attack`, `Banish`, `Unblockable` | Mots-clés permanents seulement, sans leur texte de rappel. Un mot-clé accordé par un effet (« gains [Rush] ») reste dans le texte de l'effet.                                                                                                        |
+| `effects`          | Une entrée par capacité                                                        | Voir ci-dessous.                                                                                                                                                                                                                                     |
+| `trigger`          | Texte ou `null`                                                                | Sans le préfixe `[Trigger]`. 384 Characters ont un trigger.                                                                                                                                                                                          |
+| `effectText`       | Texte officiel ou `null`                                                       | 438 cartes sans texte (vanilla).                                                                                                                                                                                                                     |
+| `imageUrl`         | URL https absolue                                                              | Sans le paramètre anti-cache `?261124` du site, commun à toutes les images.                                                                                                                                                                          |
+| `obtainedFrom`     | Liste de produits                                                              | Une impression peut venir de plusieurs produits ; une seule n'en indique aucun (ST14-010_r1).                                                                                                                                                        |
+| `sourceUrl`        | URL https ou `null`                                                            | Lien vers la carte sur la liste officielle. Le site n'a pas de page par carte : c'est une recherche par numéro (`/cardlist/?freewords=OP01-001`), qui affiche l'impression et ses variantes. `null` pour une carte saisie à la main absente du site. |
+| `source`           | `SCRAPED` ou `MANUAL`                                                          | `MANUAL` pour une carte saisie ou corrigée à la main ; une carte corrigée garde son `sourceUrl`. Pas d'OCR en v1, donc pas de champ `verified`.                                                                                                      |
+
+## Effets structurés
+
+```json
+{
+  "timing": "whenAttacking",
+  "don": 1,
+  "turn": "yours",
+  "oncePerTurn": true,
+  "text": "K.O. up to 1 of your opponent's Characters with a cost of 3 or less."
+}
+```
+
+- `timing` : `passive` (aucun tag de déclenchement : effet continu ou déclencheur écrit en toutes lettres), `onPlay`, `whenAttacking`, `activateMain`, `main`, `counter`, `onKO`, `endOfYourTurn`, `onYourOpponentsAttack`, `onBlock`, `trigger`.
+- `don`, `turn` (`yours` / `opponents`) et `oncePerTurn` n'apparaissent que s'ils s'appliquent.
+- Le site colle parfois deux capacités sur une ligne (`…your Leader.[On Your Opponent's Attack] …`) : elles sont séparées.
+- Les options `•` d'un « Choose one: » et le texte de rappel d'un mot-clé accordé restent dans la capacité qui les précède.
+- Un nom de carte entre crochets dans le texte (`[Monkey.D.Luffy]`) n'est pas un tag. Un tag inconnu en début de capacité est signalé dans `data/parsed/parse-log.json`.
+
+## Corrections manuelles
+
+La liste officielle contient quelques erreurs. Elles sont corrigées dans [`data/corrections.json`](../data/corrections.json), versionné, et appliquées par `npm run normalize` :
+
+```json
+{
+  "code": "ST11-005",
+  "artVariant": null,
+  "fields": { "traits": ["Music", "FILM"] },
+  "reason": "Untranslated Japanese trait on the official English list."
+}
+```
+
+- Une correction vise une seule impression ; la carte corrigée passe en `source: "MANUAL"` et reste validée par le schéma.
+- Une correction qui ne correspond à aucune carte, ou qui nomme un champ inconnu, fait échouer la normalisation.
+
+Corrections actuelles :
+
+| Impression    | Erreur sur le site                                                   | Correction                     |
+| ------------- | -------------------------------------------------------------------- | ------------------------------ |
+| `ST11-005`    | Trait japonais `音楽` (ses variantes p1 et p2 : `Music`)             | `traits: ["Music", "FILM"]`    |
+| `EB01-023_p1` | 8000 de puissance et 1000 de counter, seule de ses trois impressions | `power: 6000`, `counter: null` |
+
+## Faire évoluer le format
+
+Un nouveau set peut apporter une nouvelle rareté, un nouveau mot-clé ou un nouveau tag d'effet. Dans ce cas, la normalisation rejette les cartes concernées ou le parseur signale un tag inconnu. Il faut alors ajouter la valeur aux listes de `shared/schemas/card.ts`, et au tableau des tags de `scripts/effects.ts` pour un tag d'effet.

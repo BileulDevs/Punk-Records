@@ -5,6 +5,7 @@ import {
   parsePage,
   sameCard,
   setFromCode,
+  sourceUrl,
   toNumber,
 } from '../../scripts/parse'
 
@@ -58,6 +59,8 @@ describe('parsePage on real card blocks', () => {
         'https://en.onepiece-cardgame.com/images/cardlist/card/OP01-001.png',
       set: 'OP-01',
       obtainedFrom: ['-ROMANCE DAWN- [OP01]'],
+      sourceUrl:
+        'https://en.onepiece-cardgame.com/cardlist/?freewords=OP01-001',
     })
   })
 
@@ -144,5 +147,16 @@ describe('helpers', () => {
     const zoro = card('OP01-001')
     expect(sameCard(zoro, { ...zoro, obtainedFrom: ['Promo pack'] })).toBe(true)
     expect(sameCard(zoro, { ...zoro, power: 6000 })).toBe(false)
+  })
+})
+
+describe('sourceUrl', () => {
+  it('links to a search by card number on the official list', () => {
+    expect(sourceUrl('OP01-001')).toBe(
+      'https://en.onepiece-cardgame.com/cardlist/?freewords=OP01-001',
+    )
+    expect(sourceUrl('P-001')).toBe(
+      'https://en.onepiece-cardgame.com/cardlist/?freewords=P-001',
+    )
   })
 })
