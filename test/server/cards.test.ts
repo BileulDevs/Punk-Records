@@ -41,7 +41,13 @@ describe('GET /api/cards/:code', () => {
     ]) {
       const response = await fetch(path)
       expect(response.status).toBe(404)
-      expect(await response.json()).toMatchObject({ statusCode: 404 })
+      expect(await response.json()).toEqual({
+        error: {
+          code: 'NOT_FOUND',
+          message: expect.stringContaining('OP01-'),
+          details: null,
+        },
+      })
     }
   })
 
@@ -185,5 +191,28 @@ describe('GET /api/cards filters and sort', () => {
     'q=a&q=b',
   ])('answers 400 for %s', async (query) => {
     expect((await fetch(`/api/cards?${query}`)).status).toBe(400)
+  })
+})
+
+describe('API errors', () => {
+  it('details the invalid parameters of a 400', async () => {
+    const response = await fetch('/api/cards?limit=101&color=Pink')
+    expect(response.status).toBe(400)
+    expect(response.headers.get('content-type')).toContain('application/json')
+    const { error } = await response.json()
+    expect(error.code).toBe('BAD_REQUEST')
+    expect(error.details.map((d: { path: string }) => d.path)).toEqual([
+      'limit',
+      'color.0',
+    ])
+  })
+
+  it('answers JSON for an unknown API route or a write method', async () => {
+    const unknown = await fetch('/api/nope')
+    expect(unknown.status).toBe(404)
+    expect((await unknown.json()).error.code).toBe('NOT_FOUND')
+    const post = await fetch('/api/cards', { method: 'POST' })
+    expect(post.status).toBe(405)
+    expect((await post.json()).error.code).toBe('METHOD_NOT_ALLOWED')
   })
 })
