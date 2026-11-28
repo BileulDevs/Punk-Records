@@ -8,6 +8,7 @@ Format figé le 2026-11-28 à partir des données réelles : 5 118 impressions, 
 npm run scrape -- --all   pages HTML brutes        data/raw/scraped/
 npm run parse             JSON par set              data/parsed/
 npm run normalize         JSON validé par set       data/normalized/  (rejets : data/rejects/)
+npm run import            sets et cartes en base    PostgreSQL (idempotent)
 ```
 
 `data/` est ignoré par git, sauf [`data/corrections.json`](../data/corrections.json).
@@ -39,7 +40,7 @@ Le modèle Prisma ([`prisma/schema.prisma`](../prisma/schema.prisma)) a deux tab
 - **`CardSet`** : un set par code (`OP-01`, `P`…), avec son nom de produit.
 - **`Card`** : une ligne par impression, rattachée à son set. Les champs reprennent ceux du schéma Zod ci-dessous ; `type`, `colors` et `source` sont des enums PostgreSQL, `effects` est en JSON.
 
-L'unicité d'une impression repose sur **`printId`**, l'identifiant officiel (`OP01-001`, `OP01-001_p1`) : une contrainte unique sur `(code, artVariant)` laisserait passer deux impressions de base, puisque PostgreSQL considère deux `null` comme différents. Il n'y a pas de champ `verified` : il servait à relire les cartes issues de l'OCR, abandonné en v1.
+La clé primaire d'une carte est son **identifiant officiel** (`id` = `OP01-001`, `OP01-001_p1`), à côté de `code` et `artVariant` : une contrainte unique sur `(code, artVariant)` laisserait passer deux impressions de base, puisque PostgreSQL considère deux `null` comme différents. Il n'y a pas de champ `verified` : il servait à relire les cartes issues de l'OCR, abandonné en v1.
 
 ## Champs
 
@@ -109,3 +110,12 @@ Corrections actuelles :
 ## Faire évoluer le format
 
 Un nouveau set peut apporter une nouvelle rareté, un nouveau mot-clé ou un nouveau tag d'effet. Dans ce cas, la normalisation rejette les cartes concernées ou le parseur signale un tag inconnu. Il faut alors ajouter la valeur aux listes de `shared/schemas/card.ts`, et au tableau des tags de `scripts/effects.ts` pour un tag d'effet.
+
+## Import en base
+
+`npm run import` lit `data/normalized/`, revalide chaque carte avec le schéma, puis écrit set par set dans une transaction :
+
+- un set est créé ou mis à jour avec son nom de produit (lu dans la page d'accueil en cache) ;
+- une carte absente est créée, une carte modifiée est mise à jour, une carte identique n'est pas touchée : relancer l'import ne change rien ;
+- une carte `MANUAL` en base n'est jamais écrasée par une version `SCRAPED` (une correction faite en base est conservée), mais une carte `MANUAL` venue de `data/corrections.json` la met à jour ;
+- aucune carte n'est supprimée.

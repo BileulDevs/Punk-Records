@@ -1,6 +1,7 @@
 generator client {
-  provider = "prisma-client"
-  output   = "../server/generated/prisma"
+  importFileExtension = "ts"
+  provider            = "prisma-client"
+  output              = "../server/generated/prisma"
 }
 
 datasource db {
@@ -44,10 +45,10 @@ model CardSet {
 
 /// One print of a card: the base print or a variant of the same card number.
 model Card {
-  id           Int        @id @default(autoincrement())
-  /// Official print id, code + "_" + artVariant ("OP01-001", "OP01-001_p1"). Unique key of a
-  /// print: a unique (code, artVariant) would let two base prints in, since artVariant is null.
-  printId      String     @unique
+  /// Official print id, code + "_" + artVariant ("OP01-001", "OP01-001_p1"): the primary key, so
+  /// a print is unique without a (code, artVariant) constraint, which would let two base prints in
+  /// since artVariant is null for them.
+  id           String     @id
   code         String
   /// Official id suffix: "p1" alternate art, "r1" reprint; null for the base print.
   artVariant   String?

@@ -1,0 +1,151 @@
+// Import the normalized cards (data/normalized/*.json) into the database.
+// Usage: npm run import (PostgreSQL running, DATABASE_URL set; see .env.example)
+// Idempotent: each print is upserted by its official id, so a second run changes nothing.
+// A MANUAL card in the database is never overwritten by a SCRAPED one; no card is deleted.
+import 'dotenv/config'
+import { existsSync } from 'node:fs'
+import { readFile, readdir } from 'node:fs/promises'
+import { join } from 'node:path'
+import { isDeepStrictEqual } from 'node:util'
+import { z } from 'zod'
+import { type CardInput, CardInputSchema } from '../shared/schemas/card.ts'
+import { parseSeries, type Series } from './scrape.ts'
+
+const ROOT = join(import.meta.dirname, '..')
+const NORMALIZED_DIR = join(ROOT, 'data', 'normalized')
+const SCRAPED_INDEX = join(ROOT, 'data', 'raw', 'scraped', 'index.html')
+const SET_TIMEOUT_MS = 60_000
+
+export type Action = 'create' | 'update' | 'unchanged' | 'keepManual'
+
+export type CardData = Omit<CardInput, 'set'> & { id: string; setId: number }
+
+/** Official print id: "OP01-001" for the base print, "OP01-001_p1" for a variant. */
+export function cardId(card: Pick<CardInput, 'code' | 'artVariant'>): string {
+  return card.artVariant ? `${card.code}_${card.artVariant}` : card.code
+}
+
+/** Database row for a card: the set code becomes a relation to the set row. */
+export function toCardData(card: CardInput, setId: number): CardData {
+  const { set: _set, ...fields } = card
+  return { id: cardId(card), ...fields, setId }
+}
+
+/** What the import does with a card, given the row already in the database (if any). */
+export function decideAction(
+  existing: Record<string, unknown> | undefined,
+  data: CardData,
+): Action {
+  if (!existing) return 'create'
+  if (existing.source === 'MANUAL' && data.source === 'SCRAPED')
+    return 'keepManual'
+  // Deep equality ignoring key order: PostgreSQL jsonb reorders the keys of `effects`.
+  const changed = (Object.keys(data) as (keyof CardData)[]).some(
+    (key) => !isDeepStrictEqual(existing[key], data[key]),
+  )
+  return changed ? 'update' : 'unchanged'
+}
+
+/**
+ * Product name of each set, from the series select of the official list: the series that
+ * holds only this set, else the first one holding it; promos are the "Promotion card" series.
+ */
+export function setNames(series: Series[]): Map<string, string> {
+  const names = new Map<string, string>()
+  for (const s of series) {
+    if (s.codes.length === 1) names.set(s.codes[0]!, s.label)
+    if (/^promotion card$/i.test(s.label)) names.set('P', s.label)
+  }
+  for (const s of series) {
+    for (const code of s.codes) if (!names.has(code)) names.set(code, s.label)
+  }
+  return names
+}
+
+async function main(): Promise<void> {
+  // Imported here so a missing DATABASE_URL is reported only when the import really runs.
+  const { prisma } = await import('../server/utils/prisma.ts')
+
+  const files = (await readdir(NORMALIZED_DIR).catch(() => []))
+    .filter((f) => f.endsWith('.json'))
+    .sort()
+  if (files.length === 0) {
+    throw new Error(
+      `No normalized set in ${NORMALIZED_DIR}: run npm run normalize first`,
+    )
+  }
+  const names = existsSync(SCRAPED_INDEX)
+    ? setNames(parseSeries(await readFile(SCRAPED_INDEX, 'utf8')))
+    : new Map<string, string>()
+
+  const totals: Record<Action, number> = {
+    create: 0,
+    update: 0,
+    unchanged: 0,
+    keepManual: 0,
+  }
+  try {
+    for (const file of files) {
+      // Never write without the schema, even for files the normalization produced.
+      const cards = z
+        .array(CardInputSchema)
+        .parse(JSON.parse(await readFile(join(NORMALIZED_DIR, file), 'utf8')))
+      const setCode = file.replace(/\.json$/, '')
+
+      // One transaction per set: a set is imported entirely or not at all.
+      const counts = await prisma.$transaction(
+        async (tx) => {
+          const name = names.get(setCode) ?? null
+          const set = await tx.cardSet.upsert({
+            where: { code: setCode },
+            create: { code: setCode, name },
+            update: { name },
+          })
+          const rows = cards.map((card) => toCardData(card, set.id))
+          const existing = new Map(
+            (
+              await tx.card.findMany({
+                where: { id: { in: rows.map((r) => r.id) } },
+              })
+            ).map((row) => [row.id, row as Record<string, unknown>]),
+          )
+          const setCounts: Record<Action, number> = {
+            create: 0,
+            update: 0,
+            unchanged: 0,
+            keepManual: 0,
+          }
+          const toCreate: CardData[] = []
+          for (const row of rows) {
+            const action = decideAction(existing.get(row.id), row)
+            setCounts[action]++
+            if (action === 'create') toCreate.push(row)
+            if (action === 'update')
+              await tx.card.update({ where: { id: row.id }, data: row })
+          }
+          if (toCreate.length > 0) await tx.card.createMany({ data: toCreate })
+          return setCounts
+        },
+        { timeout: SET_TIMEOUT_MS },
+      )
+
+      for (const action of Object.keys(totals) as Action[])
+        totals[action] += counts[action]
+      console.log(
+        `${setCode.padEnd(7)} ${counts.create} created, ${counts.update} updated, ${counts.unchanged} unchanged, ${counts.keepManual} kept MANUAL`,
+      )
+    }
+  } finally {
+    await prisma.$disconnect()
+  }
+  console.log(
+    `\n${totals.create} created, ${totals.update} updated, ${totals.unchanged} unchanged, ${totals.keepManual} kept MANUAL`,
+  )
+}
+
+if (import.meta.main) {
+  main().catch((error: unknown) => {
+    console.error(error instanceof Error ? error.message : error)
+    process.exitCode = 1
+  })
+}
