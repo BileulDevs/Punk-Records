@@ -27,6 +27,7 @@ Les projets tournent l'un après l'autre et les fichiers `db` et `server` un par
 | `GET /api/sets/:code`       |    ✓    |  ✓  |  ✓  |     |
 | `GET /api/sets/:code/cards` |    ✓    |  ✓  |  ✓  |     |
 | `GET /api/openapi.json`     |    ✓    |     |     |     |
+| `GET /api/health`           |    ✓    |     |     |     |
 | Route `/api` inconnue       |         |     |  ✓  |     |
 
-Le 429 est testé sur une route (avec des limites abaissées à 3 et 2 requêtes) : le compteur est commun à tout `/api`, les autres routes passent par le même middleware. Les tests `server` vérifient aussi le format d'erreur, le 405, les en-têtes de cache (`ETag`, 304) et CORS.
+Le 429 est testé sur une route (avec des limites abaissées à 3 et 2 requêtes) : le compteur est commun à tout `/api`, les autres routes passent par le même middleware. `/api/health` est aussi testé sans base joignable (503, sans la cause). Les tests `server` vérifient aussi le format d'erreur, le 405, les en-têtes de cache (`ETag`, 304) et CORS.

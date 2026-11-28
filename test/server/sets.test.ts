@@ -73,3 +73,12 @@ describe('GET /api/sets/:code/cards', () => {
     }
   })
 })
+
+describe('GET /api/health', () => {
+  it('answers 200 with no setup detail when the database is reachable', async () => {
+    const response = await fetch('/api/health')
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('no-store')
+    expect(await response.json()).toEqual({ status: 'ok', database: 'ok' })
+  })
+})
