@@ -105,3 +105,85 @@ describe('GET /api/cards', () => {
     }
   })
 })
+
+describe('GET /api/cards filters and sort', () => {
+  const ids = async (query: string) =>
+    (await $fetch<CardListResponse>(`/api/cards?${query}`)).data.map(
+      (c) => c.id,
+    )
+
+  it.each([
+    ['set=OP-02,ST-11', ['OP02-024', 'OP02-068', 'ST11-005']],
+    ['type=Leader', ['OP01-001', 'OP01-001_p1']],
+    ['type=Event&type=Stage', ['OP02-024', 'OP02-068', 'ST11-005']],
+    ['rarity=SP CARD,P', ['EB01-023_p1', 'P-001']],
+    ['color=Green', ['OP01-037', 'ST11-005']],
+    ['attribute=Special,Strike', ['OP01-006', 'OP01-006_r1', 'P-001']],
+    ['trait=land of wano', ['OP01-006', 'OP01-006_r1', 'OP01-037']],
+    ['trait=Nobody', []],
+    ['q=zoro', ['OP01-001', 'OP01-001_p1']],
+    ['q=ZÓRO', ['OP01-001', 'OP01-001_p1']],
+    ['q=monkey d. luffy', ['P-001']],
+    ['q=gum gum', ['OP02-068']],
+    ['q=im invincible', ['ST11-005']],
+    ['q=a&type=Character&variant=none', ['EB01-023', 'OP01-006', 'OP01-037']],
+    [
+      'costMin=3&costMax=4',
+      ['EB01-023', 'EB01-023_p1', 'EB01-023_p2', 'ST11-005'],
+    ],
+    ['costMax=0', ['OP02-068']],
+    ['powerMin=6000', ['EB01-023', 'EB01-023_p1', 'EB01-023_p2', 'P-001']],
+    ['variant=none&set=EB-01', ['EB01-023']],
+    ['variant=r1', ['OP01-006_r1']],
+    ['color=Red&type=Character&variant=none', ['OP01-006', 'P-001']],
+  ])('%s', async (query, expected) => {
+    expect(await ids(query)).toEqual(expected)
+  })
+
+  it('counts the filtered cards in meta.total', async () => {
+    const { meta } = await $fetch<CardListResponse>(
+      '/api/cards?color=Red&limit=2',
+    )
+    expect(meta).toEqual({ page: 1, limit: 2, total: 6 })
+  })
+
+  it('sorts by cost, cards without one last, then by id', async () => {
+    expect(await ids('sort=cost&order=desc&variant=none')).toEqual([
+      'P-001',
+      'EB01-023',
+      'ST11-005',
+      'OP01-037',
+      'OP02-024',
+      'OP01-006',
+      'OP02-068',
+      'OP01-001',
+    ])
+  })
+
+  it('sorts by name and by set', async () => {
+    expect((await ids('sort=name&variant=none')).slice(0, 3)).toEqual([
+      'EB01-023',
+      'OP02-068',
+      'ST11-005',
+    ])
+    expect((await ids('sort=set&order=desc&variant=none')).slice(0, 2)).toEqual(
+      ['ST11-005', 'P-001'],
+    )
+  })
+
+  it.each([
+    'color=Pink',
+    'type=leader',
+    'set=OP01',
+    'costMin=-1',
+    'costMin=5&costMax=3',
+    'variant=x1',
+    'sort=rarity',
+    'order=up',
+    'color=',
+    'q=!!!',
+    'q=a&q=b',
+  ])('answers 400 for %s', async (query) => {
+    expect((await fetch(`/api/cards?${query}`)).status).toBe(400)
+  })
+})

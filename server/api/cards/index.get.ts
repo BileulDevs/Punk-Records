@@ -1,17 +1,25 @@
-// GET /api/cards?page=1&limit=20: every print, base prints followed by their variants.
-import { type CardListResponse, PaginationSchema } from '#shared/schemas/card'
+// GET /api/cards: every print, filtered, sorted and paginated (see docs/api.md).
+import {
+  type CardListResponse,
+  CardListQuerySchema,
+} from '#shared/schemas/card-list'
 
 export default defineEventHandler(async (event): Promise<CardListResponse> => {
-  const { page, limit } = await getValidatedQuery(event, PaginationSchema.parse)
+  const query = await getValidatedQuery(event, CardListQuerySchema.parse)
+  const where = await cardWhere(query)
 
   const [rows, total] = await prisma.$transaction([
     prisma.card.findMany({
+      where,
       include: CARD_INCLUDE,
-      orderBy: { id: 'asc' },
-      skip: (page - 1) * limit,
-      take: limit,
+      orderBy: cardOrderBy(query),
+      skip: (query.page - 1) * query.limit,
+      take: query.limit,
     }),
-    prisma.card.count(),
+    prisma.card.count({ where }),
   ])
-  return { data: rows.map(toCardItem), meta: { page, limit, total } }
+  return {
+    data: rows.map(toCardItem),
+    meta: { page: query.page, limit: query.limit, total },
+  }
 })
