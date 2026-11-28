@@ -8,6 +8,7 @@ import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
 import { z } from 'zod'
+import type { PrismaClient } from '../server/generated/prisma/client.ts'
 import { type CardInput, CardInputSchema } from '../shared/schemas/card.ts'
 import {
   findDiscrepancies,
@@ -18,12 +19,24 @@ import {
 import { parseSeries, type Series } from './scrape.ts'
 
 const ROOT = join(import.meta.dirname, '..')
-const NORMALIZED_DIR = join(ROOT, 'data', 'normalized')
-const REJECTS_DIR = join(ROOT, 'data', 'rejects')
-const CORRECTIONS_FILE = join(ROOT, 'data', 'corrections.json')
 const REPORTS_DIR = join(ROOT, 'data', 'reports')
-const SCRAPED_INDEX = join(ROOT, 'data', 'raw', 'scraped', 'index.html')
 const SET_TIMEOUT_MS = 60_000
+
+/** Where importCards reads its input: data/ for the real import, test/fixtures/ in tests. */
+export interface ImportPaths {
+  normalizedDir: string
+  rejectsDir: string
+  correctionsFile: string
+  /** Cached home page of the official list, for set names; optional. */
+  seriesIndex?: string
+}
+
+const DATA_PATHS: ImportPaths = {
+  normalizedDir: join(ROOT, 'data', 'normalized'),
+  rejectsDir: join(ROOT, 'data', 'rejects'),
+  correctionsFile: join(ROOT, 'data', 'corrections.json'),
+  seriesIndex: join(ROOT, 'data', 'raw', 'scraped', 'index.html'),
+}
 
 export type Action = 'create' | 'update' | 'unchanged' | 'keepManual'
 
@@ -71,21 +84,24 @@ export function setNames(series: Series[]): Map<string, string> {
   return names
 }
 
-async function main(): Promise<void> {
-  // Imported here so a missing DATABASE_URL is reported only when the import really runs.
-  const { prisma } = await import('../server/utils/prisma.ts')
-
-  const files = (await readdir(NORMALIZED_DIR).catch(() => []))
+/** Import every normalized set into the database, then report on what it now holds. */
+export async function importCards(
+  prisma: PrismaClient,
+  paths: ImportPaths,
+  log: (line: string) => void = () => {},
+): Promise<ImportReport> {
+  const files = (await readdir(paths.normalizedDir).catch(() => []))
     .filter((f) => f.endsWith('.json'))
     .sort()
   if (files.length === 0) {
     throw new Error(
-      `No normalized set in ${NORMALIZED_DIR}: run npm run normalize first`,
+      `No normalized set in ${paths.normalizedDir}: run npm run normalize first`,
     )
   }
-  const names = existsSync(SCRAPED_INDEX)
-    ? setNames(parseSeries(await readFile(SCRAPED_INDEX, 'utf8')))
-    : new Map<string, string>()
+  const names =
+    paths.seriesIndex && existsSync(paths.seriesIndex)
+      ? setNames(parseSeries(await readFile(paths.seriesIndex, 'utf8')))
+      : new Map<string, string>()
 
   const totals: Record<Action, number> = {
     create: 0,
@@ -93,95 +109,103 @@ async function main(): Promise<void> {
     unchanged: 0,
     keepManual: 0,
   }
-  try {
-    for (const file of files) {
-      // Never write without the schema, even for files the normalization produced.
-      const cards = z
-        .array(CardInputSchema)
-        .parse(JSON.parse(await readFile(join(NORMALIZED_DIR, file), 'utf8')))
-      const setCode = file.replace(/\.json$/, '')
-
-      // One transaction per set: a set is imported entirely or not at all.
-      const counts = await prisma.$transaction(
-        async (tx) => {
-          const name = names.get(setCode) ?? null
-          const set = await tx.cardSet.upsert({
-            where: { code: setCode },
-            create: { code: setCode, name },
-            update: { name },
-          })
-          const rows = cards.map((card) => toCardData(card, set.id))
-          const existing = new Map(
-            (
-              await tx.card.findMany({
-                where: { id: { in: rows.map((r) => r.id) } },
-              })
-            ).map((row) => [row.id, row as Record<string, unknown>]),
-          )
-          const setCounts: Record<Action, number> = {
-            create: 0,
-            update: 0,
-            unchanged: 0,
-            keepManual: 0,
-          }
-          const toCreate: CardData[] = []
-          for (const row of rows) {
-            const action = decideAction(existing.get(row.id), row)
-            setCounts[action]++
-            if (action === 'create') toCreate.push(row)
-            if (action === 'update')
-              await tx.card.update({ where: { id: row.id }, data: row })
-          }
-          if (toCreate.length > 0) await tx.card.createMany({ data: toCreate })
-          return setCounts
-        },
-        { timeout: SET_TIMEOUT_MS },
+  for (const file of files) {
+    // Never write without the schema, even for files the normalization produced.
+    const cards = z
+      .array(CardInputSchema)
+      .parse(
+        JSON.parse(await readFile(join(paths.normalizedDir, file), 'utf8')),
       )
+    const setCode = file.replace(/\.json$/, '')
 
-      for (const action of Object.keys(totals) as Action[])
-        totals[action] += counts[action]
-      // Only sets where something happened, to keep the console readable.
-      if (counts.unchanged < cards.length) {
-        console.log(
-          `${setCode.padEnd(7)} ${counts.create} created, ${counts.update} updated, ${counts.unchanged} unchanged, ${counts.keepManual} kept MANUAL`,
+    // One transaction per set: a set is imported entirely or not at all.
+    const counts = await prisma.$transaction(
+      async (tx) => {
+        const name = names.get(setCode) ?? null
+        const set = await tx.cardSet.upsert({
+          where: { code: setCode },
+          create: { code: setCode, name },
+          update: { name },
+        })
+        const rows = cards.map((card) => toCardData(card, set.id))
+        const existing = new Map(
+          (
+            await tx.card.findMany({
+              where: { id: { in: rows.map((r) => r.id) } },
+            })
+          ).map((row) => [row.id, row as Record<string, unknown>]),
         )
-      }
-    }
-
-    // Report on what the database now holds, MANUAL edits included.
-    const reasons = new Map(
-      (
-        await readJsonArray<{
-          code: string
-          artVariant: string | null
-          reason: string
-        }>(CORRECTIONS_FILE)
-      ).map((c) => [cardId(c), c.reason]),
-    )
-    const manual = await prisma.card.findMany({
-      where: { source: 'MANUAL' },
-      select: { id: true, name: true },
-      orderBy: { id: 'asc' },
-    })
-    const prints = await prisma.card.findMany({
-      select: {
-        id: true,
-        code: true,
-        artVariant: true,
-        ...Object.fromEntries(GAME_FIELDS.map((field) => [field, true])),
+        const setCounts: Record<Action, number> = {
+          create: 0,
+          update: 0,
+          unchanged: 0,
+          keepManual: 0,
+        }
+        const toCreate: CardData[] = []
+        for (const row of rows) {
+          const action = decideAction(existing.get(row.id), row)
+          setCounts[action]++
+          if (action === 'create') toCreate.push(row)
+          if (action === 'update')
+            await tx.card.update({ where: { id: row.id }, data: row })
+        }
+        if (toCreate.length > 0) await tx.card.createMany({ data: toCreate })
+        return setCounts
       },
-    })
-    const report: ImportReport = {
-      finishedAt: new Date().toISOString(),
-      counts: { ...totals, rejected: await countRejects() },
-      manualCards: manual.map((m) => ({
-        ...m,
-        reason: reasons.get(m.id) ?? null,
-      })),
-      discrepancies: findDiscrepancies(
-        prints as Parameters<typeof findDiscrepancies>[0],
-      ),
+      { timeout: SET_TIMEOUT_MS },
+    )
+
+    for (const action of Object.keys(totals) as Action[])
+      totals[action] += counts[action]
+    // Only sets where something happened, to keep the console readable.
+    if (counts.unchanged < cards.length) {
+      log(
+        `${setCode.padEnd(7)} ${counts.create} created, ${counts.update} updated, ${counts.unchanged} unchanged, ${counts.keepManual} kept MANUAL`,
+      )
     }
+  }
+
+  // Report on what the database now holds, MANUAL edits included.
+  const reasons = new Map(
+    (
+      await readJsonArray<{
+        code: string
+        artVariant: string | null
+        reason: string
+      }>(paths.correctionsFile)
+    ).map((c) => [cardId(c), c.reason]),
+  )
+  const manual = await prisma.card.findMany({
+    where: { source: 'MANUAL' },
+    select: { id: true, name: true },
+    orderBy: { id: 'asc' },
+  })
+  const prints = await prisma.card.findMany({
+    select: {
+      id: true,
+      code: true,
+      artVariant: true,
+      ...Object.fromEntries(GAME_FIELDS.map((field) => [field, true])),
+    },
+  })
+  return {
+    finishedAt: new Date().toISOString(),
+    counts: { ...totals, rejected: await countRejects(paths.rejectsDir) },
+    manualCards: manual.map((m) => ({
+      ...m,
+      reason: reasons.get(m.id) ?? null,
+    })),
+    discrepancies: findDiscrepancies(
+      prints as Parameters<typeof findDiscrepancies>[0],
+    ),
+  }
+}
+
+async function main(): Promise<void> {
+  // Imported here so a missing DATABASE_URL is reported only when the import really runs.
+  const { prisma } = await import('../server/utils/prisma.ts')
+  try {
+    const report = await importCards(prisma, DATA_PATHS, console.log)
     await mkdir(REPORTS_DIR, { recursive: true })
     const file = join(
       REPORTS_DIR,
@@ -200,14 +224,14 @@ async function readJsonArray<T>(file: string): Promise<T[]> {
     : []
 }
 
-/** Cards set aside by the last normalization (data/rejects/<set>.json). */
-async function countRejects(): Promise<number> {
-  const files = (await readdir(REJECTS_DIR).catch(() => [])).filter((f) =>
+/** Cards set aside by the last normalization (<rejectsDir>/<set>.json). */
+async function countRejects(rejectsDir: string): Promise<number> {
+  const files = (await readdir(rejectsDir).catch(() => [])).filter((f) =>
     f.endsWith('.json'),
   )
   let count = 0
   for (const file of files)
-    count += (await readJsonArray(join(REJECTS_DIR, file))).length
+    count += (await readJsonArray(join(rejectsDir, file))).length
   return count
 }
 
