@@ -67,19 +67,20 @@ export const EffectSchema = z.strictObject({
   text,
 })
 
+export const CardCodeSchema = z
+  .string()
+  .regex(/^[A-Z]+\d*-\d{3}$/, 'expected a card code like OP01-001 or P-001')
+
+/** Official id suffix: "p1" alternate art, "r1" reprint. */
+export const ArtVariantSchema = z
+  .string()
+  .regex(/^[pr]\d+$/, 'expected a variant like p1 or r1')
+
 export const CardInputSchema = z
   .strictObject({
-    code: z
-      .string()
-      .regex(
-        /^[A-Z]+\d*-\d{3}$/,
-        'expected a card code like OP01-001 or P-001',
-      ),
-    /** Official id suffix: "p1" alternate art, "r1" reprint; null for the base print. */
-    artVariant: z
-      .string()
-      .regex(/^[pr]\d+$/)
-      .nullable(),
+    code: CardCodeSchema,
+    /** null for the base print. */
+    artVariant: ArtVariantSchema.nullable(),
     name: text,
     type: z.enum(CARD_TYPES),
     rarity: z.enum(RARITIES),
@@ -136,3 +137,11 @@ export const CardInputSchema = z
 export type CardInput = z.infer<typeof CardInputSchema>
 export type Effect = z.infer<typeof EffectSchema>
 export type Timing = Effect['timing']
+
+/** GET /api/cards/:code: one print, with the variants of the same card number. */
+export type CardResponse = CardInput & {
+  /** Official print id: "OP01-001", "OP01-001_p1". */
+  id: string
+  /** Variants of this card number, base print excluded: ["p1", "p2", "r1"]. */
+  variants: string[]
+}
