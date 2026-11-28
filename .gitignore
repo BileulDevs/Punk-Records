@@ -29,3 +29,6 @@ data/*
 
 # Local Claude Code app config
 .claude/
+
+# Generated Prisma client (run `prisma generate`)
+server/generated/
