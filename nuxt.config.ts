@@ -7,6 +7,17 @@ export default defineNuxtConfig({
   modules: ['@nuxt/eslint'],
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
+  runtimeConfig: {
+    // Requests per client IP and window on /api (server/middleware/rate-limit.ts).
+    // Override with NUXT_RATE_LIMIT_MAX, NUXT_RATE_LIMIT_ADMIN_MAX, NUXT_RATE_LIMIT_WINDOW_SECONDS;
+    // NUXT_RATE_LIMIT_TRUST_PROXY=true reads the IP from X-Forwarded-For (behind a CDN or proxy only).
+    rateLimit: {
+      max: 120,
+      adminMax: 20,
+      windowSeconds: 60,
+      trustProxy: false,
+    },
+  },
   routeRules: {
     // Card data only changes on import: cache API responses (ETag, Cache-Control,
     // stale-while-revalidate; errors are never cached) and open them to any origin.
