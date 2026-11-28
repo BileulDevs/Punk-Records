@@ -26,3 +26,6 @@ logs
 # Raw/scraped data (kept out of git)
 data/*
 !data/.gitkeep
+
+# Local Claude Code app config
+.claude/
