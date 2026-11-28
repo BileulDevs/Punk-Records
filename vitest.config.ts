@@ -30,6 +30,8 @@ export default defineConfig({
       {
         test: {
           name: 'server',
+          // Each file reloads the shared test database.
+          fileParallelism: false,
           sequence: { groupOrder: 2 },
           globalSetup: ['test/db/setup.ts'],
           include: ['test/server/**/*.test.ts'],

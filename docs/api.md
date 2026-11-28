@@ -68,3 +68,28 @@ Tous optionnels, combinés entre eux (ET) et avec la pagination ; `meta.total` c
 - Avec `cost` ou `power`, les cartes sans valeur passent en fin de liste.
 
 Une valeur inconnue (`color=Pink`, `sort=rarity`) ou des bornes inversées (`costMin=5&costMax=3`) renvoient 400.
+
+## `GET /api/sets`
+
+Tous les sets (62), triés par code, sans pagination :
+
+```json
+[
+  {
+    "code": "EB-01",
+    "name": "EXTRA BOOSTER -MEMORIAL COLLECTION- [EB-01]",
+    "cardCount": 124
+  }
+]
+```
+
+- `name` : nom du produit sur la liste officielle, `null` s'il est inconnu ;
+- `cardCount` : nombre d'impressions du set, variantes comprises. Une carte appartient au set de son numéro (voir [card-data.md](card-data.md)).
+
+## `GET /api/sets/:code`
+
+Un set au même format, par exemple `/api/sets/OP-01`. 404 si le set n'existe pas, 400 si le code est mal formé.
+
+## `GET /api/sets/:code/cards`
+
+Les impressions d'un set, avec la pagination, les filtres, la recherche et le tri de `GET /api/cards` (un paramètre `set` est ignoré). 404 si le set n'existe pas.
