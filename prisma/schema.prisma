@@ -53,6 +53,8 @@ model Card {
   /// Official id suffix: "p1" alternate art, "r1" reprint; null for the base print.
   artVariant   String?
   name         String
+  /// Name for search (q): lower case, no accents, punctuation as spaces. Set by the import.
+  searchName   String
   type         CardType
   rarity       String
   colors       Color[]

@@ -40,7 +40,7 @@ Le modèle Prisma ([`prisma/schema.prisma`](../prisma/schema.prisma)) a deux tab
 - **`CardSet`** : un set par code (`OP-01`, `P`…), avec son nom de produit.
 - **`Card`** : une ligne par impression, rattachée à son set. Les champs reprennent ceux du schéma Zod ci-dessous ; `type`, `colors` et `source` sont des enums PostgreSQL, `effects` est en JSON.
 
-La clé primaire d'une carte est son **identifiant officiel** (`id` = `OP01-001`, `OP01-001_p1`), à côté de `code` et `artVariant` : une contrainte unique sur `(code, artVariant)` laisserait passer deux impressions de base, puisque PostgreSQL considère deux `null` comme différents. Il n'y a pas de champ `verified` : il servait à relire les cartes issues de l'OCR, abandonné en v1.
+La clé primaire d'une carte est son **identifiant officiel** (`id` = `OP01-001`, `OP01-001_p1`), à côté de `code` et `artVariant` : une contrainte unique sur `(code, artVariant)` laisserait passer deux impressions de base, puisque PostgreSQL considère deux `null` comme différents. La colonne `searchName` sert à la recherche `q` : le nom en minuscules, sans accents ni ponctuation (`searchKey` dans [`shared/search.ts`](../shared/search.ts)). L'import la calcule ; elle n'est pas renvoyée par l'API. Il n'y a pas de champ `verified` : il servait à relire les cartes issues de l'OCR, abandonné en v1.
 
 ## Champs
 

@@ -1,0 +1,42 @@
+import { fileURLToPath } from 'node:url'
+import { fetch, setup } from '@nuxt/test-utils/e2e'
+import { describe, expect, it } from 'vitest'
+import { serverEnv } from '../db/helpers'
+
+// Low limits so the test can exceed them.
+await setup({
+  rootDir: fileURLToPath(new URL('../..', import.meta.url)),
+  env: serverEnv({
+    NUXT_RATE_LIMIT_MAX: '3',
+    NUXT_RATE_LIMIT_ADMIN_MAX: '2',
+  }),
+})
+
+describe('rate limit', () => {
+  it('counts down, then answers 429 with Retry-After', async () => {
+    const remaining = []
+    for (let i = 0; i < 3; i++) {
+      const response = await fetch('/api/sets')
+      expect(response.status).toBe(200)
+      expect(response.headers.get('ratelimit-limit')).toBe('3')
+      remaining.push(response.headers.get('ratelimit-remaining'))
+    }
+    expect(remaining).toEqual(['2', '1', '0'])
+
+    const blocked = await fetch('/api/sets')
+    expect(blocked.status).toBe(429)
+    expect(Number(blocked.headers.get('retry-after'))).toBeGreaterThan(0)
+    expect((await blocked.json()).error.code).toBe('RATE_LIMITED')
+  })
+
+  it('has a separate, stricter counter for /api/admin', async () => {
+    const statuses = []
+    for (let i = 0; i < 3; i++)
+      statuses.push((await fetch('/api/admin/sets')).status)
+    expect(statuses).toEqual([404, 404, 429])
+  })
+
+  it('does not limit the pages', async () => {
+    expect((await fetch('/')).status).toBe(200)
+  })
+})

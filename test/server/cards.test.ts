@@ -1,0 +1,273 @@
+import { fileURLToPath } from 'node:url'
+import { $fetch, fetch, setup } from '@nuxt/test-utils/e2e'
+import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import type { CardListResponse, CardResponse } from '../../shared/schemas/card'
+import { createTestClient, loadFixtures, serverEnv } from '../db/helpers'
+
+await setup({
+  rootDir: fileURLToPath(new URL('../..', import.meta.url)),
+  env: serverEnv(),
+})
+
+const prisma = createTestClient()
+beforeAll(() => loadFixtures(prisma))
+afterAll(() => prisma.$disconnect())
+
+describe('GET /api/cards/:code', () => {
+  it('returns the base print with the variants of its number', async () => {
+    const card = await $fetch<CardResponse>('/api/cards/EB01-023')
+    expect(card).toMatchObject({
+      id: 'EB01-023',
+      code: 'EB01-023',
+      artVariant: null,
+      name: 'Edward Weevil',
+      type: 'Character',
+      set: 'EB-01',
+      variants: ['p1', 'p2'],
+    })
+    expect(card).not.toHaveProperty('setId')
+    expect(card).not.toHaveProperty('createdAt')
+  })
+
+  it('returns a variant with ?variant=', async () => {
+    const card = await $fetch<CardResponse>('/api/cards/OP01-006?variant=r1')
+    expect(card).toMatchObject({ id: 'OP01-006_r1', artVariant: 'r1' })
+  })
+
+  it('answers 404 for an unknown card or variant', async () => {
+    for (const path of [
+      '/api/cards/OP01-999',
+      '/api/cards/OP01-001?variant=p9',
+    ]) {
+      const response = await fetch(path)
+      expect(response.status).toBe(404)
+      expect(await response.json()).toEqual({
+        error: {
+          code: 'NOT_FOUND',
+          message: expect.stringContaining('OP01-'),
+          details: null,
+        },
+      })
+    }
+  })
+
+  it('answers 400 for a malformed code or variant', async () => {
+    for (const path of ['/api/cards/op01-1', '/api/cards/OP01-001?variant=x']) {
+      expect((await fetch(path)).status).toBe(400)
+    }
+  })
+})
+
+describe('GET /api/cards', () => {
+  it('returns the first 20 prints by default, sorted by id', async () => {
+    const { data, meta } = await $fetch<CardListResponse>('/api/cards')
+    expect(meta).toEqual({ page: 1, limit: 20, total: 12 })
+    expect(data.map((c) => c.id)).toEqual([
+      'EB01-023',
+      'EB01-023_p1',
+      'EB01-023_p2',
+      'OP01-001',
+      'OP01-001_p1',
+      'OP01-006',
+      'OP01-006_r1',
+      'OP01-037',
+      'OP02-024',
+      'OP02-068',
+      'P-001',
+      'ST11-005',
+    ])
+    expect(data[0]).toMatchObject({ set: 'EB-01', name: 'Edward Weevil' })
+    expect(data[0]).not.toHaveProperty('setId')
+  })
+
+  it('pages with page and limit', async () => {
+    const { data, meta } = await $fetch<CardListResponse>(
+      '/api/cards?page=2&limit=5',
+    )
+    expect(meta).toEqual({ page: 2, limit: 5, total: 12 })
+    expect(data.map((c) => c.id)).toEqual([
+      'OP01-006',
+      'OP01-006_r1',
+      'OP01-037',
+      'OP02-024',
+      'OP02-068',
+    ])
+  })
+
+  it('returns an empty page past the end', async () => {
+    const { data } = await $fetch<CardListResponse>('/api/cards?page=4&limit=5')
+    expect(data).toEqual([])
+  })
+
+  it('answers 400 for an invalid page or limit', async () => {
+    for (const query of [
+      'page=0',
+      'page=1.5',
+      'limit=0',
+      'limit=101',
+      'limit=abc',
+    ]) {
+      expect((await fetch(`/api/cards?${query}`)).status).toBe(400)
+    }
+  })
+})
+
+describe('GET /api/cards filters and sort', () => {
+  const ids = async (query: string) =>
+    (await $fetch<CardListResponse>(`/api/cards?${query}`)).data.map(
+      (c) => c.id,
+    )
+
+  it.each([
+    ['set=OP-02,ST-11', ['OP02-024', 'OP02-068', 'ST11-005']],
+    ['type=Leader', ['OP01-001', 'OP01-001_p1']],
+    ['type=Event&type=Stage', ['OP02-024', 'OP02-068', 'ST11-005']],
+    ['rarity=SP CARD,P', ['EB01-023_p1', 'P-001']],
+    ['color=Green', ['OP01-037', 'ST11-005']],
+    ['attribute=Special,Strike', ['OP01-006', 'OP01-006_r1', 'P-001']],
+    ['trait=land of wano', ['OP01-006', 'OP01-006_r1', 'OP01-037']],
+    ['trait=Nobody', []],
+    ['q=zoro', ['OP01-001', 'OP01-001_p1']],
+    ['q=ZÓRO', ['OP01-001', 'OP01-001_p1']],
+    ['q=monkey d. luffy', ['P-001']],
+    ['q=gum gum', ['OP02-068']],
+    ['q=im invincible', ['ST11-005']],
+    ['q=a&type=Character&variant=none', ['EB01-023', 'OP01-006', 'OP01-037']],
+    [
+      'costMin=3&costMax=4',
+      ['EB01-023', 'EB01-023_p1', 'EB01-023_p2', 'ST11-005'],
+    ],
+    ['costMax=0', ['OP02-068']],
+    ['powerMin=6000', ['EB01-023', 'EB01-023_p1', 'EB01-023_p2', 'P-001']],
+    ['variant=none&set=EB-01', ['EB01-023']],
+    ['variant=r1', ['OP01-006_r1']],
+    ['color=Red&type=Character&variant=none', ['OP01-006', 'P-001']],
+  ])('%s', async (query, expected) => {
+    expect(await ids(query)).toEqual(expected)
+  })
+
+  it('counts the filtered cards in meta.total', async () => {
+    const { meta } = await $fetch<CardListResponse>(
+      '/api/cards?color=Red&limit=2',
+    )
+    expect(meta).toEqual({ page: 1, limit: 2, total: 6 })
+  })
+
+  it('sorts by cost, cards without one last, then by id', async () => {
+    expect(await ids('sort=cost&order=desc&variant=none')).toEqual([
+      'P-001',
+      'EB01-023',
+      'ST11-005',
+      'OP01-037',
+      'OP02-024',
+      'OP01-006',
+      'OP02-068',
+      'OP01-001',
+    ])
+  })
+
+  it('sorts by name and by set', async () => {
+    expect((await ids('sort=name&variant=none')).slice(0, 3)).toEqual([
+      'EB01-023',
+      'OP02-068',
+      'ST11-005',
+    ])
+    expect((await ids('sort=set&order=desc&variant=none')).slice(0, 2)).toEqual(
+      ['ST11-005', 'P-001'],
+    )
+  })
+
+  it.each([
+    'color=Pink',
+    'type=leader',
+    'set=OP01',
+    'costMin=-1',
+    'costMin=5&costMax=3',
+    'variant=x1',
+    'sort=rarity',
+    'order=up',
+    'color=',
+    'q=!!!',
+    'q=a&q=b',
+  ])('answers 400 for %s', async (query) => {
+    expect((await fetch(`/api/cards?${query}`)).status).toBe(400)
+  })
+})
+
+describe('API errors', () => {
+  it('details the invalid parameters of a 400', async () => {
+    const response = await fetch('/api/cards?limit=101&color=Pink')
+    expect(response.status).toBe(400)
+    expect(response.headers.get('content-type')).toContain('application/json')
+    const { error } = await response.json()
+    expect(error.code).toBe('BAD_REQUEST')
+    expect(error.details.map((d: { path: string }) => d.path)).toEqual([
+      'limit',
+      'color.0',
+    ])
+  })
+
+  it('answers JSON for an unknown API route or a write method', async () => {
+    const unknown = await fetch('/api/nope')
+    expect(unknown.status).toBe(404)
+    expect((await unknown.json()).error.code).toBe('NOT_FOUND')
+    const post = await fetch('/api/cards', { method: 'POST' })
+    expect(post.status).toBe(405)
+    expect((await post.json()).error.code).toBe('METHOD_NOT_ALLOWED')
+  })
+})
+
+describe('API cache and CORS headers', () => {
+  it('caches responses with Cache-Control and ETag, answering 304 when unchanged', async () => {
+    const first = await fetch('/api/cards/OP01-001')
+    expect(first.headers.get('cache-control')).toBe(
+      's-maxage=3600, stale-while-revalidate',
+    )
+    const etag = first.headers.get('etag')
+    expect(etag).toBeTruthy()
+    const again = await fetch('/api/cards/OP01-001', {
+      headers: { 'If-None-Match': etag! },
+    })
+    expect(again.status).toBe(304)
+  })
+
+  it('never caches an error', async () => {
+    const response = await fetch('/api/cards/OP01-999')
+    expect(response.headers.get('cache-control')).toBeNull()
+    expect(response.headers.get('etag')).toBeNull()
+  })
+
+  it('opens /api to any origin, preflight included, but not the pages', async () => {
+    const api = await fetch('/api/sets', {
+      headers: { Origin: 'https://example.com' },
+    })
+    expect(api.headers.get('access-control-allow-origin')).toBe('*')
+    const preflight = await fetch('/api/cards', {
+      method: 'OPTIONS',
+      headers: {
+        Origin: 'https://example.com',
+        'Access-Control-Request-Method': 'GET',
+      },
+    })
+    expect(preflight.status).toBe(204)
+    expect(preflight.headers.get('access-control-allow-origin')).toBe('*')
+    const page = await fetch('/', {
+      headers: { Origin: 'https://example.com' },
+    })
+    expect(page.headers.get('access-control-allow-origin')).toBeNull()
+  })
+})
+
+describe('GET /api/openapi.json', () => {
+  it('serves the OpenAPI document with the card fields the API returns', async () => {
+    const doc = await $fetch<{
+      openapi: string
+      components: { schemas: { CardDetail: { required: string[] } } }
+    }>('/api/openapi.json')
+    expect(doc.openapi).toBe('3.1.0')
+    const card = await $fetch<Record<string, unknown>>('/api/cards/OP01-001')
+    expect(Object.keys(card).sort()).toEqual(
+      [...doc.components.schemas.CardDetail.required].sort(),
+    )
+  })
+})

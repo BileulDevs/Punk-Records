@@ -1,0 +1,37 @@
+import { describe, expect, it } from 'vitest'
+import { createRateLimiter } from '../../server/utils/rate-limit'
+
+describe('createRateLimiter', () => {
+  it('allows the limit per window, then blocks until it resets', () => {
+    let time = 0
+    const limiter = createRateLimiter(() => time)
+    const hit = () => limiter.hit('1.2.3.4', 2, 60_000)
+
+    expect(hit()).toEqual({
+      allowed: true,
+      limit: 2,
+      remaining: 1,
+      resetSeconds: 60,
+    })
+    expect(hit()).toMatchObject({ allowed: true, remaining: 0 })
+    time = 45_500
+    expect(hit()).toMatchObject({
+      allowed: false,
+      remaining: 0,
+      resetSeconds: 15,
+    })
+    time = 60_000
+    expect(hit()).toMatchObject({ allowed: true, remaining: 1 })
+  })
+
+  it('counts each key apart and forgets finished windows', () => {
+    let time = 0
+    const limiter = createRateLimiter(() => time)
+    limiter.hit('a', 1, 1000)
+    expect(limiter.hit('b', 1, 1000).allowed).toBe(true)
+    expect(limiter.size()).toBe(2)
+    time = 5000
+    limiter.hit('c', 1, 1000)
+    expect(limiter.size()).toBe(1)
+  })
+})

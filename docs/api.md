@@ -1,0 +1,173 @@
+# API
+
+API publique en lecture seule, sous `/api` (sans numéro de version). Les champs d'une carte sont décrits dans [card-data.md](card-data.md).
+
+## OpenAPI
+
+La description OpenAPI 3.1 de toutes les routes publiques est servie sur [`/api/openapi.json`](http://localhost:3000/api/openapi.json) : paramètres, réponses, erreurs et un exemple `curl` par route (`x-codeSamples`, lu par Scalar, Redoc ou Swagger UI). Elle est construite dans [`server/utils/openapi.ts`](../server/utils/openapi.ts) : le schéma des cartes et les listes de valeurs (types, couleurs, raretés…) viennent des schémas Zod partagés, et un test vérifie qu'elle décrit chaque route de `server/api`. Les exemples utilisent l'hôte qui sert le document ; cette route n'est donc pas mise en cache.
+
+Exemples :
+
+```sh
+curl "http://localhost:3000/api/cards?color=Red&type=Leader&variant=none"
+curl "http://localhost:3000/api/cards?q=luffy&sort=power&order=desc&limit=5"
+curl "http://localhost:3000/api/cards/OP01-001?variant=p1"
+curl "http://localhost:3000/api/sets"
+curl "http://localhost:3000/api/sets/OP-01/cards?costMin=8"
+```
+
+## Cache et CORS
+
+Les réponses de `/api` sont mises en cache par le serveur (règle `swr` de `routeRules` dans [`nuxt.config.ts`](../nuxt.config.ts)) :
+
+- `Cache-Control: s-maxage=3600, stale-while-revalidate` : une réponse sert pendant une heure, puis est encore servie le temps d'être recalculée en arrière-plan. Après un import, les nouvelles données apparaissent donc au plus tard une heure après.
+- `ETag` et `Last-Modified` : une requête avec `If-None-Match` reçoit un `304` si la réponse n'a pas changé.
+- Chaque URL est mise en cache à part, paramètres compris. Une erreur n'est jamais mise en cache.
+
+CORS est ouvert à toutes les origines sur `/api` seulement (`Access-Control-Allow-Origin: *`, préflight `OPTIONS` en 204) ; les pages du site n'envoient pas ces en-têtes.
+
+Temps de réponse mesurés le 2026-11-28 sur un build de production local (base complète, 30 requêtes par cas, curl) :
+
+| Requête                        | Sans cache (médiane) | Avec cache (médiane) |
+| ------------------------------ | -------------------: | -------------------: |
+| `/api/cards?limit=100`         |              10,6 ms |               1,6 ms |
+| `/api/cards?q=luffy&color=Red` |               9,4 ms |               1,2 ms |
+| `/api/cards/OP01-001`          |               3,1 ms |               1,0 ms |
+| `/api/sets`                    |               2,7 ms |               1,0 ms |
+
+## Limitation du débit
+
+Les requêtes sont comptées par adresse IP, sur une fenêtre fixe d'une minute ([`server/middleware/rate-limit.ts`](../server/middleware/rate-limit.ts)) :
+
+| Chemin          | Limite par défaut                   |
+| --------------- | ----------------------------------- |
+| `/api/**`       | 120 requêtes/minute                 |
+| `/api/admin/**` | 20 requêtes/minute, compteur séparé |
+
+- Chaque réponse porte `RateLimit-Limit`, `RateLimit-Remaining` et `RateLimit-Reset` (secondes avant la fin de la fenêtre). Les réponses servies depuis le cache comptent aussi.
+- Au-delà : `429` (`RATE_LIMITED`) avec `Retry-After` en secondes.
+- Les compteurs sont en mémoire : ils valent pour un seul processus serveur et repartent à zéro au redémarrage. Avec plusieurs instances, il faudra un stockage partagé ; le CDN ajoutera ses propres limites (US-44).
+
+Réglages (`runtimeConfig.rateLimit`) : `NUXT_RATE_LIMIT_MAX`, `NUXT_RATE_LIMIT_ADMIN_MAX`, `NUXT_RATE_LIMIT_WINDOW_SECONDS`. Par défaut l'IP est celle de la connexion ; `NUXT_RATE_LIMIT_TRUST_PROXY=true` la lit dans `X-Forwarded-For`, à n'activer que derrière un proxy ou un CDN qui remplit cet en-tête (sinon un client peut changer d'IP à volonté).
+
+## Erreurs
+
+Toute erreur de l'API renvoie du JSON au même format :
+
+```json
+{
+  "error": {
+    "code": "BAD_REQUEST",
+    "message": "Invalid request parameters",
+    "details": [
+      { "path": "limit", "message": "Too big: expected number to be <=100" }
+    ]
+  }
+}
+```
+
+| Statut | `code`               | Cas                                                                                                 |
+| -----: | -------------------- | --------------------------------------------------------------------------------------------------- |
+|    400 | `BAD_REQUEST`        | Paramètre invalide ; `details` liste chaque paramètre en cause (`path` et `message`)                |
+|    404 | `NOT_FOUND`          | Carte, variante ou set inconnu, ou route `/api` inexistante                                         |
+|    405 | `METHOD_NOT_ALLOWED` | Autre méthode que `GET` : l'API publique est en lecture seule                                       |
+|    429 | `RATE_LIMITED`       | Trop de requêtes                                                                                    |
+|    500 | `INTERNAL_ERROR`     | Erreur du serveur ; le message est toujours « Internal server error », la cause reste dans les logs |
+
+`details` vaut `null` sauf pour un 400. Le type `ApiErrorBody` est dans [`shared/schemas/error.ts`](../shared/schemas/error.ts).
+
+## `GET /api/cards/:code`
+
+Une impression par son numéro de carte : l'impression de base par défaut, ou une variante avec `?variant=`.
+
+| Requête                          | Réponse                                |
+| -------------------------------- | -------------------------------------- |
+| `/api/cards/OP01-001`            | Impression de base `OP01-001`          |
+| `/api/cards/OP01-001?variant=p1` | Illustration alternative `OP01-001_p1` |
+| `/api/cards/OP01-006?variant=r1` | Réimpression `OP01-006_r1`             |
+| `/api/cards/OP01-999`            | 404, carte inconnue                    |
+| `/api/cards/OP01-001?variant=p9` | 404, variante inconnue                 |
+| `/api/cards/op01-1`              | 400, numéro ou variante mal formé      |
+
+La réponse reprend les champs de la carte (`set` est le code du set), avec en plus :
+
+- `id` : identifiant officiel de l'impression (`OP01-001_p1`) ;
+- `variants` : variantes du même numéro, sans l'impression de base (`["p1", "p2"]`).
+
+Le type `CardResponse` est dans [`shared/schemas/card.ts`](../shared/schemas/card.ts).
+
+## `GET /api/cards`
+
+Toutes les impressions (bases et variantes), page par page, triées par `id` : chaque impression de base est suivie de ses variantes.
+
+| Paramètre | Défaut | Valeurs           |
+| --------- | -----: | ----------------- |
+| `page`    |      1 | Entier ≥ 1        |
+| `limit`   |     20 | Entier de 1 à 100 |
+
+```json
+{
+  "data": [
+    { "id": "EB01-001", "code": "EB01-001", "artVariant": null, "…": "…" }
+  ],
+  "meta": { "page": 1, "limit": 20, "total": 5118 }
+}
+```
+
+- Chaque élément a le format de `/api/cards/:code`, sans `variants`.
+- Une page au-delà de la fin renvoie `data: []`.
+- Une valeur invalide (`page=0`, `limit=101`, `limit=abc`) renvoie une erreur 400 (voir [Erreurs](#erreurs)).
+
+### Filtres
+
+Tous optionnels, combinés entre eux (ET) et avec la pagination ; `meta.total` compte les cartes filtrées. Une liste s'écrit `a,b` ou en répétant le paramètre (`color=Red&color=Green`) : la carte doit correspondre à au moins une valeur.
+
+| Paramètre              | Exemple                | Règle                                                                                                                       |
+| ---------------------- | ---------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `q`                    | `q=monkey d luffy`     | Recherche dans le nom, sans tenir compte de la casse, des accents ni de la ponctuation (`Monkey.D.Luffy`, `Don’t` → `dont`) |
+| `set`                  | `set=OP-01,ST-11`      | Codes de set                                                                                                                |
+| `type`                 | `type=Leader`          | `Leader`, `Character`, `Event`, `Stage`                                                                                     |
+| `rarity`               | `rarity=SR,SEC`        | Raretés du schéma (`SP CARD` avec son espace)                                                                               |
+| `color`                | `color=Red,Green`      | Au moins une de ces couleurs                                                                                                |
+| `attribute`            | `attribute=Slash`      | Au moins un de ces attributs                                                                                                |
+| `trait`                | `trait=Straw Hat Crew` | Trait exact, insensible à la casse                                                                                          |
+| `costMin`, `costMax`   | `costMin=3&costMax=5`  | Bornes incluses ; les cartes sans coût (Leaders) sont exclues dès qu'une borne est donnée                                   |
+| `powerMin`, `powerMax` | `powerMin=6000`        | Idem pour la puissance                                                                                                      |
+| `variant`              | `variant=none`         | `none` : impressions de base seulement ; `p1`, `r1`… : cette variante                                                       |
+
+### Tri
+
+- `sort` : `id` (défaut), `name`, `cost`, `power` ou `set` ; `order` : `asc` (défaut) ou `desc`.
+- À valeur égale, les cartes sont départagées par `id`, pour que les pages restent stables.
+- Avec `cost` ou `power`, les cartes sans valeur passent en fin de liste.
+
+Une valeur inconnue (`color=Pink`, `sort=rarity`) ou des bornes inversées (`costMin=5&costMax=3`) renvoient 400.
+
+## `GET /api/sets`
+
+Tous les sets (62), triés par code, sans pagination :
+
+```json
+[
+  {
+    "code": "EB-01",
+    "name": "EXTRA BOOSTER -MEMORIAL COLLECTION- [EB-01]",
+    "cardCount": 124
+  }
+]
+```
+
+- `name` : nom du produit sur la liste officielle, `null` s'il est inconnu ;
+- `cardCount` : nombre d'impressions du set, variantes comprises. Une carte appartient au set de son numéro (voir [card-data.md](card-data.md)).
+
+## `GET /api/sets/:code`
+
+Un set au même format, par exemple `/api/sets/OP-01`. 404 si le set n'existe pas, 400 si le code est mal formé.
+
+## `GET /api/sets/:code/cards`
+
+Les impressions d'un set, avec la pagination, les filtres, la recherche et le tri de `GET /api/cards` (un paramètre `set` est ignoré). 404 si le set n'existe pas.
+
+## `GET /api/health`
+
+Pour la supervision et le redémarrage automatique : `200` `{ "status": "ok", "database": "ok" }` si l'application et la base répondent, `503` `{ "status": "error", "database": "unreachable" }` si la base ne répond pas en 2 secondes. La cause n'est écrite que dans les logs du serveur, jamais dans la réponse. Cette route n'est pas mise en cache (`Cache-Control: no-store`) mais compte dans la limite de débit.

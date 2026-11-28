@@ -1,6 +1,40 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+
+/** How long an API response is served from the cache before being refreshed (seconds). */
+const API_CACHE_SECONDS = 3600
+
 export default defineNuxtConfig({
   modules: ['@nuxt/eslint'],
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
+  runtimeConfig: {
+    // Requests per client IP and window on /api (server/middleware/rate-limit.ts).
+    // Override with NUXT_RATE_LIMIT_MAX, NUXT_RATE_LIMIT_ADMIN_MAX, NUXT_RATE_LIMIT_WINDOW_SECONDS;
+    // NUXT_RATE_LIMIT_TRUST_PROXY=true reads the IP from X-Forwarded-For (behind a CDN or proxy only).
+    rateLimit: {
+      max: 120,
+      adminMax: 20,
+      windowSeconds: 60,
+      trustProxy: false,
+    },
+  },
+  routeRules: {
+    // Card data only changes on import: cache API responses (ETag, Cache-Control,
+    // stale-while-revalidate; errors are never cached) and open them to any origin.
+    // A fresh import is visible after at most API_CACHE_SECONDS.
+    '/api/**': { swr: API_CACHE_SECONDS, cors: true },
+    // Built from the request host for its curl examples; the route cache hides that header.
+    '/api/openapi.json': { cache: false },
+    // Must reflect the current state for monitoring.
+    '/api/health': { cache: false },
+  },
+  hooks: {
+    // API errors first (server/error.ts), then Nuxt's own handler for the pages.
+    'nitro:config'(config) {
+      config.errorHandler = [
+        '~~/server/error',
+        ...[config.errorHandler ?? []].flat(),
+      ]
+    },
+  },
 })

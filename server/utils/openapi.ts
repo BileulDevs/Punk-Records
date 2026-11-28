@@ -1,0 +1,352 @@
+// OpenAPI 3.1 description of the public API, served by GET /api/openapi.json.
+// Card schemas and parameter values come from the shared Zod schemas, so they follow the code.
+import { z } from 'zod'
+import {
+  ATTRIBUTES,
+  CARD_TYPES,
+  CardInputSchema,
+  COLORS,
+  RARITIES,
+} from '#shared/schemas/card'
+import { MAX_LIMIT, SORT_FIELDS } from '#shared/schemas/card-list'
+
+type Json = Record<string, unknown>
+
+const ref = (name: string): Json => ({ $ref: `#/components/schemas/${name}` })
+const json = (schema: Json): Json => ({
+  content: { 'application/json': { schema } },
+})
+
+/** JSON Schema of the card fields, without the $schema header OpenAPI does not want. */
+function cardFieldsSchema(): Json {
+  const { $schema: _, ...schema } = z.toJSONSchema(CardInputSchema) as Json
+  return schema
+}
+
+function withProperties(base: Json, properties: Json): Json {
+  return {
+    ...base,
+    properties: { ...(base.properties as Json), ...properties },
+    required: [...(base.required as string[]), ...Object.keys(properties)],
+  }
+}
+
+const query = (name: string, schema: Json, description: string): Json => ({
+  name,
+  in: 'query',
+  required: false,
+  description,
+  schema,
+})
+
+/** A list parameter: "a,b" (style form, explode false); repeating it works too. */
+const listQuery = (name: string, items: Json, description: string): Json => ({
+  ...query(name, { type: 'array', items }, description),
+  style: 'form',
+  explode: false,
+})
+
+const PAGINATION = [
+  query(
+    'page',
+    { type: 'integer', minimum: 1, default: 1 },
+    'Page number, from 1.',
+  ),
+  query(
+    'limit',
+    { type: 'integer', minimum: 1, maximum: MAX_LIMIT, default: 20 },
+    `Prints per page, at most ${MAX_LIMIT}.`,
+  ),
+]
+
+const bound = (name: string, description: string): Json =>
+  query(name, { type: 'integer', minimum: 0 }, description)
+
+const CARD_FILTERS = [
+  query(
+    'q',
+    { type: 'string', maxLength: 100 },
+    'Search in the name, ignoring case, accents and punctuation ("monkey d luffy").',
+  ),
+  listQuery(
+    'set',
+    { type: 'string', pattern: '^([A-Z]+-\\d{2}|P)$' },
+    'Set codes.',
+  ),
+  listQuery('type', { enum: [...CARD_TYPES] }, 'Card types.'),
+  listQuery('rarity', { enum: [...RARITIES] }, 'Rarities.'),
+  listQuery(
+    'color',
+    { enum: [...COLORS] },
+    'Cards with at least one of these colors.',
+  ),
+  listQuery(
+    'attribute',
+    { enum: [...ATTRIBUTES] },
+    'Cards with at least one of these attributes.',
+  ),
+  listQuery('trait', { type: 'string' }, 'Exact traits, ignoring case.'),
+  bound('costMin', 'Minimum cost, included; excludes cards without a cost.'),
+  bound('costMax', 'Maximum cost, included; excludes cards without a cost.'),
+  bound('powerMin', 'Minimum power, included; excludes cards without power.'),
+  bound('powerMax', 'Maximum power, included; excludes cards without power.'),
+  query(
+    'variant',
+    { type: 'string', pattern: '^(none|[pr]\\d+)$' },
+    '"none" for base prints only, or one variant such as "p1" or "r1".',
+  ),
+  query(
+    'sort',
+    { enum: [...SORT_FIELDS], default: 'id' },
+    'Sort field; ties are broken by id, cards without the value come last.',
+  ),
+  query('order', { enum: ['asc', 'desc'], default: 'asc' }, 'Sort order.'),
+]
+
+const CODE_PARAM = {
+  name: 'code',
+  in: 'path',
+  required: true,
+  description: 'Card number, such as OP01-001 or P-001.',
+  schema: { type: 'string', pattern: '^[A-Z]+\\d*-\\d{3}$' },
+}
+const SET_PARAM = {
+  name: 'code',
+  in: 'path',
+  required: true,
+  description: 'Set code, such as OP-01, ST-11 or P.',
+  schema: { type: 'string', pattern: '^([A-Z]+-\\d{2}|P)$' },
+}
+
+const ERRORS = {
+  '400': { description: 'Invalid parameter.', ...json(ref('Error')) },
+  '429': {
+    description: 'Too many requests; see Retry-After.',
+    ...json(ref('Error')),
+  },
+}
+const NOT_FOUND = { description: 'Not found.', ...json(ref('Error')) }
+
+/** curl example for an operation, against the server that serves the document. */
+const curl = (origin: string, path: string): Json => ({
+  'x-codeSamples': [
+    { lang: 'Shell', label: 'curl', source: `curl "${origin}${path}"` },
+  ],
+})
+
+export function openApiDocument(origin: string): Json {
+  const card = withProperties(cardFieldsSchema(), {
+    id: {
+      type: 'string',
+      description: 'Official print id: "OP01-001", "OP01-001_p1".',
+    },
+  })
+  return {
+    openapi: '3.1.0',
+    info: {
+      title: 'Punk-Records API',
+      version: '1.0.0',
+      description:
+        'Read-only public API of One Piece Card Game card data. Responses are cached ' +
+        'for an hour (ETag, 304) and limited to 120 requests per minute per IP ' +
+        '(RateLimit-* headers). Every error answers { error: { code, message, details } }.',
+    },
+    servers: [{ url: origin }],
+    paths: {
+      '/api/cards': {
+        get: {
+          summary: 'List prints',
+          description:
+            'Every print (base prints followed by their variants), filtered, sorted and paginated.',
+          parameters: [...PAGINATION, ...CARD_FILTERS],
+          responses: {
+            '200': {
+              description: 'One page of prints.',
+              ...json(ref('CardList')),
+            },
+            ...ERRORS,
+          },
+          ...curl(origin, '/api/cards?color=Red&type=Leader&variant=none'),
+        },
+      },
+      '/api/cards/{code}': {
+        get: {
+          summary: 'Get a print',
+          description:
+            'The base print of a card number, or one of its variants.',
+          parameters: [
+            CODE_PARAM,
+            query(
+              'variant',
+              { type: 'string', pattern: '^[pr]\\d+$' },
+              'Variant to return instead of the base print, such as "p1" or "r1".',
+            ),
+          ],
+          responses: {
+            '200': { description: 'The print.', ...json(ref('CardDetail')) },
+            '404': NOT_FOUND,
+            ...ERRORS,
+          },
+          ...curl(origin, '/api/cards/OP01-001?variant=p1'),
+        },
+      },
+      '/api/sets': {
+        get: {
+          summary: 'List sets',
+          responses: {
+            '200': {
+              description: 'Every set, by code.',
+              ...json({ type: 'array', items: ref('Set') }),
+            },
+            '429': ERRORS['429'],
+          },
+          ...curl(origin, '/api/sets'),
+        },
+      },
+      '/api/sets/{code}': {
+        get: {
+          summary: 'Get a set',
+          parameters: [SET_PARAM],
+          responses: {
+            '200': { description: 'The set.', ...json(ref('Set')) },
+            '404': NOT_FOUND,
+            ...ERRORS,
+          },
+          ...curl(origin, '/api/sets/OP-01'),
+        },
+      },
+      '/api/sets/{code}/cards': {
+        get: {
+          summary: 'List the prints of a set',
+          description:
+            'Same filters, search, sort and pagination as /api/cards; a set parameter is ignored.',
+          parameters: [
+            SET_PARAM,
+            ...PAGINATION,
+            ...CARD_FILTERS.filter((p) => p.name !== 'set'),
+          ],
+          responses: {
+            '200': {
+              description: 'One page of prints.',
+              ...json(ref('CardList')),
+            },
+            '404': NOT_FOUND,
+            ...ERRORS,
+          },
+          ...curl(origin, '/api/sets/OP-01/cards?sort=power&order=desc'),
+        },
+      },
+      '/api/health': {
+        get: {
+          summary: 'Service health',
+          description:
+            'For monitoring: 200 when the API and its database answer, 503 otherwise. Never cached.',
+          responses: {
+            '200': { description: 'Healthy.', ...json(ref('Health')) },
+            '503': {
+              description: 'Database unreachable.',
+              ...json(ref('Health')),
+            },
+          },
+          ...curl(origin, '/api/health'),
+        },
+      },
+      '/api/openapi.json': {
+        get: {
+          summary: 'This document',
+          responses: { '200': { description: 'OpenAPI 3.1 document.' } },
+          ...curl(origin, '/api/openapi.json'),
+        },
+      },
+    },
+    components: {
+      schemas: {
+        Card: card,
+        CardDetail: withProperties(card, {
+          variants: {
+            type: 'array',
+            items: { type: 'string' },
+            description:
+              'Variants of the same card number, base print excluded.',
+          },
+        }),
+        CardList: {
+          type: 'object',
+          properties: {
+            data: { type: 'array', items: ref('Card') },
+            meta: {
+              type: 'object',
+              properties: {
+                page: { type: 'integer' },
+                limit: { type: 'integer' },
+                total: {
+                  type: 'integer',
+                  description: 'Prints matching the filters.',
+                },
+              },
+              required: ['page', 'limit', 'total'],
+            },
+          },
+          required: ['data', 'meta'],
+        },
+        Set: {
+          type: 'object',
+          properties: {
+            code: { type: 'string' },
+            name: {
+              type: ['string', 'null'],
+              description: 'Product name on the official list.',
+            },
+            cardCount: {
+              type: 'integer',
+              description: 'Prints in the set, variants included.',
+            },
+          },
+          required: ['code', 'name', 'cardCount'],
+        },
+        Health: {
+          type: 'object',
+          properties: {
+            status: { enum: ['ok', 'error'] },
+            database: { enum: ['ok', 'unreachable'] },
+          },
+          required: ['status', 'database'],
+        },
+        Error: {
+          type: 'object',
+          properties: {
+            error: {
+              type: 'object',
+              properties: {
+                code: {
+                  enum: [
+                    'BAD_REQUEST',
+                    'NOT_FOUND',
+                    'METHOD_NOT_ALLOWED',
+                    'RATE_LIMITED',
+                    'CLIENT_ERROR',
+                    'INTERNAL_ERROR',
+                  ],
+                },
+                message: { type: 'string' },
+                details: {
+                  type: ['array', 'null'],
+                  items: {
+                    type: 'object',
+                    properties: {
+                      path: { type: 'string' },
+                      message: { type: 'string' },
+                    },
+                    required: ['path', 'message'],
+                  },
+                },
+              },
+              required: ['code', 'message', 'details'],
+            },
+          },
+          required: ['error'],
+        },
+      },
+    },
+  }
+}

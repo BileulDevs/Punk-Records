@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
@@ -5,8 +6,15 @@ export default defineConfig({
     projects: [
       // Pure functions (schemas, normalizers, scripts): fast, no Nuxt.
       {
+        // Nuxt's #shared alias, for server utils tested without Nuxt.
+        resolve: {
+          alias: {
+            '#shared': fileURLToPath(new URL('./shared', import.meta.url)),
+          },
+        },
         test: {
           name: 'unit',
+          sequence: { groupOrder: 0 },
           include: ['test/unit/**/*.test.ts'],
           environment: 'node',
         },
@@ -18,16 +26,21 @@ export default defineConfig({
           include: ['test/db/**/*.test.ts'],
           environment: 'node',
           globalSetup: ['test/db/setup.ts'],
-          // One shared database: files must not reset it under each other.
+          // One shared database: files and projects must not reset it under each other.
+          sequence: { groupOrder: 1 },
           fileParallelism: false,
           testTimeout: 30_000,
           hookTimeout: 60_000,
         },
       },
-      // API tests: build and boot the real Nuxt server, then call it over HTTP.
+      // API tests: build and boot the real Nuxt server on the test database, then call it over HTTP.
       {
         test: {
           name: 'server',
+          // Each file reloads the shared test database.
+          fileParallelism: false,
+          sequence: { groupOrder: 2 },
+          globalSetup: ['test/db/setup.ts'],
           include: ['test/server/**/*.test.ts'],
           environment: 'node',
           testTimeout: 60_000,
