@@ -10,7 +10,8 @@
     "postinstall": "nuxt prepare",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "prepare": "husky"
+    "prepare": "husky",
+    "typecheck": "nuxt typecheck"
   },
   "dependencies": {
     "nuxt": "^4.7.0",
@@ -23,7 +24,9 @@
     "eslint-config-prettier": "^10.1.9",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.3",
-    "prettier": "^3.10.1"
+    "prettier": "^3.10.1",
+    "typescript": "^6.0.3",
+    "vue-tsc": "^3.3.14"
   },
   "lint-staged": {
     "*.{js,mjs,cjs,ts,vue}": [
