@@ -1,15 +1,41 @@
-// Download the raw official card list page of one set into data/raw/scraped/.
-// Usage: npm run scrape -- OP-01
-// Pages are cached: a page already on disk is never requested again (delete the file to refresh).
+// Download raw official card list pages into data/raw/scraped/.
+// Usage: npm run scrape -- OP-01 ST-01   (chosen sets)
+//        npm run scrape -- --all         (every page of the series select, promos included)
+// Pages are cached: a page already on disk is never requested again (delete the file to
+// refresh), so an interrupted run resumes where it stopped. Each run writes scrape-log.json.
 import { existsSync } from 'node:fs'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 
 const CARDLIST_URL = 'https://en.onepiece-cardgame.com/cardlist/'
 const CACHE_DIR = join(import.meta.dirname, '..', 'data', 'raw', 'scraped')
+const LOG_FILE = join(CACHE_DIR, 'scrape-log.json')
 const USER_AGENT =
   'Punk-Records/0.1 (+https://github.com/BileulDevs/Punk-Records)'
 const MIN_DELAY_MS = 2000
+
+export interface Series {
+  id: string
+  label: string
+  /** Set codes held by the page; several for a combined booster, none for promos. */
+  codes: string[]
+}
+
+export interface Target {
+  name: string
+  seriesIds: string[]
+  /** Only count cards of this set; undefined counts every card on the pages. */
+  code?: string
+}
+
+export interface LogEntry {
+  name: string
+  status: 'ok' | 'error'
+  cards: number
+  fetched: number
+  cached: number
+  error?: string
+}
 
 /** "op01", "OP01", "op-01" -> "OP-01" */
 export function normalizeSetCode(input: string): string {
@@ -18,48 +44,80 @@ export function normalizeSetCode(input: string): string {
   return `${match[1]!.toUpperCase()}-${match[2]!.padStart(2, '0')}`
 }
 
-/**
- * Map set codes ("OP-01") to the card list's `series` ids, from the select on the page.
- * A combined booster ("[OP14-EB04]") holds several sets, and a set can span several
- * boosters (EB-04 is split between OP-14 and OP-15), hence a list of ids per code.
- */
-export function parseSeriesOptions(html: string): Map<string, string[]> {
-  const series = new Map<string, string[]>()
-  for (const [, id, label] of html.matchAll(
-    /<option value="(\d+)"[^>]*>([^<]*)/g,
-  )) {
-    const bracket = /\[([A-Z0-9-]+)\]\s*$/.exec(label!)?.[1]
-    if (!bracket) continue
-    for (const [part] of bracket.matchAll(/[A-Z]+-?\d+/g)) {
-      const code = normalizeSetCode(part)
-      series.set(code, [...(series.get(code) ?? []), id!])
-    }
-  }
-  return series
+function decodeLabel(raw: string): string {
+  return raw
+    .replace(/&lt;br.*?&gt;/g, ' ')
+    .replace(/&quot;/g, '"')
+    .replace(/&#0?39;/g, "'")
+    .replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ')
+    .trim()
 }
 
-/** Count the cards of one set on a page ("OP-01" matches ids OP01-001, OP01-001_p1…). */
-export function countCards(html: string, code: string): number {
-  const prefix = code.replace('-', '')
+/** Every page of the card list's series select, with the set codes it holds. */
+export function parseSeries(html: string): Series[] {
+  const select =
+    /<select[^>]*name="series"[^>]*>([\s\S]*?)<\/select>/.exec(html)?.[1] ?? ''
+  return [...select.matchAll(/<option value="(\d+)"[^>]*>([^<]*)/g)].map(
+    ([, id, raw]) => {
+      const label = decodeLabel(raw!)
+      // "[OP-01]", or "[OP14-EB04]" for a combined booster
+      const bracket = /\[([A-Z0-9-]+)\]$/.exec(label)?.[1] ?? ''
+      const codes = [...bracket.matchAll(/[A-Z]+-?\d+/g)].map(([part]) =>
+        normalizeSetCode(part),
+      )
+      return { id: id!, label, codes }
+    },
+  )
+}
+
+/** What to download: one target per page for --all, one per set code otherwise. */
+export function resolveTargets(series: Series[], args: string[]): Target[] {
+  if (args.includes('--all')) {
+    return series.map((s) => ({
+      name: s.codes.join('/') || s.label,
+      seriesIds: [s.id],
+    }))
+  }
+  if (args.length === 0) {
+    throw new Error('Usage: npm run scrape -- <set code…> | --all')
+  }
+  return args.map((arg) => {
+    const code = normalizeSetCode(arg)
+    const seriesIds = series
+      .filter((s) => s.codes.includes(code))
+      .map((s) => s.id)
+    if (seriesIds.length === 0) {
+      const known = [...new Set(series.flatMap((s) => s.codes))].sort()
+      throw new Error(`Unknown set ${code}. Known sets: ${known.join(', ')}`)
+    }
+    return { name: code, seriesIds, code }
+  })
+}
+
+/** Count cards on a page, optionally only those of one set ("OP-01" matches OP01-001_p1). */
+export function countCards(html: string, code?: string): number {
+  const prefix = code && `${code.replace('-', '')}-`
   return [...html.matchAll(/<dl class="modalCol"[^>]*id="([^"]+)"/g)].filter(
-    ([, id]) => id!.startsWith(`${prefix}-`),
+    ([, id]) => !prefix || id!.startsWith(prefix),
   ).length
 }
 
 let lastRequestAt = 0
 
-async function fetchCached(url: string, file: string): Promise<string> {
+async function fetchCached(
+  url: string,
+  file: string,
+): Promise<{ html: string; fromCache: boolean }> {
   const path = join(CACHE_DIR, file)
   if (existsSync(path)) {
-    console.log(`cache  ${file}`)
-    return readFile(path, 'utf8')
+    return { html: await readFile(path, 'utf8'), fromCache: true }
   }
 
   const wait = lastRequestAt + MIN_DELAY_MS - Date.now()
   if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait))
   lastRequestAt = Date.now()
 
-  console.log(`fetch  ${url}`)
   const response = await fetch(url, { headers: { 'User-Agent': USER_AGENT } })
   if (!response.ok) {
     throw new Error(
@@ -67,40 +125,70 @@ async function fetchCached(url: string, file: string): Promise<string> {
     )
   }
   const html = await response.text()
+  // Never cache a page without cards (maintenance page, layout change): it would stick forever.
+  if (countCards(html) === 0) throw new Error(`GET ${url}: no card on the page`)
   await mkdir(CACHE_DIR, { recursive: true })
   await writeFile(path, html)
-  return html
+  return { html, fromCache: false }
 }
 
-async function main(arg: string | undefined): Promise<void> {
-  if (!arg) throw new Error('Usage: npm run scrape -- <set code>, e.g. OP-01')
-  const code = normalizeSetCode(arg)
+async function scrapeTarget(target: Target): Promise<LogEntry> {
+  const entry: LogEntry = {
+    name: target.name,
+    status: 'ok',
+    cards: 0,
+    fetched: 0,
+    cached: 0,
+  }
+  try {
+    for (const id of target.seriesIds) {
+      // Cached by series id: a combined booster page is shared by the sets it holds.
+      const page = await fetchCached(
+        `${CARDLIST_URL}?series=${id}`,
+        `series-${id}.html`,
+      )
+      entry[page.fromCache ? 'cached' : 'fetched']++
+      entry.cards += countCards(page.html, target.code)
+    }
+    if (entry.cards === 0) throw new Error('no card found')
+  } catch (error) {
+    entry.status = 'error'
+    entry.error = error instanceof Error ? error.message : String(error)
+  }
+  return entry
+}
 
-  const series = parseSeriesOptions(
-    await fetchCached(CARDLIST_URL, 'index.html'),
+async function main(args: string[]): Promise<void> {
+  const index = await fetchCached(CARDLIST_URL, 'index.html')
+  const targets = resolveTargets(parseSeries(index.html), args)
+
+  // Keep going after a failure: the other sets are still worth downloading.
+  const log: LogEntry[] = []
+  for (const target of targets) {
+    const entry = await scrapeTarget(target)
+    log.push(entry)
+    console.log(
+      entry.status === 'ok'
+        ? `ok     ${entry.name}: ${entry.cards} cards (${entry.fetched} fetched, ${entry.cached} cached)`
+        : `error  ${entry.name}: ${entry.error}`,
+    )
+  }
+
+  const failed = log.filter((e) => e.status === 'error').length
+  await writeFile(
+    LOG_FILE,
+    JSON.stringify(
+      { finishedAt: new Date().toISOString(), args, entries: log },
+      null,
+      2,
+    ),
   )
-  const seriesIds = series.get(code)
-  if (!seriesIds) {
-    throw new Error(
-      `Unknown set ${code}. Known sets: ${[...series.keys()].sort().join(', ')}`,
-    )
-  }
-
-  let cards = 0
-  for (const id of seriesIds) {
-    // Cached by series id: a combined booster page is shared by the sets it holds.
-    const html = await fetchCached(
-      `${CARDLIST_URL}?series=${id}`,
-      `series-${id}.html`,
-    )
-    cards += countCards(html, code)
-  }
-  if (cards === 0) throw new Error(`No ${code} card found`)
-  console.log(`${code}: ${cards} cards (variants included)`)
+  console.log(`\n${log.length - failed} ok, ${failed} failed. Log: ${LOG_FILE}`)
+  if (failed > 0) process.exitCode = 1
 }
 
 if (import.meta.main) {
-  main(process.argv[2]).catch((error: unknown) => {
+  main(process.argv.slice(2)).catch((error: unknown) => {
     console.error(error instanceof Error ? error.message : error)
     process.exitCode = 1
   })
