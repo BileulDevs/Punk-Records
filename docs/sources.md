@@ -41,14 +41,14 @@ Elle ne couvre qu'environ 39 séries (de l'OP-09 et des starters récents à auj
 
 **Tous les sets** listés par le site officiel anglais : OP, ST, EB, PRB, promos et autres.
 
-### Scraping ou OCR, champ par champ
+### Origine de chaque champ
 
 Tous les champs sont lisibles en texte sur la liste officielle : le **scraping est la source par défaut** (`source = SCRAPED`).
 
 | Champ        | Méthode  | Origine sur la liste officielle                  |
 | ------------ | -------- | ------------------------------------------------ |
 | `code`       | Scraping | `id` du bloc et en-tête de la carte              |
-| `artVariant` | Scraping | Suffixe `_pN` de l'`id` (absent = 0)             |
+| `artVariant` | Scraping | Suffixe `_pN` ou `_rN` de l'`id` (absent = null) |
 | `name`       | Scraping | Nom de la carte                                  |
 | `type`       | Scraping | En-tête (LEADER, CHARACTER, EVENT, STAGE, DON!!) |
 | `colors`     | Scraping | Ligne « Color », séparée par `/`                 |
@@ -64,9 +64,10 @@ Tous les champs sont lisibles en texte sur la liste officielle : le **scraping e
 | `imageUrl`   | Scraping | `src` de l'image de la carte                     |
 | set          | Scraping | Ligne « Information Obtained »                   |
 
-**L'OCR sert seulement en complément :**
+### OCR : non utilisé en v1
 
-- pour une carte absente de la liste officielle (certaines promos par exemple), à partir des images déjà en possession, importée avec `source = OCR` et `verified = false` ;
-- pour recouper un échantillon de cartes scrapées sur les champs critiques (code, coût, puissance).
+Décidé le 2026-11-28, après le scraping complet (62 pages, promos et « Other Product Card » comprises) : aucune carte ne manque à la liste officielle et chaque champ y est déjà en texte. L'OCR n'apporterait que des erreurs de lecture. Les US d'OCR (US-09, US-10, US-42) sont fermées comme non planifiées.
 
-Les écarts entre sources sont listés dans le rapport d'import. Ordre de priorité inchangé : MANUAL, puis SCRAPED, puis OCR.
+- Le recoupement des champs critiques (code, coût, puissance) se fait avec une autre source texte, OPTCG API, et les écarts sont listés dans le rapport d'import.
+- Une carte absente de la liste officielle serait saisie à la main (`source = MANUAL`). Ordre de priorité : MANUAL, puis SCRAPED.
+- L'OCR ne redeviendrait utile que si la liste officielle cessait de publier les données des cartes.

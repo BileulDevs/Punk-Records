@@ -12,14 +12,18 @@
     "format": "prettier --write .",
     "prepare": "husky",
     "typecheck": "nuxt typecheck",
-    "test": "vitest run"
+    "test": "vitest run",
+    "scrape": "node scripts/scrape.ts",
+    "parse": "node scripts/parse.ts",
+    "normalize": "node scripts/normalize.ts"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
     "nuxt": "^4.7.0",
     "vue": "^3.5.45",
-    "vue-router": "^5.4.0"
+    "vue-router": "^5.4.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@nuxt/eslint": "^1.17.0",
