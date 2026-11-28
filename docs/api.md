@@ -167,3 +167,7 @@ Un set au même format, par exemple `/api/sets/OP-01`. 404 si le set n'existe pa
 ## `GET /api/sets/:code/cards`
 
 Les impressions d'un set, avec la pagination, les filtres, la recherche et le tri de `GET /api/cards` (un paramètre `set` est ignoré). 404 si le set n'existe pas.
+
+## `GET /api/health`
+
+Pour la supervision et le redémarrage automatique : `200` `{ "status": "ok", "database": "ok" }` si l'application et la base répondent, `503` `{ "status": "error", "database": "unreachable" }` si la base ne répond pas en 2 secondes. La cause n'est écrite que dans les logs du serveur, jamais dans la réponse. Cette route n'est pas mise en cache (`Cache-Control: no-store`) mais compte dans la limite de débit.

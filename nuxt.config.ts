@@ -25,6 +25,8 @@ export default defineNuxtConfig({
     '/api/**': { swr: API_CACHE_SECONDS, cors: true },
     // Built from the request host for its curl examples; the route cache hides that header.
     '/api/openapi.json': { cache: false },
+    // Must reflect the current state for monitoring.
+    '/api/health': { cache: false },
   },
   hooks: {
     // API errors first (server/error.ts), then Nuxt's own handler for the pages.

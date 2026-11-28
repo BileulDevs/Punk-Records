@@ -236,6 +236,21 @@ export function openApiDocument(origin: string): Json {
           ...curl(origin, '/api/sets/OP-01/cards?sort=power&order=desc'),
         },
       },
+      '/api/health': {
+        get: {
+          summary: 'Service health',
+          description:
+            'For monitoring: 200 when the API and its database answer, 503 otherwise. Never cached.',
+          responses: {
+            '200': { description: 'Healthy.', ...json(ref('Health')) },
+            '503': {
+              description: 'Database unreachable.',
+              ...json(ref('Health')),
+            },
+          },
+          ...curl(origin, '/api/health'),
+        },
+      },
       '/api/openapi.json': {
         get: {
           summary: 'This document',
@@ -288,6 +303,14 @@ export function openApiDocument(origin: string): Json {
             },
           },
           required: ['code', 'name', 'cardCount'],
+        },
+        Health: {
+          type: 'object',
+          properties: {
+            status: { enum: ['ok', 'error'] },
+            database: { enum: ['ok', 'unreachable'] },
+          },
+          required: ['status', 'database'],
         },
         Error: {
           type: 'object',
