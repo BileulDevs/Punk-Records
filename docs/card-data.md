@@ -8,6 +8,7 @@ Format figé le 2026-11-28 à partir des données réelles : 5 118 impressions, 
 npm run scrape -- --all   pages HTML brutes        data/raw/scraped/
 npm run parse             JSON par set              data/parsed/
 npm run normalize         JSON validé par set       data/normalized/  (rejets : data/rejects/)
+npm run import            sets et cartes en base    PostgreSQL (idempotent)
 ```
 
 `data/` est ignoré par git, sauf [`data/corrections.json`](../data/corrections.json).
@@ -31,6 +32,15 @@ Une impression peut varier de sa base :
 - **mise en forme du texte** : retours à la ligne différents (les `effects` structurés restent identiques).
 
 Le texte et les stats d'une variante restent donc stockés par impression, sans être recopiés depuis la base.
+
+## En base
+
+Le modèle Prisma ([`prisma/schema.prisma`](../prisma/schema.prisma)) a deux tables :
+
+- **`CardSet`** : un set par code (`OP-01`, `P`…), avec son nom de produit.
+- **`Card`** : une ligne par impression, rattachée à son set. Les champs reprennent ceux du schéma Zod ci-dessous ; `type`, `colors` et `source` sont des enums PostgreSQL, `effects` est en JSON.
+
+La clé primaire d'une carte est son **identifiant officiel** (`id` = `OP01-001`, `OP01-001_p1`), à côté de `code` et `artVariant` : une contrainte unique sur `(code, artVariant)` laisserait passer deux impressions de base, puisque PostgreSQL considère deux `null` comme différents. Il n'y a pas de champ `verified` : il servait à relire les cartes issues de l'OCR, abandonné en v1.
 
 ## Champs
 
@@ -100,3 +110,37 @@ Corrections actuelles :
 ## Faire évoluer le format
 
 Un nouveau set peut apporter une nouvelle rareté, un nouveau mot-clé ou un nouveau tag d'effet. Dans ce cas, la normalisation rejette les cartes concernées ou le parseur signale un tag inconnu. Il faut alors ajouter la valeur aux listes de `shared/schemas/card.ts`, et au tableau des tags de `scripts/effects.ts` pour un tag d'effet.
+
+## Import en base
+
+`npm run import` lit `data/normalized/`, revalide chaque carte avec le schéma, puis écrit set par set dans une transaction :
+
+- un set est créé ou mis à jour avec son nom de produit (lu dans la page d'accueil en cache) ;
+- une carte absente est créée, une carte modifiée est mise à jour, une carte identique n'est pas touchée : relancer l'import ne change rien ;
+- une carte `MANUAL` en base n'est jamais écrasée par une version `SCRAPED` (une correction faite en base est conservée), mais une carte `MANUAL` venue de `data/corrections.json` la met à jour ;
+- aucune carte n'est supprimée.
+
+## Rapport d'import
+
+Chaque `npm run import` se termine par un rapport, affiché dans la console et enregistré dans `data/reports/import-<date>.json` :
+
+- **compteurs** : cartes créées, mises à jour, inchangées, conservées `MANUAL`, et rejetées à la dernière normalisation (`data/rejects/`) ;
+- **cartes `MANUAL`** en base, avec la raison de `data/corrections.json`, ou « edited in the database » pour une carte modifiée directement en base ;
+- **écarts entre impressions d'un même numéro** sur les champs de jeu (type, couleurs, coût, vie, puissance, counter), avec la valeur de chaque impression. C'est ce contrôle qui a révélé l'erreur d'EB01-023_p1 : un écart signale le plus souvent une erreur de la liste officielle, à corriger dans `data/corrections.json`.
+
+## Jeu de données de test
+
+[`test/fixtures/normalized/`](../test/fixtures/normalized/) contient 12 vraies impressions réparties sur 5 sets, au format de `data/normalized/`, avec leur [`corrections.json`](../test/fixtures/corrections.json). Elles couvrent les cas particuliers :
+
+| Impression(s)             | Cas                                         |
+| ------------------------- | ------------------------------------------- |
+| `OP01-001`, `OP01-001_p1` | Leader et sa variante parallèle             |
+| `OP01-006`, `OP01-006_r1` | Réimpression                                |
+| `OP01-037`                | Character avec counter et trigger           |
+| `OP02-068`                | Event à coût 0 (« - » sur le site)          |
+| `OP02-024`                | Stage                                       |
+| `EB01-023`, `_p1`, `_p2`  | Variante corrigée à la main (`MANUAL`)      |
+| `ST11-005`                | Carte de base corrigée à la main (`MANUAL`) |
+| `P-001`                   | Promo                                       |
+
+Les tests `db` ([`test/db/`](../test/db/)) chargent ce jeu dans une base séparée, `TEST_DATABASE_URL` (voir `.env.example`), jamais dans la base de développement : `loadFixtures()` vide la base puis lance le vrai import. La base est créée et migrée au lancement des tests ; en local, seul le conteneur Docker doit tourner. La CI démarre un service PostgreSQL pour ces tests.

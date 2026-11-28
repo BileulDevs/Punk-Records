@@ -1,8 +1,85 @@
 generator client {
-  provider = "prisma-client"
-  output   = "../server/generated/prisma"
+  importFileExtension = "ts"
+  provider            = "prisma-client"
+  output              = "../server/generated/prisma"
 }
 
 datasource db {
   provider = "postgresql"
+}
+
+// Field formats and special cases: docs/card-data.md. Values are validated by
+// CardInputSchema (shared/schemas/card.ts) before any write.
+
+enum CardType {
+  Leader
+  Character
+  Event
+  Stage
+}
+
+enum Color {
+  Red
+  Green
+  Blue
+  Purple
+  Black
+  Yellow
+}
+
+enum CardSource {
+  SCRAPED
+  MANUAL
+}
+
+/// A set a card number belongs to: "OP-01", "ST-15", "P" (promos).
+model CardSet {
+  id        Int      @id @default(autoincrement())
+  code      String   @unique
+  /// Product name on the official list, e.g. "BOOSTER PACK -ROMANCE DAWN- [OP-01]".
+  name      String?
+  cards     Card[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+/// One print of a card: the base print or a variant of the same card number.
+model Card {
+  /// Official print id, code + "_" + artVariant ("OP01-001", "OP01-001_p1"): the primary key, so
+  /// a print is unique without a (code, artVariant) constraint, which would let two base prints in
+  /// since artVariant is null for them.
+  id           String     @id
+  code         String
+  /// Official id suffix: "p1" alternate art, "r1" reprint; null for the base print.
+  artVariant   String?
+  name         String
+  type         CardType
+  rarity       String
+  colors       Color[]
+  cost         Int?
+  life         Int?
+  power        Int?
+  counter      Int?
+  attribute    String[]
+  traits       String[]
+  keywords     String[]
+  /// Structured effects: [{ timing, don?, turn?, oncePerTurn?, text }].
+  effects      Json
+  trigger      String?
+  effectText   String?
+  /// Block icon as printed: "1"…"9", or "X".
+  block        String?
+  imageUrl     String?
+  obtainedFrom String[]
+  sourceUrl    String?
+  source       CardSource @default(SCRAPED)
+  set          CardSet    @relation(fields: [setId], references: [id])
+  setId        Int
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  @@index([code])
+  @@index([setId])
+  @@index([type])
+  @@index([name])
 }

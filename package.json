@@ -15,7 +15,8 @@
     "test": "vitest run",
     "scrape": "node scripts/scrape.ts",
     "parse": "node scripts/parse.ts",
-    "normalize": "node scripts/normalize.ts"
+    "normalize": "node scripts/normalize.ts",
+    "import": "node scripts/import.ts"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",
