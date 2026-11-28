@@ -3,7 +3,7 @@ import { fetch, setup } from '@nuxt/test-utils/e2e'
 import { describe, expect, it } from 'vitest'
 import { serverEnv } from '../db/helpers'
 
-// Low limits so the test can exceed them; /api/nope needs no database.
+// Low limits so the test can exceed them.
 await setup({
   rootDir: fileURLToPath(new URL('../..', import.meta.url)),
   env: serverEnv({
@@ -16,13 +16,14 @@ describe('rate limit', () => {
   it('counts down, then answers 429 with Retry-After', async () => {
     const remaining = []
     for (let i = 0; i < 3; i++) {
-      const response = await fetch('/api/nope')
+      const response = await fetch('/api/sets')
+      expect(response.status).toBe(200)
       expect(response.headers.get('ratelimit-limit')).toBe('3')
       remaining.push(response.headers.get('ratelimit-remaining'))
     }
     expect(remaining).toEqual(['2', '1', '0'])
 
-    const blocked = await fetch('/api/nope')
+    const blocked = await fetch('/api/sets')
     expect(blocked.status).toBe(429)
     expect(Number(blocked.headers.get('retry-after'))).toBeGreaterThan(0)
     expect((await blocked.json()).error.code).toBe('RATE_LIMITED')
