@@ -2,6 +2,25 @@
 
 API publique en lecture seule, sous `/api` (sans numéro de version). Les champs d'une carte sont décrits dans [card-data.md](card-data.md).
 
+## Cache et CORS
+
+Les réponses de `/api` sont mises en cache par le serveur (règle `swr` de `routeRules` dans [`nuxt.config.ts`](../nuxt.config.ts)) :
+
+- `Cache-Control: s-maxage=3600, stale-while-revalidate` : une réponse sert pendant une heure, puis est encore servie le temps d'être recalculée en arrière-plan. Après un import, les nouvelles données apparaissent donc au plus tard une heure après.
+- `ETag` et `Last-Modified` : une requête avec `If-None-Match` reçoit un `304` si la réponse n'a pas changé.
+- Chaque URL est mise en cache à part, paramètres compris. Une erreur n'est jamais mise en cache.
+
+CORS est ouvert à toutes les origines sur `/api` seulement (`Access-Control-Allow-Origin: *`, préflight `OPTIONS` en 204) ; les pages du site n'envoient pas ces en-têtes.
+
+Temps de réponse mesurés le 2026-11-28 sur un build de production local (base complète, 30 requêtes par cas, curl) :
+
+| Requête                        | Sans cache (médiane) | Avec cache (médiane) |
+| ------------------------------ | -------------------: | -------------------: |
+| `/api/cards?limit=100`         |              10,6 ms |               1,6 ms |
+| `/api/cards?q=luffy&color=Red` |               9,4 ms |               1,2 ms |
+| `/api/cards/OP01-001`          |               3,1 ms |               1,0 ms |
+| `/api/sets`                    |               2,7 ms |               1,0 ms |
+
 ## Erreurs
 
 Toute erreur de l'API renvoie du JSON au même format :
