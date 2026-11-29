@@ -103,7 +103,13 @@
         </section>
       </div>
 
-      <aside class="space-y-6">
+      <aside class="order-first space-y-6 md:order-none">
+        <CardImage
+          :id="card.id"
+          :alt="`${card.name} (${card.id})`"
+          eager
+          class="mx-auto max-w-xs md:max-w-none"
+        />
         <dl
           class="grid grid-cols-2 gap-x-4 gap-y-3 rounded-lg border border-slate-800 bg-ink-raised p-4 text-sm"
         >
@@ -136,18 +142,7 @@
           </ul>
         </div>
 
-        <!-- The official site forbids embedding its images: link to them instead. -->
         <ul class="space-y-2 text-sm">
-          <li v-if="card.imageUrl">
-            <a
-              :href="card.imageUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-cyan-300 hover:underline"
-            >
-              Voir l'image sur le site officiel ↗
-            </a>
-          </li>
           <li v-if="card.sourceUrl">
             <a
               :href="card.sourceUrl"

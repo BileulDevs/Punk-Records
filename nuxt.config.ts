@@ -24,6 +24,9 @@ export default defineNuxtConfig({
     },
   },
   runtimeConfig: {
+    // Folder of the card images (npm run images), relative to the working directory.
+    // Override with NUXT_IMAGES_DIR; on a server, a persistent volume.
+    imagesDir: 'data/images/cards',
     // Requests per client IP and window on /api (server/middleware/rate-limit.ts).
     // Override with NUXT_RATE_LIMIT_MAX, NUXT_RATE_LIMIT_ADMIN_MAX, NUXT_RATE_LIMIT_WINDOW_SECONDS;
     // NUXT_RATE_LIMIT_TRUST_PROXY=true reads the IP from X-Forwarded-For (behind a CDN or proxy only).

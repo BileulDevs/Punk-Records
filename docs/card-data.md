@@ -9,6 +9,7 @@ npm run scrape -- --all   pages HTML brutes        data/raw/scraped/
 npm run parse             JSON par set              data/parsed/
 npm run normalize         JSON validé par set       data/normalized/  (rejets : data/rejects/)
 npm run import            sets et cartes en base    PostgreSQL (idempotent)
+npm run images            images des cartes         data/images/cards/ (NUXT_IMAGES_DIR)
 ```
 
 `data/` est ignoré par git, sauf [`data/corrections.json`](../data/corrections.json).
@@ -144,3 +145,12 @@ Chaque `npm run import` se termine par un rapport, affiché dans la console et e
 | `P-001`                   | Promo                                       |
 
 Les tests `db` ([`test/db/`](../test/db/)) chargent ce jeu dans une base séparée, `TEST_DATABASE_URL` (voir `.env.example`), jamais dans la base de développement : `loadFixtures()` vide la base puis lance le vrai import. La base est créée et migrée au lancement des tests ; en local, seul le conteneur Docker doit tourner. La CI démarre un service PostgreSQL pour ces tests.
+
+## Images
+
+Le site officiel sert ses images avec `Cross-Origin-Resource-Policy: same-site` : les navigateurs refusent de les afficher sur un autre domaine. Punk-Records les télécharge donc et les sert lui-même, sans service externe.
+
+- `npm run images` (ou `npm run images -- OP-01` pour certains sets) télécharge depuis `imageUrl` les images absentes du dossier, une toutes les 2 secondes, sous le nom de l'impression (`OP01-001.png`, `OP01-001_p1.png`). Un passage complet prend un peu moins de 3 heures ; les suivants ne récupèrent que les nouvelles cartes.
+- Le dossier est `NUXT_IMAGES_DIR` (par défaut `data/images/cards`, ignoré par git), environ 1,6 Go pour toutes les impressions (320 Ko en moyenne). En production, c'est un volume persistant ; il n'a pas besoin de sauvegarde, puisque le script peut tout retélécharger.
+- Le site les sert sur `/images/cards/<id>.png` ([`server/routes/images/cards/[file].get.ts`](../server/routes/images/cards/%5Bfile%5D.get.ts)), avec un cache navigateur de 30 jours. Une image absente répond 404 et la page affiche « Image indisponible ».
+- Les images de la liste officielle portent un filigrane « SAMPLE ».
