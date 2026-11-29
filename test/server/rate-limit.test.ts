@@ -36,7 +36,13 @@ describe('rate limit', () => {
     expect(statuses).toEqual([404, 404, 429])
   })
 
-  it('does not limit the pages', async () => {
-    expect((await fetch('/')).status).toBe(200)
+  it('does not limit the pages, nor the API calls made while rendering them', async () => {
+    // The home page fetches /api/sets during SSR; the API quota (3, used up above) must
+    // not block it.
+    for (let i = 0; i < 3; i++) expect((await fetch('/')).status).toBe(200)
+    const html = await (await fetch('/')).text()
+    expect(html).toContain('Impressions')
+    // "…" would mean the stats call failed.
+    expect(html).not.toContain('>…<')
   })
 })

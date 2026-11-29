@@ -1,4 +1,5 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import tailwindcss from '@tailwindcss/vite'
 
 /** How long an API response is served from the cache before being refreshed (seconds). */
 const API_CACHE_SECONDS = 3600
@@ -7,6 +8,21 @@ export default defineNuxtConfig({
   modules: ['@nuxt/eslint'],
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
+  css: ['~/assets/css/main.css'],
+  vite: { plugins: [tailwindcss()] },
+  app: {
+    head: {
+      htmlAttrs: { lang: 'fr' },
+      title: 'Punk-Records',
+      meta: [
+        {
+          name: 'description',
+          content:
+            'Toutes les cartes du ONE PIECE Card Game : recherche, filtres et API publique.',
+        },
+      ],
+    },
+  },
   runtimeConfig: {
     // Requests per client IP and window on /api (server/middleware/rate-limit.ts).
     // Override with NUXT_RATE_LIMIT_MAX, NUXT_RATE_LIMIT_ADMIN_MAX, NUXT_RATE_LIMIT_WINDOW_SECONDS;
