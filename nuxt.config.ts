@@ -22,6 +22,8 @@ export default defineNuxtConfig({
     },
   },
   runtimeConfig: {
+    // Token of the admin API (NUXT_ADMIN_TOKEN), server-only; empty keeps /api/admin closed.
+    adminToken: '',
     // Folder of the card images (npm run images), relative to the working directory.
     // Override with NUXT_IMAGES_DIR; on a server, a persistent volume.
     imagesDir: 'data/images/cards',
@@ -49,6 +51,8 @@ export default defineNuxtConfig({
     '/api/openapi.json': { cache: false },
     // Must reflect the current state for monitoring.
     '/api/health': { cache: false },
+    // Admin answers depend on the token and must reflect writes at once.
+    '/api/admin/**': { cache: false },
   },
   hooks: {
     // API errors first (server/error.ts), then Nuxt's own handler for the pages.

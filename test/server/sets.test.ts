@@ -3,7 +3,12 @@ import { $fetch, fetch, setup } from '@nuxt/test-utils/e2e'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import type { SetResponse } from '../../shared/schemas/card'
 import type { CardListResponse } from '../../shared/schemas/card-list'
-import { createTestClient, loadFixtures, serverEnv } from '../db/helpers'
+import {
+  createTestClient,
+  loadFixtures,
+  serverEnv,
+  TEST_ADMIN_TOKEN,
+} from '../db/helpers'
 
 await setup({
   rootDir: fileURLToPath(new URL('../..', import.meta.url)),
@@ -187,5 +192,41 @@ describe('SEO', () => {
     const robots = await html('/robots.txt')
     expect(robots).toContain('Disallow: /api/')
     expect(robots).toMatch(/Sitemap: http:\/\/\S+\/sitemap\.xml/)
+  })
+})
+
+describe('admin API authentication', () => {
+  const call = (authorization?: string) =>
+    fetch('/api/admin/cards', {
+      headers: authorization ? { authorization } : {},
+    })
+
+  it('answers 401 without a valid token', async () => {
+    for (const header of [
+      undefined,
+      'Bearer wrong',
+      TEST_ADMIN_TOKEN,
+      `Basic ${TEST_ADMIN_TOKEN}`,
+    ]) {
+      const response = await call(header)
+      expect(response.status, header).toBe(401)
+      expect(response.headers.get('www-authenticate')).toBe('Bearer')
+      expect((await response.json()).error.code).toBe('UNAUTHORIZED')
+    }
+  })
+
+  it('lets a valid token through, and never caches the answer', async () => {
+    // No admin route exists yet: getting past the check reaches the API 404.
+    const allowed = await call(`Bearer ${TEST_ADMIN_TOKEN}`)
+    expect(allowed.status).toBe(404)
+    expect((await call()).status).toBe(401)
+  })
+
+  it('never sends the token to the browser', async () => {
+    for (const path of ['/', '/cards', '/api-docs']) {
+      const html = await $fetch<string>(path, { responseType: 'text' })
+      expect(html, path).not.toContain(TEST_ADMIN_TOKEN)
+      expect(html, path).not.toContain('adminToken')
+    }
   })
 })

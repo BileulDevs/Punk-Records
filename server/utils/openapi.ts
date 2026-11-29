@@ -321,6 +321,7 @@ export function openApiDocument(origin: string): Json {
                 code: {
                   enum: [
                     'BAD_REQUEST',
+                    'UNAUTHORIZED',
                     'NOT_FOUND',
                     'METHOD_NOT_ALLOWED',
                     'RATE_LIMITED',

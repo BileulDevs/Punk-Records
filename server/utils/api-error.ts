@@ -3,6 +3,7 @@ import type { ApiErrorBody, ApiErrorCode } from '#shared/schemas/error'
 
 const CODES: Record<number, ApiErrorCode> = {
   400: 'BAD_REQUEST',
+  401: 'UNAUTHORIZED',
   404: 'NOT_FOUND',
   405: 'METHOD_NOT_ALLOWED',
   429: 'RATE_LIMITED',
