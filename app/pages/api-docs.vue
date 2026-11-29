@@ -207,5 +207,9 @@ const rules = [
   },
 ]
 
-useHead({ title: "Documentation de l'API · Punk-Records" })
+usePageSeo({
+  title: "Documentation de l'API",
+  description:
+    'API REST publique et gratuite des cartes du ONE PIECE Card Game : routes, paramètres, exemples curl, limites et description OpenAPI.',
+})
 </script>

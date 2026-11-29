@@ -97,5 +97,8 @@ const errorMessage = computed(() =>
 )
 const errorDetails = computed(() => error.value?.data?.error.details ?? [])
 
-useHead({ title: 'Cartes · Punk-Records' })
+usePageSeo(() => ({
+  title: 'Cartes',
+  description: `${data.value ? `${data.value.meta.total.toLocaleString('fr-FR')} impressions` : 'Toutes les cartes'} du ONE PIECE Card Game, à filtrer par nom, couleur, type, coût, puissance, set ou rareté.`,
+}))
 </script>
