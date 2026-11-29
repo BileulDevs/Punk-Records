@@ -271,3 +271,29 @@ describe('GET /api/openapi.json', () => {
     )
   })
 })
+
+describe('page /cards', () => {
+  const page = async (query: string) =>
+    await $fetch<string>(`/cards${query}`, { responseType: 'text' })
+
+  it('renders the filtered prints from the URL, filters checked', async () => {
+    const html = await page('?color=Green&variant=none')
+    expect(html).toContain('Kawamatsu')
+    expect(html).toContain('I&#39;m invincible')
+    expect(html).not.toContain('Roronoa Zoro')
+    expect(html).toMatch(/value="Green"[^>]*checked|checked[^>]*value="Green"/)
+  })
+
+  it('pages the results', async () => {
+    const html = await page('?limit=5&page=2')
+    expect(html).toContain('Page 2 / 3')
+    expect(html).toContain('OP01-006_r1')
+  })
+
+  it('shows an empty state and an invalid filter', async () => {
+    expect(await page('?q=zzzz')).toContain('Aucune carte ne correspond')
+    const invalid = await page('?color=Pink')
+    expect(invalid).toContain('Certains filtres ne sont pas valides')
+    expect(invalid).toContain('color.0')
+  })
+})

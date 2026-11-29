@@ -1,59 +1,18 @@
 // Single validation schema for a card: used by the data scripts before writing to the
-// database and by the admin API routes. Closed lists come from the official card list
-// (scraped 2026-11-28); extend them when a new set brings a new value.
+// database and by the admin API routes. The closed lists of values are in
+// shared/card-values.ts.
 import { z } from 'zod'
+import {
+  ATTRIBUTES,
+  CARD_TYPES,
+  COLORS,
+  KEYWORDS,
+  RARITIES,
+  SOURCES,
+  TIMINGS,
+} from '../card-values.ts'
 
-export const CARD_TYPES = ['Leader', 'Character', 'Event', 'Stage'] as const
-export const COLORS = [
-  'Red',
-  'Green',
-  'Blue',
-  'Purple',
-  'Black',
-  'Yellow',
-] as const
-export const RARITIES = [
-  'L',
-  'C',
-  'UC',
-  'R',
-  'SR',
-  'SEC',
-  'P',
-  'SP CARD',
-  'TR',
-] as const
-/** "?" is printed on a few cards (Imu, Saint Gunko). */
-export const ATTRIBUTES = [
-  'Slash',
-  'Strike',
-  'Special',
-  'Wisdom',
-  'Ranged',
-  '?',
-] as const
-export const KEYWORDS = [
-  'Blocker',
-  'Rush',
-  'Rush: Character',
-  'Double Attack',
-  'Banish',
-  'Unblockable',
-] as const
-export const TIMINGS = [
-  'passive',
-  'onPlay',
-  'whenAttacking',
-  'activateMain',
-  'main',
-  'counter',
-  'onKO',
-  'endOfYourTurn',
-  'onYourOpponentsAttack',
-  'onBlock',
-  'trigger',
-] as const
-export const SOURCES = ['SCRAPED', 'MANUAL'] as const
+export * from '../card-values.ts'
 
 const text = z.string().trim().min(1)
 const amount = z.int().min(0).nullable()
