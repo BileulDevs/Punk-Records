@@ -1,6 +1,6 @@
 // GET /sitemap.xml: the site pages, every set and every print (about 5,200 URLs, well under
 // the 50,000 a sitemap may hold). Built from the database on each request (a few ms).
-const PAGES = ['/', '/cards', '/sets', '/api-docs']
+const PAGES = ['/', '/cards', '/sets', '/api-docs', '/about']
 
 const escape = (text: string) =>
   text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)

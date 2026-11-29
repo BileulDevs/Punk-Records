@@ -36,3 +36,15 @@ describe('accessibility basics', () => {
     expect(html).toMatch(/<h1[^>]*>Page introuvable<\/h1>/)
   })
 })
+
+describe('page /about', () => {
+  it('states the non-affiliation, the API terms and what is kept of IP addresses', async () => {
+    const html = await $fetch<string>('/about')
+    expect(html).toContain('<title>À propos · Punk-Records</title>')
+    expect(html).toContain('ni affilié, ni approuvé')
+    expect(html).toContain('ONE PIECE CARD GAME © Bandai')
+    expect(html).toContain('sans garantie de disponibilité')
+    expect(html).toContain('ce compteur n&#39;est jamais écrit sur disque')
+    expect(html).toContain('href="/about"')
+  })
+})
