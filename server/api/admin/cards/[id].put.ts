@@ -22,5 +22,6 @@ export default defineEventHandler(async (event): Promise<CardItem> => {
     data: toCardData(card, await setIdOf(card)),
     include: CARD_INCLUDE,
   })
+  await clearApiCache()
   return toCardItem(row)
 })
