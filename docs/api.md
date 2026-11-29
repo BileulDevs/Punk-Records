@@ -37,7 +37,7 @@ Temps de réponse mesurés le 2026-11-28 sur un build de production local (base 
 
 ## Limitation du débit
 
-Les requêtes sont comptées par adresse IP, sur une fenêtre fixe d'une minute ([`server/middleware/rate-limit.ts`](../server/middleware/rate-limit.ts)) :
+Les requêtes sont comptées par adresse IP, sur une fenêtre fixe d'une minute ([`server/middleware/1.rate-limit.ts`](../server/middleware/1.rate-limit.ts)) :
 
 | Chemin          | Limite par défaut                   |
 | --------------- | ----------------------------------- |
@@ -50,6 +50,18 @@ Les requêtes sont comptées par adresse IP, sur une fenêtre fixe d'une minute 
 - Les compteurs sont en mémoire : ils valent pour un seul processus serveur et repartent à zéro au redémarrage. Avec plusieurs instances, il faudra un stockage partagé ; le CDN ajoutera ses propres limites (US-44).
 
 Réglages (`runtimeConfig.rateLimit`) : `NUXT_RATE_LIMIT_MAX`, `NUXT_RATE_LIMIT_ADMIN_MAX`, `NUXT_RATE_LIMIT_WINDOW_SECONDS`. Par défaut l'IP est celle de la connexion ; `NUXT_RATE_LIMIT_TRUST_PROXY=true` la lit dans `X-Forwarded-For`, à n'activer que derrière un proxy ou un CDN qui remplit cet en-tête (sinon un client peut changer d'IP à volonté).
+
+## Administration
+
+Les routes `/api/admin/*` (écriture des cartes et des sets) demandent le jeton d'administration :
+
+```sh
+curl -H "Authorization: Bearer $NUXT_ADMIN_TOKEN" http://localhost:3000/api/admin/...
+```
+
+- Le jeton est `NUXT_ADMIN_TOKEN` (`runtimeConfig.adminToken`, côté serveur uniquement, jamais envoyé au navigateur) ; vide, l'API d'administration reste fermée.
+- Sans jeton valide : `401` (`UNAUTHORIZED`) avec `WWW-Authenticate: Bearer`. La comparaison se fait en temps constant, sur des empreintes SHA-256, pour ne rien laisser deviner du jeton par le temps de réponse.
+- La limite de débit d'administration (20 requêtes par minute) s'applique avant le contrôle du jeton, ce qui freine les tentatives ; les réponses ne sont jamais mises en cache.
 
 ## Erreurs
 
@@ -69,6 +81,7 @@ Toute erreur de l'API renvoie du JSON au même format :
 
 | Statut | `code`               | Cas                                                                                                 |
 | -----: | -------------------- | --------------------------------------------------------------------------------------------------- |
+|    401 | `UNAUTHORIZED`       | Jeton d'administration absent ou invalide (`/api/admin`)                                            |
 |    400 | `BAD_REQUEST`        | Paramètre invalide ; `details` liste chaque paramètre en cause (`path` et `message`)                |
 |    404 | `NOT_FOUND`          | Carte, variante ou set inconnu, ou route `/api` inexistante                                         |
 |    405 | `METHOD_NOT_ALLOWED` | Autre méthode que `GET` : l'API publique est en lecture seule                                       |

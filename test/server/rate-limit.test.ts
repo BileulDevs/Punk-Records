@@ -33,7 +33,8 @@ describe('rate limit', () => {
     const statuses = []
     for (let i = 0; i < 3; i++)
       statuses.push((await fetch('/api/admin/sets')).status)
-    expect(statuses).toEqual([404, 404, 429])
+    // Unauthenticated (401), and limited before the token check, which slows down guessing.
+    expect(statuses).toEqual([401, 401, 429])
   })
 
   it('does not limit the pages, nor the API calls made while rendering them', async () => {
