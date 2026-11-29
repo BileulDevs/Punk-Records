@@ -82,3 +82,35 @@ describe('GET /api/health', () => {
     expect(await response.json()).toEqual({ status: 'ok', database: 'ok' })
   })
 })
+
+describe('pages /sets and /sets/:code', () => {
+  const page = async (path: string) =>
+    await $fetch<string>(path, { responseType: 'text' })
+
+  it('lists the sets by product family, each linking to its page', async () => {
+    const html = await page('/sets')
+    const families = [
+      'Boosters',
+      'Extra boosters',
+      'Starter decks',
+      'Cartes promo',
+    ]
+    const positions = families.map((f) => html.indexOf(`>${f}`))
+    expect(positions.every((p) => p > 0)).toBe(true)
+    expect(positions).toEqual([...positions].sort((a, b) => a - b))
+    expect(html).toContain('href="/sets/OP-01"')
+  })
+
+  it('pages the prints of a set', async () => {
+    const html = await page('/sets/OP-01?limit=50&page=1')
+    expect(html).toContain('Roronoa Zoro')
+    expect(html).toContain('href="/cards?set=OP-01"')
+    expect(html).not.toContain('Edward Weevil')
+  })
+
+  it('answers the 404 page for an unknown set', async () => {
+    const response = await fetch('/sets/OP-99')
+    expect(response.status).toBe(404)
+    expect(await response.text()).toContain('Set introuvable')
+  })
+})
