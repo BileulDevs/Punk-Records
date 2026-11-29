@@ -20,7 +20,7 @@ curl "http://localhost:3000/api/sets/OP-01/cards?costMin=8"
 
 Les réponses de `/api` sont mises en cache par le serveur (règle `swr` de `routeRules` dans [`nuxt.config.ts`](../nuxt.config.ts)) :
 
-- `Cache-Control: s-maxage=3600, stale-while-revalidate` : une réponse sert pendant une heure, puis est encore servie le temps d'être recalculée en arrière-plan. Après un import, les nouvelles données apparaissent donc au plus tard une heure après.
+- `Cache-Control: s-maxage=3600, stale-while-revalidate` : une réponse sert pendant une heure, puis est encore servie le temps d'être recalculée en arrière-plan. Chaque écriture d'administration vide ce cache ; après un `npm run import`, qui écrit en base sans passer par le serveur, appelez `DELETE /api/admin/cache` (sinon les nouvelles données apparaissent au plus tard une heure après).
 - `ETag` et `Last-Modified` : une requête avec `If-None-Match` reçoit un `304` si la réponse n'a pas changé.
 - Chaque URL est mise en cache à part, paramètres compris. Une erreur n'est jamais mise en cache.
 
@@ -74,11 +74,21 @@ curl -H "Authorization: Bearer $NUXT_ADMIN_TOKEN" http://localhost:3000/api/admi
 - `:id` est l'identifiant officiel de l'impression (`OP01-001`, `OP01-001_p1`). Un `PUT` doit garder le même `code` et le même `artVariant` : changer de numéro, c'est créer une autre impression.
 - Le corps est validé par le schéma partagé, comme à l'import : un champ invalide répond `400` avec le détail. Le set doit déjà exister.
 - Une carte créée ou modifiée ici passe en `source: "MANUAL"` : l'import ne l'écrase plus. Une carte supprimée revient au prochain import si la liste officielle l'a encore ; pour l'écarter, mieux vaut la corriger avec `PUT`.
-- Le cache public d'une heure garde l'ancienne version jusqu'à son expiration (invalidation prévue dans l'US-39).
+- Chaque écriture vide le cache de l'API : la correction est visible aussitôt.
 
 ```sh
 curl -X PUT -H "Authorization: Bearer $NUXT_ADMIN_TOKEN" -H "Content-Type: application/json"   -d @OP01-006.json http://localhost:3000/api/admin/cards/OP01-006
 ```
+
+### Cache
+
+`DELETE /api/admin/cache` vide toutes les réponses de l'API en cache et répond `{ "cleared": <nombre d'entrées> }`. Les routes d'écriture ci-dessus le font d'elles-mêmes ; cette route sert après un `npm run import` :
+
+```sh
+npm run import && curl -X DELETE -H "Authorization: Bearer $NUXT_ADMIN_TOKEN" http://localhost:3000/api/admin/cache
+```
+
+Tout le cache est vidé, pas seulement les entrées d'une carte : une carte apparaît dans sa fiche, les listes filtrées, son set et les compteurs de sets, et les écritures sont rares. Le cache est en mémoire, propre à chaque processus serveur.
 
 ### Sets
 

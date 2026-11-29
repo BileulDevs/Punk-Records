@@ -15,6 +15,7 @@ export default defineEventHandler(async (event): Promise<SetResponse> => {
     data: { code, name },
     select: SET_SELECT,
   })
+  await clearApiCache()
   setResponseStatus(event, 201)
   setResponseHeader(event, 'Location', `/api/sets/${code}`)
   return toSetResponse(row)

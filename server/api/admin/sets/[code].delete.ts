@@ -21,6 +21,7 @@ export default defineEventHandler(async (event): Promise<null> => {
     })
   }
   await prisma.cardSet.delete({ where: { id: set.id } })
+  await clearApiCache()
   setResponseStatus(event, 204)
   return null
 })

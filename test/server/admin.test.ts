@@ -203,3 +203,53 @@ describe('admin set routes', () => {
     expect((await sets('DELETE', '/OP-30')).status).toBe(404)
   })
 })
+
+describe('API cache after admin writes', () => {
+  const kawamatsu = fixtures.find((c) => c.code === 'OP01-037')!
+  const power = async (path: string) => {
+    const body = await (await fetch(path)).json()
+    return (
+      body.data?.find((c: CardInput & { id: string }) => c.id === 'OP01-037') ??
+      body
+    ).power
+  }
+  const card = '/api/cards/OP01-037'
+  const list = '/api/cards?set=OP-01&limit=50'
+
+  it('serves cached answers until an admin write clears them', async () => {
+    expect(await power(card)).toBe(3000)
+    expect(await power(list)).toBe(3000)
+
+    // A change made behind the API's back stays hidden by the cache...
+    await prisma.card.update({
+      where: { id: 'OP01-037' },
+      data: { power: 4444 },
+    })
+    expect(await power(card)).toBe(3000)
+
+    // ...an admin write shows at once, in every cached answer.
+    const put = await admin('PUT', '/OP01-037', { ...kawamatsu, power: 5555 })
+    expect(put.status).toBe(200)
+    expect(await power(card)).toBe(5555)
+    expect(await power(list)).toBe(5555)
+  })
+
+  it('clears the cache on demand, e.g. after an import', async () => {
+    await prisma.card.update({
+      where: { id: 'OP01-037' },
+      data: { power: 6666 },
+    })
+    expect(await power(card)).toBe(5555)
+
+    const response = await fetch('/api/admin/cache', {
+      method: 'DELETE',
+      headers: { authorization: `Bearer ${TEST_ADMIN_TOKEN}` },
+    })
+    expect(response.status).toBe(200)
+    expect((await response.json()).cleared).toBeGreaterThan(0)
+    expect(await power(card)).toBe(6666)
+    expect((await fetch('/api/admin/cache', { method: 'DELETE' })).status).toBe(
+      401,
+    )
+  })
+})

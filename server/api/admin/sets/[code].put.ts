@@ -20,6 +20,7 @@ export default defineEventHandler(async (event): Promise<SetResponse> => {
   if (count === 0) {
     throw createError({ statusCode: 404, message: `Set ${code} not found` })
   }
+  await clearApiCache()
   return toSetResponse(
     await prisma.cardSet.findUniqueOrThrow({
       where: { code },
