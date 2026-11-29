@@ -362,6 +362,11 @@ describe('card images', () => {
       responseType: 'text',
     })
     expect(list).toContain('src="/images/cards/OP01-001_p1.png"')
+    // Tile images are decorative: the name and number follow as text.
+    const tileImage = list.match(
+      /<img[^>]*src="\/images\/cards\/OP01-001_p1\.png"[^>]*>/,
+    )?.[0]
+    expect(tileImage).toContain('alt=""')
     const page = await $fetch<string>('/cards/OP01-001', {
       responseType: 'text',
     })

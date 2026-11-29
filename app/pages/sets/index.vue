@@ -22,7 +22,7 @@
         class="flex items-baseline gap-3 text-lg font-semibold"
       >
         {{ family.label }}
-        <span class="font-mono text-sm font-normal text-slate-500">
+        <span class="font-mono text-sm font-normal text-slate-400">
           {{ family.sets.length }}
         </span>
       </h2>

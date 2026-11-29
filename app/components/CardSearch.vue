@@ -10,7 +10,7 @@
       maxlength="100"
       required
       placeholder="Nom d'une carte, par ex. Monkey D. Luffy"
-      class="min-w-0 flex-1 rounded-md border border-slate-700 bg-ink-raised px-4 py-3 text-base text-slate-100 placeholder:text-slate-500 focus:border-cyan-300 focus:outline-none"
+      class="min-w-0 flex-1 rounded-md border border-slate-700 bg-ink-raised px-4 py-3 text-base text-slate-100 placeholder:text-slate-400 focus:border-cyan-300 focus:outline-none"
     />
     <button
       type="submit"
