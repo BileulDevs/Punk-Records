@@ -297,3 +297,41 @@ describe('page /cards', () => {
     expect(invalid).toContain('color.0')
   })
 })
+
+describe('page /cards/:code', () => {
+  it('shows the print with its effect, trigger, stats, variants and links', async () => {
+    const html = await $fetch<string>('/cards/ST11-005', {
+      responseType: 'text',
+    })
+    expect(html).toContain('I&#39;m invincible')
+    expect(html).toContain('Set up to 1 of your [Uta] Leader as active.')
+    expect(html).toContain('Trigger')
+    expect(html).toContain('Music')
+    expect(html).toContain('href="/sets/ST-11"')
+    expect(html).toContain(
+      'href="https://en.onepiece-cardgame.com/cardlist/?freewords=ST11-005"',
+    )
+    expect(html).not.toMatch(/<img[^>]*onepiece-cardgame/)
+  })
+
+  it('shows a variant and marks it among the prints', async () => {
+    const html = await $fetch<string>('/cards/OP01-001?variant=p1', {
+      responseType: 'text',
+    })
+    expect(html).toContain('OP01-001_p1')
+    expect(html).toMatch(/aria-current="page"[^>]*>s*OP01-001_p1/)
+    expect(html).toContain('DON!! x1')
+  })
+
+  it('answers the 404 page for an unknown card, variant or code', async () => {
+    for (const path of [
+      '/cards/OP01-999',
+      '/cards/OP01-001?variant=p9',
+      '/cards/bad',
+    ]) {
+      const response = await fetch(path)
+      expect(response.status).toBe(404)
+      expect(await response.text()).toContain('Carte introuvable')
+    }
+  })
+})
