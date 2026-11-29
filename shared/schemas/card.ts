@@ -119,6 +119,18 @@ export type CardResponse = CardItem & {
   variants: string[]
 }
 
+/** Product name of a set, as written by an admin; null if unknown. */
+const SetNameSchema = z.string().trim().min(1).max(200).nullable()
+
+/** Body of POST /api/admin/sets. */
+export const SetInputSchema = z.strictObject({
+  code: SetCodeSchema,
+  name: SetNameSchema,
+})
+
+/** Body of PUT /api/admin/sets/:code: the code is the set's identity and stays. */
+export const SetUpdateSchema = z.strictObject({ name: SetNameSchema })
+
 /** A set as the API returns it: GET /api/sets and /api/sets/:code. */
 export interface SetResponse {
   code: string
