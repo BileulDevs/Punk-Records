@@ -63,14 +63,10 @@
         </div>
 
         <template v-else-if="data">
-          <ul
-            class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4"
+          <CardGrid
+            :cards="data.data"
             :class="{ 'opacity-60': status === 'pending' }"
-          >
-            <li v-for="card in data.data" :key="card.id">
-              <CardTile :card="card" />
-            </li>
-          </ul>
+          />
           <PaginationNav v-bind="data.meta" />
         </template>
       </section>
