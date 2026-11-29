@@ -9,4 +9,11 @@ describe('server setup', () => {
     const html = await $fetch<string>('/')
     expect(html).toContain('<!DOCTYPE html>')
   })
+
+  it('renders the home page with a search form sent to /cards', async () => {
+    const html = await $fetch<string>('/')
+    expect(html).toMatch(/<html\s+lang="fr"/)
+    expect(html).toMatch(/<form[^>]*action="\/cards"[^>]*method="get"/)
+    expect(html).toMatch(/<input[^>]*name="q"/)
+  })
 })

@@ -46,6 +46,7 @@ Les requêtes sont comptées par adresse IP, sur une fenêtre fixe d'une minute 
 
 - Chaque réponse porte `RateLimit-Limit`, `RateLimit-Remaining` et `RateLimit-Reset` (secondes avant la fin de la fenêtre). Les réponses servies depuis le cache comptent aussi.
 - Au-delà : `429` (`RATE_LIMITED`) avec `Retry-After` en secondes.
+- Les appels que le serveur se fait à lui-même pendant le rendu d'une page (`useFetch` en SSR) ne sont pas comptés : ils n'ont pas d'adresse IP. Sous `nuxt dev`, aucune requête n'en a (le proxy de développement les masque) : la limite ne s'applique qu'aux builds.
 - Les compteurs sont en mémoire : ils valent pour un seul processus serveur et repartent à zéro au redémarrage. Avec plusieurs instances, il faudra un stockage partagé ; le CDN ajoutera ses propres limites (US-44).
 
 Réglages (`runtimeConfig.rateLimit`) : `NUXT_RATE_LIMIT_MAX`, `NUXT_RATE_LIMIT_ADMIN_MAX`, `NUXT_RATE_LIMIT_WINDOW_SECONDS`. Par défaut l'IP est celle de la connexion ; `NUXT_RATE_LIMIT_TRUST_PROXY=true` la lit dans `X-Forwarded-For`, à n'activer que derrière un proxy ou un CDN qui remplit cet en-tête (sinon un client peut changer d'IP à volonté).
