@@ -46,6 +46,6 @@
 const links = [
   { to: '/cards', label: 'Cartes' },
   { to: '/sets', label: 'Sets' },
-  { to: '/api/openapi.json', label: 'API' },
+  { to: '/api-docs', label: 'API' },
 ]
 </script>
