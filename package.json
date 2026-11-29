@@ -16,7 +16,8 @@
     "scrape": "node scripts/scrape.ts",
     "parse": "node scripts/parse.ts",
     "normalize": "node scripts/normalize.ts",
-    "import": "node scripts/import.ts"
+    "import": "node scripts/import.ts",
+    "images": "node scripts/images.ts"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",

@@ -43,12 +43,13 @@ export async function loadFixtures(
   return importCards(prisma, FIXTURE_PATHS)
 }
 
-/** Environment of the Nuxt server in server tests: the test database, no rate limit. */
+/** Environment of the Nuxt server in server tests: the test database and images, no rate limit. */
 export function serverEnv(
   overrides: Record<string, string> = {},
 ): Record<string, string> {
   return {
     DATABASE_URL: testDatabaseUrl(),
+    NUXT_IMAGES_DIR: fixture('images'),
     NUXT_RATE_LIMIT_MAX: '100000',
     NUXT_RATE_LIMIT_ADMIN_MAX: '100000',
     ...overrides,
