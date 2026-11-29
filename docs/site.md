@@ -2,14 +2,15 @@
 
 Pages Nuxt dans [`app/`](../app/), stylées avec Tailwind CSS v4 (thème dans [`app/assets/css/main.css`](../app/assets/css/main.css)). Textes de l'interface en français, données des cartes en anglais.
 
-| Page            | Contenu                                                    |
-| --------------- | ---------------------------------------------------------- |
-| `/`             | Présentation, recherche, chiffres                          |
-| `/cards`        | Liste filtrable et paginée ; l'URL porte les filtres       |
-| `/cards/[code]` | Fiche d'une impression (`?variant=p1`)                     |
-| `/sets`         | Sets par famille de produits                               |
-| `/sets/[code]`  | Cartes d'un set, paginées                                  |
-| `/api-docs`     | Documentation de l'API, générée depuis `/api/openapi.json` |
+| Page            | Contenu                                                            |
+| --------------- | ------------------------------------------------------------------ |
+| `/`             | Présentation, recherche, chiffres                                  |
+| `/cards`        | Liste filtrable et paginée ; l'URL porte les filtres               |
+| `/cards/[code]` | Fiche d'une impression (`?variant=p1`)                             |
+| `/sets`         | Sets par famille de produits                                       |
+| `/sets/[code]`  | Cartes d'un set, paginées                                          |
+| `/api-docs`     | Documentation de l'API, générée depuis `/api/openapi.json`         |
+| `/about`        | Non-affiliation, droits, conditions de l'API, données personnelles |
 
 La recherche et les filtres sont des formulaires `GET` : ils fonctionnent aussi sans JavaScript.
 

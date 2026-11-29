@@ -181,7 +181,7 @@ describe('SEO', () => {
   it('lists the pages, sets and prints in the sitemap', async () => {
     const xml = await html('/sitemap.xml')
     expect(xml).toMatch(/^<\?xml/)
-    expect(xml.match(/<url>/g)).toHaveLength(4 + 5 + 12)
+    expect(xml.match(/<url>/g)).toHaveLength(5 + 5 + 12)
     expect(xml).toMatch(
       /<loc>http:\/\/[^<]+\/cards\/OP01-006\?variant=r1<\/loc>/,
     )
