@@ -10,9 +10,9 @@ import { join } from 'node:path'
 const CARDLIST_URL = 'https://en.onepiece-cardgame.com/cardlist/'
 const CACHE_DIR = join(import.meta.dirname, '..', 'data', 'raw', 'scraped')
 const LOG_FILE = join(CACHE_DIR, 'scrape-log.json')
-const USER_AGENT =
+export const USER_AGENT =
   'Punk-Records/0.1 (+https://github.com/BileulDevs/Punk-Records)'
-const MIN_DELAY_MS = 2000
+export const MIN_DELAY_MS = 2000
 
 export interface Series {
   id: string

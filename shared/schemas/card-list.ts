@@ -7,19 +7,19 @@ import {
   type CardItem,
   COLORS,
   RARITIES,
+  MAX_LIMIT,
   SetCodeSchema,
+  SORT_FIELDS,
 } from './card'
 import { searchKey } from '../search'
 
-export const MAX_LIMIT = 100
+export { MAX_LIMIT, SORT_FIELDS }
 
 /** Query of a paginated list: ?page=1&limit=20, at most MAX_LIMIT per page. */
 export const PaginationSchema = z.object({
   page: z.coerce.number().int().min(1).default(1),
   limit: z.coerce.number().int().min(1).max(MAX_LIMIT).default(20),
 })
-
-export const SORT_FIELDS = ['id', 'name', 'cost', 'power', 'set'] as const
 
 /** "a,b" or a repeated parameter (?a=1&a=2) as a non-empty list. */
 const list = <T extends z.ZodType>(item: T) =>

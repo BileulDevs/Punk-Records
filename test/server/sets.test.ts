@@ -3,7 +3,12 @@ import { $fetch, fetch, setup } from '@nuxt/test-utils/e2e'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import type { SetResponse } from '../../shared/schemas/card'
 import type { CardListResponse } from '../../shared/schemas/card-list'
-import { createTestClient, loadFixtures, serverEnv } from '../db/helpers'
+import {
+  createTestClient,
+  loadFixtures,
+  serverEnv,
+  TEST_ADMIN_TOKEN,
+} from '../db/helpers'
 
 await setup({
   rootDir: fileURLToPath(new URL('../..', import.meta.url)),
@@ -80,5 +85,148 @@ describe('GET /api/health', () => {
     expect(response.status).toBe(200)
     expect(response.headers.get('cache-control')).toBe('no-store')
     expect(await response.json()).toEqual({ status: 'ok', database: 'ok' })
+  })
+})
+
+describe('pages /sets and /sets/:code', () => {
+  const page = async (path: string) =>
+    await $fetch<string>(path, { responseType: 'text' })
+
+  it('lists the sets by product family, each linking to its page', async () => {
+    const html = await page('/sets')
+    const families = [
+      'Boosters',
+      'Extra boosters',
+      'Starter decks',
+      'Cartes promo',
+    ]
+    const positions = families.map((f) => html.indexOf(`>${f}`))
+    expect(positions.every((p) => p > 0)).toBe(true)
+    expect(positions).toEqual([...positions].sort((a, b) => a - b))
+    expect(html).toContain('href="/sets/OP-01"')
+  })
+
+  it('pages the prints of a set', async () => {
+    const html = await page('/sets/OP-01?limit=50&page=1')
+    expect(html).toContain('Roronoa Zoro')
+    expect(html).toContain('href="/cards?set=OP-01"')
+    expect(html).not.toContain('Edward Weevil')
+  })
+
+  it('answers the 404 page for an unknown set', async () => {
+    const response = await fetch('/sets/OP-99')
+    expect(response.status).toBe(404)
+    expect(await response.text()).toContain('Set introuvable')
+  })
+})
+
+describe('page /api-docs', () => {
+  it('documents every route from the OpenAPI document, with rules and examples', async () => {
+    const html = await $fetch<string>('/api-docs', { responseType: 'text' })
+    for (const path of [
+      '/api/cards',
+      '/api/cards/{code}',
+      '/api/sets/{code}/cards',
+      '/api/health',
+    ]) {
+      expect(html).toContain(`>${path}<`)
+    }
+    expect(html).toContain('href="/api/openapi.json"')
+    expect(html).toContain('120 requêtes par minute')
+    expect(html).toMatch(/curl &quot;http:\/\/[^&]+\/api\/sets&quot;/)
+    expect(html).toContain('integer ≥ 1')
+  })
+})
+
+describe('SEO', () => {
+  const html = async (path: string) =>
+    await $fetch<string>(path, { responseType: 'text' })
+  const meta = (page: string, key: string) =>
+    page.match(
+      new RegExp(`<meta (?:name|property)="${key}" content="([^"]*)"`),
+    )?.[1]
+
+  it('gives a card page its title, description, canonical URL and Open Graph tags', async () => {
+    const page = await html('/cards/OP01-001?variant=p1&color=Red')
+    expect(page).toContain(
+      '<title>Roronoa Zoro (OP01-001_p1) · Punk-Records</title>',
+    )
+    expect(meta(page, 'description')).toMatch(
+      /^Roronoa Zoro \(OP01-001_p1\), Leader Red du set OP-01\./,
+    )
+    expect(meta(page, 'og:title')).toBe('Roronoa Zoro (OP01-001_p1)')
+    expect(meta(page, 'og:image')).toMatch(
+      /^http:\/\/[^"]+\/images\/cards\/OP01-001_p1\.png$/,
+    )
+    expect(meta(page, 'twitter:card')).toBe('summary_large_image')
+    expect(page).toMatch(
+      /<link rel="canonical" href="http:\/\/[^"]+\/cards\/OP01-001\?variant=p1">/,
+    )
+  })
+
+  it('gives every page a title and a description', async () => {
+    for (const [path, title] of [
+      ['/', 'Punk-Records'],
+      ['/cards', 'Cartes · Punk-Records'],
+      ['/sets', 'Sets · Punk-Records'],
+      ['/sets/OP-01', 'OP-01 · Set · Punk-Records'],
+      ['/api-docs', 'Documentation de l&#x27;API · Punk-Records'],
+    ] as const) {
+      const page = await html(path)
+      expect(page, path).toContain(`<title>${title}</title>`)
+      expect(meta(page, 'description')?.length, path).toBeGreaterThan(40)
+    }
+  })
+
+  it('lists the pages, sets and prints in the sitemap', async () => {
+    const xml = await html('/sitemap.xml')
+    expect(xml).toMatch(/^<\?xml/)
+    expect(xml.match(/<url>/g)).toHaveLength(5 + 5 + 12)
+    expect(xml).toMatch(
+      /<loc>http:\/\/[^<]+\/cards\/OP01-006\?variant=r1<\/loc>/,
+    )
+    expect(xml).toMatch(/<loc>http:\/\/[^<]+\/sets\/ST-11<\/loc>/)
+  })
+
+  it('points robots.txt to the sitemap and away from the API', async () => {
+    const robots = await html('/robots.txt')
+    expect(robots).toContain('Disallow: /api/')
+    expect(robots).toMatch(/Sitemap: http:\/\/\S+\/sitemap\.xml/)
+  })
+})
+
+describe('admin API authentication', () => {
+  const call = (authorization?: string) =>
+    fetch('/api/admin/cards', {
+      headers: authorization ? { authorization } : {},
+    })
+
+  it('answers 401 without a valid token', async () => {
+    for (const header of [
+      undefined,
+      'Bearer wrong',
+      TEST_ADMIN_TOKEN,
+      `Basic ${TEST_ADMIN_TOKEN}`,
+    ]) {
+      const response = await call(header)
+      expect(response.status, header).toBe(401)
+      expect(response.headers.get('www-authenticate')).toBe('Bearer')
+      expect((await response.json()).error.code).toBe('UNAUTHORIZED')
+    }
+  })
+
+  it('lets a valid token through, and never caches the answer', async () => {
+    // No admin route exists yet: getting past the check reaches the API 404.
+    const allowed = await call(`Bearer ${TEST_ADMIN_TOKEN}`)
+    expect(allowed.status).toBe(404)
+    expect((await call()).status).toBe(401)
+  })
+
+  it('never sends the token to the browser', async () => {
+    for (const path of ['/', '/cards', '/api-docs']) {
+      const html = await $fetch<string>(path, { responseType: 'text' })
+      expect(html, path).not.toContain(TEST_ADMIN_TOKEN)
+      expect(html, path).not.toContain('adminToken')
+    }
   })
 })

@@ -1,4 +1,5 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import tailwindcss from '@tailwindcss/vite'
 
 /** How long an API response is served from the cache before being refreshed (seconds). */
 const API_CACHE_SECONDS = 3600
@@ -7,7 +8,30 @@ export default defineNuxtConfig({
   modules: ['@nuxt/eslint'],
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
+  css: ['~/assets/css/main.css'],
+  vite: { plugins: [tailwindcss()] },
+  app: {
+    head: {
+      htmlAttrs: { lang: 'fr' },
+      // Pages set their own title and description (app/composables/usePageSeo.ts).
+      meta: [
+        { property: 'og:site_name', content: 'Punk-Records' },
+        { property: 'og:type', content: 'website' },
+        { property: 'og:locale', content: 'fr_FR' },
+      ],
+    },
+  },
   runtimeConfig: {
+    // Token of the admin API (NUXT_ADMIN_TOKEN), server-only; empty keeps /api/admin closed.
+    adminToken: '',
+    // Folder of the card images (npm run images), relative to the working directory.
+    // Override with NUXT_IMAGES_DIR; on a server, a persistent volume.
+    imagesDir: 'data/images/cards',
+    public: {
+      // Public address for canonical URLs, link previews and the sitemap, e.g.
+      // https://punk-records.example (NUXT_PUBLIC_SITE_URL); empty uses the request's.
+      siteUrl: '',
+    },
     // Requests per client IP and window on /api (server/middleware/rate-limit.ts).
     // Override with NUXT_RATE_LIMIT_MAX, NUXT_RATE_LIMIT_ADMIN_MAX, NUXT_RATE_LIMIT_WINDOW_SECONDS;
     // NUXT_RATE_LIMIT_TRUST_PROXY=true reads the IP from X-Forwarded-For (behind a CDN or proxy only).
@@ -27,6 +51,8 @@ export default defineNuxtConfig({
     '/api/openapi.json': { cache: false },
     // Must reflect the current state for monitoring.
     '/api/health': { cache: false },
+    // Admin answers depend on the token and must reflect writes at once.
+    '/api/admin/**': { cache: false },
   },
   hooks: {
     // API errors first (server/error.ts), then Nuxt's own handler for the pages.

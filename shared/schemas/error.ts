@@ -10,8 +10,10 @@ export interface ApiErrorBody {
 
 export type ApiErrorCode =
   | 'BAD_REQUEST'
+  | 'UNAUTHORIZED'
   | 'NOT_FOUND'
   | 'METHOD_NOT_ALLOWED'
+  | 'CONFLICT'
   | 'RATE_LIMITED'
   | 'CLIENT_ERROR'
   | 'INTERNAL_ERROR'

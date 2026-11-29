@@ -1,0 +1,18 @@
+@import 'tailwindcss';
+
+/* Archive look, a nod to Vegapunk's Punk Records: dark ink, cyan data, amber highlights.
+   Colors kept to Tailwind's palette so contrast stays predictable (WCAG AA on bg-ink). */
+@theme {
+  --color-ink: oklch(0.18 0.03 255);
+  --color-ink-raised: oklch(0.23 0.035 255);
+  --font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, monospace;
+}
+
+@layer base {
+  html {
+    @apply bg-ink text-slate-100 antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-cyan-300;
+  }
+}

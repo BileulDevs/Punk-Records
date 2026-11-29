@@ -1,59 +1,18 @@
 // Single validation schema for a card: used by the data scripts before writing to the
-// database and by the admin API routes. Closed lists come from the official card list
-// (scraped 2026-11-28); extend them when a new set brings a new value.
+// database and by the admin API routes. The closed lists of values are in
+// shared/card-values.ts.
 import { z } from 'zod'
+import {
+  ATTRIBUTES,
+  CARD_TYPES,
+  COLORS,
+  KEYWORDS,
+  RARITIES,
+  SOURCES,
+  TIMINGS,
+} from '../card-values.ts'
 
-export const CARD_TYPES = ['Leader', 'Character', 'Event', 'Stage'] as const
-export const COLORS = [
-  'Red',
-  'Green',
-  'Blue',
-  'Purple',
-  'Black',
-  'Yellow',
-] as const
-export const RARITIES = [
-  'L',
-  'C',
-  'UC',
-  'R',
-  'SR',
-  'SEC',
-  'P',
-  'SP CARD',
-  'TR',
-] as const
-/** "?" is printed on a few cards (Imu, Saint Gunko). */
-export const ATTRIBUTES = [
-  'Slash',
-  'Strike',
-  'Special',
-  'Wisdom',
-  'Ranged',
-  '?',
-] as const
-export const KEYWORDS = [
-  'Blocker',
-  'Rush',
-  'Rush: Character',
-  'Double Attack',
-  'Banish',
-  'Unblockable',
-] as const
-export const TIMINGS = [
-  'passive',
-  'onPlay',
-  'whenAttacking',
-  'activateMain',
-  'main',
-  'counter',
-  'onKO',
-  'endOfYourTurn',
-  'onYourOpponentsAttack',
-  'onBlock',
-  'trigger',
-] as const
-export const SOURCES = ['SCRAPED', 'MANUAL'] as const
+export * from '../card-values.ts'
 
 const text = z.string().trim().min(1)
 const amount = z.int().min(0).nullable()
@@ -74,6 +33,14 @@ export const CardCodeSchema = z
 export const SetCodeSchema = z
   .string()
   .regex(/^([A-Z]+-\d{2}|P)$/, 'expected a set code like OP-01 or P')
+
+/** Official print id: "OP01-001", "OP01-001_p1". */
+export const CardIdSchema = z
+  .string()
+  .regex(
+    /^[A-Z]+\d*-\d{3}(_[pr]\d+)?$/,
+    'expected a print id like OP01-001 or OP01-001_p1',
+  )
 
 /** Official id suffix: "p1" alternate art, "r1" reprint. */
 export const ArtVariantSchema = z
@@ -151,6 +118,18 @@ export type CardResponse = CardItem & {
   /** Variants of this card number, base print excluded: ["p1", "p2", "r1"]. */
   variants: string[]
 }
+
+/** Product name of a set, as written by an admin; null if unknown. */
+const SetNameSchema = z.string().trim().min(1).max(200).nullable()
+
+/** Body of POST /api/admin/sets. */
+export const SetInputSchema = z.strictObject({
+  code: SetCodeSchema,
+  name: SetNameSchema,
+})
+
+/** Body of PUT /api/admin/sets/:code: the code is the set's identity and stays. */
+export const SetUpdateSchema = z.strictObject({ name: SetNameSchema })
 
 /** A set as the API returns it: GET /api/sets and /api/sets/:code. */
 export interface SetResponse {

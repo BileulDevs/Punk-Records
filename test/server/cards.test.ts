@@ -271,3 +271,105 @@ describe('GET /api/openapi.json', () => {
     )
   })
 })
+
+describe('page /cards', () => {
+  const page = async (query: string) =>
+    await $fetch<string>(`/cards${query}`, { responseType: 'text' })
+
+  it('renders the filtered prints from the URL, filters checked', async () => {
+    const html = await page('?color=Green&variant=none')
+    expect(html).toContain('Kawamatsu')
+    expect(html).toContain('I&#39;m invincible')
+    expect(html).not.toContain('Roronoa Zoro')
+    expect(html).toMatch(/value="Green"[^>]*checked|checked[^>]*value="Green"/)
+  })
+
+  it('pages the results', async () => {
+    const html = await page('?limit=5&page=2')
+    expect(html).toContain('Page 2 / 3')
+    expect(html).toContain('OP01-006_r1')
+  })
+
+  it('shows an empty state and an invalid filter', async () => {
+    expect(await page('?q=zzzz')).toContain('Aucune carte ne correspond')
+    const invalid = await page('?color=Pink')
+    expect(invalid).toContain('Certains filtres ne sont pas valides')
+    expect(invalid).toContain('color.0')
+  })
+})
+
+describe('page /cards/:code', () => {
+  it('shows the print with its effect, trigger, stats, variants and links', async () => {
+    const html = await $fetch<string>('/cards/ST11-005', {
+      responseType: 'text',
+    })
+    expect(html).toContain('I&#39;m invincible')
+    expect(html).toContain('Set up to 1 of your [Uta] Leader as active.')
+    expect(html).toContain('Trigger')
+    expect(html).toContain('Music')
+    expect(html).toContain('href="/sets/ST-11"')
+    expect(html).toContain(
+      'href="https://en.onepiece-cardgame.com/cardlist/?freewords=ST11-005"',
+    )
+    expect(html).not.toMatch(/<img[^>]*onepiece-cardgame/)
+  })
+
+  it('shows a variant and marks it among the prints', async () => {
+    const html = await $fetch<string>('/cards/OP01-001?variant=p1', {
+      responseType: 'text',
+    })
+    expect(html).toContain('OP01-001_p1')
+    expect(html).toMatch(/aria-current="page"[^>]*>s*OP01-001_p1/)
+    expect(html).toContain('DON!! x1')
+  })
+
+  it('answers the 404 page for an unknown card, variant or code', async () => {
+    for (const path of [
+      '/cards/OP01-999',
+      '/cards/OP01-001?variant=p9',
+      '/cards/bad',
+    ]) {
+      const response = await fetch(path)
+      expect(response.status).toBe(404)
+      expect(await response.text()).toContain('Carte introuvable')
+    }
+  })
+})
+
+describe('card images', () => {
+  it('serves a downloaded image with a long cache', async () => {
+    const response = await fetch('/images/cards/OP01-001.png')
+    expect(response.status).toBe(200)
+    expect(response.headers.get('content-type')).toBe('image/png')
+    expect(response.headers.get('cache-control')).toBe(
+      'public, max-age=2592000',
+    )
+  })
+
+  it('answers 404 for a missing image or a name outside the id format', async () => {
+    for (const file of [
+      'OP01-006.png',
+      '..%2F..%2Fpackage.json',
+      'op01-001.png',
+      'OP01-001.jpg',
+    ]) {
+      expect((await fetch(`/images/cards/${file}`)).status).toBe(404)
+    }
+  })
+
+  it('shows the images in the tiles and on the card page', async () => {
+    const list = await $fetch<string>('/cards?set=OP-01', {
+      responseType: 'text',
+    })
+    expect(list).toContain('src="/images/cards/OP01-001_p1.png"')
+    // Tile images are decorative: the name and number follow as text.
+    const tileImage = list.match(
+      /<img[^>]*src="\/images\/cards\/OP01-001_p1\.png"[^>]*>/,
+    )?.[0]
+    expect(tileImage).toContain('alt=""')
+    const page = await $fetch<string>('/cards/OP01-001', {
+      responseType: 'text',
+    })
+    expect(page).toMatch(/<img[^>]*src="\/images\/cards\/OP01-001\.png"/)
+  })
+})

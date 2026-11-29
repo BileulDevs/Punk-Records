@@ -20,7 +20,7 @@ curl "http://localhost:3000/api/sets/OP-01/cards?costMin=8"
 
 Les réponses de `/api` sont mises en cache par le serveur (règle `swr` de `routeRules` dans [`nuxt.config.ts`](../nuxt.config.ts)) :
 
-- `Cache-Control: s-maxage=3600, stale-while-revalidate` : une réponse sert pendant une heure, puis est encore servie le temps d'être recalculée en arrière-plan. Après un import, les nouvelles données apparaissent donc au plus tard une heure après.
+- `Cache-Control: s-maxage=3600, stale-while-revalidate` : une réponse sert pendant une heure, puis est encore servie le temps d'être recalculée en arrière-plan. Chaque écriture d'administration vide ce cache ; après un `npm run import`, qui écrit en base sans passer par le serveur, appelez `DELETE /api/admin/cache` (sinon les nouvelles données apparaissent au plus tard une heure après).
 - `ETag` et `Last-Modified` : une requête avec `If-None-Match` reçoit un `304` si la réponse n'a pas changé.
 - Chaque URL est mise en cache à part, paramètres compris. Une erreur n'est jamais mise en cache.
 
@@ -37,7 +37,7 @@ Temps de réponse mesurés le 2026-11-28 sur un build de production local (base 
 
 ## Limitation du débit
 
-Les requêtes sont comptées par adresse IP, sur une fenêtre fixe d'une minute ([`server/middleware/rate-limit.ts`](../server/middleware/rate-limit.ts)) :
+Les requêtes sont comptées par adresse IP, sur une fenêtre fixe d'une minute ([`server/middleware/1.rate-limit.ts`](../server/middleware/1.rate-limit.ts)) :
 
 | Chemin          | Limite par défaut                   |
 | --------------- | ----------------------------------- |
@@ -46,9 +46,60 @@ Les requêtes sont comptées par adresse IP, sur une fenêtre fixe d'une minute 
 
 - Chaque réponse porte `RateLimit-Limit`, `RateLimit-Remaining` et `RateLimit-Reset` (secondes avant la fin de la fenêtre). Les réponses servies depuis le cache comptent aussi.
 - Au-delà : `429` (`RATE_LIMITED`) avec `Retry-After` en secondes.
+- Les appels que le serveur se fait à lui-même pendant le rendu d'une page (`useFetch` en SSR) ne sont pas comptés : ils n'ont pas d'adresse IP. Sous `nuxt dev`, aucune requête n'en a (le proxy de développement les masque) : la limite ne s'applique qu'aux builds.
 - Les compteurs sont en mémoire : ils valent pour un seul processus serveur et repartent à zéro au redémarrage. Avec plusieurs instances, il faudra un stockage partagé ; le CDN ajoutera ses propres limites (US-44).
 
 Réglages (`runtimeConfig.rateLimit`) : `NUXT_RATE_LIMIT_MAX`, `NUXT_RATE_LIMIT_ADMIN_MAX`, `NUXT_RATE_LIMIT_WINDOW_SECONDS`. Par défaut l'IP est celle de la connexion ; `NUXT_RATE_LIMIT_TRUST_PROXY=true` la lit dans `X-Forwarded-For`, à n'activer que derrière un proxy ou un CDN qui remplit cet en-tête (sinon un client peut changer d'IP à volonté).
+
+## Administration
+
+Les routes `/api/admin/*` (écriture des cartes et des sets) demandent le jeton d'administration :
+
+```sh
+curl -H "Authorization: Bearer $NUXT_ADMIN_TOKEN" http://localhost:3000/api/admin/...
+```
+
+- Le jeton est `NUXT_ADMIN_TOKEN` (`runtimeConfig.adminToken`, côté serveur uniquement, jamais envoyé au navigateur) ; vide, l'API d'administration reste fermée.
+- Sans jeton valide : `401` (`UNAUTHORIZED`) avec `WWW-Authenticate: Bearer`. La comparaison se fait en temps constant, sur des empreintes SHA-256, pour ne rien laisser deviner du jeton par le temps de réponse.
+- La limite de débit d'administration (20 requêtes par minute) s'applique avant le contrôle du jeton, ce qui freine les tentatives ; les réponses ne sont jamais mises en cache.
+
+### Cartes
+
+| Route                         | Corps                     | Réponse                                                                     |
+| ----------------------------- | ------------------------- | --------------------------------------------------------------------------- |
+| `POST /api/admin/cards`       | Carte (`CardInputSchema`) | `201` et la carte, `Location` vers sa route publique ; `409` si elle existe |
+| `PUT /api/admin/cards/:id`    | Carte complète            | `200` et la carte ; `404` si elle n'existe pas                              |
+| `DELETE /api/admin/cards/:id` | —                         | `204` ; `404` si elle n'existe pas                                          |
+
+- `:id` est l'identifiant officiel de l'impression (`OP01-001`, `OP01-001_p1`). Un `PUT` doit garder le même `code` et le même `artVariant` : changer de numéro, c'est créer une autre impression.
+- Le corps est validé par le schéma partagé, comme à l'import : un champ invalide répond `400` avec le détail. Le set doit déjà exister.
+- Une carte créée ou modifiée ici passe en `source: "MANUAL"` : l'import ne l'écrase plus. Une carte supprimée revient au prochain import si la liste officielle l'a encore ; pour l'écarter, mieux vaut la corriger avec `PUT`.
+- Chaque écriture vide le cache de l'API : la correction est visible aussitôt.
+
+```sh
+curl -X PUT -H "Authorization: Bearer $NUXT_ADMIN_TOKEN" -H "Content-Type: application/json"   -d @OP01-006.json http://localhost:3000/api/admin/cards/OP01-006
+```
+
+### Cache
+
+`DELETE /api/admin/cache` vide toutes les réponses de l'API en cache et répond `{ "cleared": <nombre d'entrées> }`. Les routes d'écriture ci-dessus le font d'elles-mêmes ; cette route sert après un `npm run import` :
+
+```sh
+npm run import && curl -X DELETE -H "Authorization: Bearer $NUXT_ADMIN_TOKEN" http://localhost:3000/api/admin/cache
+```
+
+Tout le cache est vidé, pas seulement les entrées d'une carte : une carte apparaît dans sa fiche, les listes filtrées, son set et les compteurs de sets, et les écritures sont rares. Le cache est en mémoire, propre à chaque processus serveur.
+
+### Sets
+
+| Route                          | Corps                            | Réponse                                                                |
+| ------------------------------ | -------------------------------- | ---------------------------------------------------------------------- |
+| `POST /api/admin/sets`         | `{ "code": "OP-30", "name": … }` | `201` et le set, `Location` vers `/api/sets/OP-30` ; `409` s'il existe |
+| `PUT /api/admin/sets/:code`    | `{ "name": … }`                  | `200` et le set ; `404` s'il n'existe pas                              |
+| `DELETE /api/admin/sets/:code` | —                                | `204` ; `409` si le set a encore des cartes, `404` s'il n'existe pas   |
+
+- `name` est le nom du produit, ou `null`. Le code ne change pas : une carte appartient au set de son numéro.
+- Un set doit exister avant d'y créer une carte. L'import met à jour le nom d'un set depuis la liste officielle, mais garde celui saisi ici quand la liste n'en donne pas.
 
 ## Erreurs
 
@@ -68,6 +119,8 @@ Toute erreur de l'API renvoie du JSON au même format :
 
 | Statut | `code`               | Cas                                                                                                 |
 | -----: | -------------------- | --------------------------------------------------------------------------------------------------- |
+|    409 | `CONFLICT`           | Création d'une carte qui existe déjà (`/api/admin`)                                                 |
+|    401 | `UNAUTHORIZED`       | Jeton d'administration absent ou invalide (`/api/admin`)                                            |
 |    400 | `BAD_REQUEST`        | Paramètre invalide ; `details` liste chaque paramètre en cause (`path` et `message`)                |
 |    404 | `NOT_FOUND`          | Carte, variante ou set inconnu, ou route `/api` inexistante                                         |
 |    405 | `METHOD_NOT_ALLOWED` | Autre méthode que `GET` : l'API publique est en lecture seule                                       |
