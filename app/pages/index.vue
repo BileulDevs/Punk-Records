@@ -75,9 +75,9 @@ const links = [
     text: 'Boosters, starters, extra boosters et promos.',
   },
   {
-    to: '/api/openapi.json',
+    to: '/api-docs',
     title: "Utiliser l'API",
-    text: 'REST, JSON, sans clé : la description OpenAPI.',
+    text: 'REST, JSON, sans clé : routes, exemples et limites.',
   },
 ]
 </script>

@@ -114,3 +114,21 @@ describe('pages /sets and /sets/:code', () => {
     expect(await response.text()).toContain('Set introuvable')
   })
 })
+
+describe('page /api-docs', () => {
+  it('documents every route from the OpenAPI document, with rules and examples', async () => {
+    const html = await $fetch<string>('/api-docs', { responseType: 'text' })
+    for (const path of [
+      '/api/cards',
+      '/api/cards/{code}',
+      '/api/sets/{code}/cards',
+      '/api/health',
+    ]) {
+      expect(html).toContain(`>${path}<`)
+    }
+    expect(html).toContain('href="/api/openapi.json"')
+    expect(html).toContain('120 requêtes par minute')
+    expect(html).toMatch(/curl &quot;http:\/\/[^&]+\/api\/sets&quot;/)
+    expect(html).toContain('integer ≥ 1')
+  })
+})
