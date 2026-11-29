@@ -324,6 +324,7 @@ export function openApiDocument(origin: string): Json {
                     'UNAUTHORIZED',
                     'NOT_FOUND',
                     'METHOD_NOT_ALLOWED',
+                    'CONFLICT',
                     'RATE_LIMITED',
                     'CLIENT_ERROR',
                     'INTERNAL_ERROR',

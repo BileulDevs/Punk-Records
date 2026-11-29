@@ -34,6 +34,14 @@ export const SetCodeSchema = z
   .string()
   .regex(/^([A-Z]+-\d{2}|P)$/, 'expected a set code like OP-01 or P')
 
+/** Official print id: "OP01-001", "OP01-001_p1". */
+export const CardIdSchema = z
+  .string()
+  .regex(
+    /^[A-Z]+\d*-\d{3}(_[pr]\d+)?$/,
+    'expected a print id like OP01-001 or OP01-001_p1',
+  )
+
 /** Official id suffix: "p1" alternate art, "r1" reprint. */
 export const ArtVariantSchema = z
   .string()

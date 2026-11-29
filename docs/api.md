@@ -63,6 +63,23 @@ curl -H "Authorization: Bearer $NUXT_ADMIN_TOKEN" http://localhost:3000/api/admi
 - Sans jeton valide : `401` (`UNAUTHORIZED`) avec `WWW-Authenticate: Bearer`. La comparaison se fait en temps constant, sur des empreintes SHA-256, pour ne rien laisser deviner du jeton par le temps de réponse.
 - La limite de débit d'administration (20 requêtes par minute) s'applique avant le contrôle du jeton, ce qui freine les tentatives ; les réponses ne sont jamais mises en cache.
 
+### Cartes
+
+| Route                         | Corps                     | Réponse                                                                     |
+| ----------------------------- | ------------------------- | --------------------------------------------------------------------------- |
+| `POST /api/admin/cards`       | Carte (`CardInputSchema`) | `201` et la carte, `Location` vers sa route publique ; `409` si elle existe |
+| `PUT /api/admin/cards/:id`    | Carte complète            | `200` et la carte ; `404` si elle n'existe pas                              |
+| `DELETE /api/admin/cards/:id` | —                         | `204` ; `404` si elle n'existe pas                                          |
+
+- `:id` est l'identifiant officiel de l'impression (`OP01-001`, `OP01-001_p1`). Un `PUT` doit garder le même `code` et le même `artVariant` : changer de numéro, c'est créer une autre impression.
+- Le corps est validé par le schéma partagé, comme à l'import : un champ invalide répond `400` avec le détail. Le set doit déjà exister.
+- Une carte créée ou modifiée ici passe en `source: "MANUAL"` : l'import ne l'écrase plus. Une carte supprimée revient au prochain import si la liste officielle l'a encore ; pour l'écarter, mieux vaut la corriger avec `PUT`.
+- Le cache public d'une heure garde l'ancienne version jusqu'à son expiration (invalidation prévue dans l'US-39).
+
+```sh
+curl -X PUT -H "Authorization: Bearer $NUXT_ADMIN_TOKEN" -H "Content-Type: application/json"   -d @OP01-006.json http://localhost:3000/api/admin/cards/OP01-006
+```
+
 ## Erreurs
 
 Toute erreur de l'API renvoie du JSON au même format :
@@ -81,6 +98,7 @@ Toute erreur de l'API renvoie du JSON au même format :
 
 | Statut | `code`               | Cas                                                                                                 |
 | -----: | -------------------- | --------------------------------------------------------------------------------------------------- |
+|    409 | `CONFLICT`           | Création d'une carte qui existe déjà (`/api/admin`)                                                 |
 |    401 | `UNAUTHORIZED`       | Jeton d'administration absent ou invalide (`/api/admin`)                                            |
 |    400 | `BAD_REQUEST`        | Paramètre invalide ; `details` liste chaque paramètre en cause (`path` et `message`)                |
 |    404 | `NOT_FOUND`          | Carte, variante ou set inconnu, ou route `/api` inexistante                                         |
