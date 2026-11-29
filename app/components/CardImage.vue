@@ -16,7 +16,7 @@
     />
     <div
       v-else
-      class="flex h-full items-center justify-center p-3 text-center text-xs text-slate-500"
+      class="flex h-full items-center justify-center p-3 text-center text-xs text-slate-400"
     >
       Image indisponible
     </div>

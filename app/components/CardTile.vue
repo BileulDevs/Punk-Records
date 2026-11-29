@@ -6,7 +6,8 @@
     }"
     class="group flex h-full flex-col gap-2 rounded-lg border border-slate-800 bg-ink-raised p-2 hover:border-cyan-300"
   >
-    <CardImage :id="card.id" :alt="`${card.name} (${card.id})`" />
+    <!-- Empty alt: the name and number follow as text, a screen reader would read them twice. -->
+    <CardImage :id="card.id" alt="" />
     <div class="flex h-1 overflow-hidden rounded-full" aria-hidden="true">
       <span
         v-for="color in card.colors"

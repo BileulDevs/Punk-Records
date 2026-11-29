@@ -17,3 +17,22 @@ describe('server setup', () => {
     expect(html).toMatch(/<input[^>]*name="q"/)
   })
 })
+
+describe('accessibility basics', () => {
+  it('offers a skip link to the main content and labels the navigation', async () => {
+    const html = await $fetch<string>('/')
+    expect(html).toContain('href="#main"')
+    expect(html).toContain('id="main"')
+    expect(html).toContain('aria-label="Navigation principale"')
+  })
+
+  it('names the generic 404 page in French', async () => {
+    const html = await $fetch<string>('/nope', {
+      headers: { accept: 'text/html' },
+      ignoreResponseError: true,
+    })
+    // Nuxt's English message stays in the serialized error payload, not in the page.
+    expect(html).toContain('<title>Page introuvable · Punk-Records</title>')
+    expect(html).toMatch(/<h1[^>]*>Page introuvable<\/h1>/)
+  })
+})
