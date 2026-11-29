@@ -80,6 +80,17 @@ curl -H "Authorization: Bearer $NUXT_ADMIN_TOKEN" http://localhost:3000/api/admi
 curl -X PUT -H "Authorization: Bearer $NUXT_ADMIN_TOKEN" -H "Content-Type: application/json"   -d @OP01-006.json http://localhost:3000/api/admin/cards/OP01-006
 ```
 
+### Sets
+
+| Route                          | Corps                            | Réponse                                                                |
+| ------------------------------ | -------------------------------- | ---------------------------------------------------------------------- |
+| `POST /api/admin/sets`         | `{ "code": "OP-30", "name": … }` | `201` et le set, `Location` vers `/api/sets/OP-30` ; `409` s'il existe |
+| `PUT /api/admin/sets/:code`    | `{ "name": … }`                  | `200` et le set ; `404` s'il n'existe pas                              |
+| `DELETE /api/admin/sets/:code` | —                                | `204` ; `409` si le set a encore des cartes, `404` s'il n'existe pas   |
+
+- `name` est le nom du produit, ou `null`. Le code ne change pas : une carte appartient au set de son numéro.
+- Un set doit exister avant d'y créer une carte. L'import met à jour le nom d'un set depuis la liste officielle, mais garde celui saisi ici quand la liste n'en donne pas.
+
 ## Erreurs
 
 Toute erreur de l'API renvoie du JSON au même format :

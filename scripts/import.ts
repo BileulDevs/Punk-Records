@@ -115,7 +115,8 @@ export async function importCards(
         const set = await tx.cardSet.upsert({
           where: { code: setCode },
           create: { code: setCode, name },
-          update: { name },
+          // Keep a name set by an admin when the official list gives none.
+          update: name ? { name } : {},
         })
         const rows = cards.map((card) => toCardData(card, set.id))
         const existing = new Map(

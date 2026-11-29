@@ -134,3 +134,72 @@ describe('admin card routes', () => {
     expect((await admin('DELETE', '/OP01-006_r2')).status).toBe(404)
   })
 })
+
+describe('admin set routes', () => {
+  const sets = (method: string, path: string, body?: unknown) =>
+    fetch(`/api/admin/sets${path}`, {
+      method,
+      headers: {
+        authorization: `Bearer ${TEST_ADMIN_TOKEN}`,
+        'content-type': 'application/json',
+      },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    })
+
+  it('refuse every write without the token', async () => {
+    for (const [method, path] of [
+      ['POST', ''],
+      ['PUT', '/OP-01'],
+      ['DELETE', '/OP-01'],
+    ] as const) {
+      const response = await fetch(`/api/admin/sets${path}`, {
+        method,
+        headers: { 'content-type': 'application/json' },
+        body: method === 'DELETE' ? undefined : '{"code":"OP-30","name":null}',
+      })
+      expect(response.status, method).toBe(401)
+    }
+  })
+
+  it('creates a set, then refuses it a second time', async () => {
+    const body = { code: 'OP-30', name: 'BOOSTER PACK -TEST- [OP-30]' }
+    const response = await sets('POST', '', body)
+    expect(response.status).toBe(201)
+    expect(response.headers.get('location')).toBe('/api/sets/OP-30')
+    expect(await response.json()).toEqual({ ...body, cardCount: 0 })
+    expect((await sets('POST', '', body)).status).toBe(409)
+  })
+
+  it('validates the body', async () => {
+    const invalid = await sets('POST', '', { code: 'OP30', name: '', extra: 1 })
+    expect(invalid.status).toBe(400)
+    const paths = (await invalid.json()).error.details.map(
+      (d: { path: string }) => d.path,
+    )
+    expect(paths).toEqual(expect.arrayContaining(['code', 'name']))
+  })
+
+  it('renames a set, but not its code', async () => {
+    const response = await sets('PUT', '/OP-30', { name: 'Renamed' })
+    expect(response.status).toBe(200)
+    expect(await response.json()).toEqual({
+      code: 'OP-30',
+      name: 'Renamed',
+      cardCount: 0,
+    })
+    expect(
+      (await sets('PUT', '/OP-30', { code: 'OP-31', name: 'x' })).status,
+    ).toBe(400)
+    expect((await sets('PUT', '/OP-99', { name: 'x' })).status).toBe(404)
+  })
+
+  it('deletes an empty set only', async () => {
+    const full = await sets('DELETE', '/OP-01')
+    expect(full.status).toBe(409)
+    expect((await full.json()).error.message).toMatch(/still has \d+ cards/)
+    expect(await prisma.cardSet.count({ where: { code: 'OP-01' } })).toBe(1)
+
+    expect((await sets('DELETE', '/OP-30')).status).toBe(204)
+    expect((await sets('DELETE', '/OP-30')).status).toBe(404)
+  })
+})

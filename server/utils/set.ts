@@ -2,13 +2,13 @@ import { z } from 'zod'
 import { SetCodeSchema, type SetResponse } from '#shared/schemas/card'
 import type { H3Event } from 'h3'
 
-const SET_SELECT = {
+export const SET_SELECT = {
   code: true,
   name: true,
   _count: { select: { cards: true } },
 } as const
 
-function toSetResponse(row: {
+export function toSetResponse(row: {
   code: string
   name: string | null
   _count: { cards: number }

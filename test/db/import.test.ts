@@ -87,3 +87,20 @@ describe('a card edited in the database', () => {
     ])
   })
 })
+
+describe('a set renamed by an admin', () => {
+  beforeAll(async () => {
+    await loadFixtures(prisma)
+    await prisma.cardSet.update({
+      where: { code: 'OP-02' },
+      data: { name: 'Named by an admin' },
+    })
+  })
+
+  it('keeps its name when the import has none for it', async () => {
+    await importCards(prisma, FIXTURE_PATHS)
+    expect(
+      await prisma.cardSet.findUniqueOrThrow({ where: { code: 'OP-02' } }),
+    ).toMatchObject({ name: 'Named by an admin' })
+  })
+})
