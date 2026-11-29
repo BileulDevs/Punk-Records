@@ -132,3 +132,60 @@ describe('page /api-docs', () => {
     expect(html).toContain('integer ≥ 1')
   })
 })
+
+describe('SEO', () => {
+  const html = async (path: string) =>
+    await $fetch<string>(path, { responseType: 'text' })
+  const meta = (page: string, key: string) =>
+    page.match(
+      new RegExp(`<meta (?:name|property)="${key}" content="([^"]*)"`),
+    )?.[1]
+
+  it('gives a card page its title, description, canonical URL and Open Graph tags', async () => {
+    const page = await html('/cards/OP01-001?variant=p1&color=Red')
+    expect(page).toContain(
+      '<title>Roronoa Zoro (OP01-001_p1) · Punk-Records</title>',
+    )
+    expect(meta(page, 'description')).toMatch(
+      /^Roronoa Zoro \(OP01-001_p1\), Leader Red du set OP-01\./,
+    )
+    expect(meta(page, 'og:title')).toBe('Roronoa Zoro (OP01-001_p1)')
+    expect(meta(page, 'og:image')).toMatch(
+      /^http:\/\/[^"]+\/images\/cards\/OP01-001_p1\.png$/,
+    )
+    expect(meta(page, 'twitter:card')).toBe('summary_large_image')
+    expect(page).toMatch(
+      /<link rel="canonical" href="http:\/\/[^"]+\/cards\/OP01-001\?variant=p1">/,
+    )
+  })
+
+  it('gives every page a title and a description', async () => {
+    for (const [path, title] of [
+      ['/', 'Punk-Records'],
+      ['/cards', 'Cartes · Punk-Records'],
+      ['/sets', 'Sets · Punk-Records'],
+      ['/sets/OP-01', 'OP-01 · Set · Punk-Records'],
+      ['/api-docs', 'Documentation de l&#x27;API · Punk-Records'],
+    ] as const) {
+      const page = await html(path)
+      expect(page, path).toContain(`<title>${title}</title>`)
+      expect(meta(page, 'description')?.length, path).toBeGreaterThan(40)
+    }
+  })
+
+  it('lists the pages, sets and prints in the sitemap', async () => {
+    const xml = await html('/sitemap.xml')
+    expect(xml).toMatch(/^<\?xml/)
+    expect(xml.match(/<url>/g)).toHaveLength(4 + 5 + 12)
+    expect(xml).toMatch(
+      /<loc>http:\/\/[^<]+\/cards\/OP01-006\?variant=r1<\/loc>/,
+    )
+    expect(xml).toMatch(/<loc>http:\/\/[^<]+\/sets\/ST-11<\/loc>/)
+  })
+
+  it('points robots.txt to the sitemap and away from the API', async () => {
+    const robots = await html('/robots.txt')
+    expect(robots).toContain('Disallow: /api/')
+    expect(robots).toMatch(/Sitemap: http:\/\/\S+\/sitemap\.xml/)
+  })
+})

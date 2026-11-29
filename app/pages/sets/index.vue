@@ -82,5 +82,9 @@ const families = computed(() => {
     }))
 })
 
-useHead({ title: 'Sets · Punk-Records' })
+usePageSeo({
+  title: 'Sets',
+  description:
+    'Tous les sets du ONE PIECE Card Game : boosters, extra boosters, premium boosters, starter decks et cartes promo.',
+})
 </script>

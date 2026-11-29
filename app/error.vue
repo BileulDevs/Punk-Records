@@ -44,5 +44,9 @@ const message = computed(() =>
     : 'Réessayez dans quelques instants.',
 )
 
-useHead({ title: computed(() => `${title.value} · Punk-Records`) })
+// Rendered instead of app.vue, so without its title template.
+useHead({
+  title: computed(() => `${title.value} · Punk-Records`),
+  meta: [{ name: 'robots', content: 'noindex' }],
+})
 </script>

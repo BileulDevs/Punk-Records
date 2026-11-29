@@ -59,9 +59,10 @@ watch(error, (value) => {
   if (value) showError(notFound)
 })
 
-useHead(() => ({
-  title: set.value
-    ? `${set.value.code} · ${set.value.name ?? 'Set'} · Punk-Records`
-    : 'Punk-Records',
+usePageSeo(() => ({
+  title: set.value ? `${set.value.code} · ${set.value.name ?? 'Set'}` : 'Set',
+  description: set.value
+    ? `Les ${set.value.cardCount} impressions du set ${set.value.name ?? set.value.code} du ONE PIECE Card Game, variantes comprises.`
+    : '',
 }))
 </script>

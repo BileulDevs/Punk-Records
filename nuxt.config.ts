@@ -13,13 +13,11 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'fr' },
-      title: 'Punk-Records',
+      // Pages set their own title and description (app/composables/usePageSeo.ts).
       meta: [
-        {
-          name: 'description',
-          content:
-            'Toutes les cartes du ONE PIECE Card Game : recherche, filtres et API publique.',
-        },
+        { property: 'og:site_name', content: 'Punk-Records' },
+        { property: 'og:type', content: 'website' },
+        { property: 'og:locale', content: 'fr_FR' },
       ],
     },
   },
@@ -27,6 +25,11 @@ export default defineNuxtConfig({
     // Folder of the card images (npm run images), relative to the working directory.
     // Override with NUXT_IMAGES_DIR; on a server, a persistent volume.
     imagesDir: 'data/images/cards',
+    public: {
+      // Public address for canonical URLs, link previews and the sitemap, e.g.
+      // https://punk-records.example (NUXT_PUBLIC_SITE_URL); empty uses the request's.
+      siteUrl: '',
+    },
     // Requests per client IP and window on /api (server/middleware/rate-limit.ts).
     // Override with NUXT_RATE_LIMIT_MAX, NUXT_RATE_LIMIT_ADMIN_MAX, NUXT_RATE_LIMIT_WINDOW_SECONDS;
     // NUXT_RATE_LIMIT_TRUST_PROXY=true reads the IP from X-Forwarded-For (behind a CDN or proxy only).

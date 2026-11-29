@@ -206,9 +206,13 @@ const prints = computed(() => {
   }))
 })
 
-useHead(() => ({
-  title: card.value
-    ? `${card.value.name} (${card.value.id}) · Punk-Records`
-    : 'Punk-Records',
-}))
+usePageSeo(() => {
+  const c = card.value
+  if (!c) return { title: 'Carte', description: '' }
+  return {
+    title: `${c.name} (${c.id})`,
+    description: `${c.name} (${c.id}), ${c.type} ${c.colors.join('/')} du set ${c.set}. ${c.effectText ?? 'Sans effet.'}`,
+    image: `/images/cards/${c.id}.png`,
+  }
+})
 </script>

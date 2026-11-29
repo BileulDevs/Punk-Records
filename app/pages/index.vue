@@ -63,6 +63,12 @@ const stats = computed(() => [
   { label: 'Langue des données', value: 'EN' },
 ])
 
+usePageSeo({
+  title: 'Punk-Records',
+  description:
+    'Toutes les cartes du ONE PIECE Card Game : recherche par nom, filtres, fiches détaillées, sets et API publique gratuite.',
+})
+
 const links = [
   {
     to: '/cards',
