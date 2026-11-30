@@ -64,7 +64,11 @@ async function canonicalTraits(traits: string[]): Promise<string[]> {
   return found.length > 0 ? found : traits
 }
 
-/** Sort of the list, then by id so pages stay stable; cards without the value go last. */
+/**
+ * Sort of the list, then by id so pages stay stable; cards without the value go last.
+ * "release" orders by the release date of the set (promos, undated, last), then by id:
+ * OP-01 and its starter decks of the same day come first, OP01 before ST01.
+ */
 export function cardOrderBy(
   query: CardListQuery,
 ): Prisma.CardOrderByWithRelationInput[] {
@@ -74,7 +78,9 @@ export function cardOrderBy(
       ? { [sort]: { sort: order, nulls: 'last' } }
       : sort === 'set'
         ? { set: { code: order } }
-        : { [sort]: order }
+        : sort === 'release'
+          ? { set: { releasedAt: { sort: order, nulls: 'last' } } }
+          : { [sort]: order }
   return sort === 'id' ? [first] : [first, { id: 'asc' }]
 }
 

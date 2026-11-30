@@ -166,7 +166,11 @@ describe('admin set routes', () => {
     const response = await sets('POST', '', body)
     expect(response.status).toBe(201)
     expect(response.headers.get('location')).toBe('/api/sets/OP-30')
-    expect(await response.json()).toEqual({ ...body, cardCount: 0 })
+    expect(await response.json()).toEqual({
+      ...body,
+      cardCount: 0,
+      releasedAt: null,
+    })
     expect((await sets('POST', '', body)).status).toBe(409)
   })
 
@@ -186,6 +190,7 @@ describe('admin set routes', () => {
       code: 'OP-30',
       name: 'Renamed',
       cardCount: 0,
+      releasedAt: null,
     })
     expect(
       (await sets('PUT', '/OP-30', { code: 'OP-31', name: 'x' })).status,

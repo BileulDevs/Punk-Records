@@ -59,13 +59,11 @@ describe('GET /api/cards/:code', () => {
 })
 
 describe('GET /api/cards', () => {
-  it('returns the first 20 prints by default, sorted by id', async () => {
+  it('returns the first 20 prints by default, oldest set first', async () => {
     const { data, meta } = await $fetch<CardListResponse>('/api/cards')
     expect(meta).toEqual({ page: 1, limit: 20, total: 12 })
+    // OP-01 (2022), OP-02 (2023), ST-11 (Feb 2024), EB-01 (May 2024), then the undated promo.
     expect(data.map((c) => c.id)).toEqual([
-      'EB01-023',
-      'EB01-023_p1',
-      'EB01-023_p2',
       'OP01-001',
       'OP01-001_p1',
       'OP01-006',
@@ -73,10 +71,13 @@ describe('GET /api/cards', () => {
       'OP01-037',
       'OP02-024',
       'OP02-068',
-      'P-001',
       'ST11-005',
+      'EB01-023',
+      'EB01-023_p1',
+      'EB01-023_p2',
+      'P-001',
     ])
-    expect(data[0]).toMatchObject({ set: 'EB-01', name: 'Edward Weevil' })
+    expect(data[0]).toMatchObject({ set: 'OP-01', name: 'Roronoa Zoro' })
     expect(data[0]).not.toHaveProperty('setId')
   })
 
@@ -86,11 +87,11 @@ describe('GET /api/cards', () => {
     )
     expect(meta).toEqual({ page: 2, limit: 5, total: 12 })
     expect(data.map((c) => c.id)).toEqual([
-      'OP01-006',
-      'OP01-006_r1',
-      'OP01-037',
       'OP02-024',
       'OP02-068',
+      'ST11-005',
+      'EB01-023',
+      'EB01-023_p1',
     ])
   })
 
@@ -132,10 +133,10 @@ describe('GET /api/cards filters and sort', () => {
     ['q=monkey d. luffy', ['P-001']],
     ['q=gum gum', ['OP02-068']],
     ['q=im invincible', ['ST11-005']],
-    ['q=a&type=Character&variant=none', ['EB01-023', 'OP01-006', 'OP01-037']],
+    ['q=a&type=Character&variant=none', ['OP01-006', 'OP01-037', 'EB01-023']],
     [
       'costMin=3&costMax=4',
-      ['EB01-023', 'EB01-023_p1', 'EB01-023_p2', 'ST11-005'],
+      ['ST11-005', 'EB01-023', 'EB01-023_p1', 'EB01-023_p2'],
     ],
     ['costMax=0', ['OP02-068']],
     ['powerMin=6000', ['EB01-023', 'EB01-023_p1', 'EB01-023_p2', 'P-001']],
@@ -175,6 +176,17 @@ describe('GET /api/cards filters and sort', () => {
     expect((await ids('sort=set&order=desc&variant=none')).slice(0, 2)).toEqual(
       ['ST11-005', 'P-001'],
     )
+  })
+
+  it('sorts by set release date, undated promos last', async () => {
+    const order = (await ids('sort=release&variant=none')).map(
+      (id) => id.split('-')[0],
+    )
+    // OP-01 (2022), OP-02 (2023), ST-11 (Feb 2024), EB-01 (May 2024), then P (no date).
+    expect([...new Set(order)]).toEqual(['OP01', 'OP02', 'ST11', 'EB01', 'P'])
+    const newest = await ids('sort=release&order=desc&variant=none')
+    expect(newest[0]?.startsWith('EB01')).toBe(true)
+    expect(newest.at(-1)).toBe('P-001')
   })
 
   it.each([
@@ -284,10 +296,20 @@ describe('page /cards', () => {
     expect(html).toMatch(/value="Green"[^>]*checked|checked[^>]*value="Green"/)
   })
 
+  it('lists the oldest set first by default', async () => {
+    const html = await page('')
+    expect(html.indexOf('href="/cards/OP01-')).toBeGreaterThan(0)
+    expect(html.indexOf('href="/cards/OP01-')).toBeLessThan(
+      html.indexOf('href="/cards/EB01-') >>> 0,
+    )
+  })
+
   it('pages the results', async () => {
     const html = await page('?limit=5&page=2')
     expect(html).toContain('Page 2 / 3')
-    expect(html).toContain('OP01-006_r1')
+    // By release date, page 1 is the five prints of OP-01 and page 2 opens on OP-02.
+    expect(html).toContain('OP02-')
+    expect(html).not.toContain('OP01-006_r1')
   })
 
   it('shows an empty state and an invalid filter', async () => {

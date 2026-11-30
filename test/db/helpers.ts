@@ -15,6 +15,7 @@ export const FIXTURE_PATHS: ImportPaths = {
   normalizedDir: fixture('normalized'),
   rejectsDir: fixture('rejects'),
   correctionsFile: fixture('corrections.json'),
+  releasesFile: fixture('set-releases.json'),
 }
 
 /** TEST_DATABASE_URL, checked so a test can never wipe the development database. */

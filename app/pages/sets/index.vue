@@ -38,7 +38,7 @@ usePageSeo({
 
 <template>
   <div class="shell pt-12 sm:pt-16">
-    <PageHeader eyebrow="02 — Sets" title="Sets">
+    <PageHeader eyebrow="Extensions" title="Sets">
       <template #aside>
         <p class="max-w-md text-muted">
           Chaque carte appartient au set de son numéro, réimpressions comprises.

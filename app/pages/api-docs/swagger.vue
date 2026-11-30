@@ -51,7 +51,7 @@ usePageSeo({
 
 <template>
   <div class="shell pt-12 sm:pt-16">
-    <PageHeader eyebrow="03 — API" title="Swagger UI">
+    <PageHeader eyebrow="API" title="Swagger UI">
       <template #lead>
         <p>
           Chaque route de l'API, à essayer directement depuis le navigateur :

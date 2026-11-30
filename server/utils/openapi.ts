@@ -6,6 +6,7 @@ import {
   CARD_TYPES,
   CardInputSchema,
   COLORS,
+  DEFAULT_SORT,
   DON_RARITIES,
   RARITIES,
 } from '#shared/schemas/card'
@@ -103,7 +104,7 @@ const CARD_FILTERS = [
   ),
   query(
     'sort',
-    { enum: [...SORT_FIELDS], default: 'id' },
+    { enum: [...SORT_FIELDS], default: DEFAULT_SORT },
     'Sort field; ties are broken by id, cards without the value come last.',
   ),
   query('order', { enum: ['asc', 'desc'], default: 'asc' }, 'Sort order.'),
@@ -174,7 +175,7 @@ export function openApiDocument(origin: string): Json {
           summary: 'List prints',
           operationId: 'listCards',
           description:
-            'Every print (base prints followed by their variants), filtered, sorted and paginated.',
+            'Every print, filtered, sorted and paginated: by default from the oldest set to the newest (promos last), each card followed by its variants.',
           parameters: [...PAGINATION, ...CARD_FILTERS],
           responses: {
             '200': {
@@ -345,8 +346,13 @@ export function openApiDocument(origin: string): Json {
               type: 'integer',
               description: 'Prints in the set, variants included.',
             },
+            releasedAt: {
+              type: ['string', 'null'],
+              format: 'date',
+              description: 'English release date; null if unknown (promos).',
+            },
           },
-          required: ['code', 'name', 'cardCount'],
+          required: ['code', 'name', 'cardCount', 'releasedAt'],
         },
         Health: {
           type: 'object',

@@ -20,13 +20,13 @@ beforeAll(() => loadFixtures(prisma))
 afterAll(() => prisma.$disconnect())
 
 describe('GET /api/sets', () => {
-  it('lists every set by code with its number of prints', async () => {
+  it('lists every set by code with its number of prints and release date', async () => {
     expect(await $fetch<SetResponse[]>('/api/sets')).toEqual([
-      { code: 'EB-01', name: null, cardCount: 3 },
-      { code: 'OP-01', name: null, cardCount: 5 },
-      { code: 'OP-02', name: null, cardCount: 2 },
-      { code: 'P', name: null, cardCount: 1 },
-      { code: 'ST-11', name: null, cardCount: 1 },
+      { code: 'EB-01', name: null, cardCount: 3, releasedAt: '2024-05-03' },
+      { code: 'OP-01', name: null, cardCount: 5, releasedAt: '2022-12-02' },
+      { code: 'OP-02', name: null, cardCount: 2, releasedAt: '2023-03-10' },
+      { code: 'P', name: null, cardCount: 1, releasedAt: null },
+      { code: 'ST-11', name: null, cardCount: 1, releasedAt: '2024-02-02' },
     ])
   })
 })
@@ -37,6 +37,7 @@ describe('GET /api/sets/:code', () => {
       code: 'OP-01',
       name: null,
       cardCount: 5,
+      releasedAt: '2022-12-02',
     })
   })
 
@@ -111,6 +112,10 @@ describe('pages /sets and /sets/:code', () => {
     expect(html).toContain('Roronoa Zoro')
     expect(html).toContain('href="/cards?set=OP-01"')
     expect(html).not.toContain('Edward Weevil')
+  })
+
+  it('shows the release date of a set', async () => {
+    expect(await page('/sets/OP-01')).toContain('2 décembre 2022')
   })
 
   it('answers the 404 page for an unknown set', async () => {

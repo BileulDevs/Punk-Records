@@ -88,7 +88,17 @@ export const TIMINGS = [
 export const SOURCES = ['SCRAPED', 'MANUAL'] as const
 
 /** Fields GET /api/cards can sort on. */
-export const SORT_FIELDS = ['id', 'name', 'cost', 'power', 'set'] as const
+export const SORT_FIELDS = [
+  'id',
+  'release',
+  'name',
+  'cost',
+  'power',
+  'set',
+] as const
+
+/** Default order of a card list: by set release date, then by number. */
+export const DEFAULT_SORT = 'release' satisfies (typeof SORT_FIELDS)[number]
 
 /** Most prints per page of a list. */
 export const MAX_LIMIT = 100
