@@ -17,7 +17,8 @@ const TONES = {
   red: 'bg-tag-red text-white',
   yellow: 'bg-tag-yellow text-on-yolk',
   black: 'bg-tag-black text-white ring-1 ring-white/15',
-  orange: 'bg-tag-orange text-on-yolk',
+  // The cards' orange with white text, as printed (see --color-tag-orange).
+  orange: 'bg-tag-orange text-white',
 }
 
 const tone = computed(() => {

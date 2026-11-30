@@ -33,7 +33,9 @@
   --color-tag-red: #d13b2f;
   --color-tag-yellow: #f2d338;
   --color-tag-black: #2b2b30;
-  --color-tag-orange: #e8762c;
+  /* Sampled from the printed [Blocker] box. White on it is 2.9:1, under AA: kept on purpose
+     to match the cards. */
+  --color-tag-orange: #ee761a;
 
   --font-display: 'Unbounded', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
