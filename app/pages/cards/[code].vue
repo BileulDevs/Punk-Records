@@ -10,7 +10,8 @@
       />
 
       <div class="shell pt-8 sm:pt-12">
-        <nav aria-label="Fil d'Ariane">
+        <!-- Above the turning card, which can swing past its box in perspective. -->
+        <nav aria-label="Fil d'Ariane" class="relative z-10">
           <ol
             class="flex flex-wrap items-center gap-2 font-mono text-xs text-muted"
           >
@@ -26,19 +27,16 @@
           </ol>
         </nav>
 
-        <div class="mt-8 grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div class="lg:col-span-5">
-            <div class="mx-auto max-w-sm lg:sticky lg:top-24 lg:max-w-none">
-              <TiltCard :max="9" :scale="1.01">
-                <CardImage
-                  :key="card.id"
-                  :src="cardImageUrl(card)"
-                  :alt="`${card.name} (${card.id})`"
-                  eager
-                  class="shadow-[0_40px_80px_-30px_rgb(0_0_0/0.9)]"
-                />
-              </TiltCard>
-              <p class="mt-4 text-center">
+        <div class="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div class="lg:col-span-6 2xl:col-span-5">
+            <div class="mx-auto max-w-md lg:sticky lg:top-24 lg:max-w-none">
+              <CardViewer3D
+                :key="card.id"
+                :src="cardImageUrl(card)"
+                :back="cardBackUrl(card.type)"
+                :alt="`${card.name} (${card.id})`"
+              />
+              <p class="mt-2 text-center">
                 <a
                   v-if="card.sourceUrl"
                   :href="card.sourceUrl"
@@ -52,7 +50,7 @@
             </div>
           </div>
 
-          <div class="min-w-0 lg:col-span-7">
+          <div class="min-w-0 lg:col-span-6 2xl:col-span-7">
             <header class="animate-rise">
               <p class="eyebrow flex flex-wrap items-center gap-x-3 gap-y-1">
                 <span class="text-yolk">{{ card.id }}</span>
