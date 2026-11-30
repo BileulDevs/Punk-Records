@@ -170,6 +170,7 @@ describe('admin set routes', () => {
       ...body,
       cardCount: 0,
       releasedAt: null,
+      image: null,
     })
     expect((await sets('POST', '', body)).status).toBe(409)
   })
@@ -191,6 +192,7 @@ describe('admin set routes', () => {
       name: 'Renamed',
       cardCount: 0,
       releasedAt: null,
+      image: null,
     })
     expect(
       (await sets('PUT', '/OP-30', { code: 'OP-31', name: 'x' })).status,

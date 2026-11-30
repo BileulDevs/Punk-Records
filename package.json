@@ -18,6 +18,7 @@
     "normalize": "node scripts/normalize.ts",
     "import": "node scripts/import.ts",
     "images": "node scripts/images.ts",
+    "set-images": "node scripts/set-images.ts",
     "convert-don": "node scripts/convert-don.ts"
   },
   "dependencies": {

@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs'
+import { join, resolve } from 'node:path'
 import { z } from 'zod'
 import { SetCodeSchema, type SetResponse } from '#shared/schemas/card'
 import type { H3Event } from 'h3'
@@ -8,6 +10,17 @@ export const SET_SELECT = {
   releasedAt: true,
   _count: { select: { cards: true } },
 } as const
+
+/**
+ * Address of the product image of a set, or null when npm run set-images has not fetched
+ * one (promos have none). Checked on disk, so the site never asks for a missing image.
+ */
+function setImage(code: string): string | null {
+  const dir = resolve(useRuntimeConfig().setImagesDir)
+  return existsSync(join(dir, `${code}.webp`))
+    ? `/images/sets/${code}.webp`
+    : null
+}
 
 export function toSetResponse(row: {
   code: string
@@ -20,6 +33,7 @@ export function toSetResponse(row: {
     name: row.name,
     cardCount: row._count.cards,
     releasedAt: row.releasedAt?.toISOString().slice(0, 10) ?? null,
+    image: setImage(row.code),
   }
 }
 

@@ -351,8 +351,13 @@ export function openApiDocument(origin: string): Json {
               format: 'date',
               description: 'English release date; null if unknown (promos).',
             },
+            image: {
+              type: ['string', 'null'],
+              description:
+                'Path of the product image, such as /images/sets/OP-01.webp; null if there is none.',
+            },
           },
-          required: ['code', 'name', 'cardCount', 'releasedAt'],
+          required: ['code', 'name', 'cardCount', 'releasedAt', 'image'],
         },
         Health: {
           type: 'object',

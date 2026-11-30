@@ -97,33 +97,7 @@ usePageSeo({
           :key="set.code"
           class="border-r border-b border-line"
         >
-          <NuxtLink
-            :to="`/sets/${set.code}`"
-            class="group flex h-full min-h-40 flex-col justify-between gap-6 p-5 transition-colors hover:bg-raised focus-visible:-outline-offset-2"
-          >
-            <span class="flex items-start justify-between gap-3">
-              <span
-                class="display text-2xl transition-colors group-hover:text-yolk sm:text-3xl"
-                >{{ set.code }}</span
-              >
-              <span
-                class="mt-1 font-mono text-[0.6875rem] text-muted tabular-nums"
-                >{{ set.cardCount }}</span
-              >
-            </span>
-            <span class="space-y-1">
-              <span
-                v-if="set.kind"
-                class="eyebrow block text-[0.625rem] text-faint"
-                >{{ set.kind }}</span
-              >
-              <span
-                class="line-clamp-2 block text-sm leading-snug text-shell/85"
-              >
-                {{ set.title ?? 'Nom inconnu' }}
-              </span>
-            </span>
-          </NuxtLink>
+          <SetTile :set="set" />
         </li>
       </ul>
     </section>

@@ -29,6 +29,7 @@ data/*
 !data/corrections.json
 !data/don-cards.json
 !data/set-releases.json
+!data/set-images.json
 
 # Local Claude Code app config
 .claude/
