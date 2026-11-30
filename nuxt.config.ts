@@ -5,7 +5,8 @@ import tailwindcss from '@tailwindcss/vite'
 const API_CACHE_SECONDS = 3600
 
 export default defineNuxtConfig({
-  modules: ['@nuxt/eslint'],
+  // @nuxt/fonts self-hosts the families named in the CSS (no request to Google at runtime).
+  modules: ['@nuxt/eslint', '@nuxt/fonts'],
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
   css: ['~/assets/css/main.css'],

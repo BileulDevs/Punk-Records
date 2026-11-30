@@ -7,6 +7,9 @@
   --color-ink: oklch(0.18 0.03 255);
   --color-ink-raised: oklch(0.23 0.035 255);
   --font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, monospace;
+  /* Redesign fonts, self-hosted by @nuxt/fonts: change a family name here to swap it. */
+  --font-display: 'Unbounded', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
 
   /* "Egghead in winter" palette for the redesign (light). Each *-fg / on-* pair
      passes WCAG AA (4.5:1) on its background; orange and mint are fills, not text. */
