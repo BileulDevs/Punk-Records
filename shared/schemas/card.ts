@@ -197,4 +197,6 @@ export interface SetResponse {
   name: string | null
   /** Number of prints in the set, variants included. */
   cardCount: number
+  /** English release date, "2022-12-02"; null if unknown (promos). */
+  releasedAt: string | null
 }
