@@ -355,7 +355,7 @@ const entries = [
   {
     to: '/cards',
     title: 'Le catalogue',
-    text: 'Chaque impression, à filtrer par couleur, type, coût, puissance ou rareté.',
+    text: 'Chaque carte, à filtrer par couleur, type, coût, puissance ou rareté.',
   },
   {
     to: '/sets',

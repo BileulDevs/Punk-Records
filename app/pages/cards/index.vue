@@ -12,7 +12,7 @@
           <span class="text-shell">{{
             data.meta.total.toLocaleString('fr-FR')
           }}</span>
-          {{ data.meta.total > 1 ? 'impressions' : 'impression' }}
+          {{ data.meta.total > 1 ? 'cartes' : 'carte' }}
         </template>
         <template v-else>&nbsp;</template>
       </p>
@@ -170,6 +170,6 @@ onBeforeUnmount(() => (document.documentElement.style.overflow = ''))
 
 usePageSeo(() => ({
   title: 'Cartes',
-  description: `${data.value ? `${data.value.meta.total.toLocaleString('fr-FR')} impressions` : 'Toutes les cartes'} du ONE PIECE Card Game, à filtrer par nom, couleur, type, coût, puissance, set ou rareté.`,
+  description: `${data.value ? `${data.value.meta.total.toLocaleString('fr-FR')} cartes` : 'Toutes les cartes'} du ONE PIECE Card Game, à filtrer par nom, couleur, type, coût, puissance, set ou rareté.`,
 }))
 </script>

@@ -40,7 +40,7 @@
             <span class="text-shell">{{
               set.cardCount.toLocaleString('fr-FR')
             }}</span>
-            impressions, variantes comprises
+            cartes, variantes comprises
           </p>
           <NuxtLink
             :to="{ path: '/cards', query: { set: set.code } }"
@@ -103,7 +103,7 @@ const name = computed(() => splitSetName(set.value?.name ?? null))
 usePageSeo(() => ({
   title: set.value ? `${set.value.code} · ${name.value.title ?? 'Set'}` : 'Set',
   description: set.value
-    ? `Les ${set.value.cardCount} impressions du set ${set.value.name ?? set.value.code} du ONE PIECE Card Game, variantes comprises.`
+    ? `Les ${set.value.cardCount} cartes du set ${set.value.name ?? set.value.code} du ONE PIECE Card Game, variantes comprises.`
     : '',
 }))
 </script>

@@ -24,7 +24,7 @@ function labelOf(key: string, value: string): string {
     return COLOR_LABELS[value as keyof typeof COLOR_LABELS] ?? value
   if (key === 'type')
     return TYPE_LABELS[value as keyof typeof TYPE_LABELS] ?? value
-  if (key === 'variant' && value === 'none') return 'Impressions de base'
+  if (key === 'variant' && value === 'none') return 'Cartes de base'
   if (key === 'trait') return `Trait : ${value}`
   if (key in RANGE_LABELS) return `${RANGE_LABELS[key]} ${value}`
   return value

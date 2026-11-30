@@ -113,7 +113,7 @@
           :checked="queryValue(query, 'variant') === 'none'"
           class="sr-only"
         />
-        Impressions de base seulement
+        Cartes de base seulement
       </label>
     </div>
 

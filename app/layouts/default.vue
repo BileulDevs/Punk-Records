@@ -60,8 +60,8 @@
             <span class="display text-2xl">Punk-Records</span>
           </p>
           <p class="max-w-md text-sm leading-relaxed text-muted">
-            L'archive des cartes du ONE PIECE Card Game : chaque impression,
-            chaque effet, chaque set, ici ou par une API publique.
+            L'archive des cartes du ONE PIECE Card Game : chaque carte, chaque
+            effet, chaque set, ici ou par une API publique.
           </p>
         </div>
 

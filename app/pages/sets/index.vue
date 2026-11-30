@@ -53,7 +53,7 @@
         <span class="display text-2xl sm:text-3xl">{{ family.label }}</span>
         <span class="font-mono text-xs text-muted">
           {{ family.sets.length }} sets ·
-          {{ family.cards.toLocaleString('fr-FR') }} impressions
+          {{ family.cards.toLocaleString('fr-FR') }} cartes
         </span>
       </h2>
       <!-- A table of elements: each cell draws its right and bottom hairline. -->

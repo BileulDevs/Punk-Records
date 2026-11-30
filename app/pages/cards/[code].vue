@@ -203,7 +203,7 @@
         >
           <div class="flex items-baseline justify-between gap-4">
             <h2 id="variants-title" class="display text-2xl sm:text-3xl">
-              Impressions
+              Versions de la carte
             </h2>
             <p class="font-mono text-xs text-muted">
               {{ card.prints.length }} versions
