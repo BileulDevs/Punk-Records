@@ -39,6 +39,9 @@ onMounted(async () => {
   }
 })
 
+// Swagger UI's own dark theme hangs on this class of <html>; set on this page only.
+useHead({ htmlAttrs: { class: 'dark-mode' } })
+
 usePageSeo({
   title: 'Swagger UI',
   description:
@@ -82,14 +85,14 @@ usePageSeo({
       </StatePanel>
       <div
         v-else
-        class="swagger overflow-hidden rounded-xl border border-line bg-white px-2 py-4 sm:px-6"
+        class="swagger overflow-hidden rounded-xl border border-line bg-raised px-2 py-4 sm:px-6"
         :aria-busy="status === 'loading'"
       >
         <div v-if="status === 'loading'" class="space-y-3 p-4">
-          <div class="h-6 w-1/3 animate-pulse rounded bg-gray-200" />
-          <div class="h-12 animate-pulse rounded bg-gray-100" />
-          <div class="h-12 animate-pulse rounded bg-gray-100" />
-          <div class="h-12 animate-pulse rounded bg-gray-100" />
+          <div class="skeleton h-6 w-1/3 rounded" />
+          <div class="skeleton h-12 rounded" />
+          <div class="skeleton h-12 rounded" />
+          <div class="skeleton h-12 rounded" />
         </div>
         <div ref="container" />
       </div>
@@ -98,9 +101,11 @@ usePageSeo({
 </template>
 
 <style scoped>
-/* Swagger UI is drawn for a light page: keep it light, in the site's fonts. */
-.swagger {
-  color-scheme: light;
+/* Swagger UI's dark theme, on the site's surface and in its fonts. */
+.swagger :deep(.swagger-ui),
+.swagger :deep(.swagger-ui .scheme-container) {
+  background: transparent;
+  box-shadow: none;
 }
 
 .swagger :deep(.swagger-ui),
@@ -116,5 +121,12 @@ usePageSeo({
 /* The page header already gives the title and the document link. */
 .swagger :deep(.swagger-ui .information-container) {
   display: none;
+}
+</style>
+
+<style>
+/* Swagger UI's dark theme also paints the whole page (html.dark-mode): keep the site's. */
+:root.dark-mode {
+  background: var(--color-page);
 }
 </style>
