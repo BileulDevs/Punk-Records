@@ -22,7 +22,7 @@ usePageSeo(() => ({
 
 <template>
   <div class="shell pt-12 sm:pt-16">
-    <PageHeader eyebrow="01 — Catalogue" title="Cartes">
+    <PageHeader eyebrow="Catalogue" title="Cartes">
       <template #aside>
         <p class="font-mono text-sm text-muted" aria-live="polite">
           <template v-if="data">

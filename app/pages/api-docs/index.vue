@@ -102,7 +102,7 @@ usePageSeo({
 
 <template>
   <div class="shell pt-12 sm:pt-16">
-    <PageHeader eyebrow="03 — API" title="API publique">
+    <PageHeader eyebrow="API" title="API publique">
       <template #lead>
         <p>
           Toutes les données du site en JSON, en lecture seule, sans clé ni
