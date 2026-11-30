@@ -16,6 +16,7 @@ enum CardType {
   Character
   Event
   Stage
+  DON
 }
 
 enum Color {
@@ -75,6 +76,8 @@ model Card {
   obtainedFrom String[]
   sourceUrl    String?
   source       CardSource @default(SCRAPED)
+  /// Language printed on the card: EN (the official list), JP or CN (some DON!! prints).
+  language     String     @default("EN")
   set          CardSet    @relation(fields: [setId], references: [id])
   setId        Int
   createdAt    DateTime   @default(now())

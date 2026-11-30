@@ -60,7 +60,8 @@ const issuesOf = (card: unknown) => {
 
 describe('CardInputSchema: valid cards', () => {
   it('accepts a Leader with structured effects', () => {
-    expect(CardInputSchema.parse(leader)).toEqual(leader)
+    // language defaults to EN (the official list is English).
+    expect(CardInputSchema.parse(leader)).toEqual({ ...leader, language: 'EN' })
   })
 
   it('accepts a variant, a vanilla Character and a promo', () => {

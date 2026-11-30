@@ -27,6 +27,8 @@ export default defineNuxtConfig({
     // Folder of the card images (npm run images), relative to the working directory.
     // Override with NUXT_IMAGES_DIR; on a server, a persistent volume.
     imagesDir: 'data/images/cards',
+    // DON!! images written by scripts/convert-don.ts (not in git); NUXT_DON_IMAGES_DIR.
+    donImagesDir: 'data/images/don',
     public: {
       // Public address for canonical URLs, link previews and the sitemap, e.g.
       // https://punk-records.example (NUXT_PUBLIC_SITE_URL); empty uses the request's.

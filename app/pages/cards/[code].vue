@@ -18,8 +18,10 @@
       </div>
       <h1 class="text-3xl font-bold tracking-tight">{{ card.name }}</h1>
       <p class="font-mono text-sm text-slate-400">
-        {{ card.id }} · {{ card.rarity }} · {{ card.type }} ·
-        {{ card.colors.join(' / ') }} ·
+        {{ card.id }} · {{ card.rarity }} · {{ TYPE_LABELS[card.type] }} ·
+        <template v-if="card.colors.length">
+          {{ card.colors.join(' / ') }} ·
+        </template>
         <NuxtLink
           :to="`/sets/${card.set}`"
           class="text-cyan-300 hover:underline"
@@ -37,7 +39,11 @@
             v-if="!card.effects.length && !card.keywords.length"
             class="text-slate-400"
           >
-            Aucun effet (carte vanilla).
+            {{
+              card.type === 'DON'
+                ? 'Carte DON!! : pas d’effet propre.'
+                : 'Aucun effet (carte vanilla).'
+            }}
           </p>
           <p v-if="card.keywords.length" class="flex flex-wrap gap-2">
             <span
@@ -80,7 +86,7 @@
           </div>
         </section>
 
-        <section v-if="card.variants.length" aria-labelledby="variants-title">
+        <section v-if="card.prints.length > 1" aria-labelledby="variants-title">
           <h2 id="variants-title" class="mb-3 text-lg font-semibold">
             Impressions
           </h2>
@@ -97,6 +103,9 @@
                 :aria-current="print.current ? 'page' : undefined"
               >
                 {{ print.label }}
+                <span class="block text-xs text-slate-400">
+                  {{ print.detail }}
+                </span>
               </NuxtLink>
             </li>
           </ul>
@@ -105,7 +114,7 @@
 
       <aside class="order-first space-y-6 md:order-none">
         <CardImage
-          :id="card.id"
+          :src="cardImageUrl(card)"
           :alt="`${card.name} (${card.id})`"
           eager
           class="mx-auto max-w-xs md:max-w-none"
@@ -160,6 +169,7 @@
 </template>
 
 <script setup lang="ts">
+import { TYPE_LABELS } from '#shared/card-values'
 import type { CardResponse } from '#shared/schemas/card'
 
 const route = useRoute()
@@ -183,6 +193,8 @@ const dash = (value: number | string | null) => value ?? '—'
 const stats = computed(() => {
   const c = card.value
   if (!c) return []
+  // A DON!! card has no stat: only its version.
+  if (c.type === 'DON') return [{ label: 'Version', value: c.rarity }]
   return [
     c.type === 'Leader'
       ? { label: 'Vie', value: dash(c.life) }
@@ -199,10 +211,15 @@ const stats = computed(() => {
 const prints = computed(() => {
   const c = card.value
   if (!c) return []
-  return [null, ...c.variants].map((v) => ({
-    label: v ? `${c.code}_${v}` : c.code,
-    to: { path: `/cards/${c.code}`, query: v ? { variant: v } : {} },
-    current: v === c.artVariant,
+  return c.prints.map((p) => ({
+    label: p.id,
+    // What tells the prints apart: version, and language when not English.
+    detail: p.language === 'EN' ? p.rarity : `${p.rarity} · ${p.language}`,
+    to: {
+      path: `/cards/${c.code}`,
+      query: p.artVariant ? { variant: p.artVariant } : {},
+    },
+    current: p.artVariant === c.artVariant,
   }))
 })
 
@@ -212,7 +229,7 @@ usePageSeo(() => {
   return {
     title: `${c.name} (${c.id})`,
     description: `${c.name} (${c.id}), ${c.type} ${c.colors.join('/')} du set ${c.set}. ${c.effectText ?? 'Sans effet.'}`,
-    image: `/images/cards/${c.id}.png`,
+    image: cardImageUrl(c),
   }
 })
 </script>
