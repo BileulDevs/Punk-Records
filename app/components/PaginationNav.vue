@@ -1,3 +1,9 @@
+<script setup lang="ts">
+const props = defineProps<{ page: number; limit: number; total: number }>()
+const route = useRoute()
+const pages = computed(() => Math.ceil(props.total / props.limit))
+</script>
+
 <template>
   <nav
     v-if="pages > 1"
@@ -29,9 +35,3 @@
     <span v-else />
   </nav>
 </template>
-
-<script setup lang="ts">
-const props = defineProps<{ page: number; limit: number; total: number }>()
-const route = useRoute()
-const pages = computed(() => Math.ceil(props.total / props.limit))
-</script>

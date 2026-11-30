@@ -1,3 +1,19 @@
+<script setup lang="ts">
+defineProps<{ src: string; alt: string; eager?: boolean }>()
+
+const failed = ref(false)
+const loaded = ref(false)
+const image = useTemplateRef('image')
+
+// An image that loaded or failed before hydration fired its event too early for Vue to see it.
+onMounted(() => {
+  const img = image.value
+  if (!img?.complete) return
+  if (img.naturalWidth === 0) failed.value = true
+  else loaded.value = true
+})
+</script>
+
 <template>
   <div
     class="card-corners relative aspect-[600/838] w-full overflow-hidden bg-raised-2"
@@ -31,19 +47,3 @@
     </div>
   </div>
 </template>
-
-<script setup lang="ts">
-defineProps<{ src: string; alt: string; eager?: boolean }>()
-
-const failed = ref(false)
-const loaded = ref(false)
-const image = useTemplateRef('image')
-
-// An image that loaded or failed before hydration fired its event too early for Vue to see it.
-onMounted(() => {
-  const img = image.value
-  if (!img?.complete) return
-  if (img.naturalWidth === 0) failed.value = true
-  else loaded.value = true
-})
-</script>

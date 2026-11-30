@@ -1,14 +1,5 @@
-<template>
-  <!-- The colored boxes printed on the cards: players read the color before the words. -->
-  <span
-    class="inline-flex items-center rounded-[4px] px-2 py-0.5 text-[0.75rem] leading-5 font-medium"
-    :class="tone"
-  >
-    {{ label }}
-  </span>
-</template>
-
 <script setup lang="ts">
+// The colored boxes printed on the cards: players read the color before the words.
 const props = defineProps<{ label: string; keyword?: boolean }>()
 
 const TONES = {
@@ -31,3 +22,12 @@ const tone = computed(() => {
   return TONES.blue
 })
 </script>
+
+<template>
+  <span
+    class="inline-flex items-center rounded-[4px] px-2 py-0.5 text-[0.75rem] leading-5 font-medium"
+    :class="tone"
+  >
+    {{ label }}
+  </span>
+</template>

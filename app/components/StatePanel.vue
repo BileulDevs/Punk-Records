@@ -1,5 +1,11 @@
+<script setup lang="ts">
+// Empty and error states: say what happened, then what to do (default and action slots).
+withDefaults(defineProps<{ title: string; tone?: 'empty' | 'error' }>(), {
+  tone: 'empty',
+})
+</script>
+
 <template>
-  <!-- Empty and error states: say what happened, then what to do. -->
   <div
     :role="tone === 'error' ? 'alert' : undefined"
     class="flex flex-col items-center gap-4 rounded-xl border border-dashed px-6 py-16 text-center"
@@ -16,9 +22,3 @@
     <div v-if="$slots.action" class="pt-2"><slot name="action" /></div>
   </div>
 </template>
-
-<script setup lang="ts">
-withDefaults(defineProps<{ title: string; tone?: 'empty' | 'error' }>(), {
-  tone: 'empty',
-})
-</script>

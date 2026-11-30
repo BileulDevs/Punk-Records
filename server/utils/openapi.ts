@@ -10,6 +10,7 @@ import {
   RARITIES,
 } from '#shared/schemas/card'
 import { MAX_LIMIT, SORT_FIELDS } from '#shared/schemas/card-list'
+import { API_ERROR_CODES } from '#shared/schemas/error'
 
 type Json = Record<string, unknown>
 
@@ -338,18 +339,7 @@ export function openApiDocument(origin: string): Json {
             error: {
               type: 'object',
               properties: {
-                code: {
-                  enum: [
-                    'BAD_REQUEST',
-                    'UNAUTHORIZED',
-                    'NOT_FOUND',
-                    'METHOD_NOT_ALLOWED',
-                    'CONFLICT',
-                    'RATE_LIMITED',
-                    'CLIENT_ERROR',
-                    'INTERNAL_ERROR',
-                  ],
-                },
+                code: { enum: [...API_ERROR_CODES] },
                 message: { type: 'string' },
                 details: {
                   type: ['array', 'null'],
