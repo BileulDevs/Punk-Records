@@ -158,9 +158,19 @@ export function openApiDocument(origin: string): Json {
         '(RateLimit-* headers). Every error answers { error: { code, message, details } }.',
     },
     servers: [{ url: origin }],
+    // Groups of routes, in this order in Swagger UI.
+    tags: [
+      { name: 'Cards', description: 'Prints: search, filters and one card.' },
+      { name: 'Sets', description: 'Sets and the prints of a set.' },
+      {
+        name: 'Service',
+        description: 'State of the service and this description.',
+      },
+    ],
     paths: {
       '/api/cards': {
         get: {
+          tags: ['Cards'],
           summary: 'List prints',
           description:
             'Every print (base prints followed by their variants), filtered, sorted and paginated.',
@@ -177,6 +187,7 @@ export function openApiDocument(origin: string): Json {
       },
       '/api/cards/{code}': {
         get: {
+          tags: ['Cards'],
           summary: 'Get a print',
           description:
             'The base print of a card number, or one of its variants.',
@@ -198,6 +209,7 @@ export function openApiDocument(origin: string): Json {
       },
       '/api/sets': {
         get: {
+          tags: ['Sets'],
           summary: 'List sets',
           responses: {
             '200': {
@@ -211,6 +223,7 @@ export function openApiDocument(origin: string): Json {
       },
       '/api/sets/{code}': {
         get: {
+          tags: ['Sets'],
           summary: 'Get a set',
           parameters: [SET_PARAM],
           responses: {
@@ -223,6 +236,7 @@ export function openApiDocument(origin: string): Json {
       },
       '/api/sets/{code}/cards': {
         get: {
+          tags: ['Sets'],
           summary: 'List the prints of a set',
           description:
             'Same filters, search, sort and pagination as /api/cards; a set parameter is ignored.',
@@ -244,6 +258,7 @@ export function openApiDocument(origin: string): Json {
       },
       '/api/health': {
         get: {
+          tags: ['Service'],
           summary: 'Service health',
           description:
             'For monitoring: 200 when the API and its database answer, 503 otherwise. Never cached.',
@@ -259,6 +274,7 @@ export function openApiDocument(origin: string): Json {
       },
       '/api/openapi.json': {
         get: {
+          tags: ['Service'],
           summary: 'This document',
           responses: { '200': { description: 'OpenAPI 3.1 document.' } },
           ...curl(origin, '/api/openapi.json'),
