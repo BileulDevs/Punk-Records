@@ -6,7 +6,10 @@ import {
   ATTRIBUTES,
   CARD_TYPES,
   COLORS,
+  DON_RARITIES,
   KEYWORDS,
+  LANGUAGES,
+  PRINT_ID,
   RARITIES,
   SOURCES,
   TIMINGS,
@@ -26,26 +29,68 @@ export const EffectSchema = z.strictObject({
   text,
 })
 
+/** "OP01-001", "P-001", or "OP17-DON01" for a DON!! card, which has no official number. */
 export const CardCodeSchema = z
   .string()
-  .regex(/^[A-Z]+\d*-\d{3}$/, 'expected a card code like OP01-001 or P-001')
+  .regex(
+    /^[A-Z]+\d*-(\d{3}|DON\d{2})$/,
+    'expected a card code like OP01-001, P-001 or OP17-DON01',
+  )
 
 export const SetCodeSchema = z
   .string()
   .regex(/^([A-Z]+-\d{2}|P)$/, 'expected a set code like OP-01 or P')
 
-/** Official print id: "OP01-001", "OP01-001_p1". */
+/** Print id: "OP01-001", "OP01-001_p1", "OP17-DON01_p1". */
 export const CardIdSchema = z
   .string()
-  .regex(
-    /^[A-Z]+\d*-\d{3}(_[pr]\d+)?$/,
-    'expected a print id like OP01-001 or OP01-001_p1',
-  )
+  .regex(PRINT_ID, 'expected a print id like OP01-001 or OP01-001_p1')
 
 /** Official id suffix: "p1" alternate art, "r1" reprint. */
 export const ArtVariantSchema = z
   .string()
   .regex(/^[pr]\d+$/, 'expected a variant like p1 or r1')
+
+/**
+ * A DON!! card: a DON-numbered code, a DON!! version as rarity, its printed text
+ * ("Your Turn +1000", in effectText and effects) and nothing else to play with (no color,
+ * stat, attribute, trait, keyword, trigger or block). Every field still exists, null or
+ * empty, so all cards share one shape.
+ */
+function donRules(
+  card: {
+    code: string
+    rarity: string
+    colors: unknown[]
+    attribute: unknown[]
+    traits: unknown[]
+    keywords: unknown[]
+  } & Record<
+    'cost' | 'life' | 'power' | 'counter' | 'trigger' | 'block',
+    unknown
+  >,
+  issue: (path: string, message: string) => void,
+): void {
+  if (!card.code.includes('-DON')) {
+    issue('code', 'a DON!! card has a code like OP17-DON01')
+  }
+  if (!(DON_RARITIES as readonly string[]).includes(card.rarity)) {
+    issue('rarity', `a DON!! card has a version: ${DON_RARITIES.join(', ')}`)
+  }
+  for (const field of [
+    'cost',
+    'life',
+    'power',
+    'counter',
+    'trigger',
+    'block',
+  ] as const) {
+    if (card[field] !== null) issue(field, `a DON!! card has no ${field}`)
+  }
+  for (const field of ['colors', 'attribute', 'traits', 'keywords'] as const) {
+    if (card[field].length > 0) issue(field, `a DON!! card has no ${field}`)
+  }
+}
 
 export const CardInputSchema = z
   .strictObject({
@@ -54,8 +99,10 @@ export const CardInputSchema = z
     artVariant: ArtVariantSchema.nullable(),
     name: text,
     type: z.enum(CARD_TYPES),
-    rarity: z.enum(RARITIES),
-    colors: z.array(z.enum(COLORS)).min(1),
+    /** Card rarity, or the version of a DON!! card (STANDARD, GOLD…). */
+    rarity: z.enum([...RARITIES, ...DON_RARITIES]),
+    /** At least one, except for a DON!! card, which has none. */
+    colors: z.array(z.enum(COLORS)),
     cost: amount,
     life: amount,
     power: amount,
@@ -77,11 +124,21 @@ export const CardInputSchema = z
     /** Where the card is on the official list; null for a card entered by hand that it lacks. */
     sourceUrl: z.url({ protocol: /^https$/ }).nullable(),
     source: z.enum(SOURCES),
+    /** Language printed on the card; EN when omitted (the official list is English). */
+    language: z.enum(LANGUAGES).default('EN'),
   })
   .superRefine((card, ctx) => {
     const issue = (path: string, message: string) =>
       ctx.addIssue({ code: 'custom', path: [path], message })
 
+    if (card.type === 'DON') {
+      donRules(card, issue)
+      return
+    }
+    if (!(RARITIES as readonly string[]).includes(card.rarity)) {
+      issue('rarity', `${card.rarity} is a DON!! version, not a card rarity`)
+    }
+    if (card.colors.length === 0) issue('colors', 'a card has a color')
     if (card.type === 'Leader') {
       if (card.life === null) issue('life', 'a Leader has life')
       if (card.cost !== null) issue('cost', 'a Leader has no cost')
@@ -117,6 +174,8 @@ export type CardItem = CardInput & {
 export type CardResponse = CardItem & {
   /** Variants of this card number, base print excluded: ["p1", "p2", "r1"]. */
   variants: string[]
+  /** Every print of this card number, base first, with what tells them apart. */
+  prints: Pick<CardItem, 'id' | 'artVariant' | 'rarity' | 'language'>[]
 }
 
 /** Product name of a set, as written by an admin; null if unknown. */

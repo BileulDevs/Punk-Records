@@ -51,7 +51,7 @@
             :checked="queryValues(query, group.name).includes(value)"
             class="accent-cyan-300"
           />
-          {{ value }}
+          {{ labelOf(group, value) }}
         </label>
       </div>
     </fieldset>
@@ -168,8 +168,10 @@ import type { LocationQuery } from 'vue-router'
 import {
   ATTRIBUTES,
   CARD_TYPES,
+  DON_RARITIES,
   COLORS,
   RARITIES,
+  TYPE_LABELS,
   type SORT_FIELDS,
 } from '#shared/card-values'
 import type { SetResponse } from '#shared/schemas/card'
@@ -184,10 +186,19 @@ const field =
 
 const checkboxGroups = [
   { name: 'color', label: 'Couleur', values: COLORS },
-  { name: 'type', label: 'Type', values: CARD_TYPES },
-  { name: 'rarity', label: 'Rareté', values: RARITIES },
+  { name: 'type', label: 'Type', values: CARD_TYPES, labels: TYPE_LABELS },
+  // DON!! versions (STANDARD, GOLD…) are the rarities of DON!! cards.
+  { name: 'rarity', label: 'Rareté', values: [...RARITIES, ...DON_RARITIES] },
   { name: 'attribute', label: 'Attribut', values: ATTRIBUTES },
 ]
+/** A value as shown next to its checkbox: "DON!!" for the DON type. */
+function labelOf(
+  group: { labels?: Record<string, string> },
+  value: string,
+): string {
+  return group.labels?.[value] ?? value
+}
+
 const ranges = [
   { label: 'Coût', min: 'costMin', max: 'costMax', step: 1 },
   { label: 'Puissance', min: 'powerMin', max: 'powerMax', step: 1000 },

@@ -5,7 +5,7 @@
     <img
       v-if="!failed"
       ref="image"
-      :src="`/images/cards/${id}.png`"
+      :src="src"
       :alt="alt"
       width="600"
       height="838"
@@ -24,7 +24,7 @@
 </template>
 
 <script setup lang="ts">
-defineProps<{ id: string; alt: string; eager?: boolean }>()
+defineProps<{ src: string; alt: string; eager?: boolean }>()
 
 const failed = ref(false)
 const image = useTemplateRef('image')

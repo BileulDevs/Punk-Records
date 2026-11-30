@@ -6,6 +6,7 @@ import {
   CARD_TYPES,
   CardInputSchema,
   COLORS,
+  DON_RARITIES,
   RARITIES,
 } from '#shared/schemas/card'
 import { MAX_LIMIT, SORT_FIELDS } from '#shared/schemas/card-list'
@@ -74,7 +75,11 @@ const CARD_FILTERS = [
     'Set codes.',
   ),
   listQuery('type', { enum: [...CARD_TYPES] }, 'Card types.'),
-  listQuery('rarity', { enum: [...RARITIES] }, 'Rarities.'),
+  listQuery(
+    'rarity',
+    { enum: [...RARITIES, ...DON_RARITIES] },
+    'Rarities; the DON!! versions (STANDARD, GOLD...) for DON cards.',
+  ),
   listQuery(
     'color',
     { enum: [...COLORS] },
@@ -268,6 +273,21 @@ export function openApiDocument(origin: string): Json {
             items: { type: 'string' },
             description:
               'Variants of the same card number, base print excluded.',
+          },
+          prints: {
+            type: 'array',
+            description:
+              'Every print of the card number, base first: id, variant, rarity (version for a DON!!) and language.',
+            items: {
+              type: 'object',
+              properties: {
+                id: { type: 'string' },
+                artVariant: { type: ['string', 'null'] },
+                rarity: { type: 'string' },
+                language: { enum: ['EN', 'JP', 'CN'] },
+              },
+              required: ['id', 'artVariant', 'rarity', 'language'],
+            },
           },
         }),
         CardList: {
