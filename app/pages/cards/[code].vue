@@ -143,7 +143,18 @@
                       :key="tag"
                       :label="tag"
                       class="mr-1.5 align-[0.12em]"
-                    /><span class="whitespace-pre-line">{{ effect.text }}</span>
+                    /><span class="whitespace-pre-line"
+                      ><template
+                        v-for="(part, i) in effectSegments(effect.text)"
+                        :key="i"
+                        ><EffectTag
+                          v-if="'tag' in part"
+                          :label="part.tag"
+                          :keyword="part.keyword"
+                          class="mx-0.5 align-[0.12em]"
+                        /><template v-else>{{ part.text }}</template></template
+                      ></span
+                    >
                   </p>
                 </li>
                 <li v-if="card.trigger" class="py-5">
@@ -151,7 +162,18 @@
                     <EffectTag
                       label="Trigger"
                       class="mr-1.5 align-[0.12em]"
-                    /><span>{{ card.trigger }}</span>
+                    /><span
+                      ><template
+                        v-for="(part, i) in effectSegments(card.trigger)"
+                        :key="i"
+                        ><EffectTag
+                          v-if="'tag' in part"
+                          :label="part.tag"
+                          :keyword="part.keyword"
+                          class="mx-0.5 align-[0.12em]"
+                        /><template v-else>{{ part.text }}</template></template
+                      ></span
+                    >
                   </p>
                 </li>
               </ul>
