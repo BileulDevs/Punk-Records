@@ -138,26 +138,22 @@
                   :key="index"
                   class="py-5"
                 >
-                  <p
-                    v-if="effectTags(effect).length"
-                    class="mb-3 flex flex-wrap gap-1.5"
-                  >
+                  <!-- Tags lead the text on the same line, as printed on the card. -->
+                  <p class="text-[1.0625rem] leading-relaxed text-shell/90">
                     <EffectTag
                       v-for="tag in effectTags(effect)"
                       :key="tag"
                       :label="tag"
-                    />
-                  </p>
-                  <p
-                    class="text-[1.0625rem] leading-relaxed whitespace-pre-line text-shell/90"
-                  >
-                    {{ effect.text }}
+                      class="mr-1.5 align-[0.12em]"
+                    /><span class="whitespace-pre-line">{{ effect.text }}</span>
                   </p>
                 </li>
                 <li v-if="card.trigger" class="py-5">
-                  <p class="mb-3"><EffectTag label="Trigger" /></p>
                   <p class="text-[1.0625rem] leading-relaxed text-shell/90">
-                    {{ card.trigger }}
+                    <EffectTag
+                      label="Trigger"
+                      class="mr-1.5 align-[0.12em]"
+                    /><span>{{ card.trigger }}</span>
                   </p>
                 </li>
               </ul>
