@@ -54,6 +54,9 @@ usePageSeo({
           >, à importer dans Postman, Insomnia, Scalar ou un générateur de
           client.
         </p>
+        <NuxtLink to="/api-docs/swagger" class="btn btn-primary mt-6">
+          Essayer dans Swagger UI <span aria-hidden="true">→</span>
+        </NuxtLink>
       </template>
       <template #aside>
         <p class="eyebrow">Adresse de base</p>
