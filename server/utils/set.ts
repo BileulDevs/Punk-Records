@@ -25,22 +25,26 @@ export async function listSets(): Promise<SetResponse[]> {
   return rows.map(toSetResponse)
 }
 
-/** The set named by the :code route parameter, or a 404. */
-export async function getSetOr404(event: H3Event): Promise<SetResponse> {
+/** The :code route parameter, validated as a set code (400 otherwise). */
+export async function readSetCode(event: H3Event): Promise<string> {
   const { code } = await getValidatedRouterParams(
     event,
     z.object({ code: SetCodeSchema }).parse,
   )
+  return code
+}
+
+/** The set named by the :code route parameter, or a 404. */
+export async function getSetOr404(event: H3Event): Promise<SetResponse> {
+  const code = await readSetCode(event)
   const row = await prisma.cardSet.findUnique({
     where: { code },
     select: SET_SELECT,
   })
-  if (!row) {
-    throw createError({
-      statusCode: 404,
-      statusMessage: 'Not Found',
-      message: `Set ${code} not found`,
-    })
-  }
+  if (!row) throw setNotFound(code)
   return toSetResponse(row)
+}
+
+export function setNotFound(code: string): Error {
+  return createError({ statusCode: 404, message: `Set ${code} not found` })
 }

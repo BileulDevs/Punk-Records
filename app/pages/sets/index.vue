@@ -1,16 +1,50 @@
+<script setup lang="ts">
+import type { SetResponse } from '#shared/schemas/card'
+
+const { data: sets, error } = await useFetch<SetResponse[]>('/api/sets')
+
+/** Product families, by the prefix of the set code; unknown prefixes go last. */
+const FAMILIES: Record<string, string> = {
+  OP: 'Boosters',
+  EB: 'Extra boosters',
+  PRB: 'Premium boosters',
+  ST: 'Starter decks',
+  P: 'Cartes promo',
+}
+
+const families = computed(() => {
+  const byPrefix = Map.groupBy(sets.value ?? [], (s) => s.code.split('-')[0]!)
+  const order = Object.keys(FAMILIES)
+  return [...byPrefix]
+    .sort(
+      ([a], [b]) =>
+        (order.indexOf(a) + 1 || order.length + 1) -
+        (order.indexOf(b) + 1 || order.length + 1),
+    )
+    .map(([prefix, list]) => ({
+      prefix,
+      label: FAMILIES[prefix] ?? prefix,
+      cards: list.reduce((n, s) => n + s.cardCount, 0),
+      sets: list.map((s) => ({ ...s, ...splitSetName(s.name) })),
+    }))
+})
+
+usePageSeo({
+  title: 'Sets',
+  description:
+    'Tous les sets du ONE PIECE Card Game : boosters, extra boosters, premium boosters, starter decks et cartes promo.',
+})
+</script>
+
 <template>
   <div class="shell pt-12 sm:pt-16">
-    <header
-      class="grid gap-6 border-b border-line pb-8 lg:grid-cols-12 lg:items-end"
-    >
-      <div class="lg:col-span-7">
-        <p class="eyebrow">02 — Sets</p>
-        <h1 class="display mt-3 text-5xl sm:text-7xl">Sets</h1>
-      </div>
-      <p class="max-w-md text-muted lg:col-span-5 lg:justify-self-end">
-        Chaque carte appartient au set de son numéro, réimpressions comprises.
-      </p>
-    </header>
+    <PageHeader eyebrow="02 — Sets" title="Sets">
+      <template #aside>
+        <p class="max-w-md text-muted">
+          Chaque carte appartient au set de son numéro, réimpressions comprises.
+        </p>
+      </template>
+    </PageHeader>
 
     <StatePanel
       v-if="error"
@@ -21,7 +55,6 @@
       <p>Réessayez dans quelques instants.</p>
     </StatePanel>
 
-    <!-- Families jump links: the list is long, start where you want. -->
     <nav
       v-else
       aria-label="Familles de sets"
@@ -56,7 +89,6 @@
           {{ family.cards.toLocaleString('fr-FR') }} cartes
         </span>
       </h2>
-      <!-- A table of elements: each cell draws its right and bottom hairline. -->
       <ul
         class="mt-6 grid grid-cols-2 border-t border-l border-line sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"
       >
@@ -97,41 +129,3 @@
     </section>
   </div>
 </template>
-
-<script setup lang="ts">
-import type { SetResponse } from '#shared/schemas/card'
-
-const { data: sets, error } = await useFetch<SetResponse[]>('/api/sets')
-
-/** Product families, by the prefix of the set code; unknown prefixes go last. */
-const FAMILIES: Record<string, string> = {
-  OP: 'Boosters',
-  EB: 'Extra boosters',
-  PRB: 'Premium boosters',
-  ST: 'Starter decks',
-  P: 'Cartes promo',
-}
-
-const families = computed(() => {
-  const byPrefix = Map.groupBy(sets.value ?? [], (s) => s.code.split('-')[0]!)
-  const order = Object.keys(FAMILIES)
-  return [...byPrefix]
-    .sort(
-      ([a], [b]) =>
-        (order.indexOf(a) + 1 || order.length + 1) -
-        (order.indexOf(b) + 1 || order.length + 1),
-    )
-    .map(([prefix, list]) => ({
-      prefix,
-      label: FAMILIES[prefix] ?? prefix,
-      cards: list.reduce((n, s) => n + s.cardCount, 0),
-      sets: list.map((s) => ({ ...s, ...splitSetName(s.name) })),
-    }))
-})
-
-usePageSeo({
-  title: 'Sets',
-  description:
-    'Tous les sets du ONE PIECE Card Game : boosters, extra boosters, premium boosters, starter decks et cartes promo.',
-})
-</script>

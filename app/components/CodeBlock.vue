@@ -1,20 +1,3 @@
-<template>
-  <div
-    class="group relative overflow-hidden rounded-lg border border-line bg-page"
-  >
-    <pre
-      class="overflow-x-auto p-4 pr-24 font-mono text-[0.8125rem] leading-relaxed text-shell/90"
-    ><code>{{ code }}</code></pre>
-    <button
-      type="button"
-      class="absolute top-2.5 right-2.5 rounded-full border border-line-strong bg-raised px-3 py-1 font-mono text-[0.6875rem] text-muted transition-colors hover:border-shell hover:text-shell"
-      @click="copy"
-    >
-      <span aria-live="polite">{{ copied ? 'Copié' : 'Copier' }}</span>
-    </button>
-  </div>
-</template>
-
 <script setup lang="ts">
 const props = defineProps<{ code: string }>()
 
@@ -34,3 +17,20 @@ async function copy() {
 }
 onBeforeUnmount(() => clearTimeout(timer))
 </script>
+
+<template>
+  <div
+    class="group relative overflow-hidden rounded-lg border border-line bg-page"
+  >
+    <pre
+      class="overflow-x-auto p-4 pr-24 font-mono text-[0.8125rem] leading-relaxed text-shell/90"
+    ><code>{{ code }}</code></pre>
+    <button
+      type="button"
+      class="absolute top-2.5 right-2.5 rounded-full border border-line-strong bg-raised px-3 py-1 font-mono text-[0.6875rem] text-muted transition-colors hover:border-shell hover:text-shell"
+      @click="copy"
+    >
+      <span aria-live="polite">{{ copied ? 'Copié' : 'Copier' }}</span>
+    </button>
+  </div>
+</template>

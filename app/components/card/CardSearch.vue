@@ -1,5 +1,10 @@
+<script setup lang="ts">
+// A plain GET form: the search works before hydration and without JavaScript.
+const props = defineProps<{ initial?: string; large?: boolean }>()
+const query = ref(props.initial ?? '')
+</script>
+
 <template>
-  <!-- A plain GET form: the search works before hydration and without JavaScript. -->
   <form
     action="/cards"
     method="get"
@@ -43,8 +48,3 @@
     </button>
   </form>
 </template>
-
-<script setup lang="ts">
-const props = defineProps<{ initial?: string; large?: boolean }>()
-const query = ref(props.initial ?? '')
-</script>

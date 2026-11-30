@@ -1,97 +1,11 @@
-<template>
-  <!-- A card you can turn in 3D: it makes one turn to the left on arrival, can be grabbed and
-       flung in any direction (with inertia), then springs back face up. It shows its type's
-       back, has a paper-thin edge (stacked slices) and casts a shadow on the floor.
-       CSS 3D only, no WebGL. Transforms are written straight to the DOM each frame. -->
-  <div class="relative select-none">
-    <div
-      ref="stage"
-      class="relative cursor-grab touch-pan-y [perspective:1600px] focus-visible:outline-offset-8 active:cursor-grabbing"
-      tabindex="0"
-      role="img"
-      :aria-label="`${alt}. Faites glisser ou utilisez les flèches pour tourner la carte.`"
-      @pointerdown="onPointerDown"
-      @pointermove="onPointerMove"
-      @pointerup="onPointerUp"
-      @pointercancel="onPointerUp"
-      @pointerleave="onPointerLeave"
-      @keydown="onKey"
-      @dragstart.prevent
-    >
-      <div ref="card" class="relative [transform-style:preserve-3d]">
-        <!-- The edge: slices of card stock between the two faces. -->
-        <div
-          v-for="slice in slices"
-          :key="slice.z"
-          class="card-corners absolute inset-0"
-          :style="{
-            transform: `translateZ(${slice.z}px)`,
-            backgroundColor: slice.color,
-          }"
-          aria-hidden="true"
-        />
-        <div
-          class="[backface-visibility:hidden]"
-          :style="{ transform: `translateZ(${THICKNESS / 2}px)` }"
-        >
-          <CardImage :src="src" alt="" eager />
-        </div>
-        <div
-          class="absolute inset-0 [backface-visibility:hidden]"
-          :style="{
-            transform: `rotateY(180deg) translateZ(${THICKNESS / 2}px)`,
-          }"
-        >
-          <img
-            :src="back"
-            alt=""
-            width="600"
-            height="838"
-            decoding="async"
-            draggable="false"
-            class="card-corners h-full w-full object-cover"
-          />
-        </div>
-        <!-- Light sliding across the face as it turns. Plain blending: a mix-blend-mode here
-             would flatten the 3D scene and hide the edge. -->
-        <div
-          ref="glare"
-          class="card-corners pointer-events-none absolute inset-0 [backface-visibility:hidden]"
-          :style="{ transform: `translateZ(${THICKNESS / 2 + 0.5}px)` }"
-          aria-hidden="true"
-        />
-      </div>
-    </div>
-    <!-- A faintly lit floor, so the shadow reads on a dark page; the shadow is thin when the
-         card is edge-on, wide when it faces us. -->
-    <div
-      class="pointer-events-none relative mx-auto mt-3 flex h-16 w-full items-center justify-center"
-      style="
-        background: radial-gradient(
-          55% 50% at 50% 50%,
-          rgb(242 238 230 / 0.16),
-          transparent 75%
-        );
-      "
-      aria-hidden="true"
-    >
-      <div
-        ref="shadow"
-        class="h-5 w-2/3 rounded-[50%] blur-md"
-        style="
-          background: radial-gradient(
-            closest-side,
-            rgb(0 0 0 / 0.95),
-            rgb(0 0 0 / 0.5) 60%,
-            transparent
-          );
-        "
-      />
-    </div>
-  </div>
-</template>
-
 <script setup lang="ts">
+/**
+ * A card to turn in 3D, in CSS only (no WebGL). It makes one turn to the left on arrival,
+ * leans toward the mouse on hover with a point of light, can be grabbed and flung in any
+ * direction (with inertia), then springs back exactly face up. It shows the back of its
+ * type, has a paper edge made of stacked slices, and casts a shadow on a lit floor.
+ * Each frame writes the transforms straight to the DOM instead of going through Vue.
+ */
 defineProps<{ src: string; back: string; alt: string }>()
 
 /** Thickness of the card in pixels, and how many slices draw its edge. */
@@ -112,13 +26,22 @@ const HOVER_SCALE = 1.02
 /** Arrow keys turn the card by this many degrees. */
 const KEY_STEP = 20
 
-// Paper core, a touch darker toward the middle like the edge of a real card.
+/** Depth of each face from the middle of the card, read by the scoped styles. */
+const halfThickness = `${THICKNESS / 2}px`
+const glareDepth = `${THICKNESS / 2 + 0.5}px`
+
+// The edge: slices of card stock between the two faces, a touch darker toward the middle
+// like a real card. Each slice has its own depth and shade, hence a style per slice.
 const slices = Array.from({ length: SLICE_COUNT - 1 }, (_, i) => {
   const t = (i + 1) / SLICE_COUNT
+  const z = -THICKNESS / 2 + t * THICKNESS
   const shade = Math.round(205 - 40 * Math.sin(t * Math.PI))
   return {
-    z: -THICKNESS / 2 + t * THICKNESS,
-    color: `rgb(${shade} ${shade - 4} ${shade - 12})`,
+    z,
+    style: {
+      transform: `translateZ(${z}px)`,
+      backgroundColor: `rgb(${shade} ${shade - 4} ${shade - 12})`,
+    },
   }
 })
 
@@ -292,3 +215,90 @@ onMounted(() => {
 })
 onBeforeUnmount(() => cancelAnimationFrame(frame))
 </script>
+
+<template>
+  <div class="relative select-none">
+    <div
+      ref="stage"
+      class="relative cursor-grab touch-pan-y [perspective:1600px] focus-visible:outline-offset-8 active:cursor-grabbing"
+      tabindex="0"
+      role="img"
+      :aria-label="`${alt}. Faites glisser ou utilisez les flèches pour tourner la carte.`"
+      @pointerdown="onPointerDown"
+      @pointermove="onPointerMove"
+      @pointerup="onPointerUp"
+      @pointercancel="onPointerUp"
+      @pointerleave="onPointerLeave"
+      @keydown="onKey"
+      @dragstart.prevent
+    >
+      <div ref="card" class="relative [transform-style:preserve-3d]">
+        <div
+          v-for="slice in slices"
+          :key="slice.z"
+          class="card-corners absolute inset-0"
+          :style="slice.style"
+          aria-hidden="true"
+        />
+        <div class="face-front [backface-visibility:hidden]">
+          <CardImage :src="src" alt="" eager />
+        </div>
+        <div class="face-back absolute inset-0 [backface-visibility:hidden]">
+          <img
+            :src="back"
+            alt=""
+            width="600"
+            height="838"
+            decoding="async"
+            draggable="false"
+            class="card-corners h-full w-full object-cover"
+          />
+        </div>
+        <div
+          ref="glare"
+          class="glare card-corners pointer-events-none absolute inset-0 [backface-visibility:hidden]"
+          aria-hidden="true"
+        />
+      </div>
+    </div>
+    <div
+      class="floor pointer-events-none relative mx-auto mt-3 flex h-16 w-full items-center justify-center"
+      aria-hidden="true"
+    >
+      <div ref="shadow" class="floor-shadow h-5 w-2/3 rounded-[50%] blur-md" />
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.face-front {
+  transform: translateZ(v-bind(halfThickness));
+}
+
+.face-back {
+  transform: rotateY(180deg) translateZ(v-bind(halfThickness));
+}
+
+/* Plain blending: a mix-blend-mode here would flatten the 3D scene and hide the edge. */
+.glare {
+  transform: translateZ(v-bind(glareDepth));
+}
+
+/* A faintly lit floor, so the shadow reads on a dark page. */
+.floor {
+  background: radial-gradient(
+    55% 50% at 50% 50%,
+    rgb(242 238 230 / 0.16),
+    transparent 75%
+  );
+}
+
+.floor-shadow {
+  background: radial-gradient(
+    closest-side,
+    rgb(0 0 0 / 0.95),
+    rgb(0 0 0 / 0.5) 60%,
+    transparent
+  );
+}
+</style>

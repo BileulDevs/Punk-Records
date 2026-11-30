@@ -1,3 +1,12 @@
+<script setup lang="ts">
+import type { COLORS } from '#shared/card-values'
+
+const props = defineProps<{ colors: (typeof COLORS)[number][] }>()
+const label = computed(() =>
+  props.colors.map((c) => COLOR_LABELS[c]).join(' / '),
+)
+</script>
+
 <template>
   <span class="inline-flex items-center gap-1" :title="label">
     <span
@@ -10,12 +19,3 @@
     <span class="sr-only">{{ label }}</span>
   </span>
 </template>
-
-<script setup lang="ts">
-import type { COLORS } from '#shared/card-values'
-
-const props = defineProps<{ colors: (typeof COLORS)[number][] }>()
-const label = computed(() =>
-  props.colors.map((c) => COLOR_LABELS[c]).join(' / '),
-)
-</script>

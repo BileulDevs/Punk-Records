@@ -1,5 +1,73 @@
+<script setup lang="ts">
+// A GET form, so filters work without JavaScript; with it, each change updates the URL.
+import type { LocationQuery } from 'vue-router'
+import {
+  ATTRIBUTES,
+  CARD_TYPES,
+  DON_RARITIES,
+  COLORS,
+  RARITIES,
+  TYPE_LABELS,
+  type SORT_FIELDS,
+} from '#shared/card-values'
+import type { SetResponse } from '#shared/schemas/card'
+
+defineProps<{
+  query: LocationQuery
+  sets: SetResponse[] | null | undefined
+}>()
+
+const emit = defineEmits<{ applied: [] }>()
+
+const setTitle = (set: SetResponse) => splitSetName(set.name).title
+
+const checkboxGroups = [
+  { name: 'color', label: 'Couleur', values: COLORS, labels: COLOR_LABELS },
+  { name: 'type', label: 'Type', values: CARD_TYPES, labels: TYPE_LABELS },
+  // DON!! versions (STANDARD, GOLD…) are the rarities of DON!! cards.
+  { name: 'rarity', label: 'Rareté', values: [...RARITIES, ...DON_RARITIES] },
+  { name: 'attribute', label: 'Attribut', values: ATTRIBUTES },
+]
+/** A value as shown on its chip: "Rouge" for Red, "DON!!" for the DON type. */
+function labelOf(
+  group: { labels?: Record<string, string> },
+  value: string,
+): string {
+  return group.labels?.[value] ?? value
+}
+
+const ranges = [
+  { label: 'Coût', min: 'costMin', max: 'costMax', step: 1 },
+  { label: 'Puissance', min: 'powerMin', max: 'powerMax', step: 1000 },
+]
+const sortLabels: Record<(typeof SORT_FIELDS)[number], string> = {
+  id: 'Numéro',
+  name: 'Nom',
+  cost: 'Coût',
+  power: 'Puissance',
+  set: 'Set',
+}
+
+const form = useTemplateRef('form')
+const router = useRouter()
+
+// A filter change starts again from page 1; sort and order keep their defaults out of the URL.
+function apply() {
+  if (!form.value) return
+  const query = formQuery(form.value)
+  if (query.sort?.[0] === 'id') delete query.sort
+  if (query.order?.[0] === 'asc') delete query.order
+  router.push({ path: '/cards', query })
+}
+
+// "Appliquer" also closes the filter sheet on small screens; a single change does not.
+function submit() {
+  apply()
+  emit('applied')
+}
+</script>
+
 <template>
-  <!-- A GET form so filters work without JavaScript; with it, each change updates the URL. -->
   <form
     ref="form"
     action="/cards"
@@ -155,71 +223,3 @@
     </div>
   </form>
 </template>
-
-<script setup lang="ts">
-import type { LocationQuery } from 'vue-router'
-import {
-  ATTRIBUTES,
-  CARD_TYPES,
-  DON_RARITIES,
-  COLORS,
-  RARITIES,
-  TYPE_LABELS,
-  type SORT_FIELDS,
-} from '#shared/card-values'
-import type { SetResponse } from '#shared/schemas/card'
-
-defineProps<{
-  query: LocationQuery
-  sets: SetResponse[] | null | undefined
-}>()
-
-const emit = defineEmits<{ applied: [] }>()
-
-const setTitle = (set: SetResponse) => splitSetName(set.name).title
-
-const checkboxGroups = [
-  { name: 'color', label: 'Couleur', values: COLORS, labels: COLOR_LABELS },
-  { name: 'type', label: 'Type', values: CARD_TYPES, labels: TYPE_LABELS },
-  // DON!! versions (STANDARD, GOLD…) are the rarities of DON!! cards.
-  { name: 'rarity', label: 'Rareté', values: [...RARITIES, ...DON_RARITIES] },
-  { name: 'attribute', label: 'Attribut', values: ATTRIBUTES },
-]
-/** A value as shown on its chip: "Rouge" for Red, "DON!!" for the DON type. */
-function labelOf(
-  group: { labels?: Record<string, string> },
-  value: string,
-): string {
-  return group.labels?.[value] ?? value
-}
-
-const ranges = [
-  { label: 'Coût', min: 'costMin', max: 'costMax', step: 1 },
-  { label: 'Puissance', min: 'powerMin', max: 'powerMax', step: 1000 },
-]
-const sortLabels: Record<(typeof SORT_FIELDS)[number], string> = {
-  id: 'Numéro',
-  name: 'Nom',
-  cost: 'Coût',
-  power: 'Puissance',
-  set: 'Set',
-}
-
-const form = useTemplateRef('form')
-const router = useRouter()
-
-// A filter change starts again from page 1; sort and order keep their defaults out of the URL.
-function apply() {
-  if (!form.value) return
-  const query = formQuery(form.value)
-  if (query.sort?.[0] === 'id') delete query.sort
-  if (query.order?.[0] === 'asc') delete query.order
-  router.push({ path: '/cards', query })
-}
-
-// "Appliquer" also closes the filter sheet on small screens; a single change does not.
-function submit() {
-  apply()
-  emit('applied')
-}
-</script>

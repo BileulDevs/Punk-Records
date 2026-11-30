@@ -1,3 +1,31 @@
+<script setup lang="ts">
+import type { NuxtError } from '#app'
+
+const props = defineProps<{ error: NuxtError }>()
+
+const notFound = computed(() => props.error.statusCode === 404)
+// A page's own 404 message (e.g. "Carte introuvable"), else a generic one: Nuxt's own
+// "Page not found: /path" is in English.
+const title = computed(() =>
+  notFound.value
+    ? props.error.statusMessage?.startsWith('Page not found')
+      ? 'Page introuvable'
+      : props.error.statusMessage || 'Page introuvable'
+    : 'Une erreur est survenue',
+)
+const message = computed(() =>
+  notFound.value
+    ? 'Cette page n’existe pas, ou plus.'
+    : 'Réessayez dans quelques instants.',
+)
+
+// Rendered instead of app.vue, so without its title template.
+useHead({
+  title: computed(() => `${title.value} · Punk-Records`),
+  meta: [{ name: 'robots', content: 'noindex' }],
+})
+</script>
+
 <template>
   <NuxtLayout>
     <div
@@ -34,31 +62,3 @@
     </div>
   </NuxtLayout>
 </template>
-
-<script setup lang="ts">
-import type { NuxtError } from '#app'
-
-const props = defineProps<{ error: NuxtError }>()
-
-const notFound = computed(() => props.error.statusCode === 404)
-// A page's own 404 message (e.g. "Carte introuvable"), else a generic one: Nuxt's own
-// "Page not found: /path" is in English.
-const title = computed(() =>
-  notFound.value
-    ? props.error.statusMessage?.startsWith('Page not found')
-      ? 'Page introuvable'
-      : props.error.statusMessage || 'Page introuvable'
-    : 'Une erreur est survenue',
-)
-const message = computed(() =>
-  notFound.value
-    ? 'Cette page n’existe pas, ou plus.'
-    : 'Réessayez dans quelques instants.',
-)
-
-// Rendered instead of app.vue, so without its title template.
-useHead({
-  title: computed(() => `${title.value} · Punk-Records`),
-  meta: [{ name: 'robots', content: 'noindex' }],
-})
-</script>

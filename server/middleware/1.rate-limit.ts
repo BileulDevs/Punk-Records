@@ -3,9 +3,9 @@
 const limiter = createRateLimiter()
 
 export default defineEventHandler((event) => {
-  if (!/^\/api(\/|\?|$)/.test(event.path)) return
+  if (!isApiPath(event.path)) return
   const config = useRuntimeConfig(event).rateLimit
-  const admin = /^\/api\/admin(\/|\?|$)/.test(event.path)
+  const admin = isAdminApiPath(event.path)
   // X-Forwarded-For is only trusted behind a proxy that sets it (NUXT_RATE_LIMIT_TRUST_PROXY).
   const ip = getRequestIP(event, { xForwardedFor: config.trustProxy })
   // No address: a call the server makes to itself while rendering a page (useFetch during

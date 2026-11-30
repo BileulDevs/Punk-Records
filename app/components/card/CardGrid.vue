@@ -1,3 +1,12 @@
+<script setup lang="ts">
+import type { CardItem } from '#shared/schemas/card'
+
+withDefaults(
+  defineProps<{ cards?: CardItem[] | null; placeholders?: number }>(),
+  { cards: null, placeholders: 12 },
+)
+</script>
+
 <template>
   <ul
     class="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-4 2xl:grid-cols-5"
@@ -12,7 +21,6 @@
         <CardTile :card="card" />
       </li>
     </template>
-    <!-- Loading: the shape of the coming tiles, so nothing jumps when they arrive. -->
     <template v-else>
       <li v-for="n in placeholders" :key="n" aria-hidden="true">
         <div class="card-corners skeleton aspect-[600/838]" />
@@ -22,12 +30,3 @@
     </template>
   </ul>
 </template>
-
-<script setup lang="ts">
-import type { CardItem } from '#shared/schemas/card'
-
-withDefaults(
-  defineProps<{ cards?: CardItem[] | null; placeholders?: number }>(),
-  { cards: null, placeholders: 12 },
-)
-</script>

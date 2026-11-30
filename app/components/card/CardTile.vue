@@ -1,3 +1,12 @@
+<script setup lang="ts">
+// The image has an empty alt: the name and number follow as text, a screen reader
+// would read them twice.
+import { TYPE_LABELS } from '#shared/card-values'
+import type { CardItem } from '#shared/schemas/card'
+
+defineProps<{ card: CardItem }>()
+</script>
+
 <template>
   <NuxtLink
     :to="{
@@ -7,7 +16,6 @@
     class="group block rounded-[6px] focus-visible:outline-offset-4"
   >
     <TiltCard :max="7">
-      <!-- Empty alt: the name and number follow as text, a screen reader would read them twice. -->
       <CardImage
         :src="cardImageUrl(card)"
         alt=""
@@ -42,10 +50,3 @@
     </div>
   </NuxtLink>
 </template>
-
-<script setup lang="ts">
-import { TYPE_LABELS } from '#shared/card-values'
-import type { CardItem } from '#shared/schemas/card'
-
-defineProps<{ card: CardItem }>()
-</script>

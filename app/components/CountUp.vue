@@ -1,7 +1,3 @@
-<template>
-  <span class="tabular-nums">{{ shown }}</span>
-</template>
-
 <script setup lang="ts">
 // The server renders the final value (read without JavaScript and by search engines); in
 // the browser it counts up once, unless motion is reduced.
@@ -28,3 +24,7 @@ onMounted(() => {
 })
 onBeforeUnmount(() => cancelAnimationFrame(frame))
 </script>
+
+<template>
+  <span class="tabular-nums">{{ shown }}</span>
+</template>

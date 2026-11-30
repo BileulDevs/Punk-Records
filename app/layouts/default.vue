@@ -1,3 +1,27 @@
+<script setup lang="ts">
+// Over the home video the header is clear; it turns solid once the page scrolls.
+const links = [
+  { to: '/cards', label: 'Cartes' },
+  { to: '/sets', label: 'Sets' },
+  { to: '/api-docs', label: 'API' },
+]
+
+const route = useRoute()
+const isHome = computed(() => route.path === '/')
+
+// The bar is clear only at the top of the home page, over the video.
+const scrolled = ref(false)
+const solid = computed(() => !isHome.value || scrolled.value)
+function onScroll() {
+  scrolled.value = window.scrollY > 24
+}
+onMounted(() => {
+  onScroll()
+  window.addEventListener('scroll', onScroll, { passive: true })
+})
+onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
+</script>
+
 <template>
   <div class="flex min-h-dvh flex-col">
     <a
@@ -7,7 +31,6 @@
       Aller au contenu
     </a>
 
-    <!-- Over the home video the bar is clear; it turns solid once the page scrolls. -->
     <header
       class="fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color] duration-300"
       :class="
@@ -109,26 +132,3 @@
     </footer>
   </div>
 </template>
-
-<script setup lang="ts">
-const links = [
-  { to: '/cards', label: 'Cartes' },
-  { to: '/sets', label: 'Sets' },
-  { to: '/api-docs', label: 'API' },
-]
-
-const route = useRoute()
-const isHome = computed(() => route.path === '/')
-
-// The bar is clear only at the top of the home page, over the video.
-const scrolled = ref(false)
-const solid = computed(() => !isHome.value || scrolled.value)
-function onScroll() {
-  scrolled.value = window.scrollY > 24
-}
-onMounted(() => {
-  onScroll()
-  window.addEventListener('scroll', onScroll, { passive: true })
-})
-onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
-</script>

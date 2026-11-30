@@ -1,13 +1,33 @@
+<script setup lang="ts">
+const repoUrl = 'https://github.com/BileulDevs/Punk-Records'
+const issuesUrl = `${repoUrl}/issues`
+
+// An editorial layout: the heading in a narrow column, the text at a reading measure.
+const section = 'grid gap-6 border-b border-line py-12 lg:grid-cols-12'
+const heading = 'display text-2xl lg:col-span-4'
+const number =
+  'mb-3 block font-mono text-xs font-normal tracking-normal text-yolk'
+const body = 'max-w-2xl space-y-4 leading-relaxed text-shell/85 lg:col-span-8'
+const list =
+  "space-y-4 [&>li]:relative [&>li]:pl-6 [&>li]:before:absolute [&>li]:before:left-0 [&>li]:before:text-faint [&>li]:before:content-['—']"
+
+usePageSeo({
+  title: 'À propos',
+  description:
+    "Punk-Records, projet de fans non affilié à Bandai : propriété des droits, conditions d'utilisation de l'API et données personnelles.",
+})
+</script>
+
 <template>
   <article class="shell pt-12 sm:pt-16">
-    <header class="border-b border-line pb-10">
-      <p class="eyebrow">Projet</p>
-      <h1 class="display mt-3 text-5xl sm:text-7xl">À propos</h1>
-      <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-        Punk-Records est un projet de fans : une base de données des cartes du
-        ONE PIECE Card Game, consultable sur ce site et par une API publique.
-      </p>
-    </header>
+    <PageHeader eyebrow="Projet" title="À propos">
+      <template #lead>
+        <p>
+          Punk-Records est un projet de fans : une base de données des cartes du
+          ONE PIECE Card Game, consultable sur ce site et par une API publique.
+        </p>
+      </template>
+    </PageHeader>
 
     <section aria-labelledby="rights-title" :class="section">
       <h2 id="rights-title" :class="heading">
@@ -127,23 +147,3 @@
     </section>
   </article>
 </template>
-
-<script setup lang="ts">
-const repoUrl = 'https://github.com/BileulDevs/Punk-Records'
-const issuesUrl = `${repoUrl}/issues`
-
-// An editorial layout: the heading in a narrow column, the text at a reading measure.
-const section = 'grid gap-6 border-b border-line py-12 lg:grid-cols-12'
-const heading = 'display text-2xl lg:col-span-4'
-const number =
-  'mb-3 block font-mono text-xs font-normal tracking-normal text-yolk'
-const body = 'max-w-2xl space-y-4 leading-relaxed text-shell/85 lg:col-span-8'
-const list =
-  "space-y-4 [&>li]:relative [&>li]:pl-6 [&>li]:before:absolute [&>li]:before:left-0 [&>li]:before:text-faint [&>li]:before:content-['—']"
-
-usePageSeo({
-  title: 'À propos',
-  description:
-    "Punk-Records, projet de fans non affilié à Bandai : propriété des droits, conditions d'utilisation de l'API et données personnelles.",
-})
-</script>
