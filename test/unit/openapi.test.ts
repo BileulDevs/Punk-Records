@@ -66,3 +66,13 @@ describe('route groups', () => {
     }
   })
 })
+
+describe('operation ids', () => {
+  it('gives every route a unique id, used by Swagger UI deep links', () => {
+    const ids = Object.values(doc.paths).map((item) => item.get?.operationId)
+    expect(
+      ids.every((id) => typeof id === 'string' && /^[a-z]\w*$/i.test(id)),
+    ).toBe(true)
+    expect(new Set(ids).size).toBe(ids.length)
+  })
+})

@@ -8,6 +8,7 @@ declare module 'swagger-ui-dist/swagger-ui-es-bundle.js' {
     defaultModelsExpandDepth?: number
     tryItOutEnabled?: boolean
     displayRequestDuration?: boolean
+    requestInterceptor?: (request: { url: string }) => { url: string }
   }
   const SwaggerUIBundle: (options: SwaggerUIOptions) => unknown
   export default SwaggerUIBundle

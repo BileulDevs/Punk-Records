@@ -172,6 +172,7 @@ export function openApiDocument(origin: string): Json {
         get: {
           tags: ['Cards'],
           summary: 'List prints',
+          operationId: 'listCards',
           description:
             'Every print (base prints followed by their variants), filtered, sorted and paginated.',
           parameters: [...PAGINATION, ...CARD_FILTERS],
@@ -189,6 +190,7 @@ export function openApiDocument(origin: string): Json {
         get: {
           tags: ['Cards'],
           summary: 'Get a print',
+          operationId: 'getCard',
           description:
             'The base print of a card number, or one of its variants.',
           parameters: [
@@ -211,6 +213,7 @@ export function openApiDocument(origin: string): Json {
         get: {
           tags: ['Sets'],
           summary: 'List sets',
+          operationId: 'listSets',
           responses: {
             '200': {
               description: 'Every set, by code.',
@@ -225,6 +228,7 @@ export function openApiDocument(origin: string): Json {
         get: {
           tags: ['Sets'],
           summary: 'Get a set',
+          operationId: 'getSet',
           parameters: [SET_PARAM],
           responses: {
             '200': { description: 'The set.', ...json(ref('Set')) },
@@ -238,6 +242,7 @@ export function openApiDocument(origin: string): Json {
         get: {
           tags: ['Sets'],
           summary: 'List the prints of a set',
+          operationId: 'listSetCards',
           description:
             'Same filters, search, sort and pagination as /api/cards; a set parameter is ignored.',
           parameters: [
@@ -260,6 +265,7 @@ export function openApiDocument(origin: string): Json {
         get: {
           tags: ['Service'],
           summary: 'Service health',
+          operationId: 'getHealth',
           description:
             'For monitoring: 200 when the API and its database answer, 503 otherwise. Never cached.',
           responses: {
@@ -276,6 +282,7 @@ export function openApiDocument(origin: string): Json {
         get: {
           tags: ['Service'],
           summary: 'This document',
+          operationId: 'getOpenApi',
           responses: { '200': { description: 'OpenAPI 3.1 document.' } },
           ...curl(origin, '/api/openapi.json'),
         },

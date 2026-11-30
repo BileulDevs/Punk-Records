@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { withoutEmptyParams } from '~/utils/query'
+
 /**
  * Swagger UI on the same OpenAPI document as the documentation page, to try each route
  * from the browser. Swagger UI is browser-only and heavy (about 1 MB): its script and
@@ -23,6 +25,12 @@ onMounted(async () => {
       defaultModelsExpandDepth: 0,
       tryItOutEnabled: true,
       displayRequestDuration: true,
+      // A list cleared back to "--" is sent as "rarity=", which the API rejects (an empty
+      // list is not a filter): send only the parameters that have a value.
+      requestInterceptor: (request) => ({
+        ...request,
+        url: withoutEmptyParams(request.url),
+      }),
     })
     status.value = 'ready'
   } catch (error) {
