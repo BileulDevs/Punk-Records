@@ -51,17 +51,21 @@
           </div>
 
           <div class="min-w-0 lg:col-span-6 2xl:col-span-7">
-            <header class="animate-rise">
+            <header class="@container animate-rise">
               <p class="eyebrow flex flex-wrap items-center gap-x-3 gap-y-1">
                 <span class="text-yolk">{{ card.id }}</span>
                 <span>{{ TYPE_LABELS[card.type] }}</span>
                 <span>{{ card.rarity }}</span>
                 <span v-if="card.language !== 'EN'">{{ card.language }}</span>
               </p>
+              <!-- Sized to its column (cqi), and broken only after a dot or a space:
+                   "Marshall.D." / "Teach", never "Marshall.D.T" / "each". -->
               <h1
-                class="display mt-4 text-[clamp(2rem,5.5vw,4.75rem)] leading-[0.95] [overflow-wrap:anywhere]"
+                class="display mt-4 text-[clamp(2rem,11cqi,4.75rem)] leading-[0.95] break-words"
               >
-                {{ card.name }}
+                <template v-for="(part, i) in nameParts" :key="i"
+                  >{{ part }}<wbr
+                /></template>
               </h1>
               <ul
                 v-if="card.colors.length"
@@ -286,6 +290,12 @@ if (error.value) throw createError({ ...notFound, fatal: true })
 watch(error, (value) => {
   if (value) showError(notFound)
 })
+
+// Names glue words with dots, brackets, quotes and capitals ("Marshall.D.Teach",
+// "Miss.MerryChristmas(Drophy)", 'Eustass"Captain"Kid'): a line may break there.
+const nameParts = computed(
+  () => card.value?.name.split(/(?<=[.)"])|(?=[("])|(?<=[a-z])(?=[A-Z])/) ?? [],
+)
 
 const glow = computed(() => {
   const colors = card.value?.colors.map((c) => COLOR_VALUES[c]) ?? []
