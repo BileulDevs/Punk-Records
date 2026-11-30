@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { latestBooster, splitSetName } from '../../app/utils/set-name'
+import {
+  latestBooster,
+  productSet,
+  splitSetName,
+} from '../../app/utils/set-name'
 
 describe('splitSetName', () => {
   it('splits the product kind from an upper-case title', () => {
@@ -33,6 +37,32 @@ describe('splitSetName', () => {
       title: 'Promotion card',
     })
     expect(splitSetName(null)).toEqual({ kind: null, title: null })
+  })
+})
+
+describe('productSet', () => {
+  it('reads the set code and the title of a product', () => {
+    expect(productSet('-Anime 25th Collection- [EB-02]')).toEqual({
+      code: 'EB-02',
+      title: 'Anime 25th Collection',
+    })
+    expect(productSet('-AWAKENING OF THE NEW ERA-[OP05]')).toEqual({
+      code: 'OP-05',
+      title: 'Awakening of the New Era',
+    })
+  })
+
+  it('drops the product kind and points a double code to its first set', () => {
+    expect(
+      productSet('BOOSTER PACK -THE AZURE SEA’S SEVEN- [OP14-EB04]'),
+    ).toEqual({ code: 'OP-14', title: 'The Azure Sea’s Seven' })
+  })
+
+  it('keeps a product without a set code as plain text', () => {
+    expect(productSet('Pre-Release OP02')).toEqual({
+      code: null,
+      title: 'Pre-Release OP02',
+    })
   })
 })
 

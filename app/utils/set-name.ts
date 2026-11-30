@@ -44,6 +44,25 @@ export function splitSetName(name: SetResponse['name']): {
   }
 }
 
+/**
+ * A product a card comes from, as the card list writes it, with the set it points to:
+ * "-Anime 25th Collection- [EB-02]" gives set "EB-02" and title "Anime 25th Collection";
+ * "[OP05]" becomes "OP-05", and a double code "[OP15-EB04]" points to its first set.
+ * A product without a set code (promos, events) keeps its text and no set.
+ */
+export function productSet(product: string): {
+  code: string | null
+  title: string
+} {
+  const match = product.match(/\[([A-Z]+)-?(\d+)(?:-[A-Z]+\d+)?\]\s*$/)
+  if (!match) return { code: null, title: product }
+  const name = product.slice(0, match.index).trim()
+  return {
+    code: `${match[1]}-${match[2]!.padStart(2, '0')}`,
+    title: titleCase(name.replace(/^[^-]*-(.+)-$/, '$1').trim()) || name,
+  }
+}
+
 /** The newest main booster ("OP-18"), the set the home page showcases. */
 export function latestBooster(sets: SetResponse[]): SetResponse | null {
   const number = (s: SetResponse) =>

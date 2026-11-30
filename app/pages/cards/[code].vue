@@ -180,8 +180,14 @@
               >
                 <h2 id="products-title" class="eyebrow">Disponible dans</h2>
                 <ul class="mt-4 space-y-2 text-sm text-muted">
-                  <li v-for="product in card.obtainedFrom" :key="product">
-                    {{ product }}
+                  <li v-for="product in products" :key="product.text">
+                    <NuxtLink
+                      v-if="product.code"
+                      :to="`/sets/${product.code}`"
+                      class="link"
+                      >{{ product.title }} ({{ product.code }})</NuxtLink
+                    >
+                    <template v-else>{{ product.text }}</template>
                   </li>
                 </ul>
               </section>
@@ -285,6 +291,14 @@ const stats = computed(() => {
     { label: 'Rareté', value: c.rarity },
   ]
 })
+
+// Products the card comes from, linked to their set when the name carries its code.
+const products = computed(() =>
+  (card.value?.obtainedFrom ?? []).map((text) => ({
+    text,
+    ...productSet(text),
+  })),
+)
 
 // The base print and each variant, the shown one marked as current.
 const prints = computed(() => {
