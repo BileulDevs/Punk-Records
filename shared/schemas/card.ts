@@ -199,4 +199,6 @@ export interface SetResponse {
   cardCount: number
   /** English release date, "2022-12-02"; null if unknown (promos). */
   releasedAt: string | null
+  /** Product image of the set, "/images/sets/OP-01.webp"; null if there is none. */
+  image: string | null
 }
