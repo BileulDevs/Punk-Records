@@ -1,73 +1,138 @@
 <template>
-  <div class="space-y-6">
-    <div class="flex flex-wrap items-baseline justify-between gap-2">
-      <h1 class="text-2xl font-bold tracking-tight">Cartes</h1>
-      <p v-if="data" class="text-sm text-slate-400" aria-live="polite">
-        {{ data.meta.total.toLocaleString('fr-FR') }}
-        {{ data.meta.total > 1 ? 'impressions' : 'impression' }}
+  <div class="shell pt-12 sm:pt-16">
+    <header
+      class="flex flex-wrap items-end justify-between gap-x-8 gap-y-4 border-b border-line pb-8"
+    >
+      <div>
+        <p class="eyebrow">01 — Catalogue</p>
+        <h1 class="display mt-3 text-5xl sm:text-7xl">Cartes</h1>
+      </div>
+      <p class="font-mono text-sm text-muted" aria-live="polite">
+        <template v-if="data">
+          <span class="text-shell">{{
+            data.meta.total.toLocaleString('fr-FR')
+          }}</span>
+          {{ data.meta.total > 1 ? 'impressions' : 'impression' }}
+        </template>
+        <template v-else>&nbsp;</template>
       </p>
-    </div>
+    </header>
 
-    <div class="grid gap-8 md:grid-cols-[16rem_1fr]">
+    <div class="grid gap-10 pt-8 lg:grid-cols-[17rem_1fr] xl:gap-14">
       <aside>
         <button
           type="button"
-          class="mb-3 w-full rounded-md border border-slate-700 px-4 py-2 text-left text-sm md:hidden"
+          class="btn btn-ghost w-full justify-between lg:hidden"
           :aria-expanded="showFilters"
           aria-controls="card-filters"
-          @click="showFilters = !showFilters"
+          @click="showFilters = true"
         >
-          {{ showFilters ? 'Masquer les filtres' : 'Afficher les filtres' }}
+          Filtres et tri
+          <span
+            v-if="chips.length"
+            class="rounded-full bg-yolk px-2 py-0.5 font-mono text-[0.6875rem] text-on-yolk"
+            >{{ chips.length }}</span
+          >
         </button>
+        <!-- A full-screen sheet on small screens, a sticky column from lg up. -->
         <div
           id="card-filters"
-          :class="showFilters ? 'block' : 'hidden'"
-          class="md:block"
+          :class="
+            showFilters
+              ? 'fixed inset-0 z-[55] overflow-y-auto bg-page px-5 pb-10'
+              : 'hidden'
+          "
+          class="lg:sticky lg:top-24 lg:block lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto lg:pr-3 lg:[scrollbar-width:thin]"
+          @keydown.esc="showFilters = false"
         >
-          <CardFilters :query="route.query" :sets="sets" />
+          <div
+            v-if="showFilters"
+            class="sticky top-0 z-10 -mx-5 mb-4 flex h-16 items-center justify-between border-b border-line bg-page px-5 lg:hidden"
+          >
+            <p class="display">Filtres</p>
+            <button
+              ref="close"
+              type="button"
+              class="btn btn-ghost px-4"
+              @click="showFilters = false"
+            >
+              Fermer
+            </button>
+          </div>
+          <CardFilters
+            :query="route.query"
+            :sets="sets"
+            @applied="showFilters = false"
+          />
         </div>
       </aside>
 
-      <section aria-label="Résultats" class="min-w-0 space-y-6">
-        <p v-if="status === 'pending' && !data" class="text-slate-400">
-          Chargement des cartes…
-        </p>
+      <section aria-label="Résultats" class="min-w-0 space-y-8">
+        <ul v-if="chips.length" class="flex flex-wrap items-center gap-2">
+          <li v-for="chip in chips" :key="chip.key">
+            <NuxtLink
+              :to="{ path: '/cards', query: chip.query }"
+              class="group inline-flex items-center gap-2 rounded-full border border-line-strong py-1 pr-2 pl-3 text-xs text-shell transition-colors hover:border-yolk"
+            >
+              {{ chip.label }}
+              <span
+                class="flex size-4 items-center justify-center rounded-full bg-raised-2 text-muted transition-colors group-hover:bg-yolk group-hover:text-on-yolk"
+                aria-hidden="true"
+                >×</span
+              >
+              <span class="sr-only">(retirer ce filtre)</span>
+            </NuxtLink>
+          </li>
+          <li>
+            <NuxtLink to="/cards" class="link ml-1 text-xs text-muted"
+              >Tout effacer</NuxtLink
+            >
+          </li>
+        </ul>
 
-        <div
-          v-else-if="error"
-          role="alert"
-          class="rounded-lg border border-red-400/50 bg-red-950/40 p-4 text-sm"
+        <StatePanel
+          v-if="error"
+          tone="error"
+          :title="
+            error.statusCode === 400
+              ? 'Certains filtres ne sont pas valides'
+              : 'Les cartes ne peuvent pas être chargées pour le moment'
+          "
         >
-          <p class="font-semibold">{{ errorMessage }}</p>
-          <ul
-            v-if="errorDetails.length"
-            class="mt-2 list-inside list-disc text-slate-300"
-          >
+          <ul v-if="errorDetails.length" class="space-y-1 text-left">
             <li v-for="detail in errorDetails" :key="detail.path">
-              <code>{{ detail.path }}</code> : {{ detail.message }}
+              <code class="font-mono text-shell">{{ detail.path }}</code> :
+              {{ detail.message }}
             </li>
           </ul>
-          <NuxtLink
-            to="/cards"
-            class="mt-3 inline-block text-cyan-300 underline"
-          >
-            Réinitialiser les filtres
-          </NuxtLink>
-        </div>
+          <p v-else>Réessayez dans quelques instants.</p>
+          <template #action>
+            <NuxtLink to="/cards" class="btn btn-ghost"
+              >Réinitialiser les filtres</NuxtLink
+            >
+          </template>
+        </StatePanel>
 
-        <div v-else-if="data && data.data.length === 0" class="text-slate-400">
-          <p>Aucune carte ne correspond à ces filtres.</p>
-          <NuxtLink to="/cards" class="text-cyan-300 underline">
-            Réinitialiser les filtres
-          </NuxtLink>
-        </div>
+        <StatePanel
+          v-else-if="data && data.data.length === 0"
+          title="Aucune carte ne correspond"
+        >
+          <p>Retirez un filtre ou essayez une autre orthographe du nom.</p>
+          <template #action>
+            <NuxtLink to="/cards" class="btn btn-ghost"
+              >Réinitialiser les filtres</NuxtLink
+            >
+          </template>
+        </StatePanel>
 
-        <template v-else-if="data">
+        <template v-else>
           <CardGrid
-            :cards="data.data"
-            :class="{ 'opacity-60': status === 'pending' }"
+            :cards="data?.data"
+            class="transition-opacity duration-300"
+            :class="{ 'opacity-40': status === 'pending' && data }"
+            :aria-busy="status === 'pending'"
           />
-          <PaginationNav v-bind="data.meta" />
+          <PaginationNav v-if="data" v-bind="data.meta" />
         </template>
       </section>
     </div>
@@ -88,14 +153,20 @@ const { data, status, error } = await useFetch<
 >('/api/cards', { query: computed(() => route.query) })
 const { data: sets } = await useFetch<SetResponse[]>('/api/sets')
 
-const showFilters = ref(false)
-
-const errorMessage = computed(() =>
-  error.value?.statusCode === 400
-    ? 'Certains filtres ne sont pas valides :'
-    : 'Les cartes ne peuvent pas être chargées pour le moment.',
-)
+const chips = computed(() => activeFilters(route.query))
 const errorDetails = computed(() => error.value?.data?.error.details ?? [])
+
+// The filter sheet (small screens): focus its close button on open, lock the page behind.
+const showFilters = ref(false)
+const close = useTemplateRef('close')
+watch(showFilters, async (open) => {
+  document.documentElement.style.overflow = open ? 'hidden' : ''
+  if (open) {
+    await nextTick()
+    close.value?.focus()
+  }
+})
+onBeforeUnmount(() => (document.documentElement.style.overflow = ''))
 
 usePageSeo(() => ({
   title: 'Cartes',

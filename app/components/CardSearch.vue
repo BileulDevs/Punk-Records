@@ -1,6 +1,27 @@
 <template>
   <!-- A plain GET form: the search works before hydration and without JavaScript. -->
-  <form action="/cards" method="get" role="search" class="flex gap-2">
+  <form
+    action="/cards"
+    method="get"
+    role="search"
+    class="group flex items-center gap-2 rounded-full border bg-page/70 p-1.5 pl-5 transition-[border-color,background-color] duration-300 focus-within:border-yolk focus-within:bg-page/90"
+    :class="large ? 'border-white/20' : 'border-line'"
+  >
+    <svg
+      viewBox="0 0 20 20"
+      class="size-4 shrink-0 text-muted transition-colors group-focus-within:text-yolk"
+      aria-hidden="true"
+    >
+      <circle
+        cx="9"
+        cy="9"
+        r="6"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+      />
+      <path d="m13.5 13.5 4 4" stroke="currentColor" stroke-width="1.6" />
+    </svg>
     <label for="card-search" class="sr-only">Rechercher une carte</label>
     <input
       id="card-search"
@@ -9,12 +30,14 @@
       type="search"
       maxlength="100"
       required
-      placeholder="Nom d'une carte, par ex. Monkey D. Luffy"
-      class="min-w-0 flex-1 rounded-md border border-slate-700 bg-ink-raised px-4 py-3 text-base text-slate-100 placeholder:text-slate-400 focus:border-cyan-300 focus:outline-none"
+      placeholder="Monkey.D.Luffy, Nami, Kaido…"
+      class="min-w-0 flex-1 bg-transparent text-shell placeholder:text-muted focus:outline-none"
+      :class="large ? 'py-2 text-base sm:text-lg' : 'py-1.5 text-sm'"
     />
     <button
       type="submit"
-      class="rounded-md bg-cyan-300 px-5 py-3 font-semibold text-ink hover:bg-cyan-200"
+      class="btn btn-primary"
+      :class="large ? 'sm:px-6 sm:py-3' : ''"
     >
       Rechercher
     </button>
@@ -22,6 +45,6 @@
 </template>
 
 <script setup lang="ts">
-const props = defineProps<{ initial?: string }>()
+const props = defineProps<{ initial?: string; large?: boolean }>()
 const query = ref(props.initial ?? '')
 </script>

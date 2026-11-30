@@ -1,109 +1,238 @@
 <template>
-  <article v-if="card" class="space-y-8">
-    <NuxtLink to="/cards" class="text-sm text-slate-400 hover:text-cyan-300">
-      ← Toutes les cartes
-    </NuxtLink>
-
-    <header class="space-y-3">
+  <div>
+    <!-- Wrapped: the page transition needs a root element, not a v-if comment. -->
+    <article v-if="card" class="relative isolate">
+      <!-- A glow drawn from the card's own colors, behind the image. -->
       <div
-        class="flex h-2 max-w-xs overflow-hidden rounded-full"
+        class="pointer-events-none absolute inset-x-0 -top-16 -z-10 h-[46rem] opacity-50"
+        :style="{ background: glow }"
         aria-hidden="true"
-      >
-        <span
-          v-for="color in card.colors"
-          :key="color"
-          class="flex-1"
-          :class="COLOR_CLASSES[color]"
-        />
-      </div>
-      <h1 class="text-3xl font-bold tracking-tight">{{ card.name }}</h1>
-      <p class="font-mono text-sm text-slate-400">
-        {{ card.id }} · {{ card.rarity }} · {{ TYPE_LABELS[card.type] }} ·
-        <template v-if="card.colors.length">
-          {{ card.colors.join(' / ') }} ·
-        </template>
-        <NuxtLink
-          :to="`/sets/${card.set}`"
-          class="text-cyan-300 hover:underline"
-        >
-          {{ card.set }}
-        </NuxtLink>
-      </p>
-    </header>
+      />
 
-    <div class="grid gap-8 md:grid-cols-[1fr_18rem]">
-      <div class="space-y-8">
-        <section aria-labelledby="effects-title" class="space-y-3">
-          <h2 id="effects-title" class="text-lg font-semibold">Effet</h2>
-          <p
-            v-if="!card.effects.length && !card.keywords.length"
-            class="text-slate-400"
+      <div class="shell pt-8 sm:pt-12">
+        <nav aria-label="Fil d'Ariane">
+          <ol
+            class="flex flex-wrap items-center gap-2 font-mono text-xs text-muted"
           >
-            {{
-              card.type === 'DON'
-                ? 'Carte DON!! : pas d’effet propre.'
-                : 'Aucun effet (carte vanilla).'
-            }}
-          </p>
-          <p v-if="card.keywords.length" class="flex flex-wrap gap-2">
-            <span
-              v-for="keyword in card.keywords"
-              :key="keyword"
-              class="rounded bg-amber-300/15 px-2 py-0.5 text-sm font-medium text-amber-200"
-            >
-              {{ keyword }}
-            </span>
-          </p>
-          <ul class="space-y-3">
-            <li
-              v-for="(effect, index) in card.effects"
-              :key="index"
-              class="rounded-lg border border-slate-800 bg-ink-raised p-4"
-            >
-              <p
-                v-if="effectTags(effect).length"
-                class="mb-2 flex flex-wrap gap-1.5"
-              >
-                <span
-                  v-for="tag in effectTags(effect)"
-                  :key="tag"
-                  class="rounded bg-cyan-300/15 px-2 py-0.5 font-mono text-xs text-cyan-200"
-                >
-                  {{ tag }}
-                </span>
-              </p>
-              <p class="leading-relaxed whitespace-pre-line">
-                {{ effect.text }}
-              </p>
+            <li><NuxtLink to="/cards" class="link">Catalogue</NuxtLink></li>
+            <li aria-hidden="true">/</li>
+            <li>
+              <NuxtLink :to="`/sets/${card.set}`" class="link">{{
+                card.set
+              }}</NuxtLink>
             </li>
-          </ul>
-          <div
-            v-if="card.trigger"
-            class="rounded-lg border border-amber-300/40 bg-ink-raised p-4"
-          >
-            <p class="mb-2 font-mono text-xs text-amber-200">Trigger</p>
-            <p class="leading-relaxed">{{ card.trigger }}</p>
-          </div>
-        </section>
+            <li aria-hidden="true">/</li>
+            <li class="text-shell" aria-current="page">{{ card.id }}</li>
+          </ol>
+        </nav>
 
-        <section v-if="card.prints.length > 1" aria-labelledby="variants-title">
-          <h2 id="variants-title" class="mb-3 text-lg font-semibold">
-            Impressions
-          </h2>
-          <ul class="flex flex-wrap gap-2 font-mono text-sm">
+        <div class="mt-8 grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div class="lg:col-span-5">
+            <div class="mx-auto max-w-sm lg:sticky lg:top-24 lg:max-w-none">
+              <TiltCard :max="9" :scale="1.01">
+                <CardImage
+                  :key="card.id"
+                  :src="cardImageUrl(card)"
+                  :alt="`${card.name} (${card.id})`"
+                  eager
+                  class="shadow-[0_40px_80px_-30px_rgb(0_0_0/0.9)]"
+                />
+              </TiltCard>
+              <p class="mt-4 text-center">
+                <a
+                  v-if="card.sourceUrl"
+                  :href="card.sourceUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link text-xs text-muted"
+                >
+                  Voir la carte sur la liste officielle ↗
+                </a>
+              </p>
+            </div>
+          </div>
+
+          <div class="min-w-0 lg:col-span-7">
+            <header class="animate-rise">
+              <p class="eyebrow flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span class="text-yolk">{{ card.id }}</span>
+                <span>{{ TYPE_LABELS[card.type] }}</span>
+                <span>{{ card.rarity }}</span>
+                <span v-if="card.language !== 'EN'">{{ card.language }}</span>
+              </p>
+              <h1
+                class="display mt-4 text-[clamp(2rem,5.5vw,4.75rem)] leading-[0.95] [overflow-wrap:anywhere]"
+              >
+                {{ card.name }}
+              </h1>
+              <ul
+                v-if="card.colors.length"
+                class="mt-6 flex flex-wrap gap-2"
+                aria-label="Couleurs"
+              >
+                <li
+                  v-for="color in card.colors"
+                  :key="color"
+                  class="inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-xs"
+                >
+                  <span
+                    class="size-2.5 rounded-full ring-1 ring-white/15"
+                    :class="COLOR_CLASSES[color]"
+                    aria-hidden="true"
+                  />
+                  {{ COLOR_LABELS[color] }}
+                </li>
+              </ul>
+            </header>
+
+            <!-- Specs: big numerals, small labels, like a product sheet. -->
+            <dl
+              class="mt-10 grid animate-rise grid-cols-2 border-t border-l border-line [animation-delay:100ms] sm:grid-cols-3"
+            >
+              <div
+                v-for="stat in stats"
+                :key="stat.label"
+                class="border-r border-b border-line px-5 py-5"
+              >
+                <dt class="eyebrow">{{ stat.label }}</dt>
+                <dd
+                  class="mt-2 truncate tabular-nums"
+                  :class="
+                    stat.big
+                      ? 'display text-3xl sm:text-4xl'
+                      : 'text-lg font-medium'
+                  "
+                  :title="String(stat.value)"
+                >
+                  {{ stat.value }}
+                </dd>
+              </div>
+            </dl>
+
+            <section
+              aria-labelledby="effects-title"
+              class="mt-14 animate-rise [animation-delay:200ms]"
+            >
+              <h2 id="effects-title" class="eyebrow">Effet</h2>
+              <p
+                v-if="!card.effects.length && !card.keywords.length"
+                class="mt-4 text-muted"
+              >
+                {{
+                  card.type === 'DON'
+                    ? 'Carte DON!! : pas d’effet propre.'
+                    : 'Aucun effet (carte vanilla).'
+                }}
+              </p>
+              <p v-if="card.keywords.length" class="mt-4 flex flex-wrap gap-2">
+                <EffectTag
+                  v-for="keyword in card.keywords"
+                  :key="keyword"
+                  :label="keyword"
+                  keyword
+                />
+              </p>
+              <ul class="mt-4 divide-y divide-line border-y border-line">
+                <li
+                  v-for="(effect, index) in card.effects"
+                  :key="index"
+                  class="py-5"
+                >
+                  <p
+                    v-if="effectTags(effect).length"
+                    class="mb-3 flex flex-wrap gap-1.5"
+                  >
+                    <EffectTag
+                      v-for="tag in effectTags(effect)"
+                      :key="tag"
+                      :label="tag"
+                    />
+                  </p>
+                  <p
+                    class="text-[1.0625rem] leading-relaxed whitespace-pre-line text-shell/90"
+                  >
+                    {{ effect.text }}
+                  </p>
+                </li>
+                <li v-if="card.trigger" class="py-5">
+                  <p class="mb-3"><EffectTag label="Trigger" /></p>
+                  <p class="text-[1.0625rem] leading-relaxed text-shell/90">
+                    {{ card.trigger }}
+                  </p>
+                </li>
+              </ul>
+            </section>
+
+            <div class="mt-14 grid gap-10 sm:grid-cols-2">
+              <section v-if="card.traits.length" aria-labelledby="traits-title">
+                <h2 id="traits-title" class="eyebrow">Traits</h2>
+                <ul class="mt-4 flex flex-wrap gap-1.5">
+                  <li v-for="trait in card.traits" :key="trait">
+                    <NuxtLink
+                      :to="{ path: '/cards', query: { trait } }"
+                      class="chip"
+                    >
+                      {{ trait }}
+                    </NuxtLink>
+                  </li>
+                </ul>
+              </section>
+
+              <section
+                v-if="card.obtainedFrom.length"
+                aria-labelledby="products-title"
+              >
+                <h2 id="products-title" class="eyebrow">Disponible dans</h2>
+                <ul class="mt-4 space-y-2 text-sm text-muted">
+                  <li v-for="product in card.obtainedFrom" :key="product">
+                    {{ product }}
+                  </li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </div>
+
+        <!-- Every print of this card number, as thumbnails. -->
+        <section
+          v-if="card.prints.length > 1"
+          aria-labelledby="variants-title"
+          class="mt-24 border-t border-line pt-10"
+        >
+          <div class="flex items-baseline justify-between gap-4">
+            <h2 id="variants-title" class="display text-2xl sm:text-3xl">
+              Impressions
+            </h2>
+            <p class="font-mono text-xs text-muted">
+              {{ card.prints.length }} versions
+            </p>
+          </div>
+          <ul
+            class="mt-8 grid grid-cols-3 gap-4 sm:grid-cols-4 md:grid-cols-6 xl:grid-cols-8"
+          >
             <li v-for="print in prints" :key="print.label">
               <NuxtLink
                 :to="print.to"
-                class="block rounded-md border px-3 py-1.5"
-                :class="
-                  print.current
-                    ? 'border-cyan-300 text-cyan-300'
-                    : 'border-slate-700 hover:border-cyan-300'
-                "
+                class="group block"
                 :aria-current="print.current ? 'page' : undefined"
               >
-                {{ print.label }}
-                <span class="block text-xs text-slate-400">
+                <span
+                  class="card-corners block ring-offset-4 ring-offset-page transition-[box-shadow,opacity]"
+                  :class="
+                    print.current
+                      ? 'ring-2 ring-yolk'
+                      : 'opacity-70 group-hover:opacity-100'
+                  "
+                >
+                  <CardImage :src="print.image" alt="" />
+                </span>
+                <span
+                  class="mt-3 block font-mono text-[0.6875rem]"
+                  :class="print.current ? 'text-yolk' : 'text-muted'"
+                >
+                  {{ print.label }}
+                </span>
+                <span class="block font-mono text-[0.6875rem] text-faint">
                   {{ print.detail }}
                 </span>
               </NuxtLink>
@@ -111,61 +240,8 @@
           </ul>
         </section>
       </div>
-
-      <aside class="order-first space-y-6 md:order-none">
-        <CardImage
-          :src="cardImageUrl(card)"
-          :alt="`${card.name} (${card.id})`"
-          eager
-          class="mx-auto max-w-xs md:max-w-none"
-        />
-        <dl
-          class="grid grid-cols-2 gap-x-4 gap-y-3 rounded-lg border border-slate-800 bg-ink-raised p-4 text-sm"
-        >
-          <template v-for="stat in stats" :key="stat.label">
-            <dt class="text-slate-400">{{ stat.label }}</dt>
-            <dd class="font-mono">{{ stat.value }}</dd>
-          </template>
-        </dl>
-
-        <div v-if="card.traits.length">
-          <h2 class="mb-2 text-sm font-semibold">Traits</h2>
-          <ul class="flex flex-wrap gap-1.5 text-sm">
-            <li v-for="trait in card.traits" :key="trait">
-              <NuxtLink
-                :to="{ path: '/cards', query: { trait } }"
-                class="block rounded border border-slate-700 px-2 py-0.5 hover:border-cyan-300"
-              >
-                {{ trait }}
-              </NuxtLink>
-            </li>
-          </ul>
-        </div>
-
-        <div v-if="card.obtainedFrom.length">
-          <h2 class="mb-2 text-sm font-semibold">Disponible dans</h2>
-          <ul class="space-y-1 text-sm text-slate-300">
-            <li v-for="product in card.obtainedFrom" :key="product">
-              {{ product }}
-            </li>
-          </ul>
-        </div>
-
-        <ul class="space-y-2 text-sm">
-          <li v-if="card.sourceUrl">
-            <a
-              :href="card.sourceUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-cyan-300 hover:underline"
-            >
-              Voir la carte sur la liste officielle ↗
-            </a>
-          </li>
-        </ul>
-      </aside>
-    </div>
-  </article>
+    </article>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -189,18 +265,25 @@ watch(error, (value) => {
   if (value) showError(notFound)
 })
 
+const glow = computed(() => {
+  const colors = card.value?.colors.map((c) => COLOR_VALUES[c]) ?? []
+  const [first = 'var(--color-yolk)', second = first] = colors
+  return `radial-gradient(40% 50% at 22% 30%, color-mix(in srgb, ${first} 35%, transparent), transparent 70%), radial-gradient(35% 45% at 35% 45%, color-mix(in srgb, ${second} 25%, transparent), transparent 70%)`
+})
+
 const dash = (value: number | string | null) => value ?? '—'
 const stats = computed(() => {
   const c = card.value
   if (!c) return []
   // A DON!! card has no stat: only its version.
-  if (c.type === 'DON') return [{ label: 'Version', value: c.rarity }]
+  if (c.type === 'DON')
+    return [{ label: 'Version', value: c.rarity, big: true }]
   return [
     c.type === 'Leader'
-      ? { label: 'Vie', value: dash(c.life) }
-      : { label: 'Coût', value: dash(c.cost) },
-    { label: 'Puissance', value: dash(c.power) },
-    { label: 'Counter', value: dash(c.counter) },
+      ? { label: 'Vie', value: dash(c.life), big: true }
+      : { label: 'Coût', value: dash(c.cost), big: true },
+    { label: 'Puissance', value: dash(c.power), big: true },
+    { label: 'Counter', value: dash(c.counter), big: true },
     { label: 'Attribut', value: c.attribute.join(' / ') || '—' },
     { label: 'Bloc', value: dash(c.block) },
     { label: 'Rareté', value: c.rarity },
@@ -215,6 +298,7 @@ const prints = computed(() => {
     label: p.id,
     // What tells the prints apart: version, and language when not English.
     detail: p.language === 'EN' ? p.rarity : `${p.rarity} · ${p.language}`,
+    image: cardImageUrl({ id: p.id, type: c.type }),
     to: {
       path: `/cards/${c.code}`,
       query: p.artVariant ? { variant: p.artVariant } : {},

@@ -1,4 +1,5 @@
 <template>
+  <NuxtLoadingIndicator color="var(--color-yolk)" :height="2" />
   <NuxtRouteAnnouncer />
   <NuxtLayout>
     <NuxtPage />
@@ -12,5 +13,6 @@ useHead({
     title && title !== 'Punk-Records'
       ? `${title} · Punk-Records`
       : 'Punk-Records',
+  meta: [{ name: 'theme-color', content: '#0b0c10' }],
 })
 </script>

@@ -1,49 +1,95 @@
 <template>
-  <div class="space-y-10">
-    <div class="space-y-2">
-      <h1 class="text-2xl font-bold tracking-tight">Sets</h1>
-      <p class="text-slate-400">
+  <div class="shell pt-12 sm:pt-16">
+    <header
+      class="grid gap-6 border-b border-line pb-8 lg:grid-cols-12 lg:items-end"
+    >
+      <div class="lg:col-span-7">
+        <p class="eyebrow">02 — Sets</p>
+        <h1 class="display mt-3 text-5xl sm:text-7xl">Sets</h1>
+      </div>
+      <p class="max-w-md text-muted lg:col-span-5 lg:justify-self-end">
         Chaque carte appartient au set de son numéro, réimpressions comprises.
       </p>
-    </div>
+    </header>
 
-    <p v-if="error" role="alert" class="text-slate-400">
-      Les sets ne peuvent pas être chargés pour le moment.
-    </p>
+    <StatePanel
+      v-if="error"
+      tone="error"
+      title="Les sets ne peuvent pas être chargés pour le moment"
+      class="mt-10"
+    >
+      <p>Réessayez dans quelques instants.</p>
+    </StatePanel>
+
+    <!-- Families jump links: the list is long, start where you want. -->
+    <nav
+      v-else
+      aria-label="Familles de sets"
+      class="sticky top-16 z-10 -mx-5 overflow-x-auto border-b border-line bg-page/95 px-5 [scrollbar-width:none] sm:mx-0 sm:px-0"
+    >
+      <ul class="flex gap-6 py-4 font-mono text-xs whitespace-nowrap">
+        <li v-for="family in families" :key="family.prefix">
+          <a
+            :href="`#family-${family.prefix}`"
+            class="text-muted transition-colors hover:text-yolk"
+          >
+            {{ family.label }}
+            <span class="text-faint">{{ family.sets.length }}</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
 
     <section
       v-for="family in families"
       :key="family.prefix"
       :aria-labelledby="`family-${family.prefix}`"
-      class="space-y-3"
+      class="scroll-mt-32 pt-14"
     >
       <h2
         :id="`family-${family.prefix}`"
-        class="flex items-baseline gap-3 text-lg font-semibold"
+        class="flex scroll-mt-32 items-baseline gap-4"
       >
-        {{ family.label }}
-        <span class="font-mono text-sm font-normal text-slate-400">
-          {{ family.sets.length }}
+        <span class="display text-2xl sm:text-3xl">{{ family.label }}</span>
+        <span class="font-mono text-xs text-muted">
+          {{ family.sets.length }} sets ·
+          {{ family.cards.toLocaleString('fr-FR') }} impressions
         </span>
       </h2>
-      <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        <li v-for="set in family.sets" :key="set.code">
+      <!-- A table of elements: each cell draws its right and bottom hairline. -->
+      <ul
+        class="mt-6 grid grid-cols-2 border-t border-l border-line sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"
+      >
+        <li
+          v-for="set in family.sets"
+          :key="set.code"
+          class="border-r border-b border-line"
+        >
           <NuxtLink
             :to="`/sets/${set.code}`"
-            class="group flex h-full flex-col gap-1 rounded-lg border border-slate-800 bg-ink-raised p-4 hover:border-cyan-300"
+            class="group flex h-full min-h-40 flex-col justify-between gap-6 p-5 transition-colors hover:bg-raised focus-visible:-outline-offset-2"
           >
-            <span class="flex items-baseline justify-between gap-2">
+            <span class="flex items-start justify-between gap-3">
               <span
-                class="font-mono font-bold text-cyan-300 group-hover:underline"
+                class="display text-2xl transition-colors group-hover:text-yolk sm:text-3xl"
+                >{{ set.code }}</span
               >
-                {{ set.code }}
-              </span>
-              <span class="font-mono text-xs text-slate-400">
-                {{ set.cardCount }} cartes
-              </span>
+              <span
+                class="mt-1 font-mono text-[0.6875rem] text-muted tabular-nums"
+                >{{ set.cardCount }}</span
+              >
             </span>
-            <span class="text-sm text-slate-300">
-              {{ set.name ?? 'Nom inconnu' }}
+            <span class="space-y-1">
+              <span
+                v-if="set.kind"
+                class="eyebrow block text-[0.625rem] text-faint"
+                >{{ set.kind }}</span
+              >
+              <span
+                class="line-clamp-2 block text-sm leading-snug text-shell/85"
+              >
+                {{ set.title ?? 'Nom inconnu' }}
+              </span>
             </span>
           </NuxtLink>
         </li>
@@ -78,7 +124,8 @@ const families = computed(() => {
     .map(([prefix, list]) => ({
       prefix,
       label: FAMILIES[prefix] ?? prefix,
-      sets: list,
+      cards: list.reduce((n, s) => n + s.cardCount, 0),
+      sets: list.map((s) => ({ ...s, ...splitSetName(s.name) })),
     }))
 })
 

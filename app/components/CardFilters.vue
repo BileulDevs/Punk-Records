@@ -4,61 +4,65 @@
     ref="form"
     action="/cards"
     method="get"
-    class="space-y-5 text-sm"
+    class="divide-y divide-line text-sm"
     aria-label="Filtres"
     @change="apply"
-    @submit.prevent="apply"
+    @submit.prevent="submit"
   >
-    <div>
-      <label for="filter-q" class="mb-1 block font-medium">Nom</label>
-      <input
-        id="filter-q"
-        name="q"
-        type="search"
-        maxlength="100"
-        :value="queryValue(query, 'q')"
-        :class="field"
-      />
-    </div>
-
-    <div>
-      <label for="filter-set" class="mb-1 block font-medium">Set</label>
-      <select
-        id="filter-set"
-        name="set"
-        :value="queryValue(query, 'set')"
-        :class="field"
-      >
-        <option value="">Tous les sets</option>
-        <option v-for="set in sets ?? []" :key="set.code" :value="set.code">
-          {{ set.code }}{{ set.name ? ` · ${set.name}` : '' }}
-        </option>
-      </select>
-    </div>
-
-    <fieldset v-for="group in checkboxGroups" :key="group.name">
-      <legend class="mb-1 font-medium">{{ group.label }}</legend>
-      <div class="flex flex-wrap gap-x-4 gap-y-1">
-        <label
-          v-for="value in group.values"
-          :key="value"
-          class="flex items-center gap-1.5"
+    <div class="space-y-3 pb-6">
+      <div class="relative">
+        <label for="filter-q" class="eyebrow mb-2 block">Nom</label>
+        <input
+          id="filter-q"
+          name="q"
+          type="search"
+          maxlength="100"
+          placeholder="Luffy, Nami…"
+          :value="queryValue(query, 'q')"
+          class="field"
+        />
+      </div>
+      <div>
+        <label for="filter-set" class="eyebrow mb-2 block">Set</label>
+        <select
+          id="filter-set"
+          name="set"
+          :value="queryValue(query, 'set')"
+          class="field"
         >
+          <option value="">Tous les sets</option>
+          <option v-for="set in sets ?? []" :key="set.code" :value="set.code">
+            {{ set.code }}{{ setTitle(set) ? ` · ${setTitle(set)}` : '' }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <fieldset v-for="group in checkboxGroups" :key="group.name" class="py-6">
+      <legend class="eyebrow float-left mb-3 w-full">{{ group.label }}</legend>
+      <div class="clear-both flex flex-wrap gap-1.5">
+        <label v-for="value in group.values" :key="value" class="chip">
           <input
             type="checkbox"
             :name="group.name"
             :value="value"
             :checked="queryValues(query, group.name).includes(value)"
-            class="accent-cyan-300"
+            class="sr-only"
+          />
+          <span
+            v-if="group.name === 'color'"
+            class="size-2 rounded-full ring-1 ring-white/15"
+            :class="COLOR_CLASSES[value as keyof typeof COLOR_CLASSES]"
+            aria-hidden="true"
           />
           {{ labelOf(group, value) }}
         </label>
       </div>
     </fieldset>
 
-    <fieldset v-for="range in ranges" :key="range.label">
-      <legend class="mb-1 font-medium">{{ range.label }}</legend>
-      <div class="flex items-center gap-2">
+    <fieldset v-for="range in ranges" :key="range.label" class="py-6">
+      <legend class="eyebrow float-left mb-3 w-full">{{ range.label }}</legend>
+      <div class="clear-both flex items-center gap-2">
         <label class="sr-only" :for="`filter-${range.min}`">
           {{ range.label }} minimum
         </label>
@@ -70,9 +74,9 @@
           :step="range.step"
           placeholder="min"
           :value="queryValue(query, range.min)"
-          :class="field"
+          class="field tabular-nums"
         />
-        <span aria-hidden="true">–</span>
+        <span class="text-faint" aria-hidden="true">—</span>
         <label class="sr-only" :for="`filter-${range.max}`">
           {{ range.label }} maximum
         </label>
@@ -84,44 +88,43 @@
           :step="range.step"
           placeholder="max"
           :value="queryValue(query, range.max)"
-          :class="field"
+          class="field tabular-nums"
         />
       </div>
     </fieldset>
 
-    <div>
-      <label for="filter-trait" class="mb-1 block font-medium">Trait</label>
-      <input
-        id="filter-trait"
-        name="trait"
-        type="text"
-        placeholder="ex. Straw Hat Crew"
-        :value="queryValue(query, 'trait')"
-        :class="field"
-      />
+    <div class="space-y-4 py-6">
+      <div>
+        <label for="filter-trait" class="eyebrow mb-2 block">Trait</label>
+        <input
+          id="filter-trait"
+          name="trait"
+          type="text"
+          placeholder="Straw Hat Crew"
+          :value="queryValue(query, 'trait')"
+          class="field"
+        />
+      </div>
+      <label class="chip">
+        <input
+          type="checkbox"
+          name="variant"
+          value="none"
+          :checked="queryValue(query, 'variant') === 'none'"
+          class="sr-only"
+        />
+        Impressions de base seulement
+      </label>
     </div>
 
-    <label class="flex items-center gap-1.5">
-      <input
-        type="checkbox"
-        name="variant"
-        value="none"
-        :checked="queryValue(query, 'variant') === 'none'"
-        class="accent-cyan-300"
-      />
-      Impressions de base seulement
-    </label>
-
-    <div class="grid grid-cols-2 gap-2">
+    <div class="grid grid-cols-2 gap-2 py-6">
       <div>
-        <label for="filter-sort" class="mb-1 block font-medium"
-          >Trier par</label
-        >
+        <label for="filter-sort" class="eyebrow mb-2 block">Trier par</label>
         <select
           id="filter-sort"
           name="sort"
           :value="queryValue(query, 'sort') || 'id'"
-          :class="field"
+          class="field"
         >
           <option
             v-for="(label, value) in sortLabels"
@@ -133,12 +136,12 @@
         </select>
       </div>
       <div>
-        <label for="filter-order" class="mb-1 block font-medium">Ordre</label>
+        <label for="filter-order" class="eyebrow mb-2 block">Ordre</label>
         <select
           id="filter-order"
           name="order"
           :value="queryValue(query, 'order') || 'asc'"
-          :class="field"
+          class="field"
         >
           <option value="asc">Croissant</option>
           <option value="desc">Décroissant</option>
@@ -146,19 +149,9 @@
       </div>
     </div>
 
-    <div class="flex gap-3">
-      <button
-        type="submit"
-        class="rounded-md bg-cyan-300 px-4 py-2 font-semibold text-ink hover:bg-cyan-200"
-      >
-        Appliquer
-      </button>
-      <NuxtLink
-        to="/cards"
-        class="rounded-md px-4 py-2 text-slate-300 hover:text-cyan-300"
-      >
-        Réinitialiser
-      </NuxtLink>
+    <div class="flex items-center gap-3 pt-6">
+      <button type="submit" class="btn btn-primary flex-1">Appliquer</button>
+      <NuxtLink to="/cards" class="btn btn-ghost">Réinitialiser</NuxtLink>
     </div>
   </form>
 </template>
@@ -181,17 +174,18 @@ defineProps<{
   sets: SetResponse[] | null | undefined
 }>()
 
-const field =
-  'w-full rounded-md border border-slate-700 bg-ink-raised px-3 py-2 text-slate-100 focus:border-cyan-300 focus:outline-none'
+const emit = defineEmits<{ applied: [] }>()
+
+const setTitle = (set: SetResponse) => splitSetName(set.name).title
 
 const checkboxGroups = [
-  { name: 'color', label: 'Couleur', values: COLORS },
+  { name: 'color', label: 'Couleur', values: COLORS, labels: COLOR_LABELS },
   { name: 'type', label: 'Type', values: CARD_TYPES, labels: TYPE_LABELS },
   // DON!! versions (STANDARD, GOLD…) are the rarities of DON!! cards.
   { name: 'rarity', label: 'Rareté', values: [...RARITIES, ...DON_RARITIES] },
   { name: 'attribute', label: 'Attribut', values: ATTRIBUTES },
 ]
-/** A value as shown next to its checkbox: "DON!!" for the DON type. */
+/** A value as shown on its chip: "Rouge" for Red, "DON!!" for the DON type. */
 function labelOf(
   group: { labels?: Record<string, string> },
   value: string,
@@ -221,5 +215,11 @@ function apply() {
   if (query.sort?.[0] === 'id') delete query.sort
   if (query.order?.[0] === 'asc') delete query.order
   router.push({ path: '/cards', query })
+}
+
+// "Appliquer" also closes the filter sheet on small screens; a single change does not.
+function submit() {
+  apply()
+  emit('applied')
 }
 </script>
