@@ -25,6 +25,18 @@ useNotFoundError(error, 'Set introuvable')
 
 const name = computed(() => splitSetName(set.value?.name ?? null))
 
+// In UTC: a date alone ("2022-12-02") must read the same day on the server and in the browser.
+const releaseDate = computed(() =>
+  set.value?.releasedAt
+    ? new Date(set.value.releasedAt).toLocaleDateString('fr-FR', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+        timeZone: 'UTC',
+      })
+    : null,
+)
+
 usePageSeo(() => ({
   title: set.value ? `${set.value.code} · ${name.value.title ?? 'Set'}` : 'Set',
   description: set.value
@@ -68,6 +80,9 @@ usePageSeo(() => ({
               set.cardCount.toLocaleString('fr-FR')
             }}</span>
             cartes, variantes comprises
+            <template v-if="releaseDate">
+              <br />Sorti le <span class="text-shell">{{ releaseDate }}</span>
+            </template>
           </p>
           <NuxtLink
             :to="{ path: '/cards', query: { set: set.code } }"

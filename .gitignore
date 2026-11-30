@@ -28,6 +28,7 @@ data/*
 !data/.gitkeep
 !data/corrections.json
 !data/don-cards.json
+!data/set-releases.json
 
 # Local Claude Code app config
 .claude/

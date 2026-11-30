@@ -5,15 +5,22 @@ import type { H3Event } from 'h3'
 export const SET_SELECT = {
   code: true,
   name: true,
+  releasedAt: true,
   _count: { select: { cards: true } },
 } as const
 
 export function toSetResponse(row: {
   code: string
   name: string | null
+  releasedAt: Date | null
   _count: { cards: number }
 }): SetResponse {
-  return { code: row.code, name: row.name, cardCount: row._count.cards }
+  return {
+    code: row.code,
+    name: row.name,
+    cardCount: row._count.cards,
+    releasedAt: row.releasedAt?.toISOString().slice(0, 10) ?? null,
+  }
 }
 
 /** Every set, by code. */

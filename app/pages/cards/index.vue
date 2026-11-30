@@ -9,7 +9,9 @@ const route = useRoute()
 const { data, status, error } = await useFetch<
   CardListResponse,
   FetchError<ApiErrorBody>
->('/api/cards', { query: computed(() => route.query) })
+>('/api/cards', {
+  query: computed(() => route.query),
+})
 const { data: sets } = await useFetch<SetResponse[]>('/api/sets')
 
 const filters = computed(() => activeFilters(route.query))

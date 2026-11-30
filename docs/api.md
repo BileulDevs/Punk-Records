@@ -151,7 +151,7 @@ Le type `CardResponse` est dans [`shared/schemas/card.ts`](../shared/schemas/car
 
 ## `GET /api/cards`
 
-Toutes les impressions (bases et variantes), page par page, triées par `id` : chaque impression de base est suivie de ses variantes.
+Toutes les impressions (bases et variantes), page par page, du set le plus ancien au plus récent (les promos en dernier) : chaque impression de base est suivie de ses variantes.
 
 | Paramètre | Défaut | Valeurs           |
 | --------- | -----: | ----------------- |
@@ -161,7 +161,7 @@ Toutes les impressions (bases et variantes), page par page, triées par `id` : c
 ```json
 {
   "data": [
-    { "id": "EB01-001", "code": "EB01-001", "artVariant": null, "…": "…" }
+    { "id": "OP01-001", "code": "OP01-001", "artVariant": null, "…": "…" }
   ],
   "meta": { "page": 1, "limit": 20, "total": 5118 }
 }
@@ -190,7 +190,7 @@ Tous optionnels, combinés entre eux (ET) et avec la pagination ; `meta.total` c
 
 ### Tri
 
-- `sort` : `id` (défaut), `name`, `cost`, `power` ou `set` ; `order` : `asc` (défaut) ou `desc`.
+- `sort` : `release` (défaut), `id`, `name`, `cost`, `power` ou `set` ; `order` : `asc` (défaut) ou `desc`. `release` trie par date de sortie du set (les promos, sans date, en dernier), puis par numéro : OP-01 vient en premier, comme dans le catalogue du site. `id` trie par numéro, dans l'ordre alphabétique (EB01 avant OP01).
 - À valeur égale, les cartes sont départagées par `id`, pour que les pages restent stables.
 - Avec `cost` ou `power`, les cartes sans valeur passent en fin de liste.
 
@@ -205,13 +205,15 @@ Tous les sets (62), triés par code, sans pagination :
   {
     "code": "EB-01",
     "name": "EXTRA BOOSTER -MEMORIAL COLLECTION- [EB-01]",
-    "cardCount": 124
+    "cardCount": 124,
+    "releasedAt": "2024-05-03"
   }
 ]
 ```
 
 - `name` : nom du produit sur la liste officielle, `null` s'il est inconnu ;
-- `cardCount` : nombre d'impressions du set, variantes comprises. Une carte appartient au set de son numéro (voir [card-data.md](card-data.md)).
+- `cardCount` : nombre d'impressions du set, variantes comprises. Une carte appartient au set de son numéro (voir [card-data.md](card-data.md)) ;
+- `releasedAt` : date de sortie anglaise (`AAAA-MM-JJ`), relevée sur la liste des produits du site officiel et tenue dans `data/set-releases.json` ; `null` si elle est inconnue (promos).
 
 ## `GET /api/sets/:code`
 

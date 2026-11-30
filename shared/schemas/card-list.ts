@@ -8,6 +8,7 @@ import {
   COLORS,
   DON_RARITIES,
   RARITIES,
+  DEFAULT_SORT,
   MAX_LIMIT,
   SetCodeSchema,
   SORT_FIELDS,
@@ -58,7 +59,7 @@ export const CardListQuerySchema = PaginationSchema.extend({
   powerMax: bound,
   /** "none": base prints only; "p1", "r1"…: that variant only. */
   variant: z.union([z.literal('none'), ArtVariantSchema]).optional(),
-  sort: z.enum(SORT_FIELDS).default('id'),
+  sort: z.enum(SORT_FIELDS).default(DEFAULT_SORT),
   order: z.enum(['asc', 'desc']).default('asc'),
 }).superRefine((query, ctx) => {
   for (const field of ['cost', 'power'] as const) {

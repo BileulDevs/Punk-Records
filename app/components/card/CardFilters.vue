@@ -4,6 +4,7 @@ import type { LocationQuery } from 'vue-router'
 import {
   ATTRIBUTES,
   CARD_TYPES,
+  DEFAULT_SORT,
   DON_RARITIES,
   COLORS,
   RARITIES,
@@ -41,6 +42,7 @@ const ranges = [
   { label: 'Puissance', min: 'powerMin', max: 'powerMax', step: 1000 },
 ]
 const sortLabels: Record<(typeof SORT_FIELDS)[number], string> = {
+  release: 'Date de sortie',
   id: 'Numéro',
   name: 'Nom',
   cost: 'Coût',
@@ -55,7 +57,7 @@ const router = useRouter()
 function apply() {
   if (!form.value) return
   const query = formQuery(form.value)
-  if (query.sort?.[0] === 'id') delete query.sort
+  if (query.sort?.[0] === DEFAULT_SORT) delete query.sort
   if (query.order?.[0] === 'asc') delete query.order
   router.push({ path: '/cards', query })
 }
@@ -191,7 +193,7 @@ function submit() {
         <select
           id="filter-sort"
           name="sort"
-          :value="queryValue(query, 'sort') || 'id'"
+          :value="queryValue(query, 'sort') || DEFAULT_SORT"
           class="field"
         >
           <option
