@@ -1,11 +1,49 @@
 @import 'tailwindcss';
 
 /* Archive look, a nod to Vegapunk's Punk Records: dark ink, cyan data, amber highlights.
-   Colors kept to Tailwind's palette so contrast stays predictable (WCAG AA on bg-ink). */
-@theme {
+   Colors kept to Tailwind's palette so contrast stays predictable (WCAG AA on bg-ink).
+   static: emit every variable, even unused ones, so the dark override below always has a base. */
+@theme static {
   --color-ink: oklch(0.18 0.03 255);
   --color-ink-raised: oklch(0.23 0.035 255);
   --font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, monospace;
+
+  /* "Egghead in winter" palette for the redesign (light). Each *-fg / on-* pair
+     passes WCAG AA (4.5:1) on its background; orange and mint are fills, not text. */
+  --color-page: #f3f7fb;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f0f4ff;
+  --color-line: #dce6f0;
+  --color-fg: #14213d;
+  --color-fg-muted: #4a5875;
+  --color-primary: #2862c4;
+  --color-on-primary: #ffffff;
+  --color-accent: #ff8a3d;
+  --color-on-accent: #4a1e00;
+  --color-accent-fg: #c2410c;
+  --color-mint: #5fd3b3;
+  --color-on-mint: #0a3e31;
+  --color-mint-fg: #0f6b53;
+}
+
+/* Same tokens, dark values: the utilities (bg-page, text-fg…) follow the OS theme. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-page: #0e1626;
+    --color-surface: #17223a;
+    --color-surface-alt: #1c2945;
+    --color-line: #26324d;
+    --color-fg: #e8eef7;
+    --color-fg-muted: #a3b1c7;
+    --color-primary: #5b93f0;
+    --color-on-primary: #0a1a33;
+    --color-accent: #ff9a52;
+    --color-on-accent: #4a1e00;
+    --color-accent-fg: #ff9a52;
+    --color-mint: #6fe0c1;
+    --color-on-mint: #0a3e31;
+    --color-mint-fg: #6fe0c1;
+  }
 }
 
 @layer base {
