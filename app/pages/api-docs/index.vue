@@ -8,6 +8,64 @@ const { data: doc, error } =
 const origin = computed(() => doc.value?.servers[0]?.url ?? '')
 const routes = computed(() => (doc.value ? apiRoutes(doc.value) : []))
 
+/** Just under the fixed header, where a jump to an article puts its top (scroll-mt-24). */
+const READING_LINE = 140
+
+/**
+ * The route being read, highlighted in the list. While scrolling: the last article whose
+ * top has passed the reading line, or the last one at the bottom of the page (the short
+ * last articles never reach the line). A click in the list marks its route right away and
+ * keeps it until the visitor scrolls by hand: the jump itself may stop short of the line.
+ */
+const activeAnchor = ref<string | null>(null)
+let pinned = false
+let frame = 0
+
+function updateActiveAnchor() {
+  frame = 0
+  if (pinned) return
+  const atBottom =
+    window.innerHeight + window.scrollY >= document.body.scrollHeight - 2
+  let active: string | null = null
+  for (const route of routes.value) {
+    const top = document
+      .getElementById(route.anchor)
+      ?.getBoundingClientRect().top
+    if (top !== undefined && top <= READING_LINE) active = route.anchor
+  }
+  activeAnchor.value = atBottom
+    ? (routes.value.at(-1)?.anchor ?? active)
+    : active
+}
+
+function onScroll() {
+  if (!frame) frame = requestAnimationFrame(updateActiveAnchor)
+}
+
+function selectRoute(anchor: string) {
+  activeAnchor.value = anchor
+  pinned = true
+}
+
+// Scrolling by hand (wheel, touch, keys) hands the highlight back to the scroll position.
+function release() {
+  pinned = false
+}
+const MANUAL_SCROLL_EVENTS = ['wheel', 'touchmove', 'keydown'] as const
+
+onMounted(() => {
+  updateActiveAnchor()
+  window.addEventListener('scroll', onScroll, { passive: true })
+  for (const name of MANUAL_SCROLL_EVENTS)
+    window.addEventListener(name, release, { passive: true })
+})
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', onScroll)
+  for (const name of MANUAL_SCROLL_EVENTS)
+    window.removeEventListener(name, release)
+  cancelAnimationFrame(frame)
+})
+
 const rules = [
   {
     title: '120 requêtes par minute',
@@ -54,6 +112,9 @@ usePageSeo({
           >, à importer dans Postman, Insomnia, Scalar ou un générateur de
           client.
         </p>
+        <NuxtLink to="/api-docs/swagger" class="btn btn-primary mt-6">
+          Essayer dans Swagger UI <span aria-hidden="true">→</span>
+        </NuxtLink>
       </template>
       <template #aside>
         <p class="eyebrow">Adresse de base</p>
@@ -103,7 +164,16 @@ usePageSeo({
             <li v-for="route in routes" :key="route.anchor">
               <a
                 :href="`#${route.anchor}`"
-                class="-ml-px block border-l border-transparent py-1.5 pl-4 break-all text-muted transition-colors hover:border-yolk hover:text-shell"
+                class="-ml-px block border-l py-1.5 pl-4 break-all transition-colors hover:border-yolk hover:text-shell"
+                :class="
+                  route.anchor === activeAnchor
+                    ? 'border-yolk text-shell'
+                    : 'border-transparent text-muted'
+                "
+                :aria-current="
+                  route.anchor === activeAnchor ? 'location' : undefined
+                "
+                @click="selectRoute(route.anchor)"
                 >{{ route.path }}</a
               >
             </li>

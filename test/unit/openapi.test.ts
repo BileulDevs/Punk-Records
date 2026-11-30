@@ -54,3 +54,25 @@ describe('openApiDocument', () => {
     )
   })
 })
+
+describe('route groups', () => {
+  it('puts every route in one of the declared groups', () => {
+    const declared = (doc.tags as { name: string }[]).map((t) => t.name)
+    expect(declared).toEqual(['Cards', 'Sets', 'Service'])
+    for (const [path, item] of Object.entries(doc.paths)) {
+      const tags = item.get?.tags as string[] | undefined
+      expect(tags, path).toHaveLength(1)
+      expect(declared, path).toContain(tags![0])
+    }
+  })
+})
+
+describe('operation ids', () => {
+  it('gives every route a unique id, used by Swagger UI deep links', () => {
+    const ids = Object.values(doc.paths).map((item) => item.get?.operationId)
+    expect(
+      ids.every((id) => typeof id === 'string' && /^[a-z]\w*$/i.test(id)),
+    ).toBe(true)
+    expect(new Set(ids).size).toBe(ids.length)
+  })
+})
