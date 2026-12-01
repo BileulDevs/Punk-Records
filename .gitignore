@@ -36,3 +36,5 @@ data/*
 
 # Generated Prisma client (run `prisma generate`)
 server/generated/
+
+TODO.txt
