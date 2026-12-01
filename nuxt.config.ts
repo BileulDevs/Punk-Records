@@ -52,6 +52,7 @@ export default defineNuxtConfig({
     // Card data only changes on import: cache API responses (ETag, Cache-Control,
     // stale-while-revalidate; errors are never cached) and open them to any origin.
     // A fresh import is visible after at most API_CACHE_SECONDS.
+    // Browsers revalidate every time (server/plugins/api-cache-control.ts).
     '/api/**': { swr: API_CACHE_SECONDS, cors: true },
     // Built from the request host for its curl examples; the route cache hides that header.
     '/api/openapi.json': { cache: false },

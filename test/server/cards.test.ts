@@ -242,8 +242,9 @@ describe('API errors', () => {
 describe('API cache and CORS headers', () => {
   it('caches responses with Cache-Control and ETag, answering 304 when unchanged', async () => {
     const first = await fetch('/api/cards/OP01-001')
+    // Shared caches keep it an hour; browsers revalidate every time (max-age=0).
     expect(first.headers.get('cache-control')).toBe(
-      's-maxage=3600, stale-while-revalidate',
+      'max-age=0, s-maxage=3600, stale-while-revalidate',
     )
     const etag = first.headers.get('etag')
     expect(etag).toBeTruthy()
@@ -251,6 +252,8 @@ describe('API cache and CORS headers', () => {
       headers: { 'If-None-Match': etag! },
     })
     expect(again.status).toBe(304)
+    // A 304 must not make the browser's copy fresh again.
+    expect(again.headers.get('cache-control')).toBe('max-age=0, s-maxage=3600')
   })
 
   it('never caches an error', async () => {
