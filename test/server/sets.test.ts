@@ -225,8 +225,9 @@ describe('SEO', () => {
   it('lists the pages, sets and prints in the sitemap', async () => {
     const xml = await html('/sitemap.xml')
     expect(xml).toMatch(/^<\?xml/)
-    // 6 site pages (with Swagger UI), 5 sets, 12 prints.
-    expect(xml.match(/<url>/g)).toHaveLength(6 + 5 + 12)
+    // 7 site pages (with Swagger UI and the banlist), 5 sets, 12 prints.
+    expect(xml.match(/<url>/g)).toHaveLength(7 + 5 + 12)
+    expect(xml).toMatch(/<loc>http:\/\/[^<]+\/banlist<\/loc>/)
     expect(xml).toMatch(
       /<loc>http:\/\/[^<]+\/cards\/OP01-006\?variant=r1<\/loc>/,
     )

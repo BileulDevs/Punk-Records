@@ -4,6 +4,7 @@ const PAGES = [
   '/',
   '/cards',
   '/sets',
+  '/banlist',
   '/api-docs',
   '/api-docs/swagger',
   '/about',
