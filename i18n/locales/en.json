@@ -64,7 +64,7 @@
     "name": "Name",
     "set": "Set",
     "allSets": "All sets",
-    "includeReleased": "Include cards released in this set",
+    "includeReleased": "All cards released in this set",
     "color": "Color",
     "type": "Type",
     "rarity": "Rarity",
@@ -102,7 +102,7 @@
     "active": {
       "search": "“{value}”",
       "baseOnly": "Base prints",
-      "includeReleased": "Incl. cards released in the set",
+      "includeReleased": "All cards released in the set",
       "trait": "Trait: {value}",
       "artist": "Illustrator: {value}",
       "costMin": "Cost ≥ {value}",
