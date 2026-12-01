@@ -158,3 +158,22 @@ model Product {
   createdAt  DateTime    @default(now())
   updatedAt  DateTime    @updatedAt
 }
+
+/// A card sleeve (data/sleeves.json, loaded by npm run sleeves). Its art is
+/// data/images/sleeves/<slug>.webp, served at /images/sleeves/<slug>.webp.
+model Sleeve {
+  id           Int       @id @default(autoincrement())
+  /// "sleeve-15-enel": the sleeve's id here, and the name of its image file.
+  slug         String    @unique
+  name         String
+  /// Who or what the art shows: "Enel", "Alabasta"; null for a plain sleeve.
+  character    String?
+  /// English release date; null if unknown.
+  releasedAt   DateTime? @db.Date
+  /// Where it comes from: the sleeve product, a starter deck, an event…
+  obtainedFrom String[]
+  /// Official product page.
+  sourceUrl    String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}

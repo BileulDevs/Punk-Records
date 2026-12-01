@@ -35,6 +35,8 @@ export default defineNuxtConfig({
     setImagesDir: 'data/images/sets',
     // Images of the products, from npm run products; NUXT_PRODUCT_IMAGES_DIR.
     productImagesDir: 'data/images/products',
+    // Sleeve art, put by hand (scripts/sleeves.ts); NUXT_SLEEVE_IMAGES_DIR.
+    sleeveImagesDir: 'data/images/sleeves',
     public: {
       // Public address for canonical URLs, link previews and the sitemap, e.g.
       // https://punk-records.example (NUXT_PUBLIC_SITE_URL); empty uses the request's.
