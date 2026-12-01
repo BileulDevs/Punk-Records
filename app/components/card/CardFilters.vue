@@ -25,8 +25,15 @@ const setTitle = (set: SetResponse) => splitSetName(set.name).title
 const checkboxGroups = [
   { name: 'color', label: 'Couleur', values: COLORS, labels: COLOR_LABELS },
   { name: 'type', label: 'Type', values: CARD_TYPES, labels: TYPE_LABELS },
-  // DON!! versions (STANDARD, GOLD…) are the rarities of DON!! cards.
-  { name: 'rarity', label: 'Rareté', values: [...RARITIES, ...DON_RARITIES] },
+  {
+    name: 'rarity',
+    label: 'Rareté',
+    // DON!! versions (STANDARD, GOLD…) are the rarities of DON!! cards.
+    subgroups: [
+      { label: 'Cartes', values: RARITIES },
+      { label: 'DON!!', values: DON_RARITIES },
+    ],
+  },
   { name: 'attribute', label: 'Attribut', values: ATTRIBUTES },
 ]
 /** A value as shown on its chip: "Rouge" for Red, "DON!!" for the DON type. */
@@ -110,8 +117,20 @@ function submit() {
 
     <fieldset v-for="group in checkboxGroups" :key="group.name" class="py-6">
       <legend class="eyebrow float-left mb-3 w-full">{{ group.label }}</legend>
-      <div class="clear-both flex flex-wrap gap-1.5">
-        <label v-for="value in group.values" :key="value" class="chip">
+      <div
+        v-for="sub in group.subgroups ?? [
+          { label: '', values: group.values ?? [] },
+        ]"
+        :key="sub.label"
+        class="clear-both flex flex-wrap gap-1.5 not-first-of-type:mt-4"
+      >
+        <p
+          v-if="sub.label"
+          class="w-full font-mono text-[0.625rem] tracking-wider text-muted uppercase"
+        >
+          {{ sub.label }}
+        </p>
+        <label v-for="value in sub.values" :key="value" class="chip">
           <input
             type="checkbox"
             :name="group.name"
