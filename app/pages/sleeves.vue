@@ -65,7 +65,8 @@ const { data: card } = await useFetch<CardResponse>(
   },
 )
 
-const showBack = ref(false)
+// The sleeve is what the page is about: show its art first, the card a click away.
+const showBack = ref(true)
 
 // Card search by name: the API looks in names only and lists every version of each card.
 // What is typed goes to the URL a moment after the last key, back on page 1.
