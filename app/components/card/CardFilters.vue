@@ -87,9 +87,14 @@ const form = useTemplateRef('form')
 const router = useRouter()
 
 // A filter change starts again from page 1; sort and order keep their defaults out of the URL.
-function apply() {
+function apply(event?: Event) {
   if (!form.value) return
   const query = formQuery(form.value)
+  // Picking a set also lists the prints released in it (alternate arts, reprints of other
+  // numbers); the visitor can still untick it. No set, no such option.
+  if (!query.set) delete query.includeReleased
+  else if ((event?.target as HTMLSelectElement | null)?.name === 'set')
+    query.includeReleased = ['true']
   if (query.sort?.[0] === DEFAULT_SORT) delete query.sort
   if (query.order?.[0] === 'asc') delete query.order
   router.push({ path: '/cards', query })
