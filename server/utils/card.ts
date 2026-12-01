@@ -38,6 +38,12 @@ export async function cardWhere(
     colors: query.color && { hasSome: query.color },
     attribute: query.attribute && { hasSome: query.attribute },
     traits: query.trait && { hasSome: await canonicalTraits(query.trait) },
+    keywords: query.keyword && { hasSome: query.keyword },
+    // Any of the timings. The [Trigger] of a card is its own column, not an effect.
+    OR: query.timing?.flatMap((timing) => [
+      { effects: { array_contains: [{ timing }] } },
+      ...(timing === 'trigger' ? [{ trigger: { not: null } }] : []),
+    ]),
     cost: range(query.costMin, query.costMax),
     power: range(query.powerMin, query.powerMax),
     artVariant:

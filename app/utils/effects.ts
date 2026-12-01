@@ -28,7 +28,7 @@ export function effectSegments(text: string): EffectSegment[] {
 }
 
 /** Tags of an effect as printed on the card (the card data is in English). */
-const TIMING_TAGS: Record<Timing, string | null> = {
+export const TIMING_TAGS: Record<Timing, string | null> = {
   passive: null,
   onPlay: 'On Play',
   whenAttacking: 'When Attacking',

@@ -107,6 +107,8 @@ describe('GET /api/cards', () => {
       'limit=0',
       'limit=101',
       'limit=abc',
+      'timing=whenever',
+      'keyword=Flying',
     ]) {
       expect((await fetch(`/api/cards?${query}`)).status).toBe(400)
     }
@@ -129,6 +131,13 @@ describe('GET /api/cards filters and sort', () => {
     ['trait=land of wano', ['OP01-006', 'OP01-006_r1', 'OP01-037']],
     ['trait=WANO', ['OP01-006', 'OP01-006_r1', 'OP01-037']],
     ['trait=Nobody', []],
+    [
+      'timing=onPlay',
+      ['OP01-006', 'OP01-006_r1', 'EB01-023', 'EB01-023_p1', 'EB01-023_p2'],
+    ],
+    ['timing=counter,main', ['OP02-068', 'ST11-005']],
+    ['timing=trigger', ['OP01-037', 'OP02-024', 'OP02-068', 'ST11-005']],
+    ['keyword=Blocker', []],
     ['q=zoro', ['OP01-001', 'OP01-001_p1']],
     ['q=ZÓRO', ['OP01-001', 'OP01-001_p1']],
     ['q=monkey d. luffy', ['P-001']],

@@ -7,7 +7,9 @@ import {
   DEFAULT_SORT,
   DON_RARITIES,
   COLORS,
+  KEYWORDS,
   RARITIES,
+  TIMINGS,
   TYPE_LABELS,
   type SORT_FIELDS,
 } from '#shared/card-values'
@@ -35,6 +37,14 @@ const checkboxGroups = [
     ],
   },
   { name: 'attribute', label: 'Attribut', values: ATTRIBUTES },
+  {
+    name: 'timing',
+    label: 'Effet',
+    // "passive" has no printed tag: it is no moment to look for.
+    values: TIMINGS.filter((t) => TIMING_TAGS[t]),
+    labels: TIMING_TAGS as Record<string, string>,
+  },
+  { name: 'keyword', label: 'Mot-clé', values: KEYWORDS },
 ]
 /** A value as shown on its chip: "Rouge" for Red, "DON!!" for the DON type. */
 function labelOf(

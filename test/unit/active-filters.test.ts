@@ -1,10 +1,12 @@
 import { describe, expect, it, vi } from 'vitest'
 import { queryValues } from '../../app/utils/query'
 import { COLOR_LABELS } from '../../app/utils/card-colors'
+import { TIMING_TAGS } from '../../app/utils/effects'
 
 // Nuxt auto-imports these in the app; the unit test provides them.
 vi.stubGlobal('queryValues', queryValues)
 vi.stubGlobal('COLOR_LABELS', COLOR_LABELS)
+vi.stubGlobal('TIMING_TAGS', TIMING_TAGS)
 const { activeFilters } = await import('../../app/utils/active-filters')
 
 describe('activeFilters', () => {
@@ -14,6 +16,8 @@ describe('activeFilters', () => {
       color: ['Red', 'Blue'],
       type: 'DON',
       costMin: '3',
+      timing: 'onPlay',
+      keyword: 'Blocker',
       sort: 'power',
       page: '2',
     })
@@ -23,6 +27,8 @@ describe('activeFilters', () => {
       'Bleu',
       'DON!!',
       'Coût ≥ 3',
+      'On Play',
+      'Blocker',
     ])
   })
 

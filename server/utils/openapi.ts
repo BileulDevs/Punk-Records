@@ -8,7 +8,9 @@ import {
   COLORS,
   DEFAULT_SORT,
   DON_RARITIES,
+  KEYWORDS,
   RARITIES,
+  TIMINGS,
 } from '#shared/schemas/card'
 import { MAX_LIMIT, SORT_FIELDS } from '#shared/schemas/card-list'
 import { API_ERROR_CODES } from '#shared/schemas/error'
@@ -96,6 +98,16 @@ const CARD_FILTERS = [
     'trait',
     { type: 'string' },
     'Traits containing this text, ignoring case.',
+  ),
+  listQuery(
+    'timing',
+    { enum: [...TIMINGS] },
+    'Cards with an effect of at least one of these timings; "trigger" also matches the [Trigger] of a card.',
+  ),
+  listQuery(
+    'keyword',
+    { enum: [...KEYWORDS] },
+    'Cards with at least one of these permanent keywords.',
   ),
   bound('costMin', 'Minimum cost, included; excludes cards without a cost.'),
   bound('costMax', 'Maximum cost, included; excludes cards without a cost.'),
