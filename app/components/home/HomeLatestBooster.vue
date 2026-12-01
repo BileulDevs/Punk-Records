@@ -37,7 +37,7 @@ const arrows = computed(() => [
     <div class="shell flex flex-wrap items-end justify-between gap-6">
       <div>
         <p class="eyebrow">
-          Dernier booster · <span class="text-yolk">{{ set.code }}</span>
+          Dernier set ·<span class="text-yolk">{{ set.code }}</span>
         </p>
         <h2 id="latest-title" class="display mt-4 text-3xl sm:text-5xl">
           {{ title }}

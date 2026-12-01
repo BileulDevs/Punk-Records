@@ -63,14 +63,14 @@ const examples = [
           >
             <span class="block overflow-hidden pb-[0.06em]">
               <span class="block animate-rise [animation-delay:150ms]">
-                Chaque carte.
+                Toutes les cartes,
               </span>
             </span>
             <span class="block overflow-hidden pb-[0.06em]">
               <span
                 class="block animate-rise text-transparent [-webkit-text-stroke:1.5px_var(--color-shell)] [animation-delay:280ms]"
               >
-                Une archive.
+                de OP-01 à {{ latest?.code ?? '…' }}
               </span>
             </span>
           </h1>
@@ -120,7 +120,7 @@ const examples = [
     <div class="relative flex items-center border-t border-white/10 bg-page/40">
       <div class="min-w-0 flex-1 overflow-hidden" aria-hidden="true">
         <div
-          class="flex w-max animate-marquee gap-10 py-3.5 font-mono text-[0.6875rem] tracking-[0.14em] whitespace-nowrap text-shell/50 uppercase hover:[animation-play-state:paused]"
+          class="flex w-max animate-marquee gap-10 py-3.5 font-mono text-[0.6875rem] tracking-[0.14em] whitespace-nowrap text-shell/50 uppercase"
         >
           <template v-for="copy in 2" :key="copy">
             <span v-for="set in tickerSets" :key="`${copy}-${set.code}`">
