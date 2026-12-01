@@ -8,6 +8,8 @@ import { searchKey } from '#shared/search'
 const DEFAULT_CARD = 'OP01-001'
 /** Versions per page of the card search. */
 const PAGE_SIZE = 16
+/** Sleeves per page of the sleeve list. */
+const SLEEVES_PER_PAGE = 8
 const SEARCH_DELAY_MS = 250
 
 // The URL holds the choice and the card search (?sleeve=…&card=OP01-001_p1&q=nami&page=2),
@@ -27,6 +29,23 @@ const shownSleeves = computed(() => {
     searchKey(`${s.name} ${s.character ?? ''}`).includes(key),
   )
 })
+// The list is paged here (?sleevePage=2); a new search starts back on its first page.
+const sleevePage = computed(() => {
+  const pages = Math.max(
+    Math.ceil(shownSleeves.value.length / SLEEVES_PER_PAGE),
+    1,
+  )
+  return Math.min(Number(queryValue(route.query, 'sleevePage')) || 1, pages)
+})
+const pagedSleeves = computed(() =>
+  shownSleeves.value.slice(
+    (sleevePage.value - 1) * SLEEVES_PER_PAGE,
+    sleevePage.value * SLEEVES_PER_PAGE,
+  ),
+)
+watch(sleeveSearch, () =>
+  router.replace({ query: { ...route.query, sleevePage: undefined } }),
+)
 const sleeve = computed(
   () =>
     dressable.value.find((s) => s.slug === queryValue(route.query, 'sleeve')) ??
@@ -191,7 +210,7 @@ usePageSeo({
             Aucune sleeve à ce nom.
           </p>
           <ul class="mt-6 grid grid-cols-3 gap-4 sm:grid-cols-4 xl:grid-cols-5">
-            <li v-for="s in shownSleeves" :key="s.slug">
+            <li v-for="s in pagedSleeves" :key="s.slug">
               <button
                 type="button"
                 class="group w-full cursor-pointer text-left"
@@ -224,6 +243,13 @@ usePageSeo({
               </button>
             </li>
           </ul>
+          <PaginationNav
+            :page="sleevePage"
+            :limit="SLEEVES_PER_PAGE"
+            :total="shownSleeves.length"
+            param="sleevePage"
+            class="mt-6"
+          />
         </section>
 
         <section aria-labelledby="card-title">

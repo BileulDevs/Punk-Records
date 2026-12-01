@@ -1,5 +1,9 @@
 <script setup lang="ts">
-const props = defineProps<{ page: number; limit: number; total: number }>()
+// param: the query key of the page, for a second list on the same page (?sleevePage=2).
+const props = withDefaults(
+  defineProps<{ page: number; limit: number; total: number; param?: string }>(),
+  { param: 'page' },
+)
 const route = useRoute()
 const pages = computed(() => Math.ceil(props.total / props.limit))
 </script>
@@ -12,7 +16,7 @@ const pages = computed(() => Math.ceil(props.total / props.limit))
   >
     <NuxtLink
       v-if="page > 1"
-      :to="{ query: { ...route.query, page: page - 1 } }"
+      :to="{ query: { ...route.query, [param]: page - 1 } }"
       class="btn btn-ghost"
       rel="prev"
     >
@@ -26,7 +30,7 @@ const pages = computed(() => Math.ceil(props.total / props.limit))
 
     <NuxtLink
       v-if="page < pages"
-      :to="{ query: { ...route.query, page: page + 1 } }"
+      :to="{ query: { ...route.query, [param]: page + 1 } }"
       class="btn btn-ghost"
       rel="next"
     >
