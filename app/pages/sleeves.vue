@@ -19,16 +19,18 @@ const { data: sleeves, error: sleevesError } =
   await useFetch<SleeveResponse[]>('/api/sleeves')
 // Sleeves by name or character, filtered here: the whole list is already loaded.
 const sleeveSearch = ref('')
+// Only the sleeves with art can dress a card: the oldest have none on the official site.
+const dressable = computed(() => (sleeves.value ?? []).filter((s) => s.image))
 const shownSleeves = computed(() => {
   const key = searchKey(sleeveSearch.value)
-  return (sleeves.value ?? []).filter((s) =>
+  return dressable.value.filter((s) =>
     searchKey(`${s.name} ${s.character ?? ''}`).includes(key),
   )
 })
 const sleeve = computed(
   () =>
-    sleeves.value?.find((s) => s.slug === queryValue(route.query, 'sleeve')) ??
-    sleeves.value?.[0] ??
+    dressable.value.find((s) => s.slug === queryValue(route.query, 'sleeve')) ??
+    dressable.value[0] ??
     null,
 )
 
@@ -168,7 +170,7 @@ usePageSeo({
           <h2 id="sleeve-title" class="flex items-baseline gap-4">
             <span class="display text-2xl sm:text-3xl">Sleeve</span>
             <span class="font-mono text-xs text-muted">{{
-              sleeves?.length ?? 0
+              dressable.length
             }}</span>
           </h2>
           <div class="mt-6">
@@ -183,7 +185,7 @@ usePageSeo({
             />
           </div>
           <p
-            v-if="sleeves?.length && !shownSleeves.length"
+            v-if="dressable.length && !shownSleeves.length"
             class="mt-4 text-sm text-muted"
           >
             Aucune sleeve à ce nom.
