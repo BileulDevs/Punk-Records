@@ -4,6 +4,7 @@ const links = [
   { to: '/cards', label: 'Cartes' },
   { to: '/sets', label: 'Sets' },
   { to: '/banlist', label: 'Banlist' },
+  { to: '/sleeves', label: 'Sleeves' },
   { to: '/api-docs', label: 'API' },
 ]
 

@@ -21,6 +21,8 @@
     "set-images": "node scripts/set-images.ts",
     "banlist": "node scripts/banlist.ts",
     "products": "node scripts/products.ts",
+    "sleeves": "node scripts/sleeves.ts",
+    "scrape-sleeves": "node scripts/scrape-sleeves.ts",
     "convert-don": "node scripts/convert-don.ts"
   },
   "dependencies": {
