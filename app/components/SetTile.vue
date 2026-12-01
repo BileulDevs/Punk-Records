@@ -52,9 +52,9 @@ defineProps<{
         >{{ set.code }}</span
       >
       <span
-        class="mt-1 text-right font-mono text-[0.6875rem] text-muted tabular-nums"
+        class="mt-1 text-right font-mono text-[0.6875rem] text-muted tabular-nums transition-opacity duration-300 group-hover:opacity-0"
       >
-        {{ set.cardCount }}
+        {{ set.releasedCount }}
         <span v-if="set.productCount" class="block text-faint"
           >{{ set.productCount }} produit{{
             set.productCount > 1 ? 's' : ''

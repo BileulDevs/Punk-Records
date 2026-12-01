@@ -26,6 +26,7 @@ describe('GET /api/sets', () => {
         code: 'EB-01',
         name: null,
         cardCount: 3,
+        releasedCount: 3,
         productCount: 0,
         releasedAt: '2024-05-03',
         image: null,
@@ -34,6 +35,7 @@ describe('GET /api/sets', () => {
         code: 'OP-01',
         name: null,
         cardCount: 5,
+        releasedCount: 5,
         productCount: 0,
         releasedAt: '2022-12-02',
         image: '/images/sets/OP-01.webp',
@@ -42,6 +44,7 @@ describe('GET /api/sets', () => {
         code: 'OP-02',
         name: null,
         cardCount: 2,
+        releasedCount: 2,
         productCount: 0,
         releasedAt: '2023-03-10',
         image: null,
@@ -50,6 +53,7 @@ describe('GET /api/sets', () => {
         code: 'P',
         name: null,
         cardCount: 1,
+        releasedCount: 1,
         productCount: 0,
         releasedAt: null,
         image: '/images/cards/P-033.png',
@@ -58,10 +62,38 @@ describe('GET /api/sets', () => {
         code: 'ST-11',
         name: null,
         cardCount: 1,
+        releasedCount: 1,
         productCount: 0,
         releasedAt: '2024-02-02',
         image: null,
       },
+    ])
+  })
+})
+
+describe('prints released in another set', () => {
+  it('counts them in releasedCount and lists them with includeReleased', async () => {
+    // OP01-006_r1 as if it also came out in ST-11.
+    await prisma.card.update({
+      where: { id: 'OP01-006_r1' },
+      data: { releasedIn: ['PRB-01', 'ST-11'] },
+    })
+    await fetch('/api/admin/cache', {
+      method: 'DELETE',
+      headers: { authorization: `Bearer ${TEST_ADMIN_TOKEN}` },
+    })
+    expect(await $fetch<SetResponse>('/api/sets/ST-11')).toMatchObject({
+      cardCount: 1,
+      releasedCount: 2,
+    })
+    const cards = (query: string) =>
+      $fetch<CardListResponse>(`/api/sets/ST-11/cards${query}`).then((r) =>
+        r.data.map((c) => c.id),
+      )
+    expect(await cards('')).toEqual(['ST11-005'])
+    expect(await cards('?includeReleased=true')).toEqual([
+      'OP01-006_r1',
+      'ST11-005',
     ])
   })
 })
@@ -72,6 +104,7 @@ describe('GET /api/sets/:code', () => {
       code: 'OP-01',
       name: null,
       cardCount: 5,
+      releasedCount: 5,
       productCount: 0,
       releasedAt: '2022-12-02',
       image: '/images/sets/OP-01.webp',
@@ -155,7 +188,8 @@ describe('pages /sets and /sets/:code', () => {
   it('pages the prints of a set', async () => {
     const html = await page('/sets/OP-01?limit=50&page=1')
     expect(html).toContain('Roronoa Zoro')
-    expect(html).toContain('href="/cards?set=OP-01"')
+    // The filter link also lists the prints of other numbers released in the set.
+    expect(html).toContain('href="/cards?set=OP-01&amp;includeReleased=true"')
     expect(html).not.toContain('Edward Weevil')
   })
 

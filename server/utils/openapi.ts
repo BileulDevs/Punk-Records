@@ -78,7 +78,12 @@ const CARD_FILTERS = [
   listQuery(
     'set',
     { type: 'string', pattern: '^([A-Z]+-\\d{2}|P)$' },
-    'Set codes.',
+    'Set codes: the set of the card number (OP17-109_p1 is in OP-17).',
+  ),
+  query(
+    'includeReleased',
+    { type: 'boolean', default: false },
+    'With set: also the prints of other card numbers that came out in those sets, such as the alternate arts and reprints of a premium or extra booster (OP17-109_p1 in EB-05).',
   ),
   listQuery('type', { enum: [...CARD_TYPES] }, 'Card types.'),
   listQuery(
@@ -399,7 +404,12 @@ export function openApiDocument(origin: string): Json {
             },
             cardCount: {
               type: 'integer',
-              description: 'Prints in the set, variants included.',
+              description: 'Prints of the set card numbers, variants included.',
+            },
+            releasedCount: {
+              type: 'integer',
+              description:
+                'Prints that came out in the set: cardCount plus the alternate arts and reprints of other card numbers released in it (what includeReleased=true lists).',
             },
             productCount: {
               type: 'integer',
@@ -421,6 +431,7 @@ export function openApiDocument(origin: string): Json {
             'code',
             'name',
             'cardCount',
+            'releasedCount',
             'productCount',
             'releasedAt',
             'image',

@@ -195,8 +195,13 @@ export interface SetResponse {
   code: string
   /** Product name on the official list; null if unknown. */
   name: string | null
-  /** Number of prints in the set, variants included. */
+  /** Number of prints of the set's card numbers, variants included. */
   cardCount: number
+  /**
+   * Prints that came out in the set: those of cardCount plus the alternate arts and reprints
+   * of other card numbers released in it (what ?includeReleased=true lists).
+   */
+  releasedCount: number
   /** Products holding booster packs of the set (double packs, illustration boxes…). */
   productCount: number
   /** English release date, "2022-12-02"; null if unknown (promos). */

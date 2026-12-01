@@ -78,6 +78,9 @@ model Card {
   block        String?
   imageUrl     String?
   obtainedFrom String[]
+  /// Sets the print came out in other than the set of its number, read from obtainedFrom by
+  /// the import: ["EB-05"] for OP17-109_p1. Filtered with ?includeReleased=true.
+  releasedIn   String[]   @default([])
   sourceUrl    String?
   source       CardSource @default(SCRAPED)
   /// Language printed on the card: EN (the official list), JP or CN (some DON!! prints).

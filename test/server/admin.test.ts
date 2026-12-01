@@ -169,6 +169,7 @@ describe('admin set routes', () => {
     expect(await response.json()).toEqual({
       ...body,
       cardCount: 0,
+      releasedCount: 0,
       productCount: 0,
       releasedAt: null,
       image: null,
@@ -192,6 +193,7 @@ describe('admin set routes', () => {
       code: 'OP-30',
       name: 'Renamed',
       cardCount: 0,
+      releasedCount: 0,
       productCount: 0,
       releasedAt: null,
       image: null,

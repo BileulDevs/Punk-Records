@@ -25,6 +25,7 @@ function labelOf(key: string, value: string): string {
   if (key === 'type')
     return TYPE_LABELS[value as keyof typeof TYPE_LABELS] ?? value
   if (key === 'variant' && value === 'none') return 'Cartes de base'
+  if (key === 'includeReleased') return 'Avec les cartes sorties dans le set'
   if (key === 'trait') return `Trait : ${value}`
   if (key === 'timing')
     return TIMING_TAGS[value as keyof typeof TIMING_TAGS] ?? value
