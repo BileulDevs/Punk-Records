@@ -6,10 +6,14 @@ import {
   CARD_TYPES,
   CardInputSchema,
   COLORS,
+  DEFAULT_SORT,
   DON_RARITIES,
+  KEYWORDS,
   RARITIES,
+  TIMINGS,
 } from '#shared/schemas/card'
 import { MAX_LIMIT, SORT_FIELDS } from '#shared/schemas/card-list'
+import { API_ERROR_CODES } from '#shared/schemas/error'
 
 type Json = Record<string, unknown>
 
@@ -90,7 +94,21 @@ const CARD_FILTERS = [
     { enum: [...ATTRIBUTES] },
     'Cards with at least one of these attributes.',
   ),
-  listQuery('trait', { type: 'string' }, 'Exact traits, ignoring case.'),
+  listQuery(
+    'trait',
+    { type: 'string' },
+    'Traits containing this text, ignoring case.',
+  ),
+  listQuery(
+    'timing',
+    { enum: [...TIMINGS] },
+    'Cards with an effect of at least one of these timings; "trigger" also matches the [Trigger] of a card.',
+  ),
+  listQuery(
+    'keyword',
+    { enum: [...KEYWORDS] },
+    'Cards with at least one of these permanent keywords.',
+  ),
   bound('costMin', 'Minimum cost, included; excludes cards without a cost.'),
   bound('costMax', 'Maximum cost, included; excludes cards without a cost.'),
   bound('powerMin', 'Minimum power, included; excludes cards without power.'),
@@ -102,7 +120,7 @@ const CARD_FILTERS = [
   ),
   query(
     'sort',
-    { enum: [...SORT_FIELDS], default: 'id' },
+    { enum: [...SORT_FIELDS], default: DEFAULT_SORT },
     'Sort field; ties are broken by id, cards without the value come last.',
   ),
   query('order', { enum: ['asc', 'desc'], default: 'asc' }, 'Sort order.'),
@@ -157,12 +175,23 @@ export function openApiDocument(origin: string): Json {
         '(RateLimit-* headers). Every error answers { error: { code, message, details } }.',
     },
     servers: [{ url: origin }],
+    // Groups of routes, in this order in Swagger UI.
+    tags: [
+      { name: 'Cards', description: 'Prints: search, filters and one card.' },
+      { name: 'Sets', description: 'Sets and the prints of a set.' },
+      {
+        name: 'Service',
+        description: 'State of the service and this description.',
+      },
+    ],
     paths: {
       '/api/cards': {
         get: {
+          tags: ['Cards'],
           summary: 'List prints',
+          operationId: 'listCards',
           description:
-            'Every print (base prints followed by their variants), filtered, sorted and paginated.',
+            'Every print, filtered, sorted and paginated: by default from the oldest set to the newest (promos last), each card followed by its variants.',
           parameters: [...PAGINATION, ...CARD_FILTERS],
           responses: {
             '200': {
@@ -176,7 +205,9 @@ export function openApiDocument(origin: string): Json {
       },
       '/api/cards/{code}': {
         get: {
+          tags: ['Cards'],
           summary: 'Get a print',
+          operationId: 'getCard',
           description:
             'The base print of a card number, or one of its variants.',
           parameters: [
@@ -197,7 +228,9 @@ export function openApiDocument(origin: string): Json {
       },
       '/api/sets': {
         get: {
+          tags: ['Sets'],
           summary: 'List sets',
+          operationId: 'listSets',
           responses: {
             '200': {
               description: 'Every set, by code.',
@@ -210,7 +243,9 @@ export function openApiDocument(origin: string): Json {
       },
       '/api/sets/{code}': {
         get: {
+          tags: ['Sets'],
           summary: 'Get a set',
+          operationId: 'getSet',
           parameters: [SET_PARAM],
           responses: {
             '200': { description: 'The set.', ...json(ref('Set')) },
@@ -222,7 +257,9 @@ export function openApiDocument(origin: string): Json {
       },
       '/api/sets/{code}/cards': {
         get: {
+          tags: ['Sets'],
           summary: 'List the prints of a set',
+          operationId: 'listSetCards',
           description:
             'Same filters, search, sort and pagination as /api/cards; a set parameter is ignored.',
           parameters: [
@@ -243,7 +280,9 @@ export function openApiDocument(origin: string): Json {
       },
       '/api/health': {
         get: {
+          tags: ['Service'],
           summary: 'Service health',
+          operationId: 'getHealth',
           description:
             'For monitoring: 200 when the API and its database answer, 503 otherwise. Never cached.',
           responses: {
@@ -258,7 +297,9 @@ export function openApiDocument(origin: string): Json {
       },
       '/api/openapi.json': {
         get: {
+          tags: ['Service'],
           summary: 'This document',
+          operationId: 'getOpenApi',
           responses: { '200': { description: 'OpenAPI 3.1 document.' } },
           ...curl(origin, '/api/openapi.json'),
         },
@@ -321,8 +362,18 @@ export function openApiDocument(origin: string): Json {
               type: 'integer',
               description: 'Prints in the set, variants included.',
             },
+            releasedAt: {
+              type: ['string', 'null'],
+              format: 'date',
+              description: 'English release date; null if unknown (promos).',
+            },
+            image: {
+              type: ['string', 'null'],
+              description:
+                'Path of the product image, such as /images/sets/OP-01.webp, or of a card for the promos (/images/cards/P-033.png); null if there is none.',
+            },
           },
-          required: ['code', 'name', 'cardCount'],
+          required: ['code', 'name', 'cardCount', 'releasedAt', 'image'],
         },
         Health: {
           type: 'object',
@@ -338,18 +389,7 @@ export function openApiDocument(origin: string): Json {
             error: {
               type: 'object',
               properties: {
-                code: {
-                  enum: [
-                    'BAD_REQUEST',
-                    'UNAUTHORIZED',
-                    'NOT_FOUND',
-                    'METHOD_NOT_ALLOWED',
-                    'CONFLICT',
-                    'RATE_LIMITED',
-                    'CLIENT_ERROR',
-                    'INTERNAL_ERROR',
-                  ],
-                },
+                code: { enum: [...API_ERROR_CODES] },
                 message: { type: 'string' },
                 details: {
                   type: ['array', 'null'],

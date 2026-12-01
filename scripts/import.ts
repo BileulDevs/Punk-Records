@@ -9,7 +9,7 @@ import { join } from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
 import { z } from 'zod'
 import type { PrismaClient } from '../server/generated/prisma/client.ts'
-import { CardInputSchema } from '../shared/schemas/card.ts'
+import { CardInputSchema, SetCodeSchema } from '../shared/schemas/card.ts'
 import { type CardData, cardId, toCardData } from '../shared/card-data.ts'
 import {
   findDiscrepancies,
@@ -30,6 +30,8 @@ export interface ImportPaths {
   correctionsFile: string
   /** Cached home page of the official list, for set names; optional. */
   seriesIndex?: string
+  /** English release date of each set (data/set-releases.json); optional. */
+  releasesFile?: string
 }
 
 const DATA_PATHS: ImportPaths = {
@@ -37,6 +39,23 @@ const DATA_PATHS: ImportPaths = {
   rejectsDir: join(ROOT, 'data', 'rejects'),
   correctionsFile: join(ROOT, 'data', 'corrections.json'),
   seriesIndex: join(ROOT, 'data', 'raw', 'scraped', 'index.html'),
+  releasesFile: join(ROOT, 'data', 'set-releases.json'),
+}
+
+/** data/set-releases.json: set code → English release date, read from the official site. */
+export const SetReleasesSchema = z.record(SetCodeSchema, z.iso.date())
+
+/** Release date of each set code; empty without the file. */
+export async function readSetReleases(
+  file: string | undefined,
+): Promise<Map<string, Date>> {
+  if (!file || !existsSync(file)) return new Map()
+  const releases = SetReleasesSchema.parse(
+    JSON.parse(await readFile(file, 'utf8')),
+  )
+  return new Map(
+    Object.entries(releases).map(([code, date]) => [code, new Date(date)]),
+  )
 }
 
 export type Action = 'create' | 'update' | 'unchanged' | 'keepManual'
@@ -92,6 +111,7 @@ export async function importCards(
     paths.seriesIndex && existsSync(paths.seriesIndex)
       ? setNames(parseSeries(await readFile(paths.seriesIndex, 'utf8')))
       : new Map<string, string>()
+  const releases = await readSetReleases(paths.releasesFile)
 
   const totals: Record<Action, number> = {
     create: 0,
@@ -112,11 +132,12 @@ export async function importCards(
     const counts = await prisma.$transaction(
       async (tx) => {
         const name = names.get(setCode) ?? null
+        const releasedAt = releases.get(setCode) ?? null
         const set = await tx.cardSet.upsert({
           where: { code: setCode },
-          create: { code: setCode, name },
-          // Keep a name set by an admin when the official list gives none.
-          update: name ? { name } : {},
+          create: { code: setCode, name, releasedAt },
+          // Keep a name or date set by an admin when the files give none.
+          update: { ...(name && { name }), ...(releasedAt && { releasedAt }) },
         })
         const rows = cards.map((card) => toCardData(card, set.id))
         const existing = new Map(

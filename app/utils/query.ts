@@ -23,3 +23,13 @@ export function formQuery(form: HTMLFormElement): Record<string, string[]> {
   }
   return query
 }
+
+/** A URL without its empty query parameters: "?rarity=&sort=id" → "?sort=id". */
+export function withoutEmptyParams(url: string): string {
+  const parsed = new URL(url, 'http://relative.invalid')
+  const kept = [...parsed.searchParams].filter(([, value]) => value !== '')
+  parsed.search = new URLSearchParams(kept).toString()
+  return url.startsWith('/') && parsed.origin === 'http://relative.invalid'
+    ? `${parsed.pathname}${parsed.search}${parsed.hash}`
+    : parsed.toString()
+}

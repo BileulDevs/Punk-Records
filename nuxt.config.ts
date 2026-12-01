@@ -5,12 +5,14 @@ import tailwindcss from '@tailwindcss/vite'
 const API_CACHE_SECONDS = 3600
 
 export default defineNuxtConfig({
-  modules: ['@nuxt/eslint'],
+  // @nuxt/fonts self-hosts the families named in the CSS (no request to Google at runtime).
+  modules: ['@nuxt/eslint', '@nuxt/fonts'],
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
   css: ['~/assets/css/main.css'],
   vite: { plugins: [tailwindcss()] },
   app: {
+    pageTransition: { name: 'page', mode: 'out-in' },
     head: {
       htmlAttrs: { lang: 'fr' },
       // Pages set their own title and description (app/composables/usePageSeo.ts).
@@ -29,6 +31,8 @@ export default defineNuxtConfig({
     imagesDir: 'data/images/cards',
     // DON!! images written by scripts/convert-don.ts (not in git); NUXT_DON_IMAGES_DIR.
     donImagesDir: 'data/images/don',
+    // Product image of each set, from npm run set-images; NUXT_SET_IMAGES_DIR.
+    setImagesDir: 'data/images/sets',
     public: {
       // Public address for canonical URLs, link previews and the sitemap, e.g.
       // https://punk-records.example (NUXT_PUBLIC_SITE_URL); empty uses the request's.
@@ -48,6 +52,7 @@ export default defineNuxtConfig({
     // Card data only changes on import: cache API responses (ETag, Cache-Control,
     // stale-while-revalidate; errors are never cached) and open them to any origin.
     // A fresh import is visible after at most API_CACHE_SECONDS.
+    // Browsers revalidate every time (server/plugins/api-cache-control.ts).
     '/api/**': { swr: API_CACHE_SECONDS, cors: true },
     // Built from the request host for its curl examples; the route cache hides that header.
     '/api/openapi.json': { cache: false },

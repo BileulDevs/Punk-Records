@@ -1,31 +1,3 @@
-<template>
-  <NuxtLayout>
-    <div class="space-y-4 py-10 text-center">
-      <p class="font-mono text-5xl font-bold text-cyan-300">
-        {{ error.statusCode }}
-      </p>
-      <h1 class="text-2xl font-bold">{{ title }}</h1>
-      <p class="text-slate-400">{{ message }}</p>
-      <p class="flex justify-center gap-4">
-        <button
-          type="button"
-          class="rounded-md bg-cyan-300 px-4 py-2 font-semibold text-ink hover:bg-cyan-200"
-          @click="clearError({ redirect: '/cards' })"
-        >
-          Parcourir les cartes
-        </button>
-        <button
-          type="button"
-          class="rounded-md px-4 py-2 text-slate-300 hover:text-cyan-300"
-          @click="clearError({ redirect: '/' })"
-        >
-          Accueil
-        </button>
-      </p>
-    </div>
-  </NuxtLayout>
-</template>
-
 <script setup lang="ts">
 import type { NuxtError } from '#app'
 
@@ -53,3 +25,40 @@ useHead({
   meta: [{ name: 'robots', content: 'noindex' }],
 })
 </script>
+
+<template>
+  <NuxtLayout>
+    <div
+      class="shell flex min-h-[70vh] flex-col items-start justify-center gap-6 py-20"
+    >
+      <p class="eyebrow flex items-center gap-3">
+        <AppLogo class="h-5 w-auto" />
+        Erreur {{ error.statusCode }}
+      </p>
+      <p
+        class="display text-[clamp(6rem,22vw,16rem)] leading-[0.8] text-transparent [-webkit-text-stroke:1.5px_var(--color-line-strong)]"
+        aria-hidden="true"
+      >
+        {{ error.statusCode }}
+      </p>
+      <h1 class="display text-3xl sm:text-5xl">{{ title }}</h1>
+      <p class="max-w-md text-muted">{{ message }}</p>
+      <p class="flex flex-wrap gap-3 pt-2">
+        <button
+          type="button"
+          class="btn btn-primary"
+          @click="clearError({ redirect: '/cards' })"
+        >
+          Parcourir les cartes
+        </button>
+        <button
+          type="button"
+          class="btn btn-ghost"
+          @click="clearError({ redirect: '/' })"
+        >
+          Accueil
+        </button>
+      </p>
+    </div>
+  </NuxtLayout>
+</template>

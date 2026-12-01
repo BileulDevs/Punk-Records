@@ -39,6 +39,8 @@ model CardSet {
   code      String   @unique
   /// Product name on the official list, e.g. "BOOSTER PACK -ROMANCE DAWN- [OP-01]".
   name      String?
+  /// English release date (data/set-releases.json); null if unknown, e.g. for promos.
+  releasedAt DateTime? @db.Date
   cards     Card[]
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

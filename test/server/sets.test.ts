@@ -20,13 +20,43 @@ beforeAll(() => loadFixtures(prisma))
 afterAll(() => prisma.$disconnect())
 
 describe('GET /api/sets', () => {
-  it('lists every set by code with its number of prints', async () => {
+  it('lists every set by code with its number of prints and release date', async () => {
     expect(await $fetch<SetResponse[]>('/api/sets')).toEqual([
-      { code: 'EB-01', name: null, cardCount: 3 },
-      { code: 'OP-01', name: null, cardCount: 5 },
-      { code: 'OP-02', name: null, cardCount: 2 },
-      { code: 'P', name: null, cardCount: 1 },
-      { code: 'ST-11', name: null, cardCount: 1 },
+      {
+        code: 'EB-01',
+        name: null,
+        cardCount: 3,
+        releasedAt: '2024-05-03',
+        image: null,
+      },
+      {
+        code: 'OP-01',
+        name: null,
+        cardCount: 5,
+        releasedAt: '2022-12-02',
+        image: '/images/sets/OP-01.webp',
+      },
+      {
+        code: 'OP-02',
+        name: null,
+        cardCount: 2,
+        releasedAt: '2023-03-10',
+        image: null,
+      },
+      {
+        code: 'P',
+        name: null,
+        cardCount: 1,
+        releasedAt: null,
+        image: '/images/cards/P-033.png',
+      },
+      {
+        code: 'ST-11',
+        name: null,
+        cardCount: 1,
+        releasedAt: '2024-02-02',
+        image: null,
+      },
     ])
   })
 })
@@ -37,7 +67,17 @@ describe('GET /api/sets/:code', () => {
       code: 'OP-01',
       name: null,
       cardCount: 5,
+      releasedAt: '2022-12-02',
+      image: '/images/sets/OP-01.webp',
     })
+  })
+
+  it('serves the product image of a set, and nothing else', async () => {
+    const image = await fetch('/images/sets/OP-01.webp')
+    expect(image.status).toBe(200)
+    expect(image.headers.get('content-type')).toBe('image/webp')
+    for (const file of ['OP-02.webp', 'OP-01.png', '..%2Fsecret.webp'])
+      expect((await fetch(`/images/sets/${file}`)).status, file).toBe(404)
   })
 
   it('answers 404 for an unknown set and 400 for a malformed code', async () => {
@@ -113,6 +153,10 @@ describe('pages /sets and /sets/:code', () => {
     expect(html).not.toContain('Edward Weevil')
   })
 
+  it('shows the release date of a set', async () => {
+    expect(await page('/sets/OP-01')).toContain('2 décembre 2022')
+  })
+
   it('answers the 404 page for an unknown set', async () => {
     const response = await fetch('/sets/OP-99')
     expect(response.status).toBe(404)
@@ -181,7 +225,8 @@ describe('SEO', () => {
   it('lists the pages, sets and prints in the sitemap', async () => {
     const xml = await html('/sitemap.xml')
     expect(xml).toMatch(/^<\?xml/)
-    expect(xml.match(/<url>/g)).toHaveLength(5 + 5 + 12)
+    // 6 site pages (with Swagger UI), 5 sets, 12 prints.
+    expect(xml.match(/<url>/g)).toHaveLength(6 + 5 + 12)
     expect(xml).toMatch(
       /<loc>http:\/\/[^<]+\/cards\/OP01-006\?variant=r1<\/loc>/,
     )

@@ -1,3 +1,17 @@
+/** Every code an API error can carry; the OpenAPI document lists the same ones. */
+export const API_ERROR_CODES = [
+  'BAD_REQUEST',
+  'UNAUTHORIZED',
+  'NOT_FOUND',
+  'METHOD_NOT_ALLOWED',
+  'CONFLICT',
+  'RATE_LIMITED',
+  'CLIENT_ERROR',
+  'INTERNAL_ERROR',
+] as const
+
+export type ApiErrorCode = (typeof API_ERROR_CODES)[number]
+
 /** Body of every API error: { error: { code, message, details } }. */
 export interface ApiErrorBody {
   error: {
@@ -7,13 +21,3 @@ export interface ApiErrorBody {
     details: { path: string; message: string }[] | null
   }
 }
-
-export type ApiErrorCode =
-  | 'BAD_REQUEST'
-  | 'UNAUTHORIZED'
-  | 'NOT_FOUND'
-  | 'METHOD_NOT_ALLOWED'
-  | 'CONFLICT'
-  | 'RATE_LIMITED'
-  | 'CLIENT_ERROR'
-  | 'INTERNAL_ERROR'

@@ -15,6 +15,7 @@ export const FIXTURE_PATHS: ImportPaths = {
   normalizedDir: fixture('normalized'),
   rejectsDir: fixture('rejects'),
   correctionsFile: fixture('corrections.json'),
+  releasesFile: fixture('set-releases.json'),
 }
 
 /** TEST_DATABASE_URL, checked so a test can never wipe the development database. */
@@ -54,6 +55,7 @@ export function serverEnv(
     DATABASE_URL: testDatabaseUrl(),
     NUXT_IMAGES_DIR: fixture('images'),
     NUXT_DON_IMAGES_DIR: fixture('images-don'),
+    NUXT_SET_IMAGES_DIR: fixture('images-sets'),
     NUXT_ADMIN_TOKEN: TEST_ADMIN_TOKEN,
     NUXT_RATE_LIMIT_MAX: '100000',
     NUXT_RATE_LIMIT_ADMIN_MAX: '100000',

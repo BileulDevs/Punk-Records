@@ -1,0 +1,91 @@
+/** The parts of the OpenAPI document (server/utils/openapi.ts) the documentation page reads. */
+interface OpenApiParameter {
+  name: string
+  in: 'query' | 'path'
+  description?: string
+  schema?: {
+    type?: string
+    enum?: string[]
+    items?: { enum?: string[]; type?: string }
+    minimum?: number
+    maximum?: number
+    default?: unknown
+  }
+}
+
+export interface OpenApiDocument {
+  servers: { url: string }[]
+  paths: Record<
+    string,
+    {
+      get: {
+        summary: string
+        description?: string
+        parameters?: OpenApiParameter[]
+        'x-codeSamples'?: { source: string }[]
+      }
+    }
+  >
+}
+
+/** One route as the documentation page shows it. */
+export interface ApiRoute {
+  path: string
+  /** Fragment id built from the path: "/api/cards/{code}" → "api-cards-code". */
+  anchor: string
+  summary: string
+  description?: string
+  parameters: {
+    name: string
+    in: 'query' | 'path'
+    description: string
+    values: string
+  }[]
+  /** The curl command of the document, and the URL it calls, to open in the browser. */
+  example: string
+  exampleUrl: string
+}
+
+/**
+ * Allowed values of a parameter in one short line: its enum ("asc, desc"), or its type
+ * with its bounds and default ("integer 1–100 (défaut 20)").
+ */
+export function parameterValues(schema: OpenApiParameter['schema']): string {
+  if (!schema) return ''
+  const list = schema.enum ?? schema.items?.enum
+  if (list) return list.join(', ')
+  const type = schema.items?.type
+    ? `liste de ${schema.items.type}`
+    : (schema.type ?? '')
+  const { minimum: min, maximum: max } = schema
+  const range =
+    min !== undefined && max !== undefined
+      ? ` ${min}–${max}`
+      : min !== undefined
+        ? ` ≥ ${min}`
+        : ''
+  const fallback =
+    schema.default !== undefined ? ` (défaut ${schema.default})` : ''
+  return `${type}${range}${fallback}`.trim()
+}
+
+/** The routes of the OpenAPI document, in its order, ready to display. */
+export function apiRoutes(doc: OpenApiDocument): ApiRoute[] {
+  return Object.entries(doc.paths).map(([path, { get }]) => {
+    const example = get['x-codeSamples']?.[0]?.source ?? ''
+    return {
+      path,
+      anchor: path.replace(/[^a-z]+/gi, '-').replace(/^-|-$/g, ''),
+      summary: get.summary,
+      description: get.description,
+      parameters: (get.parameters ?? []).map((p) => ({
+        name: p.name,
+        in: p.in,
+        description: p.description ?? '',
+        values: parameterValues(p.schema),
+      })),
+      example,
+      exampleUrl: example.match(/"([^"]+)"/)?.[1] ?? '',
+    }
+  })
+}
