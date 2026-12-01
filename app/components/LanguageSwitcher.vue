@@ -1,0 +1,36 @@
+<script setup lang="ts">
+// The interface language, from the locales of nuxt.config.ts; the choice is kept in the
+// i18n_locale cookie. Card data stays in English whatever is picked.
+const { t, locale, locales, setLocale } = useI18n()
+
+function onChange(event: Event) {
+  setLocale((event.target as HTMLSelectElement).value as typeof locale.value)
+}
+</script>
+
+<template>
+  <label class="relative flex items-center">
+    <span class="sr-only">{{ t('common.language') }}</span>
+    <select
+      :value="locale"
+      class="cursor-pointer appearance-none rounded-full border border-white/15 bg-transparent py-1 pr-6 pl-2.5 font-mono text-[0.6875rem] tracking-wider text-shell/75 uppercase transition-colors hover:border-shell hover:text-shell"
+      @change="onChange"
+    >
+      <option
+        v-for="option in locales"
+        :key="option.code"
+        :value="option.code"
+        :lang="option.language"
+        :label="option.code.toUpperCase()"
+        class="bg-page text-shell"
+      >
+        {{ option.name }}
+      </option>
+    </select>
+    <span
+      class="pointer-events-none absolute right-2 text-[0.5rem] text-muted"
+      aria-hidden="true"
+      >▾</span
+    >
+  </label>
+</template>

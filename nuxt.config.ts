@@ -6,7 +6,25 @@ const API_CACHE_SECONDS = 3600
 
 export default defineNuxtConfig({
   // @nuxt/fonts self-hosts the families named in the CSS (no request to Google at runtime).
-  modules: ['@nuxt/eslint', '@nuxt/fonts'],
+  modules: ['@nuxt/eslint', '@nuxt/fonts', '@nuxtjs/i18n'],
+  // Interface text in i18n/locales/<code>.json; card data stays in English (its own
+  // `language` field). URLs carry no locale: the first visit follows the browser, then the
+  // choice is kept in a cookie. Add a language: a file in i18n/locales and an entry here.
+  i18n: {
+    strategy: 'no_prefix',
+    defaultLocale: 'en',
+    locales: [
+      { code: 'en', language: 'en-US', name: 'English', file: 'en.json' },
+      { code: 'fr', language: 'fr-FR', name: 'Français', file: 'fr.json' },
+    ],
+    vueI18n: './i18n.config.ts',
+    detectBrowserLanguage: {
+      useCookie: true,
+      cookieKey: 'i18n_locale',
+      fallbackLocale: 'en',
+      redirectOn: 'root',
+    },
+  },
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
   css: ['~/assets/css/main.css'],
@@ -14,12 +32,11 @@ export default defineNuxtConfig({
   app: {
     pageTransition: { name: 'page', mode: 'out-in' },
     head: {
-      htmlAttrs: { lang: 'fr' },
-      // Pages set their own title and description (app/composables/usePageSeo.ts).
+      // Pages set their own title and description (app/composables/usePageSeo.ts); the
+      // lang attribute and og:locale follow the current locale (app/app.vue).
       meta: [
         { property: 'og:site_name', content: 'Punk-Records' },
         { property: 'og:type', content: 'website' },
-        { property: 'og:locale', content: 'fr_FR' },
       ],
     },
   },

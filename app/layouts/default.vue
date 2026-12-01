@@ -1,12 +1,13 @@
 <script setup lang="ts">
 // Over the home video the header is clear; it turns solid once the page scrolls.
-const links = [
-  { to: '/cards', label: 'Cartes' },
-  { to: '/sets', label: 'Sets' },
-  { to: '/banlist', label: 'Banlist' },
-  { to: '/sleeves', label: 'Sleeves' },
-  { to: '/api-docs', label: 'API' },
-]
+const { t } = useI18n()
+const links = computed(() => [
+  { to: '/cards', label: t('nav.cards') },
+  { to: '/sets', label: t('nav.sets') },
+  { to: '/banlist', label: t('nav.banlist') },
+  { to: '/sleeves', label: t('nav.sleeves') },
+  { to: '/api-docs', label: t('nav.api') },
+])
 
 const route = useRoute()
 const isHome = computed(() => route.path === '/')
@@ -30,7 +31,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
       href="#main"
       class="btn btn-primary sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60]"
     >
-      Aller au contenu
+      {{ t('nav.skip') }}
     </a>
 
     <header
@@ -43,12 +44,12 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
     >
       <nav
         class="shell flex h-16 items-center justify-between gap-6"
-        aria-label="Navigation principale"
+        :aria-label="t('nav.label')"
       >
         <NuxtLink
           to="/"
           class="group flex items-center gap-2.5"
-          aria-label="Punk-Records, accueil"
+          :aria-label="t('nav.home')"
         >
           <AppLogo
             class="h-6 w-auto transition-transform duration-500 ease-[var(--ease-spring)] group-hover:-rotate-12"
@@ -60,17 +61,21 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
           >
         </NuxtLink>
 
-        <ul class="flex items-center gap-1 text-sm sm:gap-2">
-          <li v-for="link in links" :key="link.to">
-            <NuxtLink
-              :to="link.to"
-              class="rounded-full px-2.5 py-1.5 text-shell/75 transition-colors hover:text-shell sm:px-3"
-              active-class="!text-shell"
-            >
-              {{ link.label }}
-            </NuxtLink>
-          </li>
-        </ul>
+        <div class="flex items-center gap-2 sm:gap-4">
+          <ul class="flex items-center gap-1 text-sm sm:gap-2">
+            <li v-for="link in links" :key="link.to">
+              <NuxtLink
+                :to="link.to"
+                class="rounded-full px-2.5 py-1.5 text-shell/75 transition-colors hover:text-shell sm:px-3"
+                active-class="!text-shell"
+              >
+                {{ link.label }}
+              </NuxtLink>
+            </li>
+          </ul>
+          <!-- Phones lack the width next to the five links: the footer has it too. -->
+          <div class="hidden sm:block"><LanguageSwitcher /></div>
+        </div>
       </nav>
     </header>
 
@@ -86,17 +91,16 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
             <span class="display text-2xl">Punk-Records</span>
           </p>
           <p class="max-w-md text-sm leading-relaxed text-muted">
-            L'archive des cartes du ONE PIECE Card Game : chaque carte, chaque
-            effet, chaque set, ici ou par une API publique.
+            {{ t('footer.tagline') }}
           </p>
         </div>
 
         <nav
-          aria-label="Pied de page"
+          :aria-label="t('footer.label')"
           class="grid grid-cols-2 gap-8 text-sm md:col-span-6 md:justify-items-end"
         >
           <div class="space-y-3">
-            <p class="eyebrow">Explorer</p>
+            <p class="eyebrow">{{ t('footer.explore') }}</p>
             <ul class="space-y-2">
               <li v-for="link in links" :key="link.to">
                 <NuxtLink :to="link.to" class="link">{{ link.label }}</NuxtLink>
@@ -104,12 +108,12 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
             </ul>
           </div>
           <div class="space-y-3">
-            <p class="eyebrow">Projet</p>
+            <p class="eyebrow">{{ t('footer.project') }}</p>
             <ul class="space-y-2">
               <li>
-                <NuxtLink to="/about" class="link"
-                  >À propos et conditions d'utilisation</NuxtLink
-                >
+                <NuxtLink to="/about" class="link">{{
+                  t('footer.about')
+                }}</NuxtLink>
               </li>
               <li>
                 <a
@@ -117,9 +121,10 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
                   target="_blank"
                   rel="noopener noreferrer"
                   class="link"
-                  >Code source ↗</a
+                  >{{ t('footer.source') }}</a
                 >
               </li>
+              <li class="pt-1"><LanguageSwitcher /></li>
             </ul>
           </div>
         </nav>
@@ -127,9 +132,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
         <p
           class="border-t border-line pt-6 text-xs leading-relaxed text-muted md:col-span-12"
         >
-          Projet de fans, non affilié à Bandai, Shueisha ni Eiichiro Oda. ONE
-          PIECE Card Game est une marque de Bandai ; les données et les images
-          viennent de la liste officielle des cartes.
+          {{ t('footer.disclaimer') }}
         </p>
       </div>
     </footer>

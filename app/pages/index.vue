@@ -21,11 +21,11 @@ const { data: showcase } = await useFetch<CardListResponse>('/api/cards', {
   immediate: !!latest.value,
 })
 
-usePageSeo({
+const { t } = useI18n()
+usePageSeo(() => ({
   title: 'Punk-Records',
-  description:
-    'Toutes les cartes du ONE PIECE Card Game : recherche par nom, filtres, fiches détaillées, sets et API publique gratuite.',
-})
+  description: t('home.seo.description'),
+}))
 </script>
 
 <template>

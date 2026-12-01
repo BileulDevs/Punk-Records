@@ -100,38 +100,38 @@ function choose(key: 'sleeve' | 'card', value: string) {
   router.replace({ query: { ...route.query, [key]: value } })
 }
 
-const DATE = new Intl.DateTimeFormat('fr-FR', {
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-  timeZone: 'UTC',
+const { t } = useI18n()
+const { number, date } = useFormat()
+
+const viewerAlt = computed(() => {
+  if (!card.value) return ''
+  const name = `${card.value.name} (${card.value.id})`
+  return sleeve.value
+    ? t('sleeves.inSleeve', { card: name, sleeve: sleeve.value.name })
+    : name
 })
 
-usePageSeo({
-  title: 'Sleeves',
-  description:
-    'Simulateur de sleeves du ONE PIECE Card Game : glissez n’importe quelle carte dans une sleeve officielle et faites-la tourner en 3D.',
-})
+usePageSeo(() => ({
+  title: t('sleeves.title'),
+  description: t('sleeves.seo.description'),
+}))
 </script>
 
 <template>
   <div class="shell pt-12 sm:pt-16">
-    <PageHeader eyebrow="Simulateur" title="Sleeves">
+    <PageHeader :eyebrow="$t('sleeves.eyebrow')" :title="$t('sleeves.title')">
       <template #lead>
-        <p>
-          Glissez une carte dans une sleeve et faites-la tourner pour voir le
-          rendu, face et dos.
-        </p>
+        <p>{{ $t('sleeves.lead') }}</p>
       </template>
     </PageHeader>
 
     <StatePanel
       v-if="sleevesError"
       tone="error"
-      title="Les sleeves ne peuvent pas être chargées pour le moment"
+      :title="$t('sleeves.loadError')"
       class="mt-10"
     >
-      <p>Réessayez dans quelques instants.</p>
+      <p>{{ $t('common.retryLater') }}</p>
     </StatePanel>
 
     <div v-else class="grid gap-12 pt-10 lg:grid-cols-2 lg:gap-16">
@@ -145,7 +145,7 @@ usePageSeo({
             :back="cardBackUrl(card.type)"
             :sleeve="sleeve?.image ?? undefined"
             :show-back="showBack"
-            :alt="`${card.name} (${card.id})${sleeve ? ` dans la sleeve ${sleeve.name}` : ''}`"
+            :alt="viewerAlt"
           />
           <div class="mt-2 flex justify-center gap-2">
             <button
@@ -155,7 +155,7 @@ usePageSeo({
               :class="!showBack && 'border-yolk text-yolk'"
               @click="showBack = false"
             >
-              Face
+              {{ $t('sleeves.front') }}
             </button>
             <button
               type="button"
@@ -164,20 +164,20 @@ usePageSeo({
               :class="showBack && 'border-yolk text-yolk'"
               @click="showBack = true"
             >
-              Dos
+              {{ $t('sleeves.back') }}
             </button>
           </div>
           <dl v-if="sleeve" class="mt-6 space-y-1 text-center text-sm">
-            <dt class="sr-only">Personnage</dt>
+            <dt class="sr-only">{{ $t('sleeves.character') }}</dt>
             <!-- A plain sleeve has no character: its name stands in. -->
             <dd class="text-shell">{{ sleeve.character ?? sleeve.name }}</dd>
-            <dt class="sr-only">Obtenue via</dt>
+            <dt class="sr-only">{{ $t('sleeves.obtainedFrom') }}</dt>
             <dd v-if="sleeve.obtainedFrom.length" class="text-muted">
               {{ sleeve.obtainedFrom.join(' · ') }}
             </dd>
-            <dt class="sr-only">Sortie</dt>
+            <dt class="sr-only">{{ $t('sleeves.release') }}</dt>
             <dd v-if="sleeve.releasedAt" class="font-mono text-xs text-faint">
-              {{ DATE.format(new Date(sleeve.releasedAt)) }}
+              {{ date(sleeve.releasedAt) }}
             </dd>
           </dl>
         </div>
@@ -187,13 +187,17 @@ usePageSeo({
       <div class="min-w-0 space-y-12">
         <section aria-labelledby="sleeve-title">
           <h2 id="sleeve-title" class="flex items-baseline gap-4">
-            <span class="display text-2xl sm:text-3xl">Sleeve</span>
+            <span class="display text-2xl sm:text-3xl">{{
+              $t('sleeves.sleeve')
+            }}</span>
             <span class="font-mono text-xs text-muted">{{
               dressable.length
             }}</span>
           </h2>
           <div class="mt-6">
-            <label for="sleeve-search" class="eyebrow mb-2 block">Nom</label>
+            <label for="sleeve-search" class="eyebrow mb-2 block">{{
+              $t('sleeves.name')
+            }}</label>
             <input
               id="sleeve-search"
               v-model="sleeveSearch"
@@ -207,7 +211,7 @@ usePageSeo({
             v-if="dressable.length && !shownSleeves.length"
             class="mt-4 text-sm text-muted"
           >
-            Aucune sleeve à ce nom.
+            {{ $t('sleeves.noMatch') }}
           </p>
           <ul class="mt-6 grid grid-cols-3 gap-4 sm:grid-cols-4 xl:grid-cols-5">
             <li
@@ -258,11 +262,13 @@ usePageSeo({
         </section>
 
         <section aria-labelledby="card-title">
-          <h2 id="card-title" class="display text-2xl sm:text-3xl">Carte</h2>
+          <h2 id="card-title" class="display text-2xl sm:text-3xl">
+            {{ $t('sleeves.card') }}
+          </h2>
           <div class="mt-6">
-            <label for="sleeve-card-search" class="eyebrow mb-2 block"
-              >Nom</label
-            >
+            <label for="sleeve-card-search" class="eyebrow mb-2 block">{{
+              $t('sleeves.name')
+            }}</label>
             <input
               id="sleeve-card-search"
               v-model="search"
@@ -274,8 +280,13 @@ usePageSeo({
           </div>
           <p class="mt-3 font-mono text-xs text-muted" aria-live="polite">
             <template v-if="results">
-              {{ results.meta.total.toLocaleString('fr-FR') }}
-              {{ results.meta.total > 1 ? 'versions' : 'version' }}
+              {{
+                $t(
+                  'common.versionCount',
+                  { count: number(results.meta.total) },
+                  results.meta.total,
+                )
+              }}
             </template>
           </p>
           <ul

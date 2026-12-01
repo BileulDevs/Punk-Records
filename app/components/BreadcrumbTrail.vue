@@ -6,7 +6,7 @@ defineProps<{ items: { label: string; to?: RouteLocationRaw }[] }>()
 </script>
 
 <template>
-  <nav aria-label="Fil d'Ariane" class="relative z-10">
+  <nav :aria-label="$t('breadcrumb')" class="relative z-10">
     <ol class="flex flex-wrap items-center gap-2 font-mono text-xs text-muted">
       <template v-for="(item, index) in items" :key="item.label">
         <li v-if="index > 0" aria-hidden="true">/</li>

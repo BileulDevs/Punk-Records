@@ -1,20 +1,8 @@
 <script setup lang="ts">
 const entries = [
-  {
-    to: '/cards',
-    title: 'Le catalogue',
-    text: 'Chaque carte, à filtrer par couleur, type, coût, puissance ou rareté.',
-  },
-  {
-    to: '/sets',
-    title: 'Les sets',
-    text: 'Boosters, extra boosters, starter decks et promos, set par set.',
-  },
-  {
-    to: '/api-docs',
-    title: "L'API",
-    text: 'REST et JSON, sans clé : routes, paramètres, exemples et limites.',
-  },
+  { to: '/cards', key: 'cards' },
+  { to: '/sets', key: 'sets' },
+  { to: '/api-docs', key: 'api' },
 ]
 </script>
 
@@ -22,9 +10,9 @@ const entries = [
   <section aria-labelledby="index-title" class="shell">
     <div class="grid gap-6 lg:grid-cols-12">
       <div class="lg:col-span-4">
-        <p class="eyebrow">Sommaire</p>
+        <p class="eyebrow">{{ $t('home.entries.eyebrow') }}</p>
         <h2 id="index-title" class="display mt-4 text-3xl sm:text-4xl">
-          Trois portes d'entrée.
+          {{ $t('home.entries.title') }}
         </h2>
       </div>
       <ol class="border-t border-line lg:col-span-8">
@@ -41,10 +29,10 @@ const entries = [
             <span>
               <span
                 class="display block text-2xl transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-x-2 sm:text-4xl"
-                >{{ entry.title }}</span
+                >{{ $t(`home.entries.${entry.key}.title`) }}</span
               >
               <span class="mt-2 block text-sm text-muted">{{
-                entry.text
+                $t(`home.entries.${entry.key}.text`)
               }}</span>
             </span>
             <span

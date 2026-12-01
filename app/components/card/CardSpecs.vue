@@ -2,6 +2,7 @@
 import type { CardItem } from '#shared/schemas/card'
 
 const props = defineProps<{ card: CardItem }>()
+const { t } = useI18n()
 
 const dash = (value: number | string | null) => value ?? '—'
 
@@ -12,16 +13,20 @@ const dash = (value: number | string | null) => value ?? '—'
 const specs = computed(() => {
   const c = props.card
   if (c.type === 'DON')
-    return [{ label: 'Version', value: c.rarity, big: true }]
+    return [{ label: t('card.specs.version'), value: c.rarity, big: true }]
   return [
     c.type === 'Leader'
-      ? { label: 'Vie', value: dash(c.life), big: true }
-      : { label: 'Coût', value: dash(c.cost), big: true },
-    { label: 'Puissance', value: dash(c.power), big: true },
-    { label: 'Counter', value: dash(c.counter), big: true },
-    { label: 'Attribut', value: c.attribute.join(' / ') || '—', big: false },
-    { label: 'Bloc', value: dash(c.block), big: false },
-    { label: 'Rareté', value: c.rarity, big: false },
+      ? { label: t('card.specs.life'), value: dash(c.life), big: true }
+      : { label: t('card.specs.cost'), value: dash(c.cost), big: true },
+    { label: t('card.specs.power'), value: dash(c.power), big: true },
+    { label: t('card.specs.counter'), value: dash(c.counter), big: true },
+    {
+      label: t('card.specs.attribute'),
+      value: c.attribute.join(' / ') || '—',
+      big: false,
+    },
+    { label: t('card.specs.block'), value: dash(c.block), big: false },
+    { label: t('card.specs.rarity'), value: c.rarity, big: false },
   ]
 })
 </script>

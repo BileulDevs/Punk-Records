@@ -12,25 +12,24 @@ const origin = useSiteUrl()
     >
       <div class="flex flex-col justify-between gap-10 p-8 sm:p-12">
         <div>
-          <p class="eyebrow">API publique</p>
+          <p class="eyebrow">{{ $t('home.api.eyebrow') }}</p>
           <h2 id="api-title" class="display mt-4 text-3xl sm:text-4xl">
-            Toute l'archive, en JSON.
+            {{ $t('home.api.title') }}
           </h2>
           <p class="mt-4 max-w-md leading-relaxed text-muted">
-            Les mêmes données que le site, sans clé ni inscription. Pour vos
-            deck builders, bots et outils de collection.
+            {{ $t('home.api.text') }}
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
           <NuxtLink to="/api-docs" class="btn btn-primary">
-            Lire la documentation
+            {{ $t('home.api.cta') }}
           </NuxtLink>
           <ul
             class="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[0.6875rem] text-muted uppercase"
           >
             <li>REST</li>
-            <li>Sans clé</li>
-            <li>CORS ouvert</li>
+            <li>{{ $t('home.api.noKey') }}</li>
+            <li>{{ $t('home.api.openCors') }}</li>
             <li>120 req/min</li>
           </ul>
         </div>

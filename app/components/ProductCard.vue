@@ -1,22 +1,12 @@
 <script setup lang="ts">
-import {
-  PRODUCT_KIND_LABELS,
-  type ProductResponse,
-} from '#shared/schemas/product'
+import type { ProductResponse } from '#shared/schemas/product'
 
 /** A product of a set: its official shot, on the white of the photo, then its details. */
 const props = defineProps<{ product: ProductResponse; currentSet: string }>()
 
-const DATE = new Intl.DateTimeFormat('fr-FR', {
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-  timeZone: 'UTC',
-})
+const { date } = useFormat()
 const releaseDate = computed(() =>
-  props.product.releasedAt
-    ? DATE.format(new Date(props.product.releasedAt)).replace(/^1 /, '1er ')
-    : null,
+  props.product.releasedAt ? date(props.product.releasedAt) : null,
 )
 const otherSets = computed(() =>
   props.product.sets.filter((code) => code !== props.currentSet),
@@ -38,18 +28,18 @@ const otherSets = computed(() =>
         v-else
         class="flex h-full items-center justify-center bg-raised font-mono text-xs text-faint"
       >
-        Pas encore d’image officielle
+        {{ $t('product.noImage') }}
       </div>
     </div>
     <div class="flex flex-1 flex-col gap-3 p-5">
-      <p class="eyebrow text-yolk">{{ PRODUCT_KIND_LABELS[product.kind] }}</p>
+      <p class="eyebrow text-yolk">{{ $t(`product.kind.${product.kind}`) }}</p>
       <h3 class="text-lg leading-snug font-medium">{{ product.name }}</h3>
       <p class="text-sm leading-relaxed text-muted">{{ product.contents }}</p>
       <p
         v-if="otherSets.length"
         class="flex flex-wrap items-center gap-2 font-mono text-[0.6875rem] text-muted"
       >
-        Aussi :
+        {{ $t('product.alsoIn') }}
         <NuxtLink
           v-for="code in otherSets"
           :key="code"
@@ -71,7 +61,7 @@ const otherSets = computed(() =>
           class="link text-muted"
           target="_blank"
           rel="noopener noreferrer"
-          >Page officielle ↗</a
+          >{{ $t('product.officialPage') }}</a
         >
       </p>
     </div>

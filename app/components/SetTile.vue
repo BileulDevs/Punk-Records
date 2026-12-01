@@ -55,11 +55,9 @@ defineProps<{
         class="mt-1 text-right font-mono text-[0.6875rem] text-muted tabular-nums transition-opacity duration-300 group-hover:opacity-0"
       >
         {{ set.releasedCount }}
-        <span v-if="set.productCount" class="block text-faint"
-          >{{ set.productCount }} produit{{
-            set.productCount > 1 ? 's' : ''
-          }}</span
-        >
+        <span v-if="set.productCount" class="block text-faint">{{
+          $t('sets.productCount', { count: set.productCount }, set.productCount)
+        }}</span>
       </span>
     </span>
     <span class="space-y-1">
@@ -67,7 +65,7 @@ defineProps<{
         set.kind
       }}</span>
       <span class="line-clamp-2 block text-sm leading-snug text-shell/85">
-        {{ set.title ?? 'Nom inconnu' }}
+        {{ set.title ?? $t('sets.unnamed') }}
       </span>
     </span>
   </NuxtLink>

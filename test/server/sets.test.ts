@@ -175,9 +175,9 @@ describe('pages /sets and /sets/:code', () => {
     const html = await page('/sets')
     const families = [
       'Boosters',
-      'Extra boosters',
-      'Starter decks',
-      'Cartes promo',
+      'Extra Boosters',
+      'Starter Decks',
+      'Promo Cards',
     ]
     const positions = families.map((f) => html.indexOf(`>${f}`))
     expect(positions.every((p) => p > 0)).toBe(true)
@@ -194,13 +194,13 @@ describe('pages /sets and /sets/:code', () => {
   })
 
   it('shows the release date of a set', async () => {
-    expect(await page('/sets/OP-01')).toContain('2 décembre 2022')
+    expect(await page('/sets/OP-01')).toContain('December 2, 2022')
   })
 
   it('answers the 404 page for an unknown set', async () => {
     const response = await fetch('/sets/OP-99')
     expect(response.status).toBe(404)
-    expect(await response.text()).toContain('Set introuvable')
+    expect(await response.text()).toContain('Set not found')
   })
 })
 
@@ -216,7 +216,7 @@ describe('page /api-docs', () => {
       expect(html).toContain(`>${path}<`)
     }
     expect(html).toContain('href="/api/openapi.json"')
-    expect(html).toContain('120 requêtes par minute')
+    expect(html).toContain('120 requests per minute')
     expect(html).toMatch(/curl &quot;http:\/\/[^&]+\/api\/sets&quot;/)
     expect(html).toContain('integer ≥ 1')
   })
@@ -236,7 +236,7 @@ describe('SEO', () => {
       '<title>Roronoa Zoro (OP01-001_p1) · Punk-Records</title>',
     )
     expect(meta(page, 'description')).toMatch(
-      /^Roronoa Zoro \(OP01-001_p1\), Leader Red du set OP-01\./,
+      /^Roronoa Zoro \(OP01-001_p1\), a Red Leader from the OP-01 set\./,
     )
     expect(meta(page, 'og:title')).toBe('Roronoa Zoro (OP01-001_p1)')
     expect(meta(page, 'og:image')).toMatch(
@@ -251,10 +251,10 @@ describe('SEO', () => {
   it('gives every page a title and a description', async () => {
     for (const [path, title] of [
       ['/', 'Punk-Records'],
-      ['/cards', 'Cartes · Punk-Records'],
+      ['/cards', 'Cards · Punk-Records'],
       ['/sets', 'Sets · Punk-Records'],
       ['/sets/OP-01', 'OP-01 · Set · Punk-Records'],
-      ['/api-docs', 'Documentation de l&#x27;API · Punk-Records'],
+      ['/api-docs', 'API documentation · Punk-Records'],
     ] as const) {
       const page = await html(path)
       expect(page, path).toContain(`<title>${title}</title>`)

@@ -9,17 +9,6 @@ export const PRODUCT_KINDS = [
   'BOOSTER_SET',
 ] as const
 
-/** French label of each kind, for the site. */
-export const PRODUCT_KIND_LABELS: Record<
-  (typeof PRODUCT_KINDS)[number],
-  string
-> = {
-  DOUBLE_PACK: 'Double pack',
-  ILLUSTRATION_BOX: 'Illustration box',
-  TIN: 'Tin',
-  BOOSTER_SET: 'Coffret de boosters',
-}
-
 export const ProductInputSchema = z.object({
   /** File name of the official page, "dp01", "ib-ex01": the product's id here. */
   slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),

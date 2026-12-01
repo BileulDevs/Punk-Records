@@ -27,7 +27,7 @@ const query = ref(props.initial ?? '')
       />
       <path d="m13.5 13.5 4 4" stroke="currentColor" stroke-width="1.6" />
     </svg>
-    <label for="card-search" class="sr-only">Rechercher une carte</label>
+    <label for="card-search" class="sr-only">{{ $t('search.label') }}</label>
     <input
       id="card-search"
       v-model="query"
@@ -44,7 +44,7 @@ const query = ref(props.initial ?? '')
       class="btn btn-primary"
       :class="large ? 'sm:px-6 sm:py-3' : ''"
     >
-      Rechercher
+      {{ $t('search.submit') }}
     </button>
   </form>
 </template>

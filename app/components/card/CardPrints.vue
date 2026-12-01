@@ -24,9 +24,11 @@ const prints = computed(() => {
   <section aria-labelledby="variants-title" class="border-t border-line pt-10">
     <div class="flex items-baseline justify-between gap-4">
       <h2 id="variants-title" class="display text-2xl sm:text-3xl">
-        Versions de la carte
+        {{ $t('card.versions') }}
       </h2>
-      <p class="font-mono text-xs text-muted">{{ prints.length }} versions</p>
+      <p class="font-mono text-xs text-muted">
+        {{ $t('common.versionCount', { count: prints.length }, prints.length) }}
+      </p>
     </div>
     <ul
       class="mt-8 grid grid-cols-3 gap-4 sm:grid-cols-4 md:grid-cols-6 xl:grid-cols-8"
