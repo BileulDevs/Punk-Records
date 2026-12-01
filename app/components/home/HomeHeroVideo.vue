@@ -1,18 +1,17 @@
 <script setup lang="ts">
 /**
  * Background video of the home hero, kept in sync with the pause button through
- * `v-model:playing`. Placeholder: "Aerial view of a misty coast" from Mixkit (free
- * license). shortcut: hotlinked from Mixkit; for the final video, put it in public/videos/
- * (WebM + MP4) and list it in `sources`.
+ * `v-model:playing`. Files in public/videos/, encoded with ffmpeg (H.264, no audio,
+ * faststart): 1080p for wide screens, 720p below 768px.
  */
 const sources = [
   {
-    src: 'https://assets.mixkit.co/videos/1089/1089-1080.mp4',
+    src: '/videos/hero-1080.mp4',
     type: 'video/mp4',
     media: '(min-width: 768px)',
   },
   {
-    src: 'https://assets.mixkit.co/videos/1089/1089-720.mp4',
+    src: '/videos/hero-720.mp4',
     type: 'video/mp4',
   },
 ]
