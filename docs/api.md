@@ -217,7 +217,7 @@ Tous les sets (62), triés par code, sans pagination :
 - `name` : nom du produit sur la liste officielle, `null` s'il est inconnu ;
 - `cardCount` : nombre d'impressions du set, variantes comprises. Une carte appartient au set de son numéro (voir [card-data.md](card-data.md)) ;
 - `releasedAt` : date de sortie anglaise (`AAAA-MM-JJ`), relevée sur la liste des produits du site officiel et tenue dans `data/set-releases.json` ; `null` si elle est inconnue (promos) ;
-- `image` : chemin de l'image du produit (`/images/sets/EB-01.webp`), téléchargée par `npm run set-images` depuis la liste des produits du site officiel . Les promos, sans produit, prennent l'image de la carte P-033 (`/images/cards/P-033.png`) ; `null` s'il n'y en a pas.
+- `image` : chemin de l'image du produit (`/images/sets/EB-01.webp`), téléchargée par `npm run set-images` depuis la liste des produits du site officiel. Les promos, sans produit, prennent l'image de la carte P-033 (`/images/cards/P-033.png`) ; `null` s'il n'y en a pas.
 
 ## `GET /api/sets/:code`
 
@@ -226,6 +226,43 @@ Un set au même format, par exemple `/api/sets/OP-01`. 404 si le set n'existe pa
 ## `GET /api/sets/:code/cards`
 
 Les impressions d'un set, avec la pagination, les filtres, la recherche et le tri de `GET /api/cards` (un paramètre `set` est ignoré). 404 si le set n'existe pas.
+
+## `GET /api/banlist`
+
+La liste officielle des restrictions, sans pagination : celles en vigueur d'abord, de la plus récente à la plus ancienne, puis celles levées, pour l'historique. Une restriction vaut pour toutes les impressions de ses numéros de carte.
+
+```json
+[
+  {
+    "kind": "PAIR",
+    "cards": [
+      {
+        "code": "EB05-001",
+        "name": "Jewelry Bonney",
+        "type": "Character",
+        "colors": ["Red"]
+      },
+      {
+        "code": "OP13-001",
+        "name": "Monkey.D.Luffy",
+        "type": "Leader",
+        "colors": ["Red", "Green"]
+      }
+    ],
+    "maxCopies": null,
+    "effectiveFrom": "2026-11-27",
+    "liftedAt": null,
+    "sourceUrl": "https://en.onepiece-cardgame.com/news/restriction-2611.html"
+  }
+]
+```
+
+- `kind` : `BANNED` (interdite dans un deck), `RESTRICTED` (au plus `maxCopies` exemplaires) ou `PAIR` (les deux cartes ne peuvent pas être dans le même deck) ;
+- `cards` : la carte, ou les deux cartes d'une paire, décrites par leur impression de base ; `name` et `type` valent `null` pour un numéro absent de la base ;
+- `effectiveFrom` : date d'entrée en vigueur anglaise (`AAAA-MM-JJ`) ; `liftedAt` : date de levée, `null` tant que la restriction s'applique ;
+- `sourceUrl` : annonce officielle.
+
+La liste est tenue dans `data/banlist.json` et chargée par `npm run banlist` (voir [card-data.md](card-data.md#banlist)).
 
 ## `GET /api/health`
 

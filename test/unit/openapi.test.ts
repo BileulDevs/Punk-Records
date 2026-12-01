@@ -58,7 +58,7 @@ describe('openApiDocument', () => {
 describe('route groups', () => {
   it('puts every route in one of the declared groups', () => {
     const declared = (doc.tags as { name: string }[]).map((t) => t.name)
-    expect(declared).toEqual(['Cards', 'Sets', 'Service'])
+    expect(declared).toEqual(['Cards', 'Sets', 'Banlist', 'Service'])
     for (const [path, item] of Object.entries(doc.paths)) {
       const tags = item.get?.tags as string[] | undefined
       expect(tags, path).toHaveLength(1)
