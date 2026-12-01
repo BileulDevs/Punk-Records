@@ -191,6 +191,15 @@ function submit() {
             :class="COLOR_CLASSES[value as keyof typeof COLOR_CLASSES]"
             aria-hidden="true"
           />
+          <!-- The printed icon; its name follows as text, so no alt. -->
+          <img
+            v-else-if="group.name === 'attribute'"
+            :src="attributeIcon(value as (typeof ATTRIBUTES)[number])"
+            alt=""
+            width="16"
+            height="16"
+            class="-ml-1 size-4 rounded-full"
+          />
           {{ labelOf(group, value) }}
         </label>
       </div>

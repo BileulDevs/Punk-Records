@@ -173,7 +173,7 @@ Toutes les impressions (bases et variantes), page par page, du set le plus ancie
 
 ### Filtres
 
-Tous optionnels, combinés entre eux (ET) et avec la pagination ; `meta.total` compte les cartes filtrées. Une liste s'écrit `a,b` ou en répétant le paramètre (`color=Red&color=Green`) : la carte doit correspondre à au moins une valeur.
+Tous optionnels, combinés entre eux (ET) et avec la pagination ; `meta.total` compte les cartes filtrées. Une liste s'écrit `a,b` ou en répétant le paramètre (`color=Red&color=Green`) : la carte doit correspondre à au moins une valeur, sauf pour `attribute`, où elle doit les avoir toutes.
 
 | Paramètre              | Exemple                | Règle                                                                                                                                                              |
 | ---------------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -183,7 +183,7 @@ Tous optionnels, combinés entre eux (ET) et avec la pagination ; `meta.total` c
 | `type`                 | `type=Leader`          | `Leader`, `Character`, `Event`, `Stage`                                                                                                                            |
 | `rarity`               | `rarity=SR,SEC`        | Raretés du schéma (`SP CARD` avec son espace)                                                                                                                      |
 | `color`                | `color=Red,Green`      | Au moins une de ces couleurs                                                                                                                                       |
-| `attribute`            | `attribute=Slash`      | Au moins un de ces attributs                                                                                                                                       |
+| `attribute`            | `attribute=Slash`      | Tous ces attributs (ET) : `Slash,Strike` donne les cartes qui ont les deux                                                                                         |
 | `trait`                | `trait=Straw Hat Crew` | Trait qui contient ce texte, insensible à la casse                                                                                                                 |
 | `artist`               | `artist=Hiro`          | Illustrateur dont le nom contient ce texte, insensible à la casse                                                                                                  |
 | `timing`               | `timing=onPlay`        | Au moins un effet de ces moments (`onPlay`, `whenAttacking`, `activateMain`, `counter`…) ; `trigger` inclut le [Trigger] de la carte                               |

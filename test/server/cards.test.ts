@@ -137,7 +137,10 @@ describe('GET /api/cards filters and sort', () => {
     ['type=Event&type=Stage', ['OP02-024', 'OP02-068', 'ST11-005']],
     ['rarity=SP CARD,P', ['EB01-023_p1', 'P-001']],
     ['color=Green', ['OP01-037', 'ST11-005']],
-    ['attribute=Special,Strike', ['OP01-006', 'OP01-006_r1', 'P-001']],
+    ['attribute=Special', ['OP01-006', 'OP01-006_r1', 'P-001']],
+    // Every attribute asked for, not any of them.
+    ['attribute=Special,Strike', ['P-001']],
+    ['attribute=Slash,Strike', []],
     ['trait=land of wano', ['OP01-006', 'OP01-006_r1', 'OP01-037']],
     ['trait=WANO', ['OP01-006', 'OP01-006_r1', 'OP01-037']],
     ['trait=Nobody', []],
