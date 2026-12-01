@@ -9,7 +9,8 @@ function onChange(event: Event) {
 </script>
 
 <template>
-  <label class="relative flex items-center">
+  <!-- inline: as wide as the button, so the arrow stays in it (a footer list item is full width). -->
+  <label class="relative inline-flex items-center">
     <span class="sr-only">{{ t('common.language') }}</span>
     <select
       :value="locale"
