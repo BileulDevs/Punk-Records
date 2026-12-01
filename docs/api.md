@@ -208,6 +208,7 @@ Tous les sets (62), triés par code, sans pagination :
     "code": "EB-01",
     "name": "EXTRA BOOSTER -MEMORIAL COLLECTION- [EB-01]",
     "cardCount": 124,
+    "productCount": 0,
     "releasedAt": "2024-05-03",
     "image": "/images/sets/EB-01.webp"
   }
@@ -216,6 +217,7 @@ Tous les sets (62), triés par code, sans pagination :
 
 - `name` : nom du produit sur la liste officielle, `null` s'il est inconnu ;
 - `cardCount` : nombre d'impressions du set, variantes comprises. Une carte appartient au set de son numéro (voir [card-data.md](card-data.md)) ;
+- `productCount` : nombre de produits qui contiennent des boosters du set (double packs, illustration boxes…), listés par `GET /api/sets/:code/products` ;
 - `releasedAt` : date de sortie anglaise (`AAAA-MM-JJ`), relevée sur la liste des produits du site officiel et tenue dans `data/set-releases.json` ; `null` si elle est inconnue (promos) ;
 - `image` : chemin de l'image du produit (`/images/sets/EB-01.webp`), téléchargée par `npm run set-images` depuis la liste des produits du site officiel. Les promos, sans produit, prennent l'image de la carte P-033 (`/images/cards/P-033.png`) ; `null` s'il n'y en a pas.
 
@@ -226,6 +228,34 @@ Un set au même format, par exemple `/api/sets/OP-01`. 404 si le set n'existe pa
 ## `GET /api/sets/:code/cards`
 
 Les impressions d'un set, avec la pagination, les filtres, la recherche et le tri de `GET /api/cards` (un paramètre `set` est ignoré). 404 si le set n'existe pas.
+
+## `GET /api/sets/:code/products`
+
+Les produits qui contiennent des boosters du set, du plus récent au plus ancien : double packs, illustration boxes, tins, coffrets. Liste vide si le set n'en a pas, 404 si le set n'existe pas. Par exemple `/api/sets/OP-08/products` :
+
+```json
+[
+  {
+    "slug": "ib03",
+    "name": "Illustration Box Vol.3",
+    "kind": "ILLUSTRATION_BOX",
+    "releasedAt": "2025-08-22",
+    "price": "USD 20.99",
+    "contents": "2 boosters OP-12, 1 booster OP-11, 1 booster OP-08, 2 cartes promo",
+    "sets": ["OP-08", "OP-11", "OP-12"],
+    "sourceUrl": "https://en.onepiece-cardgame.com/products/other/ib03.php",
+    "image": "/images/products/ib03.webp"
+  }
+]
+```
+
+- `slug` : identifiant tiré de la page officielle ;
+- `kind` : `DOUBLE_PACK`, `ILLUSTRATION_BOX`, `TIN` ou `BOOSTER_SET` (boosters tirés de plusieurs sets) ;
+- `price` : prix conseillé tel que publié, `null` s'il est inconnu ; `contents` : contenu, en français ;
+- `sets` : tous les sets dont le produit contient des boosters ;
+- `image` : chemin de l'image (`/images/products/ib03.webp`), téléchargée par `npm run products` ; `null` si la page officielle n'en a pas encore.
+
+La liste est tenue dans `data/products.json` (voir [card-data.md](card-data.md#produits)).
 
 ## `GET /api/banlist`
 

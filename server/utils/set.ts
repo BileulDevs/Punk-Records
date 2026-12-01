@@ -8,7 +8,7 @@ export const SET_SELECT = {
   code: true,
   name: true,
   releasedAt: true,
-  _count: { select: { cards: true } },
+  _count: { select: { cards: true, products: true } },
 } as const
 
 /** Sets without a product image, shown with one of their cards instead. */
@@ -36,12 +36,13 @@ export function toSetResponse(row: {
   code: string
   name: string | null
   releasedAt: Date | null
-  _count: { cards: number }
+  _count: { cards: number; products: number }
 }): SetResponse {
   return {
     code: row.code,
     name: row.name,
     cardCount: row._count.cards,
+    productCount: row._count.products,
     releasedAt: row.releasedAt?.toISOString().slice(0, 10) ?? null,
     image: setImage(row.code),
   }
