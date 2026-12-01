@@ -33,7 +33,7 @@ const tabs = computed(() =>
         {
           to: `/sets/${set.value.code}`,
           label: 'Cartes',
-          count: set.value.cardCount,
+          count: set.value.releasedCount,
         },
         {
           to: `/sets/${set.value.code}/products`,
@@ -77,7 +77,7 @@ const tabs = computed(() =>
         >
           <p class="font-mono text-sm text-muted">
             <span class="text-shell">{{
-              set.cardCount.toLocaleString('fr-FR')
+              set.releasedCount.toLocaleString('fr-FR')
             }}</span>
             cartes, variantes comprises
             <template v-if="releaseDate">
@@ -85,7 +85,10 @@ const tabs = computed(() =>
             </template>
           </p>
           <NuxtLink
-            :to="{ path: '/cards', query: { set: set.code } }"
+            :to="{
+              path: '/cards',
+              query: { set: set.code, includeReleased: 'true' },
+            }"
             class="btn btn-ghost"
           >
             Filtrer ces cartes <span aria-hidden="true">→</span>

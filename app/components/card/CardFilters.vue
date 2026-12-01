@@ -122,6 +122,18 @@ function submit() {
             {{ set.code }}{{ setTitle(set) ? ` · ${setTitle(set)}` : '' }}
           </option>
         </select>
+        <!-- A set alone is the set of the card number: this adds the alternate arts and
+             reprints of other numbers that came out in it. -->
+        <label v-if="queryValue(query, 'set')" class="chip mt-3">
+          <input
+            type="checkbox"
+            name="includeReleased"
+            value="true"
+            :checked="queryValue(query, 'includeReleased') === 'true'"
+            class="sr-only"
+          />
+          Avec les cartes sorties dans ce set
+        </label>
       </div>
     </div>
 

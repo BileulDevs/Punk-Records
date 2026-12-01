@@ -175,20 +175,21 @@ Toutes les impressions (bases et variantes), page par page, du set le plus ancie
 
 Tous optionnels, combinés entre eux (ET) et avec la pagination ; `meta.total` compte les cartes filtrées. Une liste s'écrit `a,b` ou en répétant le paramètre (`color=Red&color=Green`) : la carte doit correspondre à au moins une valeur.
 
-| Paramètre              | Exemple                | Règle                                                                                                                                |
-| ---------------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `q`                    | `q=monkey d luffy`     | Recherche dans le nom, sans tenir compte de la casse, des accents ni de la ponctuation (`Monkey.D.Luffy`, `Don’t` → `dont`)          |
-| `set`                  | `set=OP-01,ST-11`      | Codes de set                                                                                                                         |
-| `type`                 | `type=Leader`          | `Leader`, `Character`, `Event`, `Stage`                                                                                              |
-| `rarity`               | `rarity=SR,SEC`        | Raretés du schéma (`SP CARD` avec son espace)                                                                                        |
-| `color`                | `color=Red,Green`      | Au moins une de ces couleurs                                                                                                         |
-| `attribute`            | `attribute=Slash`      | Au moins un de ces attributs                                                                                                         |
-| `trait`                | `trait=Straw Hat Crew` | Trait qui contient ce texte, insensible à la casse                                                                                   |
-| `timing`               | `timing=onPlay`        | Au moins un effet de ces moments (`onPlay`, `whenAttacking`, `activateMain`, `counter`…) ; `trigger` inclut le [Trigger] de la carte |
-| `keyword`              | `keyword=Blocker`      | Au moins un de ces mots-clés permanents (`Blocker`, `Rush`, `Double Attack`…)                                                        |
-| `costMin`, `costMax`   | `costMin=3&costMax=5`  | Bornes incluses ; les cartes sans coût (Leaders) sont exclues dès qu'une borne est donnée                                            |
-| `powerMin`, `powerMax` | `powerMin=6000`        | Idem pour la puissance                                                                                                               |
-| `variant`              | `variant=none`         | `none` : impressions de base seulement ; `p1`, `r1`… : cette variante                                                                |
+| Paramètre              | Exemple                | Règle                                                                                                                                                              |
+| ---------------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `q`                    | `q=monkey d luffy`     | Recherche dans le nom, sans tenir compte de la casse, des accents ni de la ponctuation (`Monkey.D.Luffy`, `Don’t` → `dont`)                                        |
+| `set`                  | `set=OP-01,ST-11`      | Codes de set du numéro de la carte (`OP17-109_p1` est dans OP-17)                                                                                                  |
+| `includeReleased`      | `includeReleased=true` | Avec `set` : ajoute les impressions d'autres numéros sorties dans ces sets, comme les SP et réimpressions d'un extra ou premium booster (`OP17-109_p1` dans EB-05) |
+| `type`                 | `type=Leader`          | `Leader`, `Character`, `Event`, `Stage`                                                                                                                            |
+| `rarity`               | `rarity=SR,SEC`        | Raretés du schéma (`SP CARD` avec son espace)                                                                                                                      |
+| `color`                | `color=Red,Green`      | Au moins une de ces couleurs                                                                                                                                       |
+| `attribute`            | `attribute=Slash`      | Au moins un de ces attributs                                                                                                                                       |
+| `trait`                | `trait=Straw Hat Crew` | Trait qui contient ce texte, insensible à la casse                                                                                                                 |
+| `timing`               | `timing=onPlay`        | Au moins un effet de ces moments (`onPlay`, `whenAttacking`, `activateMain`, `counter`…) ; `trigger` inclut le [Trigger] de la carte                               |
+| `keyword`              | `keyword=Blocker`      | Au moins un de ces mots-clés permanents (`Blocker`, `Rush`, `Double Attack`…)                                                                                      |
+| `costMin`, `costMax`   | `costMin=3&costMax=5`  | Bornes incluses ; les cartes sans coût (Leaders) sont exclues dès qu'une borne est donnée                                                                          |
+| `powerMin`, `powerMax` | `powerMin=6000`        | Idem pour la puissance                                                                                                                                             |
+| `variant`              | `variant=none`         | `none` : impressions de base seulement ; `p1`, `r1`… : cette variante                                                                                              |
 
 ### Tri
 
@@ -208,6 +209,7 @@ Tous les sets (62), triés par code, sans pagination :
     "code": "EB-01",
     "name": "EXTRA BOOSTER -MEMORIAL COLLECTION- [EB-01]",
     "cardCount": 124,
+    "releasedCount": 124,
     "productCount": 0,
     "releasedAt": "2024-05-03",
     "image": "/images/sets/EB-01.webp"
@@ -217,6 +219,7 @@ Tous les sets (62), triés par code, sans pagination :
 
 - `name` : nom du produit sur la liste officielle, `null` s'il est inconnu ;
 - `cardCount` : nombre d'impressions du set, variantes comprises. Une carte appartient au set de son numéro (voir [card-data.md](card-data.md)) ;
+- `releasedCount` : impressions sorties dans le set : celles de `cardCount` plus les nouvelles illustrations et réimpressions d'autres numéros sorties dedans (ce que liste `includeReleased=true`). PRB-01 a 66 impressions de son numéro et 383 sorties dedans ;
 - `productCount` : nombre de produits qui contiennent des boosters du set (double packs, illustration boxes…), listés par `GET /api/sets/:code/products` ;
 - `releasedAt` : date de sortie anglaise (`AAAA-MM-JJ`), relevée sur la liste des produits du site officiel et tenue dans `data/set-releases.json` ; `null` si elle est inconnue (promos) ;
 - `image` : chemin de l'image du produit (`/images/sets/EB-01.webp`), téléchargée par `npm run set-images` depuis la liste des produits du site officiel. Les promos, sans produit, prennent l'image de la carte P-033 (`/images/cards/P-033.png`) ; `null` s'il n'y en a pas.

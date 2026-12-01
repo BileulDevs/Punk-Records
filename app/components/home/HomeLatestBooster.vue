@@ -45,7 +45,7 @@ const arrows = computed(() => [
       </div>
       <div class="flex items-center gap-3">
         <NuxtLink :to="`/sets/${set.code}`" class="btn btn-ghost">
-          Voir les {{ set.cardCount }} cartes
+          Voir les {{ set.releasedCount }} cartes
           <span aria-hidden="true">→</span>
         </NuxtLink>
         <button
@@ -93,7 +93,7 @@ const arrows = computed(() => [
           >
           <span class="display text-lg">Tout le set</span>
           <span class="font-mono text-xs text-muted"
-            >{{ set.cardCount }} cartes</span
+            >{{ set.releasedCount }} cartes</span
           >
         </NuxtLink>
       </li>
