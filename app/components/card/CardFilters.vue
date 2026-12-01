@@ -130,6 +130,22 @@ function submit() {
       </div>
     </fieldset>
 
+    <fieldset class="py-6">
+      <legend class="eyebrow float-left mb-3 w-full">Variantes</legend>
+      <div class="clear-both">
+        <label class="chip">
+          <input
+            type="checkbox"
+            name="variant"
+            value="none"
+            :checked="queryValue(query, 'variant') === 'none'"
+            class="sr-only"
+          />
+          Cartes de base seulement
+        </label>
+      </div>
+    </fieldset>
+
     <fieldset v-for="range in ranges" :key="range.label" class="py-6">
       <legend class="eyebrow float-left mb-3 w-full">{{ range.label }}</legend>
       <div class="clear-both flex items-center gap-2">
@@ -163,28 +179,16 @@ function submit() {
       </div>
     </fieldset>
 
-    <div class="space-y-4 py-6">
-      <div>
-        <label for="filter-trait" class="eyebrow mb-2 block">Trait</label>
-        <input
-          id="filter-trait"
-          name="trait"
-          type="text"
-          placeholder="Straw Hat Crew"
-          :value="queryValue(query, 'trait')"
-          class="field"
-        />
-      </div>
-      <label class="chip">
-        <input
-          type="checkbox"
-          name="variant"
-          value="none"
-          :checked="queryValue(query, 'variant') === 'none'"
-          class="sr-only"
-        />
-        Cartes de base seulement
-      </label>
+    <div class="py-6">
+      <label for="filter-trait" class="eyebrow mb-2 block">Trait</label>
+      <input
+        id="filter-trait"
+        name="trait"
+        type="text"
+        placeholder="Straw Hat Crew"
+        :value="queryValue(query, 'trait')"
+        class="field"
+      />
     </div>
 
     <div class="grid grid-cols-2 gap-2 py-6">
