@@ -42,7 +42,7 @@ describe('rate limit', () => {
     // not block it.
     for (let i = 0; i < 3; i++) expect((await fetch('/')).status).toBe(200)
     const html = await (await fetch('/')).text()
-    expect(html).toMatch(/<dt[^>]*>Cartes<\/dt>/)
+    expect(html).toMatch(/<dt[^>]*>Cards<\/dt>/)
     // "…" would mean the stats call failed.
     expect(html).not.toContain('>…<')
   })

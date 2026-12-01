@@ -21,31 +21,47 @@ defineProps<{
 }>()
 
 const emit = defineEmits<{ applied: [] }>()
+const { t } = useI18n()
 
 const setTitle = (set: SetResponse) => splitSetName(set.name).title
 
-const checkboxGroups = [
-  { name: 'color', label: 'Couleur', values: COLORS, labels: COLOR_LABELS },
-  { name: 'type', label: 'Type', values: CARD_TYPES, labels: TYPE_LABELS },
+// Card values (types, rarities, effect tags…) stay as printed on the cards, in English;
+// only the color names are interface words.
+const colorLabels = computed(() =>
+  Object.fromEntries(COLORS.map((c) => [c, t(`colors.${c}`)])),
+)
+const checkboxGroups = computed(() => [
+  {
+    name: 'color',
+    label: t('filters.color'),
+    values: COLORS,
+    labels: colorLabels.value,
+  },
+  {
+    name: 'type',
+    label: t('filters.type'),
+    values: CARD_TYPES,
+    labels: TYPE_LABELS,
+  },
   {
     name: 'rarity',
-    label: 'Rareté',
+    label: t('filters.rarity'),
     // DON!! versions (STANDARD, GOLD…) are the rarities of DON!! cards.
     subgroups: [
-      { label: 'Cartes', values: RARITIES },
+      { label: t('filters.rarityCards'), values: RARITIES },
       { label: 'DON!!', values: DON_RARITIES },
     ],
   },
-  { name: 'attribute', label: 'Attribut', values: ATTRIBUTES },
+  { name: 'attribute', label: t('filters.attribute'), values: ATTRIBUTES },
   {
     name: 'timing',
-    label: 'Effet',
+    label: t('filters.timing'),
     // "passive" has no printed tag: it is no moment to look for.
-    values: TIMINGS.filter((t) => TIMING_TAGS[t]),
+    values: TIMINGS.filter((timing) => TIMING_TAGS[timing]),
     labels: TIMING_TAGS as Record<string, string>,
   },
-  { name: 'keyword', label: 'Mot-clé', values: KEYWORDS },
-]
+  { name: 'keyword', label: t('filters.keyword'), values: KEYWORDS },
+])
 /** A value as shown on its chip: "Rouge" for Red, "DON!!" for the DON type. */
 function labelOf(
   group: { labels?: Record<string, string> },
@@ -55,25 +71,30 @@ function labelOf(
 }
 
 const ranges = [
-  { label: 'Coût', min: 'costMin', max: 'costMax', step: 1 },
-  { label: 'Puissance', min: 'powerMin', max: 'powerMax', step: 1000 },
+  { field: 'cost', min: 'costMin', max: 'costMax', step: 1 },
+  { field: 'power', min: 'powerMin', max: 'powerMax', step: 1000 },
+] as const
+const SORT_ORDER: (typeof SORT_FIELDS)[number][] = [
+  'release',
+  'id',
+  'name',
+  'cost',
+  'power',
+  'set',
 ]
-const sortLabels: Record<(typeof SORT_FIELDS)[number], string> = {
-  release: 'Date de sortie',
-  id: 'Numéro',
-  name: 'Nom',
-  cost: 'Coût',
-  power: 'Puissance',
-  set: 'Set',
-}
 
 const form = useTemplateRef('form')
 const router = useRouter()
 
 // A filter change starts again from page 1; sort and order keep their defaults out of the URL.
-function apply() {
+function apply(event?: Event) {
   if (!form.value) return
   const query = formQuery(form.value)
+  // Picking a set also lists the prints released in it (alternate arts, reprints of other
+  // numbers); the visitor can still untick it. No set, no such option.
+  if (!query.set) delete query.includeReleased
+  else if ((event?.target as HTMLSelectElement | null)?.name === 'set')
+    query.includeReleased = ['true']
   if (query.sort?.[0] === DEFAULT_SORT) delete query.sort
   if (query.order?.[0] === 'asc') delete query.order
   router.push({ path: '/cards', query })
@@ -92,13 +113,15 @@ function submit() {
     action="/cards"
     method="get"
     class="divide-y divide-line text-sm"
-    aria-label="Filtres"
+    :aria-label="$t('filters.title')"
     @change="apply"
     @submit.prevent="submit"
   >
     <div class="space-y-3 pb-6">
       <div class="relative">
-        <label for="filter-q" class="eyebrow mb-2 block">Nom</label>
+        <label for="filter-q" class="eyebrow mb-2 block">{{
+          $t('filters.name')
+        }}</label>
         <input
           id="filter-q"
           name="q"
@@ -110,14 +133,16 @@ function submit() {
         />
       </div>
       <div>
-        <label for="filter-set" class="eyebrow mb-2 block">Set</label>
+        <label for="filter-set" class="eyebrow mb-2 block">{{
+          $t('filters.set')
+        }}</label>
         <select
           id="filter-set"
           name="set"
           :value="queryValue(query, 'set')"
           class="field"
         >
-          <option value="">Tous les sets</option>
+          <option value="">{{ $t('filters.allSets') }}</option>
           <option v-for="set in sets ?? []" :key="set.code" :value="set.code">
             {{ set.code }}{{ setTitle(set) ? ` · ${setTitle(set)}` : '' }}
           </option>
@@ -132,7 +157,7 @@ function submit() {
             :checked="queryValue(query, 'includeReleased') === 'true'"
             class="sr-only"
           />
-          Avec les cartes sorties dans ce set
+          {{ $t('filters.includeReleased') }}
         </label>
       </div>
     </div>
@@ -172,7 +197,9 @@ function submit() {
     </fieldset>
 
     <fieldset class="py-6">
-      <legend class="eyebrow float-left mb-3 w-full">Variantes</legend>
+      <legend class="eyebrow float-left mb-3 w-full">
+        {{ $t('filters.variants') }}
+      </legend>
       <div class="clear-both">
         <label class="chip">
           <input
@@ -182,16 +209,18 @@ function submit() {
             :checked="queryValue(query, 'variant') === 'none'"
             class="sr-only"
           />
-          Cartes de base seulement
+          {{ $t('filters.baseOnly') }}
         </label>
       </div>
     </fieldset>
 
-    <fieldset v-for="range in ranges" :key="range.label" class="py-6">
-      <legend class="eyebrow float-left mb-3 w-full">{{ range.label }}</legend>
+    <fieldset v-for="range in ranges" :key="range.field" class="py-6">
+      <legend class="eyebrow float-left mb-3 w-full">
+        {{ $t(`filters.${range.field}`) }}
+      </legend>
       <div class="clear-both flex items-center gap-2">
         <label class="sr-only" :for="`filter-${range.min}`">
-          {{ range.label }} minimum
+          {{ $t(`filters.${range.min}`) }}
         </label>
         <input
           :id="`filter-${range.min}`"
@@ -199,13 +228,13 @@ function submit() {
           type="number"
           min="0"
           :step="range.step"
-          placeholder="min"
+          :placeholder="$t('filters.min')"
           :value="queryValue(query, range.min)"
           class="field tabular-nums"
         />
         <span class="text-faint" aria-hidden="true">—</span>
         <label class="sr-only" :for="`filter-${range.max}`">
-          {{ range.label }} maximum
+          {{ $t(`filters.${range.max}`) }}
         </label>
         <input
           :id="`filter-${range.max}`"
@@ -213,7 +242,7 @@ function submit() {
           type="number"
           min="0"
           :step="range.step"
-          placeholder="max"
+          :placeholder="$t('filters.max')"
           :value="queryValue(query, range.max)"
           class="field tabular-nums"
         />
@@ -221,7 +250,9 @@ function submit() {
     </fieldset>
 
     <div class="py-6">
-      <label for="filter-trait" class="eyebrow mb-2 block">Trait</label>
+      <label for="filter-trait" class="eyebrow mb-2 block">{{
+        $t('filters.trait')
+      }}</label>
       <input
         id="filter-trait"
         name="trait"
@@ -233,13 +264,15 @@ function submit() {
     </div>
 
     <div class="py-6">
-      <label for="filter-artist" class="eyebrow mb-2 block">Illustrateur</label>
+      <label for="filter-artist" class="eyebrow mb-2 block">{{
+        $t('filters.artist')
+      }}</label>
       <input
         id="filter-artist"
         name="artist"
         type="text"
         maxlength="100"
-        placeholder="Nom de l'illustrateur"
+        :placeholder="$t('filters.artistPlaceholder')"
         :value="queryValue(query, 'artist')"
         class="field"
       />
@@ -247,39 +280,43 @@ function submit() {
 
     <div class="grid grid-cols-2 gap-2 py-6">
       <div>
-        <label for="filter-sort" class="eyebrow mb-2 block">Trier par</label>
+        <label for="filter-sort" class="eyebrow mb-2 block">{{
+          $t('filters.sortBy')
+        }}</label>
         <select
           id="filter-sort"
           name="sort"
           :value="queryValue(query, 'sort') || DEFAULT_SORT"
           class="field"
         >
-          <option
-            v-for="(label, value) in sortLabels"
-            :key="value"
-            :value="value"
-          >
-            {{ label }}
+          <option v-for="field in SORT_ORDER" :key="field" :value="field">
+            {{ $t(`filters.sort.${field}`) }}
           </option>
         </select>
       </div>
       <div>
-        <label for="filter-order" class="eyebrow mb-2 block">Ordre</label>
+        <label for="filter-order" class="eyebrow mb-2 block">{{
+          $t('filters.order')
+        }}</label>
         <select
           id="filter-order"
           name="order"
           :value="queryValue(query, 'order') || 'asc'"
           class="field"
         >
-          <option value="asc">Croissant</option>
-          <option value="desc">Décroissant</option>
+          <option value="asc">{{ $t('filters.asc') }}</option>
+          <option value="desc">{{ $t('filters.desc') }}</option>
         </select>
       </div>
     </div>
 
     <div class="flex items-center gap-3 pt-6">
-      <button type="submit" class="btn btn-primary flex-1">Appliquer</button>
-      <NuxtLink to="/cards" class="btn btn-ghost">Réinitialiser</NuxtLink>
+      <button type="submit" class="btn btn-primary flex-1">
+        {{ $t('filters.apply') }}
+      </button>
+      <NuxtLink to="/cards" class="btn btn-ghost">{{
+        $t('filters.reset')
+      }}</NuxtLink>
     </div>
   </form>
 </template>

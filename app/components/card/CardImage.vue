@@ -42,7 +42,7 @@ onMounted(() => {
       <span
         class="font-mono text-[0.625rem] tracking-wider text-muted uppercase"
       >
-        Image indisponible
+        {{ $t('card.imageUnavailable') }}
       </span>
     </div>
   </div>

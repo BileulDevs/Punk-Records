@@ -331,16 +331,16 @@ describe('page /cards', () => {
 
   it('pages the results', async () => {
     const html = await page('?limit=5&page=2')
-    expect(html).toContain('Page 2 / 3')
+    expect(html).toContain('Page 2 of 3')
     // By release date, page 1 is the five prints of OP-01 and page 2 opens on OP-02.
     expect(html).toContain('OP02-')
     expect(html).not.toContain('OP01-006_r1')
   })
 
   it('shows an empty state and an invalid filter', async () => {
-    expect(await page('?q=zzzz')).toContain('Aucune carte ne correspond')
+    expect(await page('?q=zzzz')).toContain('No cards match your filters')
     const invalid = await page('?color=Pink')
-    expect(invalid).toContain('Certains filtres ne sont pas valides')
+    expect(invalid).toContain('Some filters aren’t valid')
     expect(invalid).toContain('color.0')
   })
 })
@@ -378,7 +378,7 @@ describe('page /cards/:code', () => {
     ]) {
       const response = await fetch(path)
       expect(response.status).toBe(404)
-      expect(await response.text()).toContain('Carte introuvable')
+      expect(await response.text()).toContain('Card not found')
     }
   })
 })

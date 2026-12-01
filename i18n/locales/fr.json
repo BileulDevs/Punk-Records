@@ -1,0 +1,416 @@
+{
+  "common": {
+    "retryLater": "Réessayez dans quelques instants.",
+    "resetFilters": "Réinitialiser les filtres",
+    "copy": "Copier",
+    "copied": "Copié",
+    "cardCount": "{count} carte | {count} cartes",
+    "setCount": "{count} set | {count} sets",
+    "versionCount": "{count} version | {count} versions",
+    "language": "Langue"
+  },
+  "nav": {
+    "label": "Navigation principale",
+    "home": "Punk-Records, accueil",
+    "skip": "Aller au contenu",
+    "cards": "Cartes",
+    "sets": "Sets",
+    "banlist": "Banlist",
+    "sleeves": "Sleeves",
+    "api": "API"
+  },
+  "footer": {
+    "tagline": "L'archive des cartes du ONE PIECE Card Game : chaque carte, chaque effet, chaque set, ici ou par une API publique.",
+    "label": "Pied de page",
+    "explore": "Explorer",
+    "project": "Projet",
+    "about": "À propos et conditions d'utilisation",
+    "source": "Code source ↗",
+    "disclaimer": "Projet de fans, non affilié à Bandai, Shueisha ni Eiichiro Oda. ONE PIECE Card Game est une marque de Bandai ; les données et les images viennent de la liste officielle des cartes."
+  },
+  "error": {
+    "code": "Erreur {code}",
+    "notFound": "Page introuvable",
+    "notFoundText": "Cette page n’existe pas, ou plus.",
+    "generic": "Une erreur est survenue",
+    "browseCards": "Parcourir les cartes",
+    "home": "Accueil",
+    "cardNotFound": "Carte introuvable",
+    "setNotFound": "Set introuvable"
+  },
+  "breadcrumb": "Fil d'Ariane",
+  "pagination": {
+    "label": "Pagination",
+    "previous": "Précédente",
+    "next": "Suivante",
+    "page": "Page {page} / {pages}"
+  },
+  "colors": {
+    "Red": "Rouge",
+    "Green": "Vert",
+    "Blue": "Bleu",
+    "Purple": "Violet",
+    "Black": "Noir",
+    "Yellow": "Jaune"
+  },
+  "search": {
+    "label": "Rechercher une carte",
+    "submit": "Rechercher"
+  },
+  "filters": {
+    "toggle": "Filtres et tri",
+    "title": "Filtres",
+    "close": "Fermer",
+    "name": "Nom",
+    "set": "Set",
+    "allSets": "Tous les sets",
+    "includeReleased": "Avec les cartes sorties dans ce set",
+    "color": "Couleur",
+    "type": "Type",
+    "rarity": "Rareté",
+    "rarityCards": "Cartes",
+    "attribute": "Attribut",
+    "timing": "Effet",
+    "keyword": "Mot-clé",
+    "variants": "Variantes",
+    "baseOnly": "Cartes de base seulement",
+    "cost": "Coût",
+    "costMin": "Coût minimum",
+    "costMax": "Coût maximum",
+    "power": "Puissance",
+    "powerMin": "Puissance minimum",
+    "powerMax": "Puissance maximum",
+    "min": "min",
+    "max": "max",
+    "trait": "Trait",
+    "artist": "Illustrateur",
+    "artistPlaceholder": "Nom de l'illustrateur",
+    "sortBy": "Trier par",
+    "order": "Ordre",
+    "asc": "Croissant",
+    "desc": "Décroissant",
+    "sort": {
+      "release": "Date de sortie",
+      "id": "Numéro",
+      "name": "Nom",
+      "cost": "Coût",
+      "power": "Puissance",
+      "set": "Set"
+    },
+    "apply": "Appliquer",
+    "reset": "Réinitialiser",
+    "active": {
+      "search": "« {value} »",
+      "baseOnly": "Cartes de base",
+      "includeReleased": "Avec les cartes sorties dans le set",
+      "trait": "Trait : {value}",
+      "artist": "Illustrateur : {value}",
+      "costMin": "Coût ≥ {value}",
+      "costMax": "Coût ≤ {value}",
+      "powerMin": "Puissance ≥ {value}",
+      "powerMax": "Puissance ≤ {value}",
+      "remove": "(retirer ce filtre)",
+      "clearAll": "Tout effacer"
+    }
+  },
+  "results": {
+    "label": "Résultats",
+    "invalid": "Certains filtres ne sont pas valides",
+    "loadError": "Les cartes ne peuvent pas être chargées pour le moment",
+    "empty": "Aucune carte ne correspond",
+    "emptyHint": "Retirez un filtre ou essayez une autre orthographe du nom."
+  },
+  "card": {
+    "back": "Retour",
+    "catalogue": "Catalogue",
+    "officialList": "Voir la carte sur la liste officielle ↗",
+    "viewerLabel": "{alt}. Faites glisser ou utilisez les flèches pour tourner la carte.",
+    "imageUnavailable": "Image indisponible",
+    "colors": "Couleurs",
+    "effect": "Effet",
+    "donNoEffect": "Carte DON!! : pas d’effet propre.",
+    "vanilla": "Aucun effet (carte vanilla).",
+    "traits": "Traits",
+    "artist": "Illustrateur",
+    "availableIn": "Disponible dans",
+    "versions": "Versions de la carte",
+    "specs": {
+      "version": "Version",
+      "life": "Vie",
+      "cost": "Coût",
+      "power": "Puissance",
+      "counter": "Counter",
+      "attribute": "Attribut",
+      "block": "Bloc",
+      "rarity": "Rareté"
+    },
+    "seo": {
+      "title": "Carte",
+      "description": "{name} ({id}), {type} {colors} du set {set}. {effect}",
+      "noEffect": "Sans effet."
+    }
+  },
+  "cards": {
+    "eyebrow": "Catalogue",
+    "title": "Cartes",
+    "seo": {
+      "descriptionAll": "Toutes les cartes du ONE PIECE Card Game, à filtrer par nom, couleur, type, coût, puissance, set ou rareté.",
+      "description": "{count} cartes du ONE PIECE Card Game, à filtrer par nom, couleur, type, coût, puissance, set ou rareté."
+    }
+  },
+  "home": {
+    "seo": {
+      "description": "Toutes les cartes du ONE PIECE Card Game : recherche par nom, filtres, fiches détaillées, sets et API publique gratuite."
+    },
+    "hero": {
+      "eyebrow": "Archive · ONE PIECE Card Game",
+      "titleLine1": "Toutes les cartes,",
+      "titleLine2": "de {first} à {latest}",
+      "lead": "Effets, caractéristiques, variantes et sets de la liste officielle, rassemblés au même endroit, et ouverts à tous par une API publique.",
+      "try": "Essayer :",
+      "examples": {
+        "purpleLeaders": "Leaders violets",
+        "secretRares": "Secrètes"
+      },
+      "stats": {
+        "cards": "Cartes",
+        "sets": "Sets",
+        "latest": "Dernier"
+      },
+      "pause": "Pause",
+      "play": "Lecture",
+      "video": "de la vidéo d'arrière-plan"
+    },
+    "entries": {
+      "eyebrow": "Sommaire",
+      "title": "Trois portes d'entrée.",
+      "cards": {
+        "title": "Le catalogue",
+        "text": "Chaque carte, à filtrer par couleur, type, coût, puissance ou rareté."
+      },
+      "sets": {
+        "title": "Les sets",
+        "text": "Boosters, extra boosters, starter decks et promos, set par set."
+      },
+      "api": {
+        "title": "L'API",
+        "text": "REST et JSON, sans clé : routes, paramètres, exemples et limites."
+      }
+    },
+    "latest": {
+      "eyebrow": "Dernier set ·",
+      "seeAll": "Voir les {count} cartes",
+      "previous": "Cartes précédentes",
+      "next": "Cartes suivantes",
+      "wholeSet": "Tout le set"
+    },
+    "api": {
+      "eyebrow": "API publique",
+      "title": "Toute l'archive, en JSON.",
+      "text": "Les mêmes données que le site, sans clé ni inscription. Pour vos deck builders, bots et outils de collection.",
+      "cta": "Lire la documentation",
+      "noKey": "Sans clé",
+      "openCors": "CORS ouvert"
+    }
+  },
+  "sets": {
+    "eyebrow": "Extensions",
+    "title": "Sets",
+    "intro": "Chaque carte appartient au set de son numéro, réimpressions comprises.",
+    "loadError": "Les sets ne peuvent pas être chargés pour le moment",
+    "familiesLabel": "Familles de sets",
+    "families": {
+      "OP": "Boosters",
+      "EB": "Extra boosters",
+      "PRB": "Premium boosters",
+      "ST": "Starter decks",
+      "P": "Cartes promo"
+    },
+    "productCount": "{count} produit | {count} produits",
+    "unnamed": "Nom inconnu",
+    "seo": {
+      "description": "Tous les sets du ONE PIECE Card Game : boosters, extra boosters, premium boosters, starter decks et cartes promo."
+    }
+  },
+  "set": {
+    "fallbackTitle": "Set",
+    "contentsLabel": "Contenu du set",
+    "tabCards": "Cartes",
+    "tabProducts": "Produits",
+    "cardsWithVariants": "cartes, variantes comprises",
+    "releasedOn": "Sorti le {date}",
+    "filterCards": "Filtrer ces cartes",
+    "seo": {
+      "description": "Les {count} cartes du set {name} du ONE PIECE Card Game, variantes comprises."
+    },
+    "products": {
+      "label": "Produits du set",
+      "loadError": "Les produits ne peuvent pas être chargés pour le moment",
+      "empty": "Aucun produit pour ce set",
+      "emptyHint": "Ses boosters ne sont vendus dans aucun double pack ni coffret.",
+      "intro": "Les produits qui contiennent des boosters {code}, du plus récent au plus ancien, d’après la liste officielle.",
+      "seo": {
+        "title": "Produits {code} · {title}",
+        "description": "Les produits contenant des boosters {code} du ONE PIECE Card Game : double packs, illustration boxes, tins."
+      }
+    }
+  },
+  "product": {
+    "kind": {
+      "DOUBLE_PACK": "Double pack",
+      "ILLUSTRATION_BOX": "Illustration box",
+      "TIN": "Tin",
+      "BOOSTER_SET": "Coffret de boosters"
+    },
+    "noImage": "Pas encore d’image officielle",
+    "alsoIn": "Aussi :",
+    "officialPage": "Page officielle ↗"
+  },
+  "banlist": {
+    "eyebrow": "Règles du jeu",
+    "title": "Banlist",
+    "lead": "Les cartes interdites en tournoi et les paires qui ne peuvent pas partager un deck, d’après la liste officielle. Une restriction vaut pour toutes les versions d’une carte.",
+    "inForceSince": "Liste en vigueur depuis le {date}",
+    "loadError": "La banlist ne peut pas être chargée pour le moment",
+    "banned": "Cartes bannies",
+    "bannedHint": "Aucun exemplaire autorisé dans un deck.",
+    "since": "depuis le {date}",
+    "restricted": "Cartes restreintes",
+    "maxCopies": "{count} exemplaire max | {count} exemplaires max",
+    "pairs": "Paires interdites",
+    "pairsHint": "Chaque carte reste jouable, mais les deux ne peuvent pas être dans le même deck.",
+    "and": "et",
+    "history": "Historique",
+    "historyHint": "Restrictions levées, de nouveau jouables.",
+    "table": {
+      "card": "Carte",
+      "restriction": "Restriction",
+      "from": "Du",
+      "to": "Au"
+    },
+    "kind": {
+      "PAIR": "Paire",
+      "BANNED": "Bannie",
+      "RESTRICTED": "Restreinte"
+    },
+    "source": "Source :",
+    "sourceLink": "liste officielle des cartes bannies ↗",
+    "seo": {
+      "description": "Les cartes bannies et les paires interdites du ONE PIECE Card Game, d’après la liste officielle, avec leur historique."
+    }
+  },
+  "sleeves": {
+    "eyebrow": "Simulateur",
+    "title": "Sleeves",
+    "lead": "Glissez une carte dans une sleeve et faites-la tourner pour voir le rendu, face et dos.",
+    "loadError": "Les sleeves ne peuvent pas être chargées pour le moment",
+    "inSleeve": "{card} dans la sleeve {sleeve}",
+    "front": "Face",
+    "back": "Dos",
+    "character": "Personnage",
+    "obtainedFrom": "Obtenue via",
+    "release": "Sortie",
+    "sleeve": "Sleeve",
+    "card": "Carte",
+    "name": "Nom",
+    "noMatch": "Aucune sleeve à ce nom.",
+    "seo": {
+      "description": "Simulateur de sleeves du ONE PIECE Card Game : glissez n’importe quelle carte dans une sleeve officielle et faites-la tourner en 3D."
+    }
+  },
+  "api": {
+    "eyebrow": "API",
+    "title": "API publique",
+    "lead": "Toutes les données du site en JSON, en lecture seule, sans clé ni inscription. Les routes ci-dessous sont tirées de la {link}, à importer dans Postman, Insomnia, Scalar ou un générateur de client.",
+    "leadLink": "description OpenAPI 3.1",
+    "trySwagger": "Essayer dans Swagger UI",
+    "baseUrl": "Adresse de base",
+    "rulesTitle": "Règles d'usage",
+    "routesTitle": "Routes",
+    "routesLabel": "Routes de l'API",
+    "loadError": "La description de l'API ne peut pas être chargée pour le moment",
+    "rules": {
+      "rateLimit": {
+        "title": "120 requêtes par minute",
+        "text": "Par adresse IP. Chaque réponse indique RateLimit-Remaining et RateLimit-Reset ; au-delà, l'API répond 429 avec Retry-After."
+      },
+      "cache": {
+        "title": "Réponses en cache",
+        "text": "Les données changent rarement : les réponses sont gardées une heure, avec ETag (304 si rien n’a changé). Gardez-les en cache de votre côté aussi."
+      },
+      "errors": {
+        "title": "Erreurs en JSON",
+        "text": "Toute erreur répond {shape} ; un 400 détaille chaque paramètre invalide."
+      },
+      "cors": {
+        "title": "CORS ouvert",
+        "text": "L'API s'appelle depuis n'importe quel site web, directement depuis le navigateur."
+      },
+      "data": {
+        "title": "Données de la liste officielle",
+        "text": "Textes en anglais, tirés de la liste officielle des cartes. Projet de fans non affilié à Bandai : les images restent sur le site officiel."
+      },
+      "readOnly": {
+        "title": "Lecture seule",
+        "text": "Seules les requêtes GET sont acceptées ; toute autre méthode répond 405. /api/health indique l'état du service."
+      }
+    },
+    "route": {
+      "parametersOf": "Paramètres de {path}",
+      "parameter": "Paramètre",
+      "values": "Valeurs",
+      "description": "Description",
+      "tryInBrowser": "Essayer dans le navigateur ↗",
+      "listOf": "liste de {type}",
+      "default": "défaut {value}"
+    },
+    "seo": {
+      "title": "Documentation de l'API",
+      "description": "API REST publique et gratuite des cartes du ONE PIECE Card Game : routes, paramètres, exemples curl, limites et description OpenAPI."
+    },
+    "swagger": {
+      "lead": "Chaque route de l'API, à essayer directement depuis le navigateur : ouvrez une route, puis « Execute ». Les requêtes partent vers ce serveur, avec les mêmes limites que l'API.",
+      "docs": "Documentation",
+      "loadError": "Swagger UI ne peut pas être chargé pour le moment",
+      "fallback": "La {link} reste disponible.",
+      "fallbackLink": "documentation",
+      "seo": {
+        "description": "Swagger UI de l'API publique Punk-Records : chaque route du ONE PIECE Card Game à essayer depuis le navigateur."
+      }
+    }
+  },
+  "about": {
+    "eyebrow": "Projet",
+    "title": "À propos",
+    "lead": "Punk-Records est un projet de fans : une base de données des cartes du ONE PIECE Card Game, consultable sur ce site et par une API publique.",
+    "rights": {
+      "title": "Non-affiliation et droits",
+      "intro": "Punk-Records n'est ni affilié, ni approuvé, ni soutenu par Bandai, Bandai Namco, Shueisha, Toei Animation ou Eiichiro Oda.",
+      "content": "Les noms, textes, illustrations et images des cartes appartiennent à leurs détenteurs. Ils viennent de la {link} et sont reproduits à titre informatif, sans usage commercial.",
+      "contentLink": "liste officielle des cartes",
+      "takedown": "Un détenteur de droits qui souhaite le retrait d'un contenu peut le demander par une {link} ; il sera retiré au plus vite.",
+      "takedownLink": "issue GitHub"
+    },
+    "terms": {
+      "title": "Conditions d'utilisation de l'API",
+      "free": "L'API est gratuite et sans clé, pour un usage raisonnable : 120 requêtes par minute et par adresse IP au plus (voir la {link}). Gardez les réponses en cache de votre côté.",
+      "freeLink": "documentation",
+      "abuse": "Un client qui abuse du service (contournement des limites, aspiration répétée de toute la base) peut être bloqué.",
+      "asIs": "Le service est fourni tel quel, sans garantie de disponibilité, d'exactitude ni de pérennité. Les données et les routes peuvent changer.",
+      "credit": "Ne présentez pas ces données comme officielles. Un lien vers Punk-Records et vers la liste officielle est apprécié."
+    },
+    "privacy": {
+      "title": "Données personnelles",
+      "noTracking": "Pas de compte, pas de mesure d'audience ni de traceur tiers. Un seul cookie, i18n_locale, retient la langue choisie pour le site.",
+      "rateLimit": "Pour limiter le débit, le serveur compte les requêtes de chaque adresse IP en mémoire, pendant une minute au plus ; ce compteur n'est jamais écrit sur disque.",
+      "logs": "L'application ne tient pas de journal des accès. L'hébergeur ou le réseau de diffusion placé devant le site peut conserver les adresses IP dans ses propres journaux, pour la sécurité et le diagnostic ; leur durée de conservation sera indiquée ici à la mise en ligne."
+    },
+    "source": {
+      "title": "Code source",
+      "text": "Le code de Punk-Records est public sur {link}. Une erreur dans une carte ou une suggestion ? Ouvrez une issue."
+    },
+    "seo": {
+      "description": "Punk-Records, projet de fans non affilié à Bandai : propriété des droits, conditions d'utilisation de l'API et données personnelles."
+    }
+  }
+}

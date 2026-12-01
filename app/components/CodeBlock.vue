@@ -30,7 +30,9 @@ onBeforeUnmount(() => clearTimeout(timer))
       class="absolute top-2.5 right-2.5 rounded-full border border-line-strong bg-raised px-3 py-1 font-mono text-[0.6875rem] text-muted transition-colors hover:border-shell hover:text-shell"
       @click="copy"
     >
-      <span aria-live="polite">{{ copied ? 'Copié' : 'Copier' }}</span>
+      <span aria-live="polite">{{
+        copied ? $t('common.copied') : $t('common.copy')
+      }}</span>
     </button>
   </div>
 </template>

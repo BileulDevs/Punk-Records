@@ -2,8 +2,9 @@
 import type { COLORS } from '#shared/card-values'
 
 const props = defineProps<{ colors: (typeof COLORS)[number][] }>()
+const { t } = useI18n()
 const label = computed(() =>
-  props.colors.map((c) => COLOR_LABELS[c]).join(' / '),
+  props.colors.map((c) => t(`colors.${c}`)).join(' / '),
 )
 </script>
 

@@ -24,9 +24,13 @@ const {
 
 const name = computed(() => splitSetName(props.set.name))
 
+const { t } = useI18n()
 usePageSeo(() => ({
-  title: `${props.set.code} · ${name.value.title ?? 'Set'}`,
-  description: `Les ${props.set.releasedCount} cartes du set ${props.set.name ?? props.set.code} du ONE PIECE Card Game, variantes comprises.`,
+  title: `${props.set.code} · ${name.value.title ?? t('set.fallbackTitle')}`,
+  description: t('set.seo.description', {
+    count: props.set.releasedCount,
+    name: props.set.name ?? props.set.code,
+  }),
 }))
 </script>
 

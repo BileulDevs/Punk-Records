@@ -11,28 +11,27 @@ const { data: products, error } = await useFetch<ProductResponse[]>(
 
 const name = computed(() => splitSetName(props.set.name))
 
+const { t } = useI18n()
 usePageSeo(() => ({
-  title: `Produits ${props.set.code} · ${name.value.title ?? 'Set'}`,
-  description: `Les produits contenant des boosters ${props.set.code} du ONE PIECE Card Game : double packs, illustration boxes, tins.`,
+  title: t('set.products.seo.title', {
+    code: props.set.code,
+    title: name.value.title ?? t('set.fallbackTitle'),
+  }),
+  description: t('set.products.seo.description', { code: props.set.code }),
 }))
 </script>
 
 <template>
-  <section aria-label="Produits du set" class="pt-10">
-    <StatePanel
-      v-if="error"
-      tone="error"
-      title="Les produits ne peuvent pas être chargés pour le moment"
-    >
-      <p>Réessayez dans quelques instants.</p>
+  <section :aria-label="$t('set.products.label')" class="pt-10">
+    <StatePanel v-if="error" tone="error" :title="$t('set.products.loadError')">
+      <p>{{ $t('common.retryLater') }}</p>
     </StatePanel>
-    <StatePanel v-else-if="!products?.length" title="Aucun produit pour ce set">
-      <p>Ses boosters ne sont vendus dans aucun double pack ni coffret.</p>
+    <StatePanel v-else-if="!products?.length" :title="$t('set.products.empty')">
+      <p>{{ $t('set.products.emptyHint') }}</p>
     </StatePanel>
     <template v-else>
       <p class="max-w-2xl text-sm text-muted">
-        Les produits qui contiennent des boosters {{ set.code }}, du plus récent
-        au plus ancien, d’après la liste officielle.
+        {{ $t('set.products.intro', { code: set.code }) }}
       </p>
       <ul class="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
         <li v-for="product in products" :key="product.slug">

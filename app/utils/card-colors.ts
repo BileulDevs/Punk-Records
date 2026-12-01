@@ -10,16 +10,6 @@ export const COLOR_CLASSES: Record<(typeof COLORS)[number], string> = {
   Yellow: 'bg-op-yellow',
 }
 
-/** French name of each card color. */
-export const COLOR_LABELS: Record<(typeof COLORS)[number], string> = {
-  Red: 'Rouge',
-  Green: 'Vert',
-  Blue: 'Bleu',
-  Purple: 'Violet',
-  Black: 'Noir',
-  Yellow: 'Jaune',
-}
-
 /** CSS color of each card color, for glows drawn from a card's own colors. */
 export const COLOR_VALUES: Record<(typeof COLORS)[number], string> = {
   Red: 'var(--color-op-red)',

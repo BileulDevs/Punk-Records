@@ -27,16 +27,21 @@ defineProps<{ route: ApiRoute }>()
     <div v-if="route.parameters.length" class="overflow-x-auto">
       <table class="w-full min-w-[36rem] text-left text-sm">
         <caption class="sr-only">
-          Paramètres de
           {{
-            route.path
+            $t('api.route.parametersOf', { path: route.path })
           }}
         </caption>
         <thead>
           <tr class="border-b border-line">
-            <th scope="col" class="eyebrow py-2 pr-4 font-normal">Paramètre</th>
-            <th scope="col" class="eyebrow py-2 pr-4 font-normal">Valeurs</th>
-            <th scope="col" class="eyebrow py-2 font-normal">Description</th>
+            <th scope="col" class="eyebrow py-2 pr-4 font-normal">
+              {{ $t('api.route.parameter') }}
+            </th>
+            <th scope="col" class="eyebrow py-2 pr-4 font-normal">
+              {{ $t('api.route.values') }}
+            </th>
+            <th scope="col" class="eyebrow py-2 font-normal">
+              {{ $t('api.route.description') }}
+            </th>
           </tr>
         </thead>
         <tbody class="divide-y divide-line">
@@ -64,7 +69,7 @@ defineProps<{ route: ApiRoute }>()
         rel="noopener"
         class="link text-sm text-muted"
       >
-        Essayer dans le navigateur ↗
+        {{ $t('api.route.tryInBrowser') }}
       </a>
     </div>
   </article>

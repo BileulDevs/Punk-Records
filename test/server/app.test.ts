@@ -12,7 +12,7 @@ describe('server setup', () => {
 
   it('renders the home page with a search form sent to /cards', async () => {
     const html = await $fetch<string>('/')
-    expect(html).toMatch(/<html\s+lang="fr"/)
+    expect(html).toMatch(/<html\s+lang="en-US"/)
     expect(html).toMatch(/<form[^>]*action="\/cards"[^>]*method="get"/)
     expect(html).toMatch(/<input[^>]*name="q"/)
   })
@@ -23,28 +23,57 @@ describe('accessibility basics', () => {
     const html = await $fetch<string>('/')
     expect(html).toContain('href="#main"')
     expect(html).toContain('id="main"')
-    expect(html).toContain('aria-label="Navigation principale"')
+    expect(html).toContain('aria-label="Main navigation"')
   })
 
-  it('names the generic 404 page in French', async () => {
+  it('names the generic 404 page in the visitor’s language', async () => {
     const html = await $fetch<string>('/nope', {
-      headers: { accept: 'text/html' },
+      headers: { accept: 'text/html', 'accept-language': 'fr-FR,fr;q=0.9' },
       ignoreResponseError: true,
     })
-    // Nuxt's English message stays in the serialized error payload, not in the page.
+    // Nuxt's own message stays in the serialized error payload, not in the page.
     expect(html).toContain('<title>Page introuvable · Punk-Records</title>')
     expect(html).toMatch(/<h1[^>]*>Page introuvable<\/h1>/)
   })
 })
 
+describe('interface language', () => {
+  it('follows the browser language on a first visit', async () => {
+    const html = await $fetch<string>('/', {
+      headers: { 'accept-language': 'fr-FR,fr;q=0.9,en;q=0.8' },
+    })
+    expect(html).toMatch(/<html\s+lang="fr-FR"/)
+    expect(html).toContain('aria-label="Navigation principale"')
+    expect(html).toContain('content="fr_FR"')
+  })
+
+  it('falls back to English for a language the site does not have', async () => {
+    const html = await $fetch<string>('/', {
+      headers: { 'accept-language': 'de-DE,de;q=0.9' },
+    })
+    expect(html).toMatch(/<html\s+lang="en-US"/)
+    expect(html).toContain('Every card,')
+  })
+
+  it('keeps the language picked on the site over the browser’s', async () => {
+    const html = await $fetch<string>('/cards', {
+      headers: { 'accept-language': 'en-US', cookie: 'i18n_locale=fr' },
+    })
+    expect(html).toContain('<title>Cartes · Punk-Records</title>')
+  })
+})
+
 describe('page /about', () => {
   it('states the non-affiliation, the API terms and what is kept of IP addresses', async () => {
-    const html = await $fetch<string>('/about')
+    const html = await $fetch<string>('/about', {
+      headers: { 'accept-language': 'fr' },
+    })
     expect(html).toContain('<title>À propos · Punk-Records</title>')
     expect(html).toContain('ni affilié, ni approuvé')
     expect(html).toContain('ONE PIECE CARD GAME © Bandai')
     expect(html).toContain('sans garantie de disponibilité')
     expect(html).toContain('ce compteur n&#39;est jamais écrit sur disque')
+    expect(html).toContain('i18n_locale')
     expect(html).toContain('href="/about"')
   })
 })

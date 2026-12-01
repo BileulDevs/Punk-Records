@@ -12,12 +12,13 @@ const { data: card, error } = await useFetch<CardResponse>(
   () => `/api/cards/${encodeURIComponent(code.value)}`,
   { query: computed(() => (variant.value ? { variant: variant.value } : {})) },
 )
-useNotFoundError(error, 'Carte introuvable')
+const { t } = useI18n()
+useNotFoundError(error, t('error.cardNotFound'))
 
 const breadcrumbs = computed(() =>
   card.value
     ? [
-        { label: 'Catalogue', to: '/cards' },
+        { label: t('card.catalogue'), to: '/cards' },
         { label: card.value.set, to: `/sets/${card.value.set}` },
         { label: card.value.id },
       ]
@@ -41,10 +42,17 @@ const glow = computed(() => {
 
 usePageSeo(() => {
   const c = card.value
-  if (!c) return { title: 'Carte', description: '' }
+  if (!c) return { title: t('card.seo.title'), description: '' }
   return {
     title: `${c.name} (${c.id})`,
-    description: `${c.name} (${c.id}), ${c.type} ${c.colors.join('/')} du set ${c.set}. ${c.effectText ?? 'Sans effet.'}`,
+    description: t('card.seo.description', {
+      name: c.name,
+      id: c.id,
+      type: c.type,
+      colors: c.colors.map((color) => t(`colors.${color}`)).join('/'),
+      set: c.set,
+      effect: c.effectText ?? t('card.seo.noEffect'),
+    }),
     image: cardImageUrl(c),
   }
 })
@@ -72,7 +80,7 @@ usePageSeo(() => {
               aria-hidden="true"
               >←</span
             >
-            Retour
+            {{ $t('card.back') }}
           </button>
           <span v-if="canGoBack" class="h-3 w-px bg-line" aria-hidden="true" />
           <BreadcrumbTrail :items="breadcrumbs" />
@@ -94,7 +102,7 @@ usePageSeo(() => {
                   rel="noopener noreferrer"
                   class="link text-xs text-muted"
                 >
-                  Voir la carte sur la liste officielle ↗
+                  {{ $t('card.officialList') }}
                 </a>
               </p>
             </div>

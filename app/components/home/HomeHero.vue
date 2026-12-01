@@ -13,12 +13,13 @@ const props = defineProps<{
 }>()
 
 const playing = ref(true)
+const { t } = useI18n()
 
 // "…" when the API cannot be reached: the search still works.
 const stats = computed(() => [
-  { label: 'Cartes', value: props.cardCount ?? '…' },
-  { label: 'Sets', value: props.sets?.length ?? '…' },
-  { label: 'Dernier', value: props.latest?.code ?? '…' },
+  { label: t('home.hero.stats.cards'), value: props.cardCount ?? '…' },
+  { label: t('home.hero.stats.sets'), value: props.sets?.length ?? '…' },
+  { label: t('home.hero.stats.latest'), value: props.latest?.code ?? '…' },
 ])
 
 const tickerSets = computed(() =>
@@ -28,14 +29,17 @@ const tickerSets = computed(() =>
   })),
 )
 
-const examples = [
+const examples = computed(() => [
   { label: 'Shanks', to: { path: '/cards', query: { q: 'Shanks' } } },
   {
-    label: 'Leaders violets',
+    label: t('home.hero.examples.purpleLeaders'),
     to: { path: '/cards', query: { type: 'Leader', color: 'Purple' } },
   },
-  { label: 'Secrètes', to: { path: '/cards', query: { rarity: 'SEC' } } },
-]
+  {
+    label: t('home.hero.examples.secretRares'),
+    to: { path: '/cards', query: { rarity: 'SEC' } },
+  },
+])
 </script>
 
 <template>
@@ -50,7 +54,7 @@ const examples = [
         class="eyebrow flex animate-fade items-center gap-3 text-shell/70 [animation-delay:100ms]"
       >
         <span class="h-px w-8 bg-yolk" aria-hidden="true" />
-        Archive · ONE PIECE Card Game
+        {{ $t('home.hero.eyebrow') }}
       </p>
 
       <div
@@ -63,27 +67,36 @@ const examples = [
           >
             <span class="block overflow-hidden pb-[0.06em]">
               <span class="block animate-rise [animation-delay:150ms]">
-                Toutes les cartes,
+                {{ $t('home.hero.titleLine1') }}
               </span>
             </span>
             <span class="block overflow-hidden pb-[0.06em]">
               <span
                 class="block animate-rise text-transparent [-webkit-text-stroke:1.5px_var(--color-shell)] [animation-delay:280ms]"
               >
-                de OP-01 à {{ latest?.code ?? '…' }}
+                <!-- Set codes never break on their hyphen ("OP-" / "01"). -->
+                <i18n-t keypath="home.hero.titleLine2" scope="global">
+                  <template #first>
+                    <span class="whitespace-nowrap">OP-01</span>
+                  </template>
+                  <template #latest>
+                    <span class="whitespace-nowrap">{{
+                      latest?.code ?? '…'
+                    }}</span>
+                  </template>
+                </i18n-t>
               </span>
             </span>
           </h1>
           <p
             class="mt-8 max-w-xl animate-rise text-base leading-relaxed text-shell/80 [animation-delay:420ms] sm:text-lg"
           >
-            Effets, caractéristiques, variantes et sets de la liste officielle,
-            rassemblés au même endroit, et ouverts à tous par une API publique.
+            {{ $t('home.hero.lead') }}
           </p>
           <div class="mt-8 max-w-2xl animate-rise [animation-delay:540ms]">
             <CardSearch large />
             <p class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
-              <span>Essayer :</span>
+              <span>{{ $t('home.hero.try') }}</span>
               <NuxtLink
                 v-for="example in examples"
                 :key="example.label"
@@ -143,8 +156,8 @@ const examples = [
           </template>
           <path v-else d="M3 1.5v9l7.5-4.5z" />
         </svg>
-        {{ playing ? 'Pause' : 'Lecture' }}
-        <span class="sr-only">de la vidéo d'arrière-plan</span>
+        {{ playing ? $t('home.hero.pause') : $t('home.hero.play') }}
+        <span class="sr-only">{{ $t('home.hero.video') }}</span>
       </button>
     </div>
   </section>

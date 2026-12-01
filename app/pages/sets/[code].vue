@@ -11,20 +11,14 @@ const code = computed(() => String(route.params.code))
 const { data: set, error } = await useFetch<SetResponse>(
   () => `/api/sets/${encodeURIComponent(code.value)}`,
 )
-useNotFoundError(error, 'Set introuvable')
+const { t } = useI18n()
+const { number, date } = useFormat()
+useNotFoundError(error, t('error.setNotFound'))
 
 const name = computed(() => splitSetName(set.value?.name ?? null))
 
-// In UTC: a date alone ("2022-12-02") must read the same day on the server and in the browser.
 const releaseDate = computed(() =>
-  set.value?.releasedAt
-    ? new Date(set.value.releasedAt).toLocaleDateString('fr-FR', {
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric',
-        timeZone: 'UTC',
-      })
-    : null,
+  set.value?.releasedAt ? date(set.value.releasedAt) : null,
 )
 
 const tabs = computed(() =>
@@ -32,12 +26,12 @@ const tabs = computed(() =>
     ? [
         {
           to: `/sets/${set.value.code}`,
-          label: 'Cartes',
+          label: t('set.tabCards'),
           count: set.value.releasedCount,
         },
         {
           to: `/sets/${set.value.code}/products`,
-          label: 'Produits',
+          label: t('set.tabProducts'),
           count: set.value.productCount,
         },
       ]
@@ -49,7 +43,7 @@ const tabs = computed(() =>
   <div>
     <div v-if="set" class="shell pt-8 sm:pt-12">
       <BreadcrumbTrail
-        :items="[{ label: 'Sets', to: '/sets' }, { label: set.code }]"
+        :items="[{ label: $t('nav.sets'), to: '/sets' }, { label: set.code }]"
       />
 
       <header
@@ -76,12 +70,15 @@ const tabs = computed(() =>
           class="relative flex flex-wrap items-center gap-x-6 gap-y-4 lg:col-span-4 lg:justify-self-end"
         >
           <p class="font-mono text-sm text-muted">
-            <span class="text-shell">{{
-              set.releasedCount.toLocaleString('fr-FR')
-            }}</span>
-            cartes, variantes comprises
+            <span class="text-shell">{{ number(set.releasedCount) }}</span>
+            {{ $t('set.cardsWithVariants') }}
             <template v-if="releaseDate">
-              <br />Sorti le <span class="text-shell">{{ releaseDate }}</span>
+              <br />
+              <i18n-t keypath="set.releasedOn" scope="global">
+                <template #date>
+                  <span class="text-shell">{{ releaseDate }}</span>
+                </template>
+              </i18n-t>
             </template>
           </p>
           <NuxtLink
@@ -91,14 +88,14 @@ const tabs = computed(() =>
             }"
             class="btn btn-ghost"
           >
-            Filtrer ces cartes <span aria-hidden="true">→</span>
+            {{ $t('set.filterCards') }} <span aria-hidden="true">→</span>
           </NuxtLink>
         </div>
       </header>
 
       <nav
         v-if="set.productCount"
-        aria-label="Contenu du set"
+        :aria-label="$t('set.contentsLabel')"
         class="border-b border-line"
       >
         <ul class="flex gap-8 font-mono text-xs">
@@ -109,9 +106,7 @@ const tabs = computed(() =>
               exact-active-class="!border-yolk !text-shell"
             >
               {{ tab.label }}
-              <span class="text-faint">{{
-                tab.count.toLocaleString('fr-FR')
-              }}</span>
+              <span class="text-faint">{{ number(tab.count) }}</span>
             </NuxtLink>
           </li>
         </ul>

@@ -2,21 +2,20 @@
 import type { NuxtError } from '#app'
 
 const props = defineProps<{ error: NuxtError }>()
+const { t } = useI18n()
 
 const notFound = computed(() => props.error.statusCode === 404)
-// A page's own 404 message (e.g. "Carte introuvable"), else a generic one: Nuxt's own
-// "Page not found: /path" is in English.
+// A page's own 404 message (e.g. "Card not found"), else a generic one: Nuxt's own
+// "Page not found: /path" is not meant for visitors.
 const title = computed(() =>
   notFound.value
     ? props.error.statusMessage?.startsWith('Page not found')
-      ? 'Page introuvable'
-      : props.error.statusMessage || 'Page introuvable'
-    : 'Une erreur est survenue',
+      ? t('error.notFound')
+      : props.error.statusMessage || t('error.notFound')
+    : t('error.generic'),
 )
 const message = computed(() =>
-  notFound.value
-    ? 'Cette page n’existe pas, ou plus.'
-    : 'Réessayez dans quelques instants.',
+  notFound.value ? t('error.notFoundText') : t('common.retryLater'),
 )
 
 // Rendered instead of app.vue, so without its title template.
@@ -33,7 +32,7 @@ useHead({
     >
       <p class="eyebrow flex items-center gap-3">
         <AppLogo class="h-5 w-auto" />
-        Erreur {{ error.statusCode }}
+        {{ t('error.code', { code: error.statusCode }) }}
       </p>
       <p
         class="display text-[clamp(6rem,22vw,16rem)] leading-[0.8] text-transparent [-webkit-text-stroke:1.5px_var(--color-line-strong)]"
@@ -49,14 +48,14 @@ useHead({
           class="btn btn-primary"
           @click="clearError({ redirect: '/cards' })"
         >
-          Parcourir les cartes
+          {{ t('error.browseCards') }}
         </button>
         <button
           type="button"
           class="btn btn-ghost"
           @click="clearError({ redirect: '/' })"
         >
-          Accueil
+          {{ t('error.home') }}
         </button>
       </p>
     </div>

@@ -35,7 +35,7 @@ onBeforeUnmount(() => (document.documentElement.style.overflow = ''))
       aria-controls="card-filters"
       @click="open = true"
     >
-      Filtres et tri
+      {{ $t('filters.toggle') }}
       <span
         v-if="activeCount"
         class="rounded-full bg-yolk px-2 py-0.5 font-mono text-[0.6875rem] text-on-yolk"
@@ -56,14 +56,14 @@ onBeforeUnmount(() => (document.documentElement.style.overflow = ''))
         v-if="open"
         class="sticky top-0 z-10 -mx-5 mb-4 flex h-16 items-center justify-between border-b border-line bg-page px-5 lg:hidden"
       >
-        <p class="display">Filtres</p>
+        <p class="display">{{ $t('filters.title') }}</p>
         <button
           ref="closeButton"
           type="button"
           class="btn btn-ghost px-4"
           @click="open = false"
         >
-          Fermer
+          {{ $t('filters.close') }}
         </button>
       </div>
       <CardFilters :query="query" :sets="sets" @applied="open = false" />

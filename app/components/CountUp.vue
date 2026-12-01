@@ -9,7 +9,8 @@ const props = withDefaults(
 )
 
 const current = ref(props.value)
-const shown = computed(() => Math.round(current.value).toLocaleString('fr-FR'))
+const { number } = useFormat()
+const shown = computed(() => number(Math.round(current.value)))
 
 let frame = 0
 onMounted(() => {

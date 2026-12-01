@@ -17,13 +17,13 @@ defineProps<{ filters: ActiveFilter[] }>()
           aria-hidden="true"
           >×</span
         >
-        <span class="sr-only">(retirer ce filtre)</span>
+        <span class="sr-only">{{ $t('filters.active.remove') }}</span>
       </NuxtLink>
     </li>
     <li>
-      <NuxtLink to="/cards" class="link ml-1 text-xs text-muted"
-        >Tout effacer</NuxtLink
-      >
+      <NuxtLink to="/cards" class="link ml-1 text-xs text-muted">{{
+        $t('filters.active.clearAll')
+      }}</NuxtLink>
     </li>
   </ul>
 </template>
