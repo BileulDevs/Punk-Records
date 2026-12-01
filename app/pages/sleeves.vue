@@ -8,8 +8,16 @@ import { searchKey } from '#shared/search'
 const DEFAULT_CARD = 'OP01-001'
 /** Versions per page of the card search. */
 const PAGE_SIZE = 16
-/** Sleeves per page of the sleeve list. */
-const SLEEVES_PER_PAGE = 8
+/**
+ * Sleeves per page, by the columns of the sleeve grid (3, 4 then 5, see its classes), so
+ * a page always ends on a full row: 3 rows of 3 on a phone, 2 rows of 4, then 2 rows of 5.
+ * Widest first; the server renders the wide case, the browser corrects it on mount.
+ */
+const SLEEVE_PAGE_SIZES = [
+  { media: '(min-width: 1280px)', size: 10 },
+  { media: '(min-width: 640px)', size: 8 },
+  { media: 'all', size: 9 },
+]
 const SEARCH_DELAY_MS = 250
 
 // The URL holds the choice and the card search (?sleeve=…&card=OP01-001_p1&q=nami&page=2),
@@ -29,18 +37,33 @@ const shownSleeves = computed(() => {
     searchKey(`${s.name} ${s.character ?? ''}`).includes(key),
   )
 })
+const sleevesPerPage = ref(SLEEVE_PAGE_SIZES[0]!.size)
+onMounted(() => {
+  const queries = SLEEVE_PAGE_SIZES.map((s) => ({
+    ...s,
+    list: matchMedia(s.media),
+  }))
+  const update = () =>
+    (sleevesPerPage.value = queries.find((q) => q.list.matches)!.size)
+  update()
+  for (const q of queries) q.list.addEventListener('change', update)
+  onBeforeUnmount(() => {
+    for (const q of queries) q.list.removeEventListener('change', update)
+  })
+})
+
 // The list is paged here (?sleevePage=2); a new search starts back on its first page.
 const sleevePage = computed(() => {
   const pages = Math.max(
-    Math.ceil(shownSleeves.value.length / SLEEVES_PER_PAGE),
+    Math.ceil(shownSleeves.value.length / sleevesPerPage.value),
     1,
   )
   return Math.min(Number(queryValue(route.query, 'sleevePage')) || 1, pages)
 })
 const pagedSleeves = computed(() =>
   shownSleeves.value.slice(
-    (sleevePage.value - 1) * SLEEVES_PER_PAGE,
-    sleevePage.value * SLEEVES_PER_PAGE,
+    (sleevePage.value - 1) * sleevesPerPage.value,
+    sleevePage.value * sleevesPerPage.value,
   ),
 )
 watch(sleeveSearch, () =>
@@ -255,7 +278,7 @@ usePageSeo(() => ({
           </ul>
           <PaginationNav
             :page="sleevePage"
-            :limit="SLEEVES_PER_PAGE"
+            :limit="sleevesPerPage"
             :total="shownSleeves.length"
             param="sleevePage"
             class="mt-6"
