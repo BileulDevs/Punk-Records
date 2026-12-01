@@ -232,6 +232,19 @@ function submit() {
       />
     </div>
 
+    <div class="py-6">
+      <label for="filter-artist" class="eyebrow mb-2 block">Illustrateur</label>
+      <input
+        id="filter-artist"
+        name="artist"
+        type="text"
+        maxlength="100"
+        placeholder="Nom de l'illustrateur"
+        :value="queryValue(query, 'artist')"
+        class="field"
+      />
+    </div>
+
     <div class="grid grid-cols-2 gap-2 py-6">
       <div>
         <label for="filter-sort" class="eyebrow mb-2 block">Trier par</label>

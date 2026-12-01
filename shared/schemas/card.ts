@@ -118,6 +118,8 @@ export const CardInputSchema = z
       .string()
       .regex(/^([1-9]|X)$/)
       .nullable(),
+    /** Illustrator credited on the print; null until known. */
+    artist: text.nullable().default(null),
     imageUrl: z.url({ protocol: /^https$/ }).nullable(),
     set: SetCodeSchema,
     obtainedFrom: z.array(text),

@@ -106,6 +106,11 @@ const CARD_FILTERS = [
     { type: 'string' },
     'Traits containing this text, ignoring case.',
   ),
+  query(
+    'artist',
+    { type: 'string', maxLength: 100 },
+    'Illustrator name containing this text, ignoring case.',
+  ),
   listQuery(
     'timing',
     { enum: [...TIMINGS] },
