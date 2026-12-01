@@ -197,6 +197,8 @@ export interface SetResponse {
   name: string | null
   /** Number of prints in the set, variants included. */
   cardCount: number
+  /** Products holding booster packs of the set (double packs, illustration boxes…). */
+  productCount: number
   /** English release date, "2022-12-02"; null if unknown (promos). */
   releasedAt: string | null
   /** Product image of the set, "/images/sets/OP-01.webp" (a card image for the promos); null if none. */

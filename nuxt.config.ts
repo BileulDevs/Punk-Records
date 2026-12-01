@@ -33,6 +33,8 @@ export default defineNuxtConfig({
     donImagesDir: 'data/images/don',
     // Product image of each set, from npm run set-images; NUXT_SET_IMAGES_DIR.
     setImagesDir: 'data/images/sets',
+    // Images of the products, from npm run products; NUXT_PRODUCT_IMAGES_DIR.
+    productImagesDir: 'data/images/products',
     public: {
       // Public address for canonical URLs, link previews and the sitemap, e.g.
       // https://punk-records.example (NUXT_PUBLIC_SITE_URL); empty uses the request's.

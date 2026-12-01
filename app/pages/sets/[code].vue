@@ -1,26 +1,16 @@
 <script setup lang="ts">
 import type { SetResponse } from '#shared/schemas/card'
-import type { CardListResponse } from '#shared/schemas/card-list'
-import type { ApiErrorBody } from '#shared/schemas/error'
-import type { FetchError } from 'ofetch'
 
+// A set: its header, then its cards (index) or its products (products), as tabs when the
+// set has products. The child page gets the set as a prop.
 // The template keeps a root <div> even without a set: the page transition needs an
 // element, not the comment a lone v-if leaves.
 
 const route = useRoute()
-const path = computed(
-  () => `/api/sets/${encodeURIComponent(String(route.params.code))}`,
+const code = computed(() => String(route.params.code))
+const { data: set, error } = await useFetch<SetResponse>(
+  () => `/api/sets/${encodeURIComponent(code.value)}`,
 )
-const page = computed(() => queryValue(route.query, 'page') || '1')
-
-const [{ data: set, error }, { data: cards, error: cardsError, status }] =
-  await Promise.all([
-    useFetch<SetResponse>(path),
-    useFetch<CardListResponse, FetchError<ApiErrorBody>>(
-      () => `${path.value}/cards`,
-      { query: computed(() => ({ page: page.value })) },
-    ),
-  ])
 useNotFoundError(error, 'Set introuvable')
 
 const name = computed(() => splitSetName(set.value?.name ?? null))
@@ -37,12 +27,22 @@ const releaseDate = computed(() =>
     : null,
 )
 
-usePageSeo(() => ({
-  title: set.value ? `${set.value.code} · ${name.value.title ?? 'Set'}` : 'Set',
-  description: set.value
-    ? `Les ${set.value.cardCount} cartes du set ${set.value.name ?? set.value.code} du ONE PIECE Card Game, variantes comprises.`
-    : '',
-}))
+const tabs = computed(() =>
+  set.value
+    ? [
+        {
+          to: `/sets/${set.value.code}`,
+          label: 'Cartes',
+          count: set.value.cardCount,
+        },
+        {
+          to: `/sets/${set.value.code}/products`,
+          label: 'Produits',
+          count: set.value.productCount,
+        },
+      ]
+    : [],
+)
 </script>
 
 <template>
@@ -93,12 +93,28 @@ usePageSeo(() => ({
         </div>
       </header>
 
-      <CardResults
-        :list="cards"
-        :pending="status === 'pending'"
-        :error="cardsError"
-        class="pt-10"
-      />
+      <nav
+        v-if="set.productCount"
+        aria-label="Contenu du set"
+        class="border-b border-line"
+      >
+        <ul class="flex gap-8 font-mono text-xs">
+          <li v-for="tab in tabs" :key="tab.to">
+            <NuxtLink
+              :to="tab.to"
+              class="-mb-px flex items-center gap-2 border-b-2 border-transparent py-4 text-muted transition-colors hover:text-shell"
+              exact-active-class="!border-yolk !text-shell"
+            >
+              {{ tab.label }}
+              <span class="text-faint">{{
+                tab.count.toLocaleString('fr-FR')
+              }}</span>
+            </NuxtLink>
+          </li>
+        </ul>
+      </nav>
+
+      <NuxtPage :set="set" />
     </div>
   </div>
 </template>

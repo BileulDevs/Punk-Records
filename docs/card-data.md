@@ -174,6 +174,17 @@ Un nouveau set peut apporter une nouvelle rareté, un nouveau mot-clé ou un nou
 
 À chaque nouvelle annonce : ajouter les entrées, renseigner `liftedAt` sur celles qui sont levées, puis relancer `npm run banlist`.
 
+## Produits
+
+[`data/products.json`](../data/products.json) liste, à la main, les produits qui contiennent des boosters de sets existants, d'après la [liste officielle des produits](https://en.onepiece-cardgame.com/products/) : double packs, illustration boxes, tins et coffrets de boosters. Le site anglais ne vend pas de display à part : il n'y en a donc pas. `npm run products` valide le fichier avec `shared/schemas/product.ts`, remplace toute la table `Product` dans une transaction (un code de set inconnu fait échouer le chargement), puis télécharge l'image des produits qui n'en ont pas encore dans `data/images/products/` (`NUXT_PRODUCT_IMAGES_DIR`), servie à `/images/products/`.
+
+- `slug` : nom de fichier de la page officielle (`dp01`, `ib-ex01`) ;
+- `sets` : tous les sets dont le produit contient des boosters ; une boîte qui en couvre plusieurs apparaît sur la page de chacun ;
+- `contents` : contenu en français ; `price` : prix conseillé tel que publié ;
+- `imageUrl` : photo du produit sur la page officielle, en `.webp` (`img_item01.webp`, sous `renewal/images/products/…` ou `onepiececg/bccard/en/product(s)/…`). Les pages récentes (`products/dp11.html`…) chargent leurs images en différé : l'URL est dans l'attribut `data-src` de la première image `img_item01`, pas dans `src`. Un produit sans `imageUrl` s'affiche sans image ; relancer le script télécharge celles ajoutées depuis.
+
+Les réponses de l'API sont gardées une heure en cache partagé : après un chargement, `DELETE /api/admin/cache` les rafraîchit tout de suite.
+
 ## Rapport d'import
 
 Chaque `npm run import` se termine par un rapport, affiché dans la console et enregistré dans `data/reports/import-<date>.json` :

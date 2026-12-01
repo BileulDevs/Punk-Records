@@ -14,6 +14,7 @@ import {
 } from '#shared/schemas/card'
 import { MAX_LIMIT, SORT_FIELDS } from '#shared/schemas/card-list'
 import { RESTRICTION_KINDS } from '#shared/schemas/banlist'
+import { PRODUCT_KINDS } from '#shared/schemas/product'
 import { API_ERROR_CODES } from '#shared/schemas/error'
 
 type Json = Record<string, unknown>
@@ -280,6 +281,25 @@ export function openApiDocument(origin: string): Json {
           ...curl(origin, '/api/sets/OP-01/cards?sort=power&order=desc'),
         },
       },
+      '/api/sets/{code}/products': {
+        get: {
+          tags: ['Sets'],
+          summary: 'List the products of a set',
+          operationId: 'listSetProducts',
+          description:
+            'Products that hold booster packs of the set (double packs, illustration boxes, tins...), newest first; an empty list when it has none.',
+          parameters: [SET_PARAM],
+          responses: {
+            '200': {
+              description: 'The products of the set.',
+              ...json({ type: 'array', items: ref('Product') }),
+            },
+            '404': NOT_FOUND,
+            ...ERRORS,
+          },
+          ...curl(origin, '/api/sets/OP-08/products'),
+        },
+      },
       '/api/banlist': {
         get: {
           tags: ['Banlist'],
@@ -381,6 +401,11 @@ export function openApiDocument(origin: string): Json {
               type: 'integer',
               description: 'Prints in the set, variants included.',
             },
+            productCount: {
+              type: 'integer',
+              description:
+                'Products holding booster packs of the set (double packs, illustration boxes...), listed by /api/sets/{code}/products.',
+            },
             releasedAt: {
               type: ['string', 'null'],
               format: 'date',
@@ -392,7 +417,63 @@ export function openApiDocument(origin: string): Json {
                 'Path of the product image, such as /images/sets/OP-01.webp, or of a card for the promos (/images/cards/P-033.png); null if there is none.',
             },
           },
-          required: ['code', 'name', 'cardCount', 'releasedAt', 'image'],
+          required: [
+            'code',
+            'name',
+            'cardCount',
+            'productCount',
+            'releasedAt',
+            'image',
+          ],
+        },
+        Product: {
+          type: 'object',
+          properties: {
+            slug: {
+              type: 'string',
+              description: 'Id of the product, from its official page: "dp01".',
+            },
+            name: { type: 'string', description: 'Name as published.' },
+            kind: { enum: [...PRODUCT_KINDS] },
+            releasedAt: {
+              type: ['string', 'null'],
+              format: 'date',
+              description: 'English release date; null if unknown.',
+            },
+            price: {
+              type: ['string', 'null'],
+              description: 'Suggested retail price as published, "USD 9.99".',
+            },
+            contents: {
+              type: 'string',
+              description: 'What the box holds, in French.',
+            },
+            sets: {
+              type: 'array',
+              items: { type: 'string' },
+              description: 'Every set it holds booster packs of.',
+            },
+            sourceUrl: {
+              type: 'string',
+              description: 'Official product page.',
+            },
+            image: {
+              type: ['string', 'null'],
+              description:
+                'Path of the image, such as /images/products/dp01.webp; null if there is none.',
+            },
+          },
+          required: [
+            'slug',
+            'name',
+            'kind',
+            'releasedAt',
+            'price',
+            'contents',
+            'sets',
+            'sourceUrl',
+            'image',
+          ],
         },
         Restriction: {
           type: 'object',
