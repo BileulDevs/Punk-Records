@@ -43,7 +43,13 @@ describe('GET /api/sets', () => {
         releasedAt: '2023-03-10',
         image: null,
       },
-      { code: 'P', name: null, cardCount: 1, releasedAt: null, image: null },
+      {
+        code: 'P',
+        name: null,
+        cardCount: 1,
+        releasedAt: null,
+        image: '/images/cards/P-033.png',
+      },
       {
         code: 'ST-11',
         name: null,

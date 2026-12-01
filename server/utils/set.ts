@@ -11,13 +11,23 @@ export const SET_SELECT = {
   _count: { select: { cards: true } },
 } as const
 
+/** Sets without a product image, shown with one of their cards instead. */
+const SET_IMAGE_CARDS: Record<string, string> = { P: 'P-033' }
+
 /**
- * Address of the product image of a set, or null when npm run set-images has not fetched
- * one (promos have none). Checked on disk, so the site never asks for a missing image.
+ * Address of the image of a set: its product image (npm run set-images), or the card
+ * chosen in SET_IMAGE_CARDS, or null. Checked on disk, so the site never asks for a
+ * missing image.
  */
 function setImage(code: string): string | null {
-  const dir = resolve(useRuntimeConfig().setImagesDir)
-  return existsSync(join(dir, `${code}.webp`))
+  const config = useRuntimeConfig()
+  const card = SET_IMAGE_CARDS[code]
+  if (card) {
+    return existsSync(join(resolve(config.imagesDir), `${card}.png`))
+      ? `/images/cards/${card}.png`
+      : null
+  }
+  return existsSync(join(resolve(config.setImagesDir), `${code}.webp`))
     ? `/images/sets/${code}.webp`
     : null
 }

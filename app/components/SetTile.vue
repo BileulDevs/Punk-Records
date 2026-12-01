@@ -4,7 +4,8 @@ import type { SetResponse } from '#shared/schemas/card'
 /**
  * A set in the sets grid: its code, card count, product kind and title over its product
  * image, set in a corner, dimmed and faded into the tile so the text stays readable; the
- * image lights up on hover. A set without an image (promos) keeps the plain tile.
+ * image lights up on hover. Promos show one of their cards instead; a set without an
+ * image keeps the plain tile.
  */
 defineProps<{
   set: SetResponse & { kind: string | null; title: string | null }
@@ -17,15 +18,32 @@ defineProps<{
     class="tile group relative isolate flex h-full min-h-40 flex-col justify-between gap-6 overflow-hidden p-5 transition-colors hover:bg-raised focus-visible:-outline-offset-2"
   >
     <template v-if="set.image">
-      <img
-        :src="set.image"
-        alt=""
-        width="670"
-        height="670"
-        loading="lazy"
-        decoding="async"
-        class="pointer-events-none absolute -right-6 -bottom-8 -z-10 h-[130%] w-auto max-w-none opacity-35 grayscale-[35%] transition-[opacity,filter,transform] duration-500 ease-[var(--ease-out-expo)] group-hover:scale-105 group-hover:opacity-70 group-hover:grayscale-0"
-      />
+      <!-- A card image (promos) sits in the same square as a product image, centered at
+           the height a product takes in it, so both tiles look alike. -->
+      <span
+        class="pointer-events-none absolute -right-6 -bottom-8 -z-10 flex aspect-square h-[130%] items-center justify-center opacity-35 grayscale-[35%] transition-[opacity,filter,transform] duration-500 ease-[var(--ease-out-expo)] group-hover:scale-105 group-hover:opacity-70 group-hover:grayscale-0"
+      >
+        <img
+          v-if="set.image.startsWith('/images/cards/')"
+          :src="set.image"
+          alt=""
+          width="600"
+          height="838"
+          loading="lazy"
+          decoding="async"
+          class="h-[82%] w-auto rounded-[4%/3%]"
+        />
+        <img
+          v-else
+          :src="set.image"
+          alt=""
+          width="670"
+          height="670"
+          loading="lazy"
+          decoding="async"
+          class="h-full w-auto max-w-none"
+        />
+      </span>
       <span class="fade pointer-events-none absolute inset-0 -z-10" />
     </template>
     <span class="flex items-start justify-between gap-3">
