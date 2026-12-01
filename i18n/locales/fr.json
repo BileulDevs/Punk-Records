@@ -64,7 +64,7 @@
     "name": "Nom",
     "set": "Set",
     "allSets": "Tous les sets",
-    "includeReleased": "Avec les cartes sorties dans ce set",
+    "includeReleased": "Toutes les cartes sorties dans ce set",
     "color": "Couleur",
     "type": "Type",
     "rarity": "Rareté",
@@ -102,7 +102,7 @@
     "active": {
       "search": "« {value} »",
       "baseOnly": "Cartes de base",
-      "includeReleased": "Avec les cartes sorties dans le set",
+      "includeReleased": "Toutes les cartes sorties dans le set",
       "trait": "Trait : {value}",
       "artist": "Illustrateur : {value}",
       "costMin": "Coût ≥ {value}",
