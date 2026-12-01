@@ -17,13 +17,7 @@ export const CARD_TYPES = [
 export const PRINT_ID = /^[A-Z]+\d*-(\d{3}|DON\d{2})(_[pr]\d+)?$/
 
 /** Versions of a DON!! card, used as its rarity; extend the list for a new version. */
-export const DON_RARITIES = [
-  'STANDARD',
-  'GOLD',
-  'FOIL',
-  'DIAMOND',
-  'PROMO',
-] as const
+export const DON_RARITIES = ['STANDARD', 'GOLD', 'FOIL', 'PROMO'] as const
 
 /** Language of a print: the official English list, or a Japanese or Chinese DON!! print. */
 export const LANGUAGES = ['EN', 'JP', 'CN'] as const
