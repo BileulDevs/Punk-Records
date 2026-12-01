@@ -99,7 +99,7 @@ const CARD_FILTERS = [
   listQuery(
     'attribute',
     { enum: [...ATTRIBUTES] },
-    'Cards with at least one of these attributes.',
+    'Cards with all of these attributes.',
   ),
   listQuery(
     'trait',

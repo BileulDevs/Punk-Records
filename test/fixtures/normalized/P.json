@@ -13,7 +13,8 @@
     "power": 7000,
     "counter": null,
     "attribute": [
-      "Strike"
+      "Strike",
+      "Special"
     ],
     "traits": [
       "Supernovas",

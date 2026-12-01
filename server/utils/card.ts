@@ -57,7 +57,8 @@ export async function cardWhere(
     type: query.type && { in: query.type },
     rarity: query.rarity && { in: query.rarity },
     colors: query.color && { hasSome: query.color },
-    attribute: query.attribute && { hasSome: query.attribute },
+    // Every attribute asked for: Slash and Strike means cards with both.
+    attribute: query.attribute && { hasEvery: query.attribute },
     traits: query.trait && { hasSome: await canonicalTraits(query.trait) },
     keywords: query.keyword && { hasSome: query.keyword },
     artist: query.artist && { contains: query.artist, mode: 'insensitive' },
