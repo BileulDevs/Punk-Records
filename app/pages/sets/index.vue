@@ -29,6 +29,13 @@ const families = computed(() => {
     }))
 })
 
+// The family being read, highlighted in the bar. Reading line: under the header and the
+// sticky bar, where a jump puts a family title (scroll-mt-32).
+const { active, select } = useScrollSpy(
+  () => families.value.map((f) => `family-${f.prefix}`),
+  140,
+)
+
 usePageSeo({
   title: 'Sets',
   description:
@@ -64,7 +71,14 @@ usePageSeo({
         <li v-for="family in families" :key="family.prefix">
           <a
             :href="`#family-${family.prefix}`"
-            class="text-muted transition-colors hover:text-yolk"
+            class="transition-colors hover:text-yolk"
+            :class="
+              active === `family-${family.prefix}` ? 'text-yolk' : 'text-muted'
+            "
+            :aria-current="
+              active === `family-${family.prefix}` ? 'location' : undefined
+            "
+            @click="select(`family-${family.prefix}`)"
           >
             {{ family.label }}
             <span class="text-faint">{{ family.sets.length }}</span>
