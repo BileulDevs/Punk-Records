@@ -48,8 +48,8 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
           class="group flex items-center gap-2.5"
           aria-label="Punk-Records, accueil"
         >
-          <EggMark
-            class="h-6 w-5 transition-transform duration-500 ease-[var(--ease-spring)] group-hover:-rotate-12"
+          <AppLogo
+            class="h-6 w-auto transition-transform duration-500 ease-[var(--ease-spring)] group-hover:-rotate-12"
           />
           <span
             class="display text-[0.95rem] tracking-[-0.02em] whitespace-nowrap"
@@ -79,7 +79,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
       <div class="shell grid gap-12 py-14 md:grid-cols-12">
         <div class="space-y-5 md:col-span-6">
           <p class="flex items-center gap-3">
-            <EggMark class="h-9 w-7.5 text-shell" />
+            <AppLogo class="h-9 w-auto" />
             <span class="display text-2xl">Punk-Records</span>
           </p>
           <p class="max-w-md text-sm leading-relaxed text-muted">

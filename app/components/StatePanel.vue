@@ -11,10 +11,7 @@ withDefaults(defineProps<{ title: string; tone?: 'empty' | 'error' }>(), {
     class="flex flex-col items-center gap-4 rounded-xl border border-dashed px-6 py-16 text-center"
     :class="tone === 'error' ? 'border-danger/40' : 'border-line-strong'"
   >
-    <EggMark
-      class="h-10 w-8"
-      :class="tone === 'error' ? 'text-danger' : 'text-line-strong'"
-    />
+    <AppLogo class="h-10 w-auto" />
     <p class="display text-lg">{{ title }}</p>
     <div v-if="$slots.default" class="max-w-md text-sm text-muted">
       <slot />

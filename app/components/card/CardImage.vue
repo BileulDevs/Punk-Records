@@ -38,7 +38,7 @@ onMounted(() => {
       v-else
       class="flex h-full flex-col items-center justify-center gap-2 p-3 text-center"
     >
-      <EggMark class="h-7 w-6 text-line-strong" />
+      <AppLogo class="h-7 w-auto" />
       <span
         class="font-mono text-[0.625rem] tracking-wider text-muted uppercase"
       >

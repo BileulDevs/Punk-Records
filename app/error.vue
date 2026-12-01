@@ -32,7 +32,7 @@ useHead({
       class="shell flex min-h-[70vh] flex-col items-start justify-center gap-6 py-20"
     >
       <p class="eyebrow flex items-center gap-3">
-        <EggMark class="h-5 w-4 text-shell" />
+        <AppLogo class="h-5 w-auto" />
         Erreur {{ error.statusCode }}
       </p>
       <p
