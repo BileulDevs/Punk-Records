@@ -32,7 +32,7 @@ const otherSets = computed(() =>
         alt=""
         loading="lazy"
         decoding="async"
-        class="h-full w-full object-contain p-2"
+        class="h-full w-full object-contain p-2 hover:scale-110 transition-transform duration-300 ease-in-out"
       />
       <div
         v-else
