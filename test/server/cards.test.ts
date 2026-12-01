@@ -141,6 +141,8 @@ describe('GET /api/cards filters and sort', () => {
     ['trait=land of wano', ['OP01-006', 'OP01-006_r1', 'OP01-037']],
     ['trait=WANO', ['OP01-006', 'OP01-006_r1', 'OP01-037']],
     ['trait=Nobody', []],
+    ['artist=test ILLUS', ['P-001']],
+    ['artist=Nobody', []],
     [
       'timing=onPlay',
       ['OP01-006', 'OP01-006_r1', 'EB01-023', 'EB01-023_p1', 'EB01-023_p2'],

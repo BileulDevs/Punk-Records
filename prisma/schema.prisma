@@ -76,6 +76,8 @@ model Card {
   effectText   String?
   /// Block icon as printed: "1"…"9", or "X".
   block        String?
+  /// Illustrator credited on the print; null until known.
+  artist       String?
   imageUrl     String?
   obtainedFrom String[]
   /// Sets the print came out in other than the set of its number, read from obtainedFrom by

@@ -60,6 +60,7 @@ export async function cardWhere(
     attribute: query.attribute && { hasSome: query.attribute },
     traits: query.trait && { hasSome: await canonicalTraits(query.trait) },
     keywords: query.keyword && { hasSome: query.keyword },
+    artist: query.artist && { contains: query.artist, mode: 'insensitive' },
     cost: range(query.costMin, query.costMax),
     power: range(query.powerMin, query.powerMax),
     artVariant:
