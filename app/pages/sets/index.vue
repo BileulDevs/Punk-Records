@@ -1,57 +1,3 @@
-<template>
-  <div class="space-y-10">
-    <div class="space-y-2">
-      <h1 class="text-2xl font-bold tracking-tight">Sets</h1>
-      <p class="text-slate-400">
-        Chaque carte appartient au set de son numéro, réimpressions comprises.
-      </p>
-    </div>
-
-    <p v-if="error" role="alert" class="text-slate-400">
-      Les sets ne peuvent pas être chargés pour le moment.
-    </p>
-
-    <section
-      v-for="family in families"
-      :key="family.prefix"
-      :aria-labelledby="`family-${family.prefix}`"
-      class="space-y-3"
-    >
-      <h2
-        :id="`family-${family.prefix}`"
-        class="flex items-baseline gap-3 text-lg font-semibold"
-      >
-        {{ family.label }}
-        <span class="font-mono text-sm font-normal text-slate-400">
-          {{ family.sets.length }}
-        </span>
-      </h2>
-      <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        <li v-for="set in family.sets" :key="set.code">
-          <NuxtLink
-            :to="`/sets/${set.code}`"
-            class="group flex h-full flex-col gap-1 rounded-lg border border-slate-800 bg-ink-raised p-4 hover:border-cyan-300"
-          >
-            <span class="flex items-baseline justify-between gap-2">
-              <span
-                class="font-mono font-bold text-cyan-300 group-hover:underline"
-              >
-                {{ set.code }}
-              </span>
-              <span class="font-mono text-xs text-slate-400">
-                {{ set.cardCount }} cartes
-              </span>
-            </span>
-            <span class="text-sm text-slate-300">
-              {{ set.name ?? 'Nom inconnu' }}
-            </span>
-          </NuxtLink>
-        </li>
-      </ul>
-    </section>
-  </div>
-</template>
-
 <script setup lang="ts">
 import type { SetResponse } from '#shared/schemas/card'
 
@@ -78,9 +24,17 @@ const families = computed(() => {
     .map(([prefix, list]) => ({
       prefix,
       label: FAMILIES[prefix] ?? prefix,
-      sets: list,
+      cards: list.reduce((n, s) => n + s.cardCount, 0),
+      sets: list.map((s) => ({ ...s, ...splitSetName(s.name) })),
     }))
 })
+
+// The family being read, highlighted in the bar. Reading line: under the header and the
+// sticky bar, where a jump puts a family title (scroll-mt-32).
+const { active, select } = useScrollSpy(
+  () => families.value.map((f) => `family-${f.prefix}`),
+  140,
+)
 
 usePageSeo({
   title: 'Sets',
@@ -88,3 +42,78 @@ usePageSeo({
     'Tous les sets du ONE PIECE Card Game : boosters, extra boosters, premium boosters, starter decks et cartes promo.',
 })
 </script>
+
+<template>
+  <div class="shell pt-12 sm:pt-16">
+    <PageHeader eyebrow="Extensions" title="Sets">
+      <template #aside>
+        <p class="max-w-md text-muted">
+          Chaque carte appartient au set de son numéro, réimpressions comprises.
+        </p>
+      </template>
+    </PageHeader>
+
+    <StatePanel
+      v-if="error"
+      tone="error"
+      title="Les sets ne peuvent pas être chargés pour le moment"
+      class="mt-10"
+    >
+      <p>Réessayez dans quelques instants.</p>
+    </StatePanel>
+
+    <nav
+      v-else
+      aria-label="Familles de sets"
+      class="sticky top-16 z-10 -mx-5 overflow-x-auto border-b border-line bg-page/95 px-5 [scrollbar-width:none] sm:mx-0 sm:px-0"
+    >
+      <ul class="flex gap-6 py-4 font-mono text-xs whitespace-nowrap">
+        <li v-for="family in families" :key="family.prefix">
+          <a
+            :href="`#family-${family.prefix}`"
+            class="transition-colors hover:text-yolk"
+            :class="
+              active === `family-${family.prefix}` ? 'text-yolk' : 'text-muted'
+            "
+            :aria-current="
+              active === `family-${family.prefix}` ? 'location' : undefined
+            "
+            @click="select(`family-${family.prefix}`)"
+          >
+            {{ family.label }}
+            <span class="text-faint">{{ family.sets.length }}</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <section
+      v-for="family in families"
+      :key="family.prefix"
+      :aria-labelledby="`family-${family.prefix}`"
+      class="scroll-mt-32 pt-14"
+    >
+      <h2
+        :id="`family-${family.prefix}`"
+        class="flex scroll-mt-32 items-baseline gap-4"
+      >
+        <span class="display text-2xl sm:text-3xl">{{ family.label }}</span>
+        <span class="font-mono text-xs text-muted">
+          {{ family.sets.length }} sets ·
+          {{ family.cards.toLocaleString('fr-FR') }} cartes
+        </span>
+      </h2>
+      <ul
+        class="mt-6 grid grid-cols-2 border-t border-l border-line sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"
+      >
+        <li
+          v-for="set in family.sets"
+          :key="set.code"
+          class="border-r border-b border-line"
+        >
+          <SetTile :set="set" />
+        </li>
+      </ul>
+    </section>
+  </div>
+</template>

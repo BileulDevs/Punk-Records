@@ -151,7 +151,7 @@ Le type `CardResponse` est dans [`shared/schemas/card.ts`](../shared/schemas/car
 
 ## `GET /api/cards`
 
-Toutes les impressions (bases et variantes), page par page, triées par `id` : chaque impression de base est suivie de ses variantes.
+Toutes les impressions (bases et variantes), page par page, du set le plus ancien au plus récent (les promos en dernier) : chaque impression de base est suivie de ses variantes.
 
 | Paramètre | Défaut | Valeurs           |
 | --------- | -----: | ----------------- |
@@ -161,7 +161,7 @@ Toutes les impressions (bases et variantes), page par page, triées par `id` : c
 ```json
 {
   "data": [
-    { "id": "EB01-001", "code": "EB01-001", "artVariant": null, "…": "…" }
+    { "id": "OP01-001", "code": "OP01-001", "artVariant": null, "…": "…" }
   ],
   "meta": { "page": 1, "limit": 20, "total": 5118 }
 }
@@ -175,22 +175,24 @@ Toutes les impressions (bases et variantes), page par page, triées par `id` : c
 
 Tous optionnels, combinés entre eux (ET) et avec la pagination ; `meta.total` compte les cartes filtrées. Une liste s'écrit `a,b` ou en répétant le paramètre (`color=Red&color=Green`) : la carte doit correspondre à au moins une valeur.
 
-| Paramètre              | Exemple                | Règle                                                                                                                       |
-| ---------------------- | ---------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `q`                    | `q=monkey d luffy`     | Recherche dans le nom, sans tenir compte de la casse, des accents ni de la ponctuation (`Monkey.D.Luffy`, `Don’t` → `dont`) |
-| `set`                  | `set=OP-01,ST-11`      | Codes de set                                                                                                                |
-| `type`                 | `type=Leader`          | `Leader`, `Character`, `Event`, `Stage`                                                                                     |
-| `rarity`               | `rarity=SR,SEC`        | Raretés du schéma (`SP CARD` avec son espace)                                                                               |
-| `color`                | `color=Red,Green`      | Au moins une de ces couleurs                                                                                                |
-| `attribute`            | `attribute=Slash`      | Au moins un de ces attributs                                                                                                |
-| `trait`                | `trait=Straw Hat Crew` | Trait exact, insensible à la casse                                                                                          |
-| `costMin`, `costMax`   | `costMin=3&costMax=5`  | Bornes incluses ; les cartes sans coût (Leaders) sont exclues dès qu'une borne est donnée                                   |
-| `powerMin`, `powerMax` | `powerMin=6000`        | Idem pour la puissance                                                                                                      |
-| `variant`              | `variant=none`         | `none` : impressions de base seulement ; `p1`, `r1`… : cette variante                                                       |
+| Paramètre              | Exemple                | Règle                                                                                                                                |
+| ---------------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `q`                    | `q=monkey d luffy`     | Recherche dans le nom, sans tenir compte de la casse, des accents ni de la ponctuation (`Monkey.D.Luffy`, `Don’t` → `dont`)          |
+| `set`                  | `set=OP-01,ST-11`      | Codes de set                                                                                                                         |
+| `type`                 | `type=Leader`          | `Leader`, `Character`, `Event`, `Stage`                                                                                              |
+| `rarity`               | `rarity=SR,SEC`        | Raretés du schéma (`SP CARD` avec son espace)                                                                                        |
+| `color`                | `color=Red,Green`      | Au moins une de ces couleurs                                                                                                         |
+| `attribute`            | `attribute=Slash`      | Au moins un de ces attributs                                                                                                         |
+| `trait`                | `trait=Straw Hat Crew` | Trait qui contient ce texte, insensible à la casse                                                                                   |
+| `timing`               | `timing=onPlay`        | Au moins un effet de ces moments (`onPlay`, `whenAttacking`, `activateMain`, `counter`…) ; `trigger` inclut le [Trigger] de la carte |
+| `keyword`              | `keyword=Blocker`      | Au moins un de ces mots-clés permanents (`Blocker`, `Rush`, `Double Attack`…)                                                        |
+| `costMin`, `costMax`   | `costMin=3&costMax=5`  | Bornes incluses ; les cartes sans coût (Leaders) sont exclues dès qu'une borne est donnée                                            |
+| `powerMin`, `powerMax` | `powerMin=6000`        | Idem pour la puissance                                                                                                               |
+| `variant`              | `variant=none`         | `none` : impressions de base seulement ; `p1`, `r1`… : cette variante                                                                |
 
 ### Tri
 
-- `sort` : `id` (défaut), `name`, `cost`, `power` ou `set` ; `order` : `asc` (défaut) ou `desc`.
+- `sort` : `release` (défaut), `id`, `name`, `cost`, `power` ou `set` ; `order` : `asc` (défaut) ou `desc`. `release` trie par date de sortie du set (les promos, sans date, en dernier), puis par numéro : OP-01 vient en premier, comme dans le catalogue du site. `id` trie par numéro, dans l'ordre alphabétique (EB01 avant OP01).
 - À valeur égale, les cartes sont départagées par `id`, pour que les pages restent stables.
 - Avec `cost` ou `power`, les cartes sans valeur passent en fin de liste.
 
@@ -205,13 +207,17 @@ Tous les sets (62), triés par code, sans pagination :
   {
     "code": "EB-01",
     "name": "EXTRA BOOSTER -MEMORIAL COLLECTION- [EB-01]",
-    "cardCount": 124
+    "cardCount": 124,
+    "releasedAt": "2024-05-03",
+    "image": "/images/sets/EB-01.webp"
   }
 ]
 ```
 
 - `name` : nom du produit sur la liste officielle, `null` s'il est inconnu ;
-- `cardCount` : nombre d'impressions du set, variantes comprises. Une carte appartient au set de son numéro (voir [card-data.md](card-data.md)).
+- `cardCount` : nombre d'impressions du set, variantes comprises. Une carte appartient au set de son numéro (voir [card-data.md](card-data.md)) ;
+- `releasedAt` : date de sortie anglaise (`AAAA-MM-JJ`), relevée sur la liste des produits du site officiel et tenue dans `data/set-releases.json` ; `null` si elle est inconnue (promos) ;
+- `image` : chemin de l'image du produit (`/images/sets/EB-01.webp`), téléchargée par `npm run set-images` depuis la liste des produits du site officiel . Les promos, sans produit, prennent l'image de la carte P-033 (`/images/cards/P-033.png`) ; `null` s'il n'y en a pas.
 
 ## `GET /api/sets/:code`
 

@@ -28,10 +28,20 @@ export default defineEventHandler(async (event): Promise<CardResponse> => {
     })
   }
 
+  // Base print first, then the variants in their natural order (p2 before p10).
+  const ordered = [...prints].sort((a, b) =>
+    (a.artVariant ?? '').localeCompare(b.artVariant ?? '', 'en', {
+      numeric: true,
+    }),
+  )
   return {
     ...toCardItem(print),
-    variants: prints
-      .flatMap((p) => (p.artVariant ? [p.artVariant] : []))
-      .sort((a, b) => a.localeCompare(b, 'en', { numeric: true })),
+    variants: ordered.flatMap((p) => (p.artVariant ? [p.artVariant] : [])),
+    prints: ordered.map((p) => ({
+      id: p.id,
+      artVariant: p.artVariant,
+      rarity: p.rarity as CardResponse['rarity'],
+      language: p.language as CardResponse['language'],
+    })),
   }
 })

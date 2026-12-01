@@ -166,7 +166,12 @@ describe('admin set routes', () => {
     const response = await sets('POST', '', body)
     expect(response.status).toBe(201)
     expect(response.headers.get('location')).toBe('/api/sets/OP-30')
-    expect(await response.json()).toEqual({ ...body, cardCount: 0 })
+    expect(await response.json()).toEqual({
+      ...body,
+      cardCount: 0,
+      releasedAt: null,
+      image: null,
+    })
     expect((await sets('POST', '', body)).status).toBe(409)
   })
 
@@ -186,6 +191,8 @@ describe('admin set routes', () => {
       code: 'OP-30',
       name: 'Renamed',
       cardCount: 0,
+      releasedAt: null,
+      image: null,
     })
     expect(
       (await sets('PUT', '/OP-30', { code: 'OP-31', name: 'x' })).status,
@@ -251,5 +258,123 @@ describe('API cache after admin writes', () => {
     expect((await fetch('/api/admin/cache', { method: 'DELETE' })).status).toBe(
       401,
     )
+  })
+})
+
+describe('DON!! cards', () => {
+  const luffyDon = {
+    code: 'OP01-DON01',
+    artVariant: null,
+    name: 'DON!! (Monkey.D.Luffy)',
+    type: 'DON',
+    rarity: 'STANDARD',
+    colors: [],
+    cost: null,
+    life: null,
+    power: null,
+    counter: null,
+    attribute: [],
+    traits: [],
+    keywords: [],
+    effects: [],
+    trigger: null,
+    effectText: null,
+    block: null,
+    imageUrl: null,
+    set: 'OP-01',
+    obtainedFrom: [],
+    sourceUrl: null,
+    source: 'MANUAL',
+  }
+  const ids = async (query: string) =>
+    (await (await fetch(`/api/cards?${query}`)).json()).data.map(
+      (c: { id: string }) => c.id,
+    )
+
+  it('are created like any print, with their versions', async () => {
+    for (const card of [
+      luffyDon,
+      { ...luffyDon, artVariant: 'p1', rarity: 'GOLD' },
+      { ...luffyDon, artVariant: 'p2', language: 'JP' },
+    ]) {
+      expect((await admin('POST', '', card)).status).toBe(201)
+    }
+  })
+
+  it('come with the cards of their set', async () => {
+    const set = await ids('set=OP-01&limit=50')
+    expect(set).toEqual(
+      expect.arrayContaining(['OP01-001', 'OP01-DON01', 'OP01-DON01_p1']),
+    )
+    expect(await ids('set=OP-01&type=DON')).toEqual([
+      'OP01-DON01',
+      'OP01-DON01_p1',
+      'OP01-DON01_p2',
+    ])
+    expect(await ids('type=DON&rarity=GOLD')).toEqual(['OP01-DON01_p1'])
+    expect(await ids('q=luffy&type=DON')).toEqual([
+      'OP01-DON01',
+      'OP01-DON01_p1',
+      'OP01-DON01_p2',
+    ])
+  })
+
+  it('keep every field, empty ones as null or []', async () => {
+    const card = await (await fetch('/api/cards/OP01-DON01?variant=p1')).json()
+    expect(card).toMatchObject({
+      id: 'OP01-DON01_p1',
+      type: 'DON',
+      rarity: 'GOLD',
+      colors: [],
+      cost: null,
+      power: null,
+      effects: [],
+      variants: ['p1', 'p2'],
+      prints: [
+        {
+          id: 'OP01-DON01',
+          artVariant: null,
+          rarity: 'STANDARD',
+          language: 'EN',
+        },
+        {
+          id: 'OP01-DON01_p1',
+          artVariant: 'p1',
+          rarity: 'GOLD',
+          language: 'EN',
+        },
+        {
+          id: 'OP01-DON01_p2',
+          artVariant: 'p2',
+          rarity: 'STANDARD',
+          language: 'JP',
+        },
+      ],
+    })
+    expect(Object.keys(card)).toContain('counter')
+  })
+
+  it('show as DON!! on the site', async () => {
+    const page = await (await fetch('/cards/OP01-DON01')).text()
+    expect(page).toContain('DON!!')
+    expect(page).toContain('Version')
+    expect(page).toContain('STANDARD · JP')
+    expect(page).toContain('src="/images/don/OP01-DON01"')
+  })
+
+  it('have their images served in their own format', async () => {
+    const image = await fetch('/images/don/OP01-DON01')
+    expect(image.status).toBe(200)
+    expect(image.headers.get('content-type')).toBe('image/jpeg')
+    for (const id of ['OP01-DON02', 'OP01-001', '..%2Fpackage.json']) {
+      expect((await fetch(`/images/don/${id}`)).status, id).toBe(404)
+    }
+  })
+
+  // Leave the shared test database as the fixtures made it, for the next test files.
+  it('are deleted like any print', async () => {
+    for (const id of ['OP01-DON01_p2', 'OP01-DON01_p1', 'OP01-DON01']) {
+      expect((await admin('DELETE', `/${id}`)).status).toBe(204)
+    }
   })
 })

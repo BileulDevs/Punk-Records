@@ -16,6 +16,7 @@ enum CardType {
   Character
   Event
   Stage
+  DON
 }
 
 enum Color {
@@ -38,6 +39,8 @@ model CardSet {
   code      String   @unique
   /// Product name on the official list, e.g. "BOOSTER PACK -ROMANCE DAWN- [OP-01]".
   name      String?
+  /// English release date (data/set-releases.json); null if unknown, e.g. for promos.
+  releasedAt DateTime? @db.Date
   cards     Card[]
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -75,6 +78,8 @@ model Card {
   obtainedFrom String[]
   sourceUrl    String?
   source       CardSource @default(SCRAPED)
+  /// Language printed on the card: EN (the official list), JP or CN (some DON!! prints).
+  language     String     @default("EN")
   set          CardSet    @relation(fields: [setId], references: [id])
   setId        Int
   createdAt    DateTime   @default(now())

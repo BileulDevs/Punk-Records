@@ -1,18 +1,184 @@
 @import 'tailwindcss';
 
-/* Archive look, a nod to Vegapunk's Punk Records: dark ink, cyan data, amber highlights.
-   Colors kept to Tailwind's palette so contrast stays predictable (WCAG AA on bg-ink). */
-@theme {
-  --color-ink: oklch(0.18 0.03 255);
-  --color-ink-raised: oklch(0.23 0.035 255);
-  --font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, monospace;
+/* Punk-Records art direction: "the archive of Egghead".
+   A near-black lab (cards are the only colorful things on screen), an egg-shell white for
+   text, and one signature accent, yolk, for what is active or important. Unbounded for
+   display, DM Sans for reading, Geist Mono for the archive's data (codes, counts, labels).
+   Every text pair passes WCAG AA; "faint" is for decoration and large numerals only. */
+@theme static {
+  --color-page: #0b0c10;
+  --color-raised: #131419;
+  --color-raised-2: #1a1c22;
+  --color-line: #24262e;
+  --color-line-strong: #383b45;
+  --color-shell: #f2eee6;
+  --color-muted: #a1a1aa;
+  --color-faint: #8b8b94;
+  --color-yolk: #ffc53d;
+  --color-yolk-deep: #e8a90f;
+  --color-on-yolk: #1a1405;
+  --color-danger: #ff6369;
+
+  /* The six colors of the game, for color dots and filters. */
+  --color-op-red: #e5484d;
+  --color-op-green: #30a46c;
+  --color-op-blue: #3e8bff;
+  --color-op-purple: #9a5cd0;
+  --color-op-black: #55555e;
+  --color-op-yellow: #f5d90a;
+
+  /* Effect tags, after the colored boxes printed on the cards. */
+  --color-tag-blue: #2563c9;
+  --color-tag-pink: #c8325e;
+  --color-tag-red: #d13b2f;
+  --color-tag-yellow: #f2d338;
+  --color-tag-black: #2b2b30;
+  /* Sampled from the printed [Blocker] box. White on it is 2.9:1, under AA: kept on purpose
+     to match the cards. */
+  --color-tag-orange: #ee761a;
+
+  --font-display: 'Unbounded', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'Cascadia Code', Menlo, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+  --animate-rise: rise 0.9s var(--ease-out-expo) both;
+  --animate-fade: fade 0.6s ease both;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-marquee: marquee 60s linear infinite;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.6em);
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes shimmer {
+    to {
+      background-position: -200% 0;
+    }
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
 }
 
 @layer base {
   html {
-    @apply bg-ink text-slate-100 antialiased;
+    color-scheme: dark;
+    @apply bg-page font-sans text-shell antialiased;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: 'ss01';
+  }
+  ::selection {
+    @apply bg-yolk text-on-yolk;
   }
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-cyan-300;
+    @apply outline-2 outline-offset-2 outline-yolk;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  /* Page width and gutters, shared by every section so edges line up. */
+  .shell {
+    @apply mx-auto w-full max-w-[88rem] px-5 sm:px-8 lg:px-12;
+  }
+
+  /* Small label above a title: "Catalogue". */
+  .eyebrow {
+    @apply font-mono text-[0.6875rem] tracking-[0.18em] text-muted uppercase;
+  }
+
+  .display {
+    @apply font-display font-medium tracking-[-0.03em];
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium whitespace-nowrap transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.97];
+  }
+  /* Used with .btn: class="btn btn-primary". */
+  .btn-primary {
+    @apply bg-yolk text-on-yolk hover:bg-[#ffd166];
+  }
+  .btn-ghost {
+    @apply border border-line-strong text-shell hover:border-shell;
+  }
+
+  .field {
+    @apply w-full rounded-lg border border-line bg-raised px-3 py-2 text-sm text-shell transition-colors placeholder:text-faint hover:border-line-strong focus:border-yolk focus:outline-none;
+  }
+
+  /* A filter toggle: a visually hidden checkbox inside a label drawn as a chip. */
+  .chip {
+    @apply relative inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-xs font-medium text-muted transition-colors select-none hover:border-line-strong hover:text-shell;
+  }
+  .chip:has(:checked) {
+    @apply border-yolk bg-yolk/10 text-yolk;
+  }
+  .chip:has(:focus-visible) {
+    @apply outline-2 outline-offset-2 outline-yolk;
+  }
+
+  .link {
+    @apply underline decoration-line-strong decoration-1 underline-offset-4 transition-colors hover:text-yolk hover:decoration-yolk;
+  }
+
+  /* Rounded like a printed card: 3 mm on 63 x 88 mm. */
+  .card-corners {
+    border-radius: 4.8% / 3.4%;
+  }
+
+  .skeleton {
+    @apply animate-shimmer bg-raised;
+    background-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgb(255 255 255 / 0.05) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+  }
+}
+
+/* Route changes: a short cross-fade, nothing that delays reading. */
+.page-enter-active,
+.page-leave-active {
+  transition:
+    opacity 0.18s ease,
+    transform 0.28s var(--ease-out-expo);
+}
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(6px);
+}
+.page-leave-to {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

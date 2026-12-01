@@ -9,15 +9,16 @@ import 'dotenv/config'
 import { existsSync } from 'node:fs'
 import { mkdir, readFile, readdir, rename, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
+import { PRINT_ID } from '../shared/card-values.ts'
 import type { CardInput } from '../shared/schemas/card.ts'
-import { cardId } from './import.ts'
+import { cardId } from '../shared/card-data.ts'
 import { MIN_DELAY_MS, normalizeSetCode, USER_AGENT } from './scrape.ts'
 
 const ROOT = join(import.meta.dirname, '..')
 const NORMALIZED_DIR = join(ROOT, 'data', 'normalized')
 
 /** Official print id, safe as a file name: "OP01-001", "OP01-001_p1". */
-export const IMAGE_ID = /^[A-Z]+\d*-\d{3}(_[pr]\d+)?$/
+export const IMAGE_ID = PRINT_ID
 
 export interface ImageTarget {
   id: string

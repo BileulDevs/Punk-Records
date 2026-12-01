@@ -47,10 +47,10 @@ La clé primaire d'une carte est son **identifiant officiel** (`id` = `OP01-001`
 
 | Champ              | Format                                                                         | Cas particuliers                                                                                                                                                                                                                                     |
 | ------------------ | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `code`             | `OP01-001`, `P-001`                                                            | Les promos ont un numéro sans set (`P-001`).                                                                                                                                                                                                         |
+| `code`             | `OP01-001`, `P-001`, `OP17-DON01`                                              | Les promos ont un numéro sans set (`P-001`). Les DON!! n'ont pas de numéro officiel : `<set>-DON<nn>`.                                                                                                                                               |
 | `set`              | `OP-01`, `ST-15`, `PRB-01`, `P`                                                | Tiré du numéro de carte. Une carte d'OP-01 réimprimée dans un PRB reste dans `OP-01`.                                                                                                                                                                |
-| `type`             | `Leader`, `Character`, `Event`, `Stage`                                        | Aucune carte DON!! dans la liste officielle.                                                                                                                                                                                                         |
-| `rarity`           | `L C UC R SR SEC P SP CARD TR`                                                 | `SP CARD` et `TR` n'existent que sur des variantes.                                                                                                                                                                                                  |
+| `type`             | `Leader`, `Character`, `Event`, `Stage`, `DON`                                 | `DON` : carte DON!!, saisie à la main (voir plus bas), affichée « DON!! » sur le site.                                                                                                                                                               |
+| `rarity`           | `L C UC R SR SEC P SP CARD TR`, ou pour un DON!! `STANDARD GOLD FOIL PROMO`    | `SP CARD` et `TR` n'existent que sur des variantes. Un DON!! a pour rareté sa version.                                                                                                                                                               |
 | `colors`           | Liste, au moins une                                                            | 170 cartes bicolores, toutes des Leaders.                                                                                                                                                                                                            |
 | `cost`             | Entier ≥ 0                                                                     | Absent (`null`) pour les Leaders, obligatoire sinon. Le site affiche « - » pour 43 Events à coût 0 : la normalisation les met à **0**.                                                                                                               |
 | `life`             | Entier                                                                         | Leaders seulement (le site le met dans la case « Cost »).                                                                                                                                                                                            |
@@ -84,6 +84,49 @@ La clé primaire d'une carte est son **identifiant officiel** (`id` = `OP01-001`
 - Le site colle parfois deux capacités sur une ligne (`…your Leader.[On Your Opponent's Attack] …`) : elles sont séparées.
 - Les options `•` d'un « Choose one: » et le texte de rappel d'un mot-clé accordé restent dans la capacité qui les précède.
 - Un nom de carte entre crochets dans le texte (`[Monkey.D.Luffy]`) n'est pas un tag. Un tag inconnu en début de capacité est signalé dans `data/parsed/parse-log.json`.
+
+## Cartes DON!!
+
+La liste officielle ne contient pas les DON!!. Ils viennent d'une extraction faite à la main (pages Cardmarket enregistrées : un `cards.json` et ses images), que `npm run convert-don -- <dossier>` ([`scripts/convert-don.ts`](../scripts/convert-don.ts)) transforme en [`data/don-cards.json`](../data/don-cards.json) et en images dans `data/images/don/`. Le JSON est versionné ; les images ne le sont pas (comme celles des autres cartes) : sur un nouveau poste ou un serveur, relancer `npm run convert-don` depuis le dossier de l'extraction, à conserver. `npm run normalize` valide ensuite les DON!! et les ajoute au fichier de leur set ; `npm run import` les charge comme les autres cartes (puis `DELETE /api/admin/cache`).
+
+```json
+{
+  "code": "PRB01-DON15",
+  "artVariant": "p2",
+  "name": "DON!! (Lucci)",
+  "type": "DON",
+  "rarity": "STANDARD",
+  "language": "JP",
+  "colors": [],
+  "cost": null,
+  "life": null,
+  "power": null,
+  "counter": null,
+  "attribute": [],
+  "traits": [],
+  "keywords": [],
+  "effects": [{ "timing": "passive", "turn": "yours", "text": "+1000" }],
+  "trigger": null,
+  "effectText": "Your Turn +1000",
+  "block": null,
+  "imageUrl": null,
+  "set": "PRB-01",
+  "obtainedFrom": ["PREMIUM BOOSTER -ONE PIECE CARD THE BEST- [PRB-01]"],
+  "sourceUrl": null,
+  "source": "MANUAL"
+}
+```
+
+Règles de la conversion :
+
+- **Seulement les DON!! avec image** : une entrée sans image (les deux d'OP18 dans l'extraction actuelle) est écartée.
+- **Une carte par visuel** : les entrées au même nom (sans « (V.n) ») et au même set sont les impressions d'un même DON!!, numéroté `<set>-DON<nn>` par ordre alphabétique (`OP17-DON01`…). Ses impressions sont des variantes : l'anglaise d'abord, puis les japonaises et chinoises (`PRB01-DON15`, `_p1`, `_p2`). Un visuel qui n'existe qu'en japonais a sa version japonaise pour base.
+- **Langue** (`language`, champ de toutes les cartes, `EN` par défaut) : `JP` pour les sets « -JP » de Cardmarket et les noms « Japan », `CN` pour les noms « Chinese ». La liste montre toutes les impressions, chacune en tuile (badge de langue hors anglais) ; la fiche d'une carte liste ses impressions avec leur version et leur langue.
+- **Version** (`rarity`) : par langue, la première impression est `STANDARD` (`PROMO` pour les promos), la suivante `GOLD` (bord doré) ou `FOIL` dans les premium boosters. Une nouvelle version s'ajoute à `DON_RARITIES` dans [`shared/card-values.ts`](../shared/card-values.ts).
+- **Set** : le code Cardmarket (`OP17` → `OP-17`, `PRB01-JP` → `PRB-01`, promos `OPPR`, `STP`, `UP`, `DEMO` → `P`), sauf quand le nom en cite un (`EB04 - Egghead` → `EB-04`). `/api/cards?set=OP-17` et `/sets/OP-17` incluent donc les DON!! d'OP-17 ; `type=DON` les isole, `rarity=GOLD` filtre une version.
+- **Nom** : `DON!! (<sujet>)`, sans les codes de set (`DON!! (Lucci)`) ; un DON!! de set porte le nom du set (`DON!! (OP-16)`, `DON!! (Promo)`). La recherche `q=lucci` le trouve.
+- **Texte** : « Your Turn +1000 », comme imprimé (`effectText`, et un effet structuré `Your Turn` / `+1000`). **Rien d'autre** : pas de couleur, de stat, d'attribut, de trait, de mot-clé, de trigger ni de bloc ; le schéma le vérifie. Tous les champs restent présents dans l'API, vides (`null` ou `[]`). `source` vaut `MANUAL` : l'import ne les écrase jamais.
+- **Images** : `data/images/don/<id>.<png|jpg>`, au format réel du fichier (l'extraction nomme des PNG `.jpg`), servies par `/images/don/<id>` ([`server/routes/images/don/[id].get.ts`](../server/routes/images/don/%5Bid%5D.get.ts)). Elles font 251 × 351 et viennent de Cardmarket ; certaines montrent une impression française.
 
 ## Corrections manuelles
 

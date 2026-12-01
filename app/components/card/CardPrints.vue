@@ -1,0 +1,63 @@
+<script setup lang="ts">
+import type { CardResponse } from '#shared/schemas/card'
+
+const props = defineProps<{ card: CardResponse }>()
+
+/** Every print of the card number as a thumbnail link, the one shown marked as current. */
+const prints = computed(() => {
+  const c = props.card
+  return c.prints.map((p) => ({
+    id: p.id,
+    // What tells the prints apart: the version, and the language when not English.
+    detail: p.language === 'EN' ? p.rarity : `${p.rarity} · ${p.language}`,
+    image: cardImageUrl({ id: p.id, type: c.type }),
+    to: {
+      path: `/cards/${c.code}`,
+      query: p.artVariant ? { variant: p.artVariant } : {},
+    },
+    current: p.artVariant === c.artVariant,
+  }))
+})
+</script>
+
+<template>
+  <section aria-labelledby="variants-title" class="border-t border-line pt-10">
+    <div class="flex items-baseline justify-between gap-4">
+      <h2 id="variants-title" class="display text-2xl sm:text-3xl">
+        Versions de la carte
+      </h2>
+      <p class="font-mono text-xs text-muted">{{ prints.length }} versions</p>
+    </div>
+    <ul
+      class="mt-8 grid grid-cols-3 gap-4 sm:grid-cols-4 md:grid-cols-6 xl:grid-cols-8"
+    >
+      <li v-for="print in prints" :key="print.id">
+        <NuxtLink
+          :to="print.to"
+          class="group block"
+          :aria-current="print.current ? 'page' : undefined"
+        >
+          <span
+            class="card-corners block ring-offset-4 ring-offset-page transition-[box-shadow,opacity]"
+            :class="
+              print.current
+                ? 'ring-2 ring-yolk'
+                : 'opacity-70 group-hover:opacity-100'
+            "
+          >
+            <CardImage :src="print.image" alt="" />
+          </span>
+          <span
+            class="mt-3 block font-mono text-[0.6875rem]"
+            :class="print.current ? 'text-yolk' : 'text-muted'"
+          >
+            {{ print.id }}
+          </span>
+          <span class="block font-mono text-[0.6875rem] text-faint">
+            {{ print.detail }}
+          </span>
+        </NuxtLink>
+      </li>
+    </ul>
+  </section>
+</template>

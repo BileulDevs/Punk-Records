@@ -7,12 +7,14 @@ import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { z } from 'zod'
 import { type CardInput, CardInputSchema } from '../shared/schemas/card.ts'
+import { addDonCards, validateDonCards } from './don-cards.ts'
 
 const ROOT = join(import.meta.dirname, '..')
 const PARSED_DIR = join(ROOT, 'data', 'parsed')
 const NORMALIZED_DIR = join(ROOT, 'data', 'normalized')
 const REJECTS_DIR = join(ROOT, 'data', 'rejects')
 const CORRECTIONS_FILE = join(ROOT, 'data', 'corrections.json')
+const DON_CARDS_FILE = join(ROOT, 'data', 'don-cards.json')
 
 export interface Reject {
   card: unknown
@@ -189,6 +191,7 @@ async function main(): Promise<void> {
 
   let validCount = 0
   let rejectCount = 0
+  const bySet = new Map<string, CardInput[]>()
   for (const file of files) {
     const parsed = JSON.parse(
       await readFile(join(PARSED_DIR, file), 'utf8'),
@@ -198,7 +201,7 @@ async function main(): Promise<void> {
     const { valid, rejects } = normalizeCards(cards)
     validCount += valid.length
     rejectCount += rejects.length
-    if (valid.length > 0) await writeJson(NORMALIZED_DIR, file, valid)
+    if (valid.length > 0) bySet.set(file.replace(/\.json$/, ''), valid)
     if (rejects.length > 0) {
       await mkdir(REJECTS_DIR, { recursive: true })
       await writeJson(REJECTS_DIR, file, rejects)
@@ -213,10 +216,22 @@ async function main(): Promise<void> {
   for (const c of pending) {
     console.log(`unmatched correction  ${printKey(c.code, c.artVariant)}`)
   }
+
+  // DON!! cards entered by hand go into the file of their set.
+  const don = existsSync(DON_CARDS_FILE)
+    ? validateDonCards(JSON.parse(await readFile(DON_CARDS_FILE, 'utf8')))
+    : { cards: [], errors: [] }
+  for (const error of don.errors) console.log(`invalid DON!!  ${error}`)
+  validCount += don.cards.length
+  for (const [set, cards] of addDonCards(bySet, don.cards)) {
+    await writeJson(NORMALIZED_DIR, `${set}.json`, cards)
+  }
   console.log(
-    `${validCount} valid cards in ${NORMALIZED_DIR}, ${rejectCount} rejected${rejectCount ? ` (see ${REJECTS_DIR})` : ''}, ${corrections.length - pending.size} corrected`,
+    `${validCount} valid cards in ${NORMALIZED_DIR} (${don.cards.length} DON!!), ${rejectCount} rejected${rejectCount ? ` (see ${REJECTS_DIR})` : ''}, ${corrections.length - pending.size} corrected`,
   )
-  if (rejectCount > 0 || pending.size > 0) process.exitCode = 1
+  if (rejectCount > 0 || pending.size > 0 || don.errors.length > 0) {
+    process.exitCode = 1
+  }
 }
 
 if (import.meta.main) {

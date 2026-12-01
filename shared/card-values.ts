@@ -1,7 +1,35 @@
 // Closed lists of card values, without Zod so pages can import them cheaply.
 // They come from the official card list (scraped 2026-11-28); extend them when a new set
 // brings a new value.
-export const CARD_TYPES = ['Leader', 'Character', 'Event', 'Stage'] as const
+/** "DON" is a DON!! card: entered by hand (data/don-cards.json), no stats and no effect. */
+export const CARD_TYPES = [
+  'Leader',
+  'Character',
+  'Event',
+  'Stage',
+  'DON',
+] as const
+
+/**
+ * Print id: card number ("OP01-001", "P-001", or "OP17-DON01" for a DON!! card) and an
+ * optional variant suffix ("_p1", "_r1"). Also the file name of a card image.
+ */
+export const PRINT_ID = /^[A-Z]+\d*-(\d{3}|DON\d{2})(_[pr]\d+)?$/
+
+/** Versions of a DON!! card, used as its rarity; extend the list for a new version. */
+export const DON_RARITIES = ['STANDARD', 'GOLD', 'FOIL', 'PROMO'] as const
+
+/** Language of a print: the official English list, or a Japanese or Chinese DON!! print. */
+export const LANGUAGES = ['EN', 'JP', 'CN'] as const
+
+/** How DON!! cards show their type on the site. */
+export const TYPE_LABELS: Record<(typeof CARD_TYPES)[number], string> = {
+  Leader: 'Leader',
+  Character: 'Character',
+  Event: 'Event',
+  Stage: 'Stage',
+  DON: 'DON!!',
+}
 export const COLORS = [
   'Red',
   'Green',
@@ -38,6 +66,21 @@ export const KEYWORDS = [
   'Banish',
   'Unblockable',
 ] as const
+/**
+ * Reminder text printed after a keyword, the same on every card: the import drops it, the
+ * card page shows it from here.
+ */
+export const KEYWORD_REMINDERS: Record<(typeof KEYWORDS)[number], string> = {
+  Blocker:
+    'After your opponent declares an attack, you may rest this card to make it the new target of the attack.',
+  Rush: 'This card can attack on the turn in which it is played.',
+  'Rush: Character':
+    'This card can attack Characters on the turn in which it is played.',
+  'Double Attack': 'This card deals 2 damage.',
+  Banish:
+    'When this card deals damage, the target card is trashed without activating its Trigger.',
+  Unblockable: 'This card cannot be blocked.',
+}
 export const TIMINGS = [
   'passive',
   'onPlay',
@@ -54,7 +97,17 @@ export const TIMINGS = [
 export const SOURCES = ['SCRAPED', 'MANUAL'] as const
 
 /** Fields GET /api/cards can sort on. */
-export const SORT_FIELDS = ['id', 'name', 'cost', 'power', 'set'] as const
+export const SORT_FIELDS = [
+  'id',
+  'release',
+  'name',
+  'cost',
+  'power',
+  'set',
+] as const
+
+/** Default order of a card list: by set release date, then by number. */
+export const DEFAULT_SORT = 'release' satisfies (typeof SORT_FIELDS)[number]
 
 /** Most prints per page of a list. */
 export const MAX_LIMIT = 100

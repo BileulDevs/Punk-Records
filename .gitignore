@@ -27,9 +27,14 @@ logs
 data/*
 !data/.gitkeep
 !data/corrections.json
+!data/don-cards.json
+!data/set-releases.json
+!data/set-images.json
 
 # Local Claude Code app config
 .claude/
 
 # Generated Prisma client (run `prisma generate`)
 server/generated/
+
+TODO.txt

@@ -38,6 +38,12 @@ export async function cardWhere(
     colors: query.color && { hasSome: query.color },
     attribute: query.attribute && { hasSome: query.attribute },
     traits: query.trait && { hasSome: await canonicalTraits(query.trait) },
+    keywords: query.keyword && { hasSome: query.keyword },
+    // Any of the timings. The [Trigger] of a card is its own column, not an effect.
+    OR: query.timing?.flatMap((timing) => [
+      { effects: { array_contains: [{ timing }] } },
+      ...(timing === 'trigger' ? [{ trigger: { not: null } }] : []),
+    ]),
     cost: range(query.costMin, query.costMax),
     power: range(query.powerMin, query.powerMax),
     artVariant:
@@ -50,21 +56,25 @@ export async function cardWhere(
 }
 
 /**
- * Traits as stored, matched case-insensitively ("straw hat crew" → "Straw Hat Crew"):
- * Prisma array filters are case-sensitive.
+ * Stored traits containing one of the inputs, ignoring case ("wano" → "Land of Wano"):
+ * Prisma array filters are exact and case-sensitive.
  */
 async function canonicalTraits(traits: string[]): Promise<string[]> {
-  const wanted = new Set(traits.map((t) => t.toLowerCase()))
+  const wanted = traits.map((t) => t.toLowerCase())
   const rows = await prisma.$queryRaw<{ trait: string }[]>`
     SELECT DISTINCT unnest(traits) AS trait FROM "Card"`
   const found = rows
     .map((r) => r.trait)
-    .filter((t) => wanted.has(t.toLowerCase()))
+    .filter((t) => wanted.some((w) => t.toLowerCase().includes(w)))
   // No known trait: keep the input so the filter matches nothing.
   return found.length > 0 ? found : traits
 }
 
-/** Sort of the list, then by id so pages stay stable; cards without the value go last. */
+/**
+ * Sort of the list, then by id so pages stay stable; cards without the value go last.
+ * "release" orders by the release date of the set (promos, undated, last), then by id:
+ * OP-01 and its starter decks of the same day come first, OP01 before ST01.
+ */
 export function cardOrderBy(
   query: CardListQuery,
 ): Prisma.CardOrderByWithRelationInput[] {
@@ -74,7 +84,9 @@ export function cardOrderBy(
       ? { [sort]: { sort: order, nulls: 'last' } }
       : sort === 'set'
         ? { set: { code: order } }
-        : { [sort]: order }
+        : sort === 'release'
+          ? { set: { releasedAt: { sort: order, nulls: 'last' } } }
+          : { [sort]: order }
   return sort === 'id' ? [first] : [first, { id: 'asc' }]
 }
 

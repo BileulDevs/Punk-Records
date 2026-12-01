@@ -11,15 +11,16 @@ export interface HealthResponse {
 
 export default defineEventHandler(async (event): Promise<HealthResponse> => {
   setResponseHeader(event, 'Cache-Control', 'no-store')
+  let timer: ReturnType<typeof setTimeout> | undefined
   try {
     await Promise.race([
       prisma.$queryRaw`SELECT 1`,
-      new Promise((_, reject) =>
-        setTimeout(
+      new Promise((_, reject) => {
+        timer = setTimeout(
           () => reject(new Error(`no answer in ${DB_TIMEOUT_MS} ms`)),
           DB_TIMEOUT_MS,
-        ),
-      ),
+        )
+      }),
     ])
     return { status: 'ok', database: 'ok' }
   } catch (error) {
@@ -27,5 +28,8 @@ export default defineEventHandler(async (event): Promise<HealthResponse> => {
     console.error('Health check: database unreachable', error)
     setResponseStatus(event, 503)
     return { status: 'error', database: 'unreachable' }
+  } finally {
+    // A quick answer must not leave a timer pending for every health check.
+    clearTimeout(timer)
   }
 })

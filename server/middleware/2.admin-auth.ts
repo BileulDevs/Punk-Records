@@ -2,7 +2,7 @@
 // Runs after the rate limit (1.rate-limit.ts), which slows down guessing; without a
 // configured token, the admin API stays closed.
 export default defineEventHandler((event) => {
-  if (!/^\/api\/admin(\/|\?|$)/.test(event.path)) return
+  if (!isAdminApiPath(event.path)) return
   const { adminToken } = useRuntimeConfig(event)
   if (!isAdminToken(getRequestHeader(event, 'authorization'), adminToken)) {
     setResponseHeader(event, 'WWW-Authenticate', 'Bearer')
