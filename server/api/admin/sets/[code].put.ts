@@ -13,7 +13,7 @@ export default defineEventHandler(async (event): Promise<SetResponse> => {
     throw setNotFound(code)
   }
   await clearApiCache()
-  return toSetResponse(
+  return describeSet(
     await prisma.cardSet.findUniqueOrThrow({
       where: { code },
       select: SET_SELECT,

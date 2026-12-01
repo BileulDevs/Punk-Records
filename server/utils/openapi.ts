@@ -13,6 +13,8 @@ import {
   TIMINGS,
 } from '#shared/schemas/card'
 import { MAX_LIMIT, SORT_FIELDS } from '#shared/schemas/card-list'
+import { RESTRICTION_KINDS } from '#shared/schemas/banlist'
+import { PRODUCT_KINDS } from '#shared/schemas/product'
 import { API_ERROR_CODES } from '#shared/schemas/error'
 
 type Json = Record<string, unknown>
@@ -76,7 +78,12 @@ const CARD_FILTERS = [
   listQuery(
     'set',
     { type: 'string', pattern: '^([A-Z]+-\\d{2}|P)$' },
-    'Set codes.',
+    'Set codes: the set of the card number (OP17-109_p1 is in OP-17).',
+  ),
+  query(
+    'includeReleased',
+    { type: 'boolean', default: false },
+    'With set: also the prints of other card numbers that came out in those sets, such as the alternate arts and reprints of a premium or extra booster (OP17-109_p1 in EB-05).',
   ),
   listQuery('type', { enum: [...CARD_TYPES] }, 'Card types.'),
   listQuery(
@@ -92,12 +99,17 @@ const CARD_FILTERS = [
   listQuery(
     'attribute',
     { enum: [...ATTRIBUTES] },
-    'Cards with at least one of these attributes.',
+    'Cards with all of these attributes.',
   ),
   listQuery(
     'trait',
     { type: 'string' },
     'Traits containing this text, ignoring case.',
+  ),
+  query(
+    'artist',
+    { type: 'string', maxLength: 100 },
+    'Illustrator name containing this text, ignoring case.',
   ),
   listQuery(
     'timing',
@@ -141,6 +153,14 @@ const SET_PARAM = {
   schema: { type: 'string', pattern: '^([A-Z]+-\\d{2}|P)$' },
 }
 
+const SLEEVE_PARAM = {
+  name: 'slug',
+  in: 'path',
+  required: true,
+  description: 'Sleeve id, such as sleeve-15-enel.',
+  schema: { type: 'string', pattern: '^[a-z0-9]+(-[a-z0-9]+)*$' },
+}
+
 const ERRORS = {
   '400': { description: 'Invalid parameter.', ...json(ref('Error')) },
   '429': {
@@ -179,6 +199,8 @@ export function openApiDocument(origin: string): Json {
     tags: [
       { name: 'Cards', description: 'Prints: search, filters and one card.' },
       { name: 'Sets', description: 'Sets and the prints of a set.' },
+      { name: 'Banlist', description: 'Banned cards and banned pairs.' },
+      { name: 'Sleeves', description: 'Card sleeves.' },
       {
         name: 'Service',
         description: 'State of the service and this description.',
@@ -278,6 +300,73 @@ export function openApiDocument(origin: string): Json {
           ...curl(origin, '/api/sets/OP-01/cards?sort=power&order=desc'),
         },
       },
+      '/api/sets/{code}/products': {
+        get: {
+          tags: ['Sets'],
+          summary: 'List the products of a set',
+          operationId: 'listSetProducts',
+          description:
+            'Products that hold booster packs of the set (double packs, illustration boxes, tins...), newest first; an empty list when it has none.',
+          parameters: [SET_PARAM],
+          responses: {
+            '200': {
+              description: 'The products of the set.',
+              ...json({ type: 'array', items: ref('Product') }),
+            },
+            '404': NOT_FOUND,
+            ...ERRORS,
+          },
+          ...curl(origin, '/api/sets/OP-08/products'),
+        },
+      },
+      '/api/sleeves': {
+        get: {
+          tags: ['Sleeves'],
+          summary: 'List sleeves',
+          operationId: 'listSleeves',
+          description: 'Every card sleeve, newest first (unknown dates last).',
+          responses: {
+            '200': {
+              description: 'The sleeves.',
+              ...json({ type: 'array', items: ref('Sleeve') }),
+            },
+            ...ERRORS,
+          },
+          ...curl(origin, '/api/sleeves'),
+        },
+      },
+      '/api/sleeves/{slug}': {
+        get: {
+          tags: ['Sleeves'],
+          summary: 'Get a sleeve',
+          operationId: 'getSleeve',
+          description: 'One sleeve, by its slug.',
+          parameters: [SLEEVE_PARAM],
+          responses: {
+            '200': { description: 'The sleeve.', ...json(ref('Sleeve')) },
+            '404': NOT_FOUND,
+            ...ERRORS,
+          },
+          ...curl(origin, '/api/sleeves/sleeve-15-enel'),
+        },
+      },
+      '/api/banlist': {
+        get: {
+          tags: ['Banlist'],
+          summary: 'List restrictions',
+          operationId: 'listRestrictions',
+          description:
+            'The official banlist: restrictions in force first, newest first, then lifted ones for the history. A restriction applies to every print of its card numbers.',
+          responses: {
+            '200': {
+              description: 'Every restriction, current and lifted.',
+              ...json({ type: 'array', items: ref('Restriction') }),
+            },
+            '429': ERRORS['429'],
+          },
+          ...curl(origin, '/api/banlist'),
+        },
+      },
       '/api/health': {
         get: {
           tags: ['Service'],
@@ -360,7 +449,17 @@ export function openApiDocument(origin: string): Json {
             },
             cardCount: {
               type: 'integer',
-              description: 'Prints in the set, variants included.',
+              description: 'Prints of the set card numbers, variants included.',
+            },
+            releasedCount: {
+              type: 'integer',
+              description:
+                'Prints that came out in the set: cardCount plus the alternate arts and reprints of other card numbers released in it (what includeReleased=true lists).',
+            },
+            productCount: {
+              type: 'integer',
+              description:
+                'Products holding booster packs of the set (double packs, illustration boxes...), listed by /api/sets/{code}/products.',
             },
             releasedAt: {
               type: ['string', 'null'],
@@ -373,7 +472,159 @@ export function openApiDocument(origin: string): Json {
                 'Path of the product image, such as /images/sets/OP-01.webp, or of a card for the promos (/images/cards/P-033.png); null if there is none.',
             },
           },
-          required: ['code', 'name', 'cardCount', 'releasedAt', 'image'],
+          required: [
+            'code',
+            'name',
+            'cardCount',
+            'releasedCount',
+            'productCount',
+            'releasedAt',
+            'image',
+          ],
+        },
+        Product: {
+          type: 'object',
+          properties: {
+            slug: {
+              type: 'string',
+              description: 'Id of the product, from its official page: "dp01".',
+            },
+            name: { type: 'string', description: 'Name as published.' },
+            kind: { enum: [...PRODUCT_KINDS] },
+            releasedAt: {
+              type: ['string', 'null'],
+              format: 'date',
+              description: 'English release date; null if unknown.',
+            },
+            price: {
+              type: ['string', 'null'],
+              description: 'Suggested retail price as published, "USD 9.99".',
+            },
+            contents: {
+              type: 'string',
+              description: 'What the box holds, in French.',
+            },
+            sets: {
+              type: 'array',
+              items: { type: 'string' },
+              description: 'Every set it holds booster packs of.',
+            },
+            sourceUrl: {
+              type: 'string',
+              description: 'Official product page.',
+            },
+            image: {
+              type: ['string', 'null'],
+              description:
+                'Path of the image, such as /images/products/dp01.webp; null if there is none.',
+            },
+          },
+          required: [
+            'slug',
+            'name',
+            'kind',
+            'releasedAt',
+            'price',
+            'contents',
+            'sets',
+            'sourceUrl',
+            'image',
+          ],
+        },
+        Sleeve: {
+          type: 'object',
+          properties: {
+            slug: {
+              type: 'string',
+              description: 'Id of the sleeve: "sleeve-15-enel".',
+            },
+            name: { type: 'string' },
+            character: {
+              type: ['string', 'null'],
+              description:
+                'Who or what the art shows, such as "Enel" or "Alabasta"; null for a plain sleeve.',
+            },
+            releasedAt: {
+              type: ['string', 'null'],
+              format: 'date',
+              description: 'English release date; null if unknown.',
+            },
+            obtainedFrom: {
+              type: 'array',
+              items: { type: 'string' },
+              description:
+                'Where it comes from: the sleeve product, a starter deck, an event...',
+            },
+            sourceUrl: {
+              type: ['string', 'null'],
+              description: 'Official product page; null if unknown.',
+            },
+            image: {
+              type: ['string', 'null'],
+              description:
+                'Path of the art, such as /images/sleeves/sleeve-15-enel.webp; null if there is none.',
+            },
+          },
+          required: [
+            'slug',
+            'name',
+            'character',
+            'releasedAt',
+            'obtainedFrom',
+            'sourceUrl',
+            'image',
+          ],
+        },
+        Restriction: {
+          type: 'object',
+          properties: {
+            kind: {
+              enum: [...RESTRICTION_KINDS],
+              description:
+                'BANNED: not allowed in a deck; RESTRICTED: at most maxCopies copies; PAIR: the two cards cannot share a deck.',
+            },
+            cards: {
+              type: 'array',
+              description:
+                'The card, or the two cards of a PAIR, described by their base print; name and type are null for a number not in the database.',
+              items: {
+                type: 'object',
+                properties: {
+                  code: { type: 'string' },
+                  name: { type: ['string', 'null'] },
+                  type: { enum: [...CARD_TYPES, null] },
+                  colors: { type: 'array', items: { enum: [...COLORS] } },
+                },
+                required: ['code', 'name', 'type', 'colors'],
+              },
+            },
+            maxCopies: {
+              type: ['integer', 'null'],
+              description: 'RESTRICTED only: the copies allowed.',
+            },
+            effectiveFrom: {
+              type: 'string',
+              format: 'date',
+              description: 'English (global) effective date.',
+            },
+            liftedAt: {
+              type: ['string', 'null'],
+              format: 'date',
+              description: 'Date it was lifted; null while in force.',
+            },
+            sourceUrl: {
+              type: ['string', 'null'],
+              description: 'Official notice.',
+            },
+          },
+          required: [
+            'kind',
+            'cards',
+            'maxCopies',
+            'effectiveFrom',
+            'liftedAt',
+            'sourceUrl',
+          ],
         },
         Health: {
           type: 'object',

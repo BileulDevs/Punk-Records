@@ -1,4 +1,5 @@
 import type { SetResponse } from '#shared/schemas/card'
+import { productSetCodes } from '#shared/released-in'
 
 const SMALL_WORDS = new Set([
   'a',
@@ -54,11 +55,11 @@ export function productSet(product: string): {
   code: string | null
   title: string
 } {
-  const match = product.match(/\[([A-Z]+)-?(\d+)(?:-[A-Z]+\d+)?\]\s*$/)
-  if (!match) return { code: null, title: product }
-  const name = product.slice(0, match.index).trim()
+  const code = productSetCodes(product)[0]
+  if (!code) return { code: null, title: product }
+  const name = product.slice(0, product.lastIndexOf('[')).trim()
   return {
-    code: `${match[1]}-${match[2]!.padStart(2, '0')}`,
+    code,
     title: titleCase(name.replace(/^[^-]*-(.+)-$/, '$1').trim()) || name,
   }
 }

@@ -51,16 +51,21 @@ defineProps<{
         class="display text-2xl transition-colors group-hover:text-yolk sm:text-3xl"
         >{{ set.code }}</span
       >
-      <span class="mt-1 font-mono text-[0.6875rem] text-muted tabular-nums">{{
-        set.cardCount
-      }}</span>
+      <span
+        class="mt-1 text-right font-mono text-[0.6875rem] text-muted tabular-nums transition-opacity duration-300 group-hover:opacity-0"
+      >
+        {{ set.releasedCount }}
+        <span v-if="set.productCount" class="block text-faint">{{
+          $t('sets.productCount', { count: set.productCount }, set.productCount)
+        }}</span>
+      </span>
     </span>
     <span class="space-y-1">
       <span v-if="set.kind" class="eyebrow block text-[0.625rem] text-faint">{{
         set.kind
       }}</span>
       <span class="line-clamp-2 block text-sm leading-snug text-shell/85">
-        {{ set.title ?? 'Nom inconnu' }}
+        {{ set.title ?? $t('sets.unnamed') }}
       </span>
     </span>
   </NuxtLink>

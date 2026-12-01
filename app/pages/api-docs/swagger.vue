@@ -42,27 +42,23 @@ onMounted(async () => {
 // Swagger UI's own dark theme hangs on this class of <html>; set on this page only.
 useHead({ htmlAttrs: { class: 'dark-mode' } })
 
-usePageSeo({
+const { t } = useI18n()
+usePageSeo(() => ({
   title: 'Swagger UI',
-  description:
-    "Swagger UI de l'API publique Punk-Records : chaque route du ONE PIECE Card Game à essayer depuis le navigateur.",
-})
+  description: t('api.swagger.seo.description'),
+}))
 </script>
 
 <template>
   <div class="shell pt-12 sm:pt-16">
-    <PageHeader eyebrow="API" title="Swagger UI">
+    <PageHeader :eyebrow="$t('api.eyebrow')" title="Swagger UI">
       <template #lead>
-        <p>
-          Chaque route de l'API, à essayer directement depuis le navigateur :
-          ouvrez une route, puis « Execute ». Les requêtes partent vers ce
-          serveur, avec les mêmes limites que l'API.
-        </p>
+        <p>{{ $t('api.swagger.lead') }}</p>
       </template>
       <template #aside>
         <div class="flex flex-wrap gap-3">
           <NuxtLink to="/api-docs" class="btn btn-ghost">
-            <span aria-hidden="true">←</span> Documentation
+            <span aria-hidden="true">←</span> {{ $t('api.swagger.docs') }}
           </NuxtLink>
           <a href="/api/openapi.json" class="btn btn-ghost">openapi.json</a>
         </div>
@@ -73,15 +69,15 @@ usePageSeo({
       <StatePanel
         v-if="status === 'error'"
         tone="error"
-        title="Swagger UI ne peut pas être chargé pour le moment"
+        :title="$t('api.swagger.loadError')"
       >
-        <p>
-          La
-          <NuxtLink to="/api-docs" class="link text-shell"
-            >documentation</NuxtLink
-          >
-          reste disponible.
-        </p>
+        <i18n-t keypath="api.swagger.fallback" tag="p" scope="global">
+          <template #link>
+            <NuxtLink to="/api-docs" class="link text-shell">{{
+              $t('api.swagger.fallbackLink')
+            }}</NuxtLink>
+          </template>
+        </i18n-t>
       </StatePanel>
       <div
         v-else

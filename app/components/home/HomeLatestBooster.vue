@@ -7,6 +7,7 @@ import type { CardItem, SetResponse } from '#shared/schemas/card'
  * scrolling through the set.
  */
 const props = defineProps<{ set: SetResponse; cards: CardItem[] }>()
+const { t } = useI18n()
 
 const title = computed(
   () => splitSetName(props.set.name).title ?? props.set.code,
@@ -20,13 +21,13 @@ const arrows = computed(() => [
   {
     direction: -1 as const,
     icon: '←',
-    label: 'Cartes précédentes',
+    label: t('home.latest.previous'),
     enabled: canPrev.value,
   },
   {
     direction: 1 as const,
     icon: '→',
-    label: 'Cartes suivantes',
+    label: t('home.latest.next'),
     enabled: canNext.value,
   },
 ])
@@ -37,7 +38,8 @@ const arrows = computed(() => [
     <div class="shell flex flex-wrap items-end justify-between gap-6">
       <div>
         <p class="eyebrow">
-          Dernier set ·<span class="text-yolk">{{ set.code }}</span>
+          {{ $t('home.latest.eyebrow')
+          }}<span class="text-yolk">{{ set.code }}</span>
         </p>
         <h2 id="latest-title" class="display mt-4 text-3xl sm:text-5xl">
           {{ title }}
@@ -45,7 +47,7 @@ const arrows = computed(() => [
       </div>
       <div class="flex items-center gap-3">
         <NuxtLink :to="`/sets/${set.code}`" class="btn btn-ghost">
-          Voir les {{ set.cardCount }} cartes
+          {{ $t('home.latest.seeAll', { count: set.releasedCount }) }}
           <span aria-hidden="true">→</span>
         </NuxtLink>
         <button
@@ -91,10 +93,14 @@ const arrows = computed(() => [
             aria-hidden="true"
             >→</span
           >
-          <span class="display text-lg">Tout le set</span>
-          <span class="font-mono text-xs text-muted"
-            >{{ set.cardCount }} cartes</span
-          >
+          <span class="display text-lg">{{ $t('home.latest.wholeSet') }}</span>
+          <span class="font-mono text-xs text-muted">{{
+            $t(
+              'common.cardCount',
+              { count: set.releasedCount },
+              set.releasedCount,
+            )
+          }}</span>
         </NuxtLink>
       </li>
     </ul>

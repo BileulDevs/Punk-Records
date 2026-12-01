@@ -123,7 +123,9 @@ describe('normalizeCards', () => {
   it('adds the SCRAPED source and validates a parsed card unchanged', () => {
     const { valid, rejects } = normalizeCards([parsed])
     expect(rejects).toEqual([])
-    expect(valid).toEqual([{ ...parsed, source: 'SCRAPED', language: 'EN' }])
+    expect(valid).toEqual([
+      { ...parsed, source: 'SCRAPED', language: 'EN', artist: null },
+    ])
   })
 
   it('keeps a MANUAL source', () => {

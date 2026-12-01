@@ -10,16 +10,12 @@ const reminderOf = (keyword: string) =>
 
 <template>
   <section aria-labelledby="effects-title">
-    <h2 id="effects-title" class="eyebrow">Effet</h2>
+    <h2 id="effects-title" class="eyebrow">{{ $t('card.effect') }}</h2>
     <p
       v-if="!card.effects.length && !card.keywords.length"
       class="mt-4 text-muted"
     >
-      {{
-        card.type === 'DON'
-          ? 'Carte DON!! : pas d’effet propre.'
-          : 'Aucun effet (carte vanilla).'
-      }}
+      {{ card.type === 'DON' ? $t('card.donNoEffect') : $t('card.vanilla') }}
     </p>
     <ul class="mt-4 divide-y divide-line border-y border-line">
       <li v-for="keyword in card.keywords" :key="keyword" class="py-5">

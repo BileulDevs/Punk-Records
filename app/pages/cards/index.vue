@@ -14,25 +14,33 @@ const { data, status, error } = await useFetch<
 })
 const { data: sets } = await useFetch<SetResponse[]>('/api/sets')
 
-const filters = computed(() => activeFilters(route.query))
+const { t } = useI18n()
+const { number } = useFormat()
+const filters = computed(() => activeFilters(route.query, t))
 
 usePageSeo(() => ({
-  title: 'Cartes',
-  description: `${data.value ? `${data.value.meta.total.toLocaleString('fr-FR')} cartes` : 'Toutes les cartes'} du ONE PIECE Card Game, à filtrer par nom, couleur, type, coût, puissance, set ou rareté.`,
+  title: t('cards.title'),
+  description: data.value
+    ? t('cards.seo.description', { count: number(data.value.meta.total) })
+    : t('cards.seo.descriptionAll'),
 }))
 </script>
 
 <template>
   <div class="shell pt-12 sm:pt-16">
-    <PageHeader eyebrow="Catalogue" title="Cartes">
+    <PageHeader :eyebrow="$t('cards.eyebrow')" :title="$t('cards.title')">
       <template #aside>
         <p class="font-mono text-sm text-muted" aria-live="polite">
-          <template v-if="data">
-            <span class="text-shell">{{
-              data.meta.total.toLocaleString('fr-FR')
-            }}</span>
-            {{ data.meta.total > 1 ? 'cartes' : 'carte' }}
-          </template>
+          <i18n-t
+            v-if="data"
+            keypath="common.cardCount"
+            :plural="data.meta.total"
+            scope="global"
+          >
+            <template #count>
+              <span class="text-shell">{{ number(data.meta.total) }}</span>
+            </template>
+          </i18n-t>
         </p>
       </template>
     </PageHeader>

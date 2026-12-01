@@ -173,22 +173,24 @@ Toutes les impressions (bases et variantes), page par page, du set le plus ancie
 
 ### Filtres
 
-Tous optionnels, combinés entre eux (ET) et avec la pagination ; `meta.total` compte les cartes filtrées. Une liste s'écrit `a,b` ou en répétant le paramètre (`color=Red&color=Green`) : la carte doit correspondre à au moins une valeur.
+Tous optionnels, combinés entre eux (ET) et avec la pagination ; `meta.total` compte les cartes filtrées. Une liste s'écrit `a,b` ou en répétant le paramètre (`color=Red&color=Green`) : la carte doit correspondre à au moins une valeur, sauf pour `attribute`, où elle doit les avoir toutes.
 
-| Paramètre              | Exemple                | Règle                                                                                                                                |
-| ---------------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `q`                    | `q=monkey d luffy`     | Recherche dans le nom, sans tenir compte de la casse, des accents ni de la ponctuation (`Monkey.D.Luffy`, `Don’t` → `dont`)          |
-| `set`                  | `set=OP-01,ST-11`      | Codes de set                                                                                                                         |
-| `type`                 | `type=Leader`          | `Leader`, `Character`, `Event`, `Stage`                                                                                              |
-| `rarity`               | `rarity=SR,SEC`        | Raretés du schéma (`SP CARD` avec son espace)                                                                                        |
-| `color`                | `color=Red,Green`      | Au moins une de ces couleurs                                                                                                         |
-| `attribute`            | `attribute=Slash`      | Au moins un de ces attributs                                                                                                         |
-| `trait`                | `trait=Straw Hat Crew` | Trait qui contient ce texte, insensible à la casse                                                                                   |
-| `timing`               | `timing=onPlay`        | Au moins un effet de ces moments (`onPlay`, `whenAttacking`, `activateMain`, `counter`…) ; `trigger` inclut le [Trigger] de la carte |
-| `keyword`              | `keyword=Blocker`      | Au moins un de ces mots-clés permanents (`Blocker`, `Rush`, `Double Attack`…)                                                        |
-| `costMin`, `costMax`   | `costMin=3&costMax=5`  | Bornes incluses ; les cartes sans coût (Leaders) sont exclues dès qu'une borne est donnée                                            |
-| `powerMin`, `powerMax` | `powerMin=6000`        | Idem pour la puissance                                                                                                               |
-| `variant`              | `variant=none`         | `none` : impressions de base seulement ; `p1`, `r1`… : cette variante                                                                |
+| Paramètre              | Exemple                | Règle                                                                                                                                                              |
+| ---------------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `q`                    | `q=monkey d luffy`     | Recherche dans le nom, sans tenir compte de la casse, des accents ni de la ponctuation (`Monkey.D.Luffy`, `Don’t` → `dont`)                                        |
+| `set`                  | `set=OP-01,ST-11`      | Codes de set du numéro de la carte (`OP17-109_p1` est dans OP-17)                                                                                                  |
+| `includeReleased`      | `includeReleased=true` | Avec `set` : ajoute les impressions d'autres numéros sorties dans ces sets, comme les SP et réimpressions d'un extra ou premium booster (`OP17-109_p1` dans EB-05) |
+| `type`                 | `type=Leader`          | `Leader`, `Character`, `Event`, `Stage`                                                                                                                            |
+| `rarity`               | `rarity=SR,SEC`        | Raretés du schéma (`SP CARD` avec son espace)                                                                                                                      |
+| `color`                | `color=Red,Green`      | Au moins une de ces couleurs                                                                                                                                       |
+| `attribute`            | `attribute=Slash`      | Tous ces attributs (ET) : `Slash,Strike` donne les cartes qui ont les deux                                                                                         |
+| `trait`                | `trait=Straw Hat Crew` | Trait qui contient ce texte, insensible à la casse                                                                                                                 |
+| `artist`               | `artist=Hiro`          | Illustrateur dont le nom contient ce texte, insensible à la casse                                                                                                  |
+| `timing`               | `timing=onPlay`        | Au moins un effet de ces moments (`onPlay`, `whenAttacking`, `activateMain`, `counter`…) ; `trigger` inclut le [Trigger] de la carte                               |
+| `keyword`              | `keyword=Blocker`      | Au moins un de ces mots-clés permanents (`Blocker`, `Rush`, `Double Attack`…)                                                                                      |
+| `costMin`, `costMax`   | `costMin=3&costMax=5`  | Bornes incluses ; les cartes sans coût (Leaders) sont exclues dès qu'une borne est donnée                                                                          |
+| `powerMin`, `powerMax` | `powerMin=6000`        | Idem pour la puissance                                                                                                                                             |
+| `variant`              | `variant=none`         | `none` : impressions de base seulement ; `p1`, `r1`… : cette variante                                                                                              |
 
 ### Tri
 
@@ -208,6 +210,8 @@ Tous les sets (62), triés par code, sans pagination :
     "code": "EB-01",
     "name": "EXTRA BOOSTER -MEMORIAL COLLECTION- [EB-01]",
     "cardCount": 124,
+    "releasedCount": 124,
+    "productCount": 0,
     "releasedAt": "2024-05-03",
     "image": "/images/sets/EB-01.webp"
   }
@@ -216,8 +220,10 @@ Tous les sets (62), triés par code, sans pagination :
 
 - `name` : nom du produit sur la liste officielle, `null` s'il est inconnu ;
 - `cardCount` : nombre d'impressions du set, variantes comprises. Une carte appartient au set de son numéro (voir [card-data.md](card-data.md)) ;
+- `releasedCount` : impressions sorties dans le set : celles de `cardCount` plus les nouvelles illustrations et réimpressions d'autres numéros sorties dedans (ce que liste `includeReleased=true`). PRB-01 a 66 impressions de son numéro et 383 sorties dedans ;
+- `productCount` : nombre de produits qui contiennent des boosters du set (double packs, illustration boxes…), listés par `GET /api/sets/:code/products` ;
 - `releasedAt` : date de sortie anglaise (`AAAA-MM-JJ`), relevée sur la liste des produits du site officiel et tenue dans `data/set-releases.json` ; `null` si elle est inconnue (promos) ;
-- `image` : chemin de l'image du produit (`/images/sets/EB-01.webp`), téléchargée par `npm run set-images` depuis la liste des produits du site officiel . Les promos, sans produit, prennent l'image de la carte P-033 (`/images/cards/P-033.png`) ; `null` s'il n'y en a pas.
+- `image` : chemin de l'image du produit (`/images/sets/EB-01.webp`), téléchargée par `npm run set-images` depuis la liste des produits du site officiel. Les promos, sans produit, prennent l'image de la carte P-033 (`/images/cards/P-033.png`) ; `null` s'il n'y en a pas.
 
 ## `GET /api/sets/:code`
 
@@ -226,6 +232,71 @@ Un set au même format, par exemple `/api/sets/OP-01`. 404 si le set n'existe pa
 ## `GET /api/sets/:code/cards`
 
 Les impressions d'un set, avec la pagination, les filtres, la recherche et le tri de `GET /api/cards` (un paramètre `set` est ignoré). 404 si le set n'existe pas.
+
+## `GET /api/sets/:code/products`
+
+Les produits qui contiennent des boosters du set, du plus récent au plus ancien : double packs, illustration boxes, tins, coffrets. Liste vide si le set n'en a pas, 404 si le set n'existe pas. Par exemple `/api/sets/OP-08/products` :
+
+```json
+[
+  {
+    "slug": "ib03",
+    "name": "Illustration Box Vol.3",
+    "kind": "ILLUSTRATION_BOX",
+    "releasedAt": "2025-08-22",
+    "price": "USD 20.99",
+    "contents": "2 boosters OP-12, 1 booster OP-11, 1 booster OP-08, 2 cartes promo",
+    "sets": ["OP-08", "OP-11", "OP-12"],
+    "sourceUrl": "https://en.onepiece-cardgame.com/products/other/ib03.php",
+    "image": "/images/products/ib03.webp"
+  }
+]
+```
+
+- `slug` : identifiant tiré de la page officielle ;
+- `kind` : `DOUBLE_PACK`, `ILLUSTRATION_BOX`, `TIN` ou `BOOSTER_SET` (boosters tirés de plusieurs sets) ;
+- `price` : prix conseillé tel que publié, `null` s'il est inconnu ; `contents` : contenu, en français ;
+- `sets` : tous les sets dont le produit contient des boosters ;
+- `image` : chemin de l'image (`/images/products/ib03.webp`), téléchargée par `npm run products` ; `null` si la page officielle n'en a pas encore.
+
+La liste est tenue dans `data/products.json` (voir [card-data.md](card-data.md#produits)).
+
+## `GET /api/banlist`
+
+La liste officielle des restrictions, sans pagination : celles en vigueur d'abord, de la plus récente à la plus ancienne, puis celles levées, pour l'historique. Une restriction vaut pour toutes les impressions de ses numéros de carte.
+
+```json
+[
+  {
+    "kind": "PAIR",
+    "cards": [
+      {
+        "code": "EB05-001",
+        "name": "Jewelry Bonney",
+        "type": "Character",
+        "colors": ["Red"]
+      },
+      {
+        "code": "OP13-001",
+        "name": "Monkey.D.Luffy",
+        "type": "Leader",
+        "colors": ["Red", "Green"]
+      }
+    ],
+    "maxCopies": null,
+    "effectiveFrom": "2026-11-27",
+    "liftedAt": null,
+    "sourceUrl": "https://en.onepiece-cardgame.com/news/restriction-2611.html"
+  }
+]
+```
+
+- `kind` : `BANNED` (interdite dans un deck), `RESTRICTED` (au plus `maxCopies` exemplaires) ou `PAIR` (les deux cartes ne peuvent pas être dans le même deck) ;
+- `cards` : la carte, ou les deux cartes d'une paire, décrites par leur impression de base ; `name` et `type` valent `null` pour un numéro absent de la base ;
+- `effectiveFrom` : date d'entrée en vigueur anglaise (`AAAA-MM-JJ`) ; `liftedAt` : date de levée, `null` tant que la restriction s'applique ;
+- `sourceUrl` : annonce officielle.
+
+La liste est tenue dans `data/banlist.json` et chargée par `npm run banlist` (voir [card-data.md](card-data.md#banlist)).
 
 ## `GET /api/health`
 

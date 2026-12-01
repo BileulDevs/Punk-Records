@@ -5,8 +5,9 @@ import type { OpenApiDocument } from '~/utils/api-routes'
 const { data: doc, error } =
   await useFetch<OpenApiDocument>('/api/openapi.json')
 
+const { t } = useI18n()
 const origin = computed(() => doc.value?.servers[0]?.url ?? '')
-const routes = computed(() => (doc.value ? apiRoutes(doc.value) : []))
+const routes = computed(() => (doc.value ? apiRoutes(doc.value, t) : []))
 
 // The route being read, highlighted in the list. The reading line is just under the fixed
 // header, where a jump to an article puts its top (scroll-mt-24).
@@ -15,58 +16,33 @@ const { active: activeAnchor, select: selectRoute } = useScrollSpy(
   140,
 )
 
-const rules = [
-  {
-    title: '120 requêtes par minute',
-    text: "Par adresse IP. Chaque réponse indique RateLimit-Remaining et RateLimit-Reset ; au-delà, l'API répond 429 avec Retry-After.",
-  },
-  {
-    title: 'Réponses en cache',
-    text: 'Les données changent rarement : les réponses sont gardées une heure, avec ETag (304 si rien n’a changé). Gardez-les en cache de votre côté aussi.',
-  },
-  {
-    title: 'Erreurs en JSON',
-    text: 'Toute erreur répond { error: { code, message, details } } ; un 400 détaille chaque paramètre invalide.',
-  },
-  {
-    title: 'CORS ouvert',
-    text: "L'API s'appelle depuis n'importe quel site web, directement depuis le navigateur.",
-  },
-  {
-    title: 'Données de la liste officielle',
-    text: 'Textes en anglais, tirés de la liste officielle des cartes. Projet de fans non affilié à Bandai : les images restent sur le site officiel.',
-  },
-  {
-    title: 'Lecture seule',
-    text: "Seules les requêtes GET sont acceptées ; toute autre méthode répond 405. /api/health indique l'état du service.",
-  },
-]
+const RULES = ['rateLimit', 'cache', 'errors', 'cors', 'data', 'readOnly']
+// The error shape is code: kept out of the messages, where braces are placeholders.
+const ERROR_SHAPE = '{ error: { code, message, details } }'
 
-usePageSeo({
-  title: "Documentation de l'API",
-  description:
-    'API REST publique et gratuite des cartes du ONE PIECE Card Game : routes, paramètres, exemples curl, limites et description OpenAPI.',
-})
+usePageSeo(() => ({
+  title: t('api.seo.title'),
+  description: t('api.seo.description'),
+}))
 </script>
 
 <template>
   <div class="shell pt-12 sm:pt-16">
-    <PageHeader eyebrow="API" title="API publique">
+    <PageHeader :eyebrow="$t('api.eyebrow')" :title="$t('api.title')">
       <template #lead>
-        <p>
-          Toutes les données du site en JSON, en lecture seule, sans clé ni
-          inscription. Les routes ci-dessous sont tirées de la
-          <a href="/api/openapi.json" class="link text-shell"
-            >description OpenAPI 3.1</a
-          >, à importer dans Postman, Insomnia, Scalar ou un générateur de
-          client.
-        </p>
+        <i18n-t keypath="api.lead" tag="p" scope="global">
+          <template #link>
+            <a href="/api/openapi.json" class="link text-shell">{{
+              $t('api.leadLink')
+            }}</a>
+          </template>
+        </i18n-t>
         <NuxtLink to="/api-docs/swagger" class="btn btn-primary mt-6">
-          Essayer dans Swagger UI <span aria-hidden="true">→</span>
+          {{ $t('api.trySwagger') }} <span aria-hidden="true">→</span>
         </NuxtLink>
       </template>
       <template #aside>
-        <p class="eyebrow">Adresse de base</p>
+        <p class="eyebrow">{{ $t('api.baseUrl') }}</p>
         <p
           class="mt-2 rounded-lg border border-line bg-raised px-4 py-3 font-mono text-sm break-all text-shell"
         >
@@ -77,22 +53,22 @@ usePageSeo({
 
     <section aria-labelledby="rules-title" class="pt-16">
       <h2 id="rules-title" class="display text-2xl sm:text-3xl">
-        Règles d'usage
+        {{ $t('api.rulesTitle') }}
       </h2>
       <ol
         class="mt-8 grid border-t border-l border-line sm:grid-cols-2 lg:grid-cols-3"
       >
         <li
-          v-for="(rule, index) in rules"
-          :key="rule.title"
+          v-for="(rule, index) in RULES"
+          :key="rule"
           class="border-r border-b border-line p-6"
         >
           <p class="font-mono text-xs text-yolk" aria-hidden="true">
             0{{ index + 1 }}
           </p>
-          <h3 class="mt-4 font-medium">{{ rule.title }}</h3>
+          <h3 class="mt-4 font-medium">{{ $t(`api.rules.${rule}.title`) }}</h3>
           <p class="mt-2 text-sm leading-relaxed text-muted">
-            {{ rule.text }}
+            {{ $t(`api.rules.${rule}.text`, { shape: ERROR_SHAPE }) }}
           </p>
         </li>
       </ol>
@@ -103,10 +79,12 @@ usePageSeo({
       class="grid gap-12 pt-20 lg:grid-cols-[14rem_1fr]"
     >
       <div>
-        <h2 id="routes-title" class="display text-2xl sm:text-3xl">Routes</h2>
+        <h2 id="routes-title" class="display text-2xl sm:text-3xl">
+          {{ $t('api.routesTitle') }}
+        </h2>
         <nav
           v-if="routes.length"
-          aria-label="Routes de l'API"
+          :aria-label="$t('api.routesLabel')"
           class="mt-6 hidden lg:sticky lg:top-24 lg:block"
         >
           <ul class="space-y-1 border-l border-line font-mono text-xs">
@@ -131,12 +109,8 @@ usePageSeo({
       </div>
 
       <div class="min-w-0 space-y-6">
-        <StatePanel
-          v-if="error"
-          tone="error"
-          title="La description de l'API ne peut pas être chargée pour le moment"
-        >
-          <p>Réessayez dans quelques instants.</p>
+        <StatePanel v-if="error" tone="error" :title="$t('api.loadError')">
+          <p>{{ $t('common.retryLater') }}</p>
         </StatePanel>
         <ApiRouteCard
           v-for="route in routes"

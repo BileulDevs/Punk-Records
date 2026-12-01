@@ -49,12 +49,20 @@ export const CardListQuerySchema = PaginationSchema.extend({
     .transform(searchKey)
     .pipe(z.string().min(1, 'expected letters or digits to search for'))
     .optional(),
+  /** Sets of the card number ("OP17-109_p1" is in OP-17). */
   set: list(SetCodeSchema),
+  /** true: set also matches the prints that came out in it (OP17-109_p1 in EB-05). */
+  includeReleased: z
+    .enum(['true', 'false'])
+    .transform((value) => value === 'true')
+    .optional(),
   type: list(z.enum(CARD_TYPES)),
   rarity: list(z.enum([...RARITIES, ...DON_RARITIES])),
   color: list(z.enum(COLORS)),
   attribute: list(z.enum(ATTRIBUTES)),
   trait: list(z.string().min(1)),
+  /** Illustrator name containing this text, ignoring case. */
+  artist: z.string().trim().min(1).max(100).optional(),
   /** Cards with an effect of one of these timings ("onPlay"…); "trigger" includes [Trigger]. */
   timing: list(z.enum(TIMINGS)),
   keyword: list(z.enum(KEYWORDS)),

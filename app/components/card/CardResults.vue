@@ -21,15 +21,11 @@ const details = computed(() => props.error?.data?.error.details ?? [])
 </script>
 
 <template>
-  <section aria-label="Résultats" class="min-w-0">
+  <section :aria-label="$t('results.label')" class="min-w-0">
     <StatePanel
       v-if="error"
       tone="error"
-      :title="
-        invalid
-          ? 'Certains filtres ne sont pas valides'
-          : 'Les cartes ne peuvent pas être chargées pour le moment'
-      "
+      :title="invalid ? $t('results.invalid') : $t('results.loadError')"
     >
       <ul v-if="details.length" class="space-y-1 text-left">
         <li v-for="detail in details" :key="detail.path">
@@ -37,23 +33,23 @@ const details = computed(() => props.error?.data?.error.details ?? [])
           {{ detail.message }}
         </li>
       </ul>
-      <p v-else>Réessayez dans quelques instants.</p>
+      <p v-else>{{ $t('common.retryLater') }}</p>
       <template v-if="resetTo" #action>
-        <NuxtLink :to="resetTo" class="btn btn-ghost"
-          >Réinitialiser les filtres</NuxtLink
-        >
+        <NuxtLink :to="resetTo" class="btn btn-ghost">{{
+          $t('common.resetFilters')
+        }}</NuxtLink>
       </template>
     </StatePanel>
 
     <StatePanel
       v-else-if="list && list.data.length === 0"
-      title="Aucune carte ne correspond"
+      :title="$t('results.empty')"
     >
-      <p>Retirez un filtre ou essayez une autre orthographe du nom.</p>
+      <p>{{ $t('results.emptyHint') }}</p>
       <template v-if="resetTo" #action>
-        <NuxtLink :to="resetTo" class="btn btn-ghost"
-          >Réinitialiser les filtres</NuxtLink
-        >
+        <NuxtLink :to="resetTo" class="btn btn-ghost">{{
+          $t('common.resetFilters')
+        }}</NuxtLink>
       </template>
     </StatePanel>
 

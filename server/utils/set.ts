@@ -8,7 +8,7 @@ export const SET_SELECT = {
   code: true,
   name: true,
   releasedAt: true,
-  _count: { select: { cards: true } },
+  _count: { select: { cards: true, products: true } },
 } as const
 
 /** Sets without a product image, shown with one of their cards instead. */
@@ -32,28 +32,48 @@ function setImage(code: string): string | null {
     : null
 }
 
-export function toSetResponse(row: {
-  code: string
-  name: string | null
-  releasedAt: Date | null
-  _count: { cards: number }
-}): SetResponse {
+export function toSetResponse(
+  row: {
+    code: string
+    name: string | null
+    releasedAt: Date | null
+    _count: { cards: number; products: number }
+  },
+  releasedCount: number,
+): SetResponse {
   return {
     code: row.code,
     name: row.name,
     cardCount: row._count.cards,
+    releasedCount,
+    productCount: row._count.products,
     releasedAt: row.releasedAt?.toISOString().slice(0, 10) ?? null,
     image: setImage(row.code),
   }
 }
 
+/**
+ * Prints that came out in each set: those of its card numbers and those released in it from
+ * another number (releasedIn), by set code; one set only when a code is given.
+ */
+async function releasedCounts(code?: string): Promise<Map<string, number>> {
+  const only = code ?? null
+  const rows = await prisma.$queryRaw<{ code: string; count: number }[]>`
+    SELECT s.code, count(c.id)::int AS count
+    FROM "CardSet" AS s
+    JOIN "Card" AS c ON c."setId" = s.id OR s.code = ANY(c."releasedIn")
+    WHERE ${only}::text IS NULL OR s.code = ${only}
+    GROUP BY s.code`
+  return new Map(rows.map((r) => [r.code, r.count]))
+}
+
 /** Every set, by code. */
 export async function listSets(): Promise<SetResponse[]> {
-  const rows = await prisma.cardSet.findMany({
-    select: SET_SELECT,
-    orderBy: { code: 'asc' },
-  })
-  return rows.map(toSetResponse)
+  const [rows, counts] = await Promise.all([
+    prisma.cardSet.findMany({ select: SET_SELECT, orderBy: { code: 'asc' } }),
+    releasedCounts(),
+  ])
+  return rows.map((row) => toSetResponse(row, counts.get(row.code) ?? 0))
 }
 
 /** The :code route parameter, validated as a set code (400 otherwise). */
@@ -73,7 +93,15 @@ export async function getSetOr404(event: H3Event): Promise<SetResponse> {
     select: SET_SELECT,
   })
   if (!row) throw setNotFound(code)
-  return toSetResponse(row)
+  return describeSet(row)
+}
+
+/** One set row as the API returns it, with its count of prints released in it. */
+export async function describeSet(
+  row: Parameters<typeof toSetResponse>[0],
+): Promise<SetResponse> {
+  const counts = await releasedCounts(row.code)
+  return toSetResponse(row, counts.get(row.code) ?? 0)
 }
 
 export function setNotFound(code: string): Error {

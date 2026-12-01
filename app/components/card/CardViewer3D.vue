@@ -5,12 +5,34 @@
  * direction (with inertia), then springs back exactly face up. It shows the back of its
  * type, has a paper edge made of stacked slices, and casts a shadow on a lit floor.
  * Each frame writes the transforms straight to the DOM instead of going through Vue.
+ * With a sleeve, the card sits under glossy plastic and the back shows the sleeve's art;
+ * showBack makes it rest back up instead of face up.
  */
-defineProps<{ src: string; back: string; alt: string }>()
+const props = defineProps<{
+  src: string
+  back: string
+  alt: string
+  sleeve?: string
+  showBack?: boolean
+}>()
 
 /** Thickness of the card in pixels, and how many slices draw its edge. */
 const THICKNESS = 5
 const SLICE_COUNT = 10
+/**
+ * A sleeve as a stack, back to front, in px from the middle: the printed back sheet, thin,
+ * lined with silver inside; the card, as thick as a bare one; the clear front sheet.
+ */
+const SLEEVE_Z = {
+  back: -4,
+  lining: -3.4,
+  cardBack: -3,
+  cardFront: 2,
+  front: 3.6,
+  glare: 4.1,
+}
+/** The card sits 2.5% inside the sleeve on every side (same ratio, so the same shape). */
+const CARD_INSET = '2.5%'
 /** Degrees of rotation per pixel dragged. */
 const DRAG_RATIO = 0.45
 /** Share of the fling speed kept every 16 ms. */
@@ -28,22 +50,116 @@ const KEY_STEP = 20
 
 /** Depth of each face from the middle of the card, read by the scoped styles. */
 const halfThickness = `${THICKNESS / 2}px`
-const glareDepth = `${THICKNESS / 2 + 0.5}px`
+const glareDepth = computed(() =>
+  props.sleeve ? `${SLEEVE_Z.glare}px` : `${THICKNESS / 2 + 0.5}px`,
+)
+const atDepth = (z: number) => ({ transform: `translateZ(${z}px)` })
 
-// The edge: slices of card stock between the two faces, a touch darker toward the middle
-// like a real card. Each slice has its own depth and shade, hence a style per slice.
-const slices = Array.from({ length: SLICE_COUNT - 1 }, (_, i) => {
-  const t = (i + 1) / SLICE_COUNT
-  const z = -THICKNESS / 2 + t * THICKNESS
-  const shade = Math.round(205 - 40 * Math.sin(t * Math.PI))
-  return {
-    z,
-    style: {
-      transform: `translateZ(${z}px)`,
-      backgroundColor: `rgb(${shade} ${shade - 4} ${shade - 12})`,
-    },
+/** Slices of card stock from z0 to z1, a touch darker toward the middle like a real card. */
+function cardStock(z0: number, z1: number, extra: object = {}) {
+  return Array.from({ length: SLICE_COUNT - 1 }, (_, i) => {
+    const t = (i + 1) / SLICE_COUNT
+    const z = z0 + t * (z1 - z0)
+    const shade = Math.round(205 - 40 * Math.sin(t * Math.PI))
+    return {
+      key: `card${z}`,
+      class: 'card-corners',
+      style: {
+        ...atDepth(z),
+        backgroundColor: `rgb(${shade} ${shade - 4} ${shade - 12})`,
+        ...extra,
+      },
+    }
+  })
+}
+
+// The edge of a card, drawn as slices between the faces; in a sleeve, the card inset.
+const slices = computed(() =>
+  props.sleeve
+    ? cardStock(SLEEVE_Z.cardBack, SLEEVE_Z.cardFront, { inset: CARD_INSET })
+    : cardStock(-THICKNESS / 2, THICKNESS / 2),
+)
+
+/**
+ * The clear front sheet is flat over the card, then curls down over this many px to the
+ * edge, where it is welded to the back: a rounded pillow, not two parallel plates. Kept
+ * under the card's own margin (2.5%, about 7.5px on a phone) so it never cuts the card.
+ */
+const RIM = 7
+/** Flat strips drawing each curl; more is smoother. */
+const RIM_STEPS = 6
+
+/**
+ * The curl as a quarter ellipse, edge to flat: each strip starts `run` px in from the edge
+ * at `rise` px above the back sheet, is `length` px wide and climbs at `angle` degrees.
+ * Steep at the weld, flat where it meets the front sheet.
+ */
+const RIM_STRIPS = (() => {
+  const height = SLEEVE_Z.front - SLEEVE_Z.back
+  const point = (i: number) => {
+    const theta = ((i / RIM_STEPS) * Math.PI) / 2
+    return { x: RIM * (1 - Math.cos(theta)), z: height * Math.sin(theta) }
   }
+  return Array.from({ length: RIM_STEPS }, (_, i) => {
+    const a = point(i)
+    const b = point(i + 1)
+    const angle = (Math.atan2(b.z - a.z, b.x - a.x) * 180) / Math.PI
+    return {
+      run: a.x,
+      rise: a.z,
+      length: Math.hypot(b.x - a.x, b.z - a.z),
+      angle,
+    }
+  })
+})()
+
+/**
+ * The strips of the four sides. Each side's strips stop where the next side's begin
+ * (inset by their run), so the corners are not drawn twice. The plastic catches more light
+ * where it is steep, as a real sleeve's edge does.
+ */
+const SLEEVE_RIM = RIM_STRIPS.flatMap(({ run, rise, length, angle }, i) => {
+  const z = SLEEVE_Z.back + rise
+  const background = `rgb(255 255 255 / ${(0.1 + 0.3 * Math.sin((angle * Math.PI) / 180)).toFixed(3)})`
+  const along = `${run}px`
+  const sides = [
+    {
+      side: 'left',
+      box: { left: along, top: along, bottom: along, width: `${length}px` },
+      origin: 'left center',
+      turn: `rotateY(${-angle}deg)`,
+    },
+    {
+      side: 'right',
+      box: { right: along, top: along, bottom: along, width: `${length}px` },
+      origin: 'right center',
+      turn: `rotateY(${angle}deg)`,
+    },
+    {
+      side: 'top',
+      box: { top: along, left: along, right: along, height: `${length}px` },
+      origin: 'center top',
+      turn: `rotateX(${angle}deg)`,
+    },
+    {
+      side: 'bottom',
+      box: { bottom: along, left: along, right: along, height: `${length}px` },
+      origin: 'center bottom',
+      turn: `rotateX(${-angle}deg)`,
+    },
+  ]
+  return sides.map(({ side, box, origin, turn }) => ({
+    key: `${side}${i}`,
+    style: {
+      ...box,
+      transformOrigin: origin,
+      transform: `translateZ(${z}px) ${turn}`,
+      background,
+    },
+  }))
 })
+/** Where the flat part of the front sheet (and its glare) begins. */
+const RIM_INSET = `${RIM}px`
 
 const stage = useTemplateRef('stage')
 const card = useTemplateRef('card')
@@ -101,8 +217,11 @@ function tick(now: number) {
       const lean = hovering && !reduced
       const tx =
         Math.round(rx / 360) * 360 + (lean ? (0.5 - py) * 2 * HOVER_TILT : 0)
+      const rest = props.showBack ? 180 : 0
       const ty =
-        Math.round(ry / 360) * 360 + (lean ? (px - 0.5) * 2 * HOVER_TILT : 0)
+        Math.round((ry - rest) / 360) * 360 +
+        rest +
+        (lean ? (px - 0.5) * 2 * HOVER_TILT : 0)
       if (reduced) {
         rx = tx
         ry = ty
@@ -122,7 +241,7 @@ function tick(now: number) {
           Math.abs(vx) + Math.abs(vy) < 0.001
         if (settled) {
           rx = 0
-          ry = 0
+          ry = rest
           vx = vy = 0
         }
       }
@@ -223,7 +342,7 @@ onBeforeUnmount(() => cancelAnimationFrame(frame))
       class="relative cursor-grab touch-pan-y [perspective:1600px] focus-visible:outline-offset-8 active:cursor-grabbing"
       tabindex="0"
       role="img"
-      :aria-label="`${alt}. Faites glisser ou utilisez les flèches pour tourner la carte.`"
+      :aria-label="$t('card.viewerLabel', { alt })"
       @pointerdown="onPointerDown"
       @pointermove="onPointerMove"
       @pointerup="onPointerUp"
@@ -235,28 +354,77 @@ onBeforeUnmount(() => cancelAnimationFrame(frame))
       <div ref="card" class="relative [transform-style:preserve-3d]">
         <div
           v-for="slice in slices"
-          :key="slice.z"
-          class="card-corners absolute inset-0"
+          :key="slice.key"
+          class="absolute inset-0"
+          :class="slice.class"
           :style="slice.style"
           aria-hidden="true"
         />
-        <div class="face-front [backface-visibility:hidden]">
-          <CardImage :src="src" alt="" eager />
-        </div>
-        <div class="face-back absolute inset-0 [backface-visibility:hidden]">
-          <img
-            :src="back"
-            alt=""
-            width="600"
-            height="838"
-            decoding="async"
-            draggable="false"
-            class="card-corners h-full w-full object-cover"
+        <!-- A sleeve has square corners; the card inside keeps its rounded ones. -->
+        <template v-if="sleeve">
+          <div
+            v-for="strip in SLEEVE_RIM"
+            :key="strip.key"
+            class="absolute"
+            :style="strip.style"
+            aria-hidden="true"
           />
-        </div>
+          <div
+            class="sleeve-lining absolute inset-0"
+            :style="atDepth(SLEEVE_Z.lining)"
+            aria-hidden="true"
+          />
+          <div
+            class="absolute [backface-visibility:hidden]"
+            :style="{ inset: CARD_INSET, ...atDepth(SLEEVE_Z.cardFront) }"
+          >
+            <CardImage :src="src" alt="" eager />
+          </div>
+          <!-- Gives the stage its size: the parts of the sleeve are all positioned. -->
+          <div class="aspect-[600/838]" aria-hidden="true" />
+          <div
+            class="sleeve-front absolute [backface-visibility:hidden]"
+            :style="{ inset: RIM_INSET, ...atDepth(SLEEVE_Z.front) }"
+            aria-hidden="true"
+          />
+          <div
+            class="absolute inset-0 [backface-visibility:hidden]"
+            :style="{
+              transform: `rotateY(180deg) translateZ(${-SLEEVE_Z.back}px)`,
+            }"
+          >
+            <img
+              :src="sleeve"
+              alt=""
+              width="600"
+              height="838"
+              decoding="async"
+              draggable="false"
+              class="h-full w-full object-cover"
+            />
+          </div>
+        </template>
+        <template v-else>
+          <div class="face-front [backface-visibility:hidden]">
+            <CardImage :src="src" alt="" eager />
+          </div>
+          <div class="face-back absolute inset-0 [backface-visibility:hidden]">
+            <img
+              :src="back"
+              alt=""
+              width="600"
+              height="838"
+              decoding="async"
+              draggable="false"
+              class="card-corners h-full w-full object-cover"
+            />
+          </div>
+        </template>
         <div
           ref="glare"
-          class="glare card-corners pointer-events-none absolute inset-0 [backface-visibility:hidden]"
+          class="glare pointer-events-none absolute inset-0 [backface-visibility:hidden]"
+          :class="!sleeve && 'card-corners'"
+          :style="sleeve ? { inset: RIM_INSET } : undefined"
           aria-hidden="true"
         />
       </div>
@@ -277,6 +445,30 @@ onBeforeUnmount(() => cancelAnimationFrame(frame))
 
 .face-back {
   transform: rotateY(180deg) translateZ(v-bind(halfThickness));
+}
+
+/* The silver lining of the sleeve's back, seen through the clear front around the card. */
+.sleeve-lining {
+  background: linear-gradient(
+    135deg,
+    #b4bac3 0%,
+    #6f7681 30%,
+    #c9ced6 50%,
+    #636a75 72%,
+    #a3a9b3 100%
+  );
+}
+
+/* The flat part of the clear front sheet: a gloss over the card (the curl draws the edge). */
+.sleeve-front {
+  background: linear-gradient(
+    125deg,
+    rgb(255 255 255 / 0.16) 0%,
+    transparent 35%,
+    transparent 65%,
+    rgb(255 255 255 / 0.08) 100%
+  );
+  pointer-events: none;
 }
 
 /* Plain blending: a mix-blend-mode here would flatten the 3D scene and hide the edge. */

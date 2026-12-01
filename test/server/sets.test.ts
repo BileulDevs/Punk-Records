@@ -26,6 +26,8 @@ describe('GET /api/sets', () => {
         code: 'EB-01',
         name: null,
         cardCount: 3,
+        releasedCount: 3,
+        productCount: 0,
         releasedAt: '2024-05-03',
         image: null,
       },
@@ -33,6 +35,8 @@ describe('GET /api/sets', () => {
         code: 'OP-01',
         name: null,
         cardCount: 5,
+        releasedCount: 5,
+        productCount: 0,
         releasedAt: '2022-12-02',
         image: '/images/sets/OP-01.webp',
       },
@@ -40,6 +44,8 @@ describe('GET /api/sets', () => {
         code: 'OP-02',
         name: null,
         cardCount: 2,
+        releasedCount: 2,
+        productCount: 0,
         releasedAt: '2023-03-10',
         image: null,
       },
@@ -47,6 +53,8 @@ describe('GET /api/sets', () => {
         code: 'P',
         name: null,
         cardCount: 1,
+        releasedCount: 1,
+        productCount: 0,
         releasedAt: null,
         image: '/images/cards/P-033.png',
       },
@@ -54,9 +62,38 @@ describe('GET /api/sets', () => {
         code: 'ST-11',
         name: null,
         cardCount: 1,
+        releasedCount: 1,
+        productCount: 0,
         releasedAt: '2024-02-02',
         image: null,
       },
+    ])
+  })
+})
+
+describe('prints released in another set', () => {
+  it('counts them in releasedCount and lists them with includeReleased', async () => {
+    // OP01-006_r1 as if it also came out in ST-11.
+    await prisma.card.update({
+      where: { id: 'OP01-006_r1' },
+      data: { releasedIn: ['PRB-01', 'ST-11'] },
+    })
+    await fetch('/api/admin/cache', {
+      method: 'DELETE',
+      headers: { authorization: `Bearer ${TEST_ADMIN_TOKEN}` },
+    })
+    expect(await $fetch<SetResponse>('/api/sets/ST-11')).toMatchObject({
+      cardCount: 1,
+      releasedCount: 2,
+    })
+    const cards = (query: string) =>
+      $fetch<CardListResponse>(`/api/sets/ST-11/cards${query}`).then((r) =>
+        r.data.map((c) => c.id),
+      )
+    expect(await cards('')).toEqual(['ST11-005'])
+    expect(await cards('?includeReleased=true')).toEqual([
+      'OP01-006_r1',
+      'ST11-005',
     ])
   })
 })
@@ -67,6 +104,8 @@ describe('GET /api/sets/:code', () => {
       code: 'OP-01',
       name: null,
       cardCount: 5,
+      releasedCount: 5,
+      productCount: 0,
       releasedAt: '2022-12-02',
       image: '/images/sets/OP-01.webp',
     })
@@ -136,9 +175,9 @@ describe('pages /sets and /sets/:code', () => {
     const html = await page('/sets')
     const families = [
       'Boosters',
-      'Extra boosters',
-      'Starter decks',
-      'Cartes promo',
+      'Extra Boosters',
+      'Starter Decks',
+      'Promo Cards',
     ]
     const positions = families.map((f) => html.indexOf(`>${f}`))
     expect(positions.every((p) => p > 0)).toBe(true)
@@ -149,18 +188,19 @@ describe('pages /sets and /sets/:code', () => {
   it('pages the prints of a set', async () => {
     const html = await page('/sets/OP-01?limit=50&page=1')
     expect(html).toContain('Roronoa Zoro')
-    expect(html).toContain('href="/cards?set=OP-01"')
+    // The filter link also lists the prints of other numbers released in the set.
+    expect(html).toContain('href="/cards?set=OP-01&amp;includeReleased=true"')
     expect(html).not.toContain('Edward Weevil')
   })
 
   it('shows the release date of a set', async () => {
-    expect(await page('/sets/OP-01')).toContain('2 décembre 2022')
+    expect(await page('/sets/OP-01')).toContain('December 2, 2022')
   })
 
   it('answers the 404 page for an unknown set', async () => {
     const response = await fetch('/sets/OP-99')
     expect(response.status).toBe(404)
-    expect(await response.text()).toContain('Set introuvable')
+    expect(await response.text()).toContain('Set not found')
   })
 })
 
@@ -176,7 +216,7 @@ describe('page /api-docs', () => {
       expect(html).toContain(`>${path}<`)
     }
     expect(html).toContain('href="/api/openapi.json"')
-    expect(html).toContain('120 requêtes par minute')
+    expect(html).toContain('120 requests per minute')
     expect(html).toMatch(/curl &quot;http:\/\/[^&]+\/api\/sets&quot;/)
     expect(html).toContain('integer ≥ 1')
   })
@@ -196,7 +236,7 @@ describe('SEO', () => {
       '<title>Roronoa Zoro (OP01-001_p1) · Punk-Records</title>',
     )
     expect(meta(page, 'description')).toMatch(
-      /^Roronoa Zoro \(OP01-001_p1\), Leader Red du set OP-01\./,
+      /^Roronoa Zoro \(OP01-001_p1\), a Red Leader from the OP-01 set\./,
     )
     expect(meta(page, 'og:title')).toBe('Roronoa Zoro (OP01-001_p1)')
     expect(meta(page, 'og:image')).toMatch(
@@ -211,10 +251,10 @@ describe('SEO', () => {
   it('gives every page a title and a description', async () => {
     for (const [path, title] of [
       ['/', 'Punk-Records'],
-      ['/cards', 'Cartes · Punk-Records'],
+      ['/cards', 'Cards · Punk-Records'],
       ['/sets', 'Sets · Punk-Records'],
       ['/sets/OP-01', 'OP-01 · Set · Punk-Records'],
-      ['/api-docs', 'Documentation de l&#x27;API · Punk-Records'],
+      ['/api-docs', 'API documentation · Punk-Records'],
     ] as const) {
       const page = await html(path)
       expect(page, path).toContain(`<title>${title}</title>`)
@@ -225,8 +265,9 @@ describe('SEO', () => {
   it('lists the pages, sets and prints in the sitemap', async () => {
     const xml = await html('/sitemap.xml')
     expect(xml).toMatch(/^<\?xml/)
-    // 6 site pages (with Swagger UI), 5 sets, 12 prints.
-    expect(xml.match(/<url>/g)).toHaveLength(6 + 5 + 12)
+    // 7 site pages (with Swagger UI and the banlist), 5 sets, 12 prints.
+    expect(xml.match(/<url>/g)).toHaveLength(7 + 5 + 12)
+    expect(xml).toMatch(/<loc>http:\/\/[^<]+\/banlist<\/loc>/)
     expect(xml).toMatch(
       /<loc>http:\/\/[^<]+\/cards\/OP01-006\?variant=r1<\/loc>/,
     )

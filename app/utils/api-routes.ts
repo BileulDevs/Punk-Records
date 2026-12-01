@@ -46,16 +46,22 @@ export interface ApiRoute {
   exampleUrl: string
 }
 
+/** vue-i18n's t(), passed in so these stay plain functions. */
+type Translate = (key: string, named?: Record<string, unknown>) => string
+
 /**
  * Allowed values of a parameter in one short line: its enum ("asc, desc"), or its type
- * with its bounds and default ("integer 1–100 (défaut 20)").
+ * with its bounds and default ("integer 1–100 (default 20)").
  */
-export function parameterValues(schema: OpenApiParameter['schema']): string {
+export function parameterValues(
+  schema: OpenApiParameter['schema'],
+  t: Translate,
+): string {
   if (!schema) return ''
   const list = schema.enum ?? schema.items?.enum
   if (list) return list.join(', ')
   const type = schema.items?.type
-    ? `liste de ${schema.items.type}`
+    ? t('api.route.listOf', { type: schema.items.type })
     : (schema.type ?? '')
   const { minimum: min, maximum: max } = schema
   const range =
@@ -65,12 +71,14 @@ export function parameterValues(schema: OpenApiParameter['schema']): string {
         ? ` ≥ ${min}`
         : ''
   const fallback =
-    schema.default !== undefined ? ` (défaut ${schema.default})` : ''
+    schema.default !== undefined
+      ? ` (${t('api.route.default', { value: schema.default })})`
+      : ''
   return `${type}${range}${fallback}`.trim()
 }
 
 /** The routes of the OpenAPI document, in its order, ready to display. */
-export function apiRoutes(doc: OpenApiDocument): ApiRoute[] {
+export function apiRoutes(doc: OpenApiDocument, t: Translate): ApiRoute[] {
   return Object.entries(doc.paths).map(([path, { get }]) => {
     const example = get['x-codeSamples']?.[0]?.source ?? ''
     return {
@@ -82,7 +90,7 @@ export function apiRoutes(doc: OpenApiDocument): ApiRoute[] {
         name: p.name,
         in: p.in,
         description: p.description ?? '',
-        values: parameterValues(p.schema),
+        values: parameterValues(p.schema, t),
       })),
       example,
       exampleUrl: example.match(/"([^"]+)"/)?.[1] ?? '',

@@ -12,7 +12,7 @@ const products = computed(() =>
 <template>
   <div class="grid gap-10 sm:grid-cols-2">
     <section v-if="card.traits.length" aria-labelledby="traits-title">
-      <h2 id="traits-title" class="eyebrow">Traits</h2>
+      <h2 id="traits-title" class="eyebrow">{{ $t('card.traits') }}</h2>
       <ul class="mt-4 flex flex-wrap gap-1.5">
         <li v-for="trait in card.traits" :key="trait">
           <NuxtLink :to="{ path: '/cards', query: { trait } }" class="chip">
@@ -22,8 +22,18 @@ const products = computed(() =>
       </ul>
     </section>
 
+    <section v-if="card.artist" aria-labelledby="artist-title">
+      <h2 id="artist-title" class="eyebrow">{{ $t('card.artist') }}</h2>
+      <NuxtLink
+        :to="{ path: '/cards', query: { artist: card.artist } }"
+        class="chip mt-4"
+      >
+        {{ card.artist }}
+      </NuxtLink>
+    </section>
+
     <section v-if="products.length" aria-labelledby="products-title">
-      <h2 id="products-title" class="eyebrow">Disponible dans</h2>
+      <h2 id="products-title" class="eyebrow">{{ $t('card.availableIn') }}</h2>
       <ul class="mt-4 space-y-2 text-sm text-muted">
         <li v-for="product in products" :key="product.text">
           <NuxtLink

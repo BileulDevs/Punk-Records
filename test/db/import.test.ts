@@ -33,6 +33,20 @@ describe('import of the test dataset', () => {
     })
   })
 
+  it('records the other sets a print came out in', async () => {
+    const releasedIn = async (id: string) =>
+      (
+        await prisma.card.findUniqueOrThrow({
+          where: { id },
+          select: { releasedIn: true },
+        })
+      ).releasedIn
+    expect(await releasedIn('OP01-006_r1')).toEqual(['PRB-01'])
+    // A combined booster counts for both its sets.
+    expect(await releasedIn('EB01-023_p1')).toEqual(['EB-04', 'OP-14'])
+    expect(await releasedIn('OP01-006')).toEqual([])
+  })
+
   it('changes nothing on a second run', async () => {
     const report = await importCards(prisma, FIXTURE_PATHS)
     expect(report.counts).toEqual({

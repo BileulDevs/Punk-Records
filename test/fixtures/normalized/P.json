@@ -13,7 +13,8 @@
     "power": 7000,
     "counter": null,
     "attribute": [
-      "Strike"
+      "Strike",
+      "Special"
     ],
     "traits": [
       "Supernovas",
@@ -30,6 +31,7 @@
     "trigger": null,
     "effectText": "[DON!! x2] This Character gains [Rush].\n(This card can attack on the turn in which it is played.)",
     "block": "1",
+    "artist": "Test Illustrator",
     "imageUrl": "https://en.onepiece-cardgame.com/images/cardlist/card/P-001.png",
     "set": "P",
     "obtainedFrom": [

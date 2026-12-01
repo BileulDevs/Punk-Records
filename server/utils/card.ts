@@ -18,6 +18,7 @@ export function toCardItem(row: CardRow): CardItem {
     createdAt: _c,
     updatedAt: _u,
     searchName: _s,
+    releasedIn: _r,
     ...fields
   } = row
   // Parsed with the shared schema so the response always has the documented shape.
@@ -30,20 +31,37 @@ export async function cardWhere(
 ): Promise<Prisma.CardWhereInput> {
   const range = (min?: number, max?: number) =>
     min === undefined && max === undefined ? undefined : { gte: min, lte: max }
-  return {
-    searchName: query.q && { contains: query.q },
-    set: query.set && { code: { in: query.set } },
-    type: query.type && { in: query.type },
-    rarity: query.rarity && { in: query.rarity },
-    colors: query.color && { hasSome: query.color },
-    attribute: query.attribute && { hasSome: query.attribute },
-    traits: query.trait && { hasSome: await canonicalTraits(query.trait) },
-    keywords: query.keyword && { hasSome: query.keyword },
-    // Any of the timings. The [Trigger] of a card is its own column, not an effect.
-    OR: query.timing?.flatMap((timing) => [
+  // A set alone is the set of the card number; with includeReleased, also the prints that
+  // came out in it (releasedIn).
+  const set =
+    query.set &&
+    (query.includeReleased
+      ? {
+          OR: [
+            { set: { code: { in: query.set } } },
+            { releasedIn: { hasSome: query.set } },
+          ],
+        }
+      : { set: { code: { in: query.set } } })
+  // Any of the timings. The [Trigger] of a card is its own column, not an effect.
+  const timing = query.timing && {
+    OR: query.timing.flatMap((timing) => [
       { effects: { array_contains: [{ timing }] } },
       ...(timing === 'trigger' ? [{ trigger: { not: null } }] : []),
     ]),
+  }
+  return {
+    // Each alternative (set, timing) is its own OR, so they combine with AND.
+    AND: [set, timing].filter((c) => c !== undefined),
+    searchName: query.q && { contains: query.q },
+    type: query.type && { in: query.type },
+    rarity: query.rarity && { in: query.rarity },
+    colors: query.color && { hasSome: query.color },
+    // Every attribute asked for: Slash and Strike means cards with both.
+    attribute: query.attribute && { hasEvery: query.attribute },
+    traits: query.trait && { hasSome: await canonicalTraits(query.trait) },
+    keywords: query.keyword && { hasSome: query.keyword },
+    artist: query.artist && { contains: query.artist, mode: 'insensitive' },
     cost: range(query.costMin, query.costMax),
     power: range(query.powerMin, query.powerMax),
     artVariant:

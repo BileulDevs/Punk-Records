@@ -35,15 +35,17 @@ enum CardSource {
 
 /// A set a card number belongs to: "OP-01", "ST-15", "P" (promos).
 model CardSet {
-  id        Int      @id @default(autoincrement())
-  code      String   @unique
+  id         Int       @id @default(autoincrement())
+  code       String    @unique
   /// Product name on the official list, e.g. "BOOSTER PACK -ROMANCE DAWN- [OP-01]".
-  name      String?
+  name       String?
   /// English release date (data/set-releases.json); null if unknown, e.g. for promos.
   releasedAt DateTime? @db.Date
-  cards     Card[]
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  cards      Card[]
+  /// Products that hold booster packs of the set (data/products.json).
+  products   Product[]
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
 }
 
 /// One print of a card: the base print or a variant of the same card number.
@@ -74,8 +76,13 @@ model Card {
   effectText   String?
   /// Block icon as printed: "1"…"9", or "X".
   block        String?
+  /// Illustrator credited on the print; null until known.
+  artist       String?
   imageUrl     String?
   obtainedFrom String[]
+  /// Sets the print came out in other than the set of its number, read from obtainedFrom by
+  /// the import: ["EB-05"] for OP17-109_p1. Filtered with ?includeReleased=true.
+  releasedIn   String[]   @default([])
   sourceUrl    String?
   source       CardSource @default(SCRAPED)
   /// Language printed on the card: EN (the official list), JP or CN (some DON!! prints).
@@ -89,4 +96,86 @@ model Card {
   @@index([setId])
   @@index([type])
   @@index([name])
+}
+
+enum RestrictionKind {
+  /// The card cannot be in a deck.
+  BANNED
+  /// At most maxCopies copies in a deck (none at the moment, the category exists).
+  RESTRICTED
+  /// The two cards cannot be in the same deck.
+  PAIR
+}
+
+/// An entry of the official banlist (data/banlist.json, loaded by npm run banlist), current
+/// or lifted. It applies to a card number, so to every print of it.
+model Restriction {
+  id            Int             @id @default(autoincrement())
+  kind          RestrictionKind
+  /// Card numbers: one, or the two cards of a PAIR ("EB05-001", "OP13-001").
+  cardCodes     String[]
+  /// RESTRICTED only: the copies allowed.
+  maxCopies     Int?
+  /// English (global) effective date.
+  effectiveFrom DateTime        @db.Date
+  /// Date it was lifted; null while in force.
+  liftedAt      DateTime?       @db.Date
+  /// Official notice of the restriction.
+  sourceUrl     String?
+  createdAt     DateTime        @default(now())
+
+  @@index([kind])
+}
+
+enum ProductKind {
+  /// Two booster packs of one set and a DON!! card.
+  DOUBLE_PACK
+  /// Booster packs of a few sets and promotion cards, in an illustrated box.
+  ILLUSTRATION_BOX
+  /// Booster packs in a tin or a case, with a bonus card.
+  TIN
+  /// Booster packs drawn from several sets, with a promotion card.
+  BOOSTER_SET
+}
+
+/// A product that packages booster packs of existing sets (data/products.json, loaded by
+/// npm run products): double packs, illustration boxes, tins.
+model Product {
+  id         Int         @id @default(autoincrement())
+  /// Short id from the official page: "dp01", "ib-ex01", "treasure-boosters-set".
+  slug       String      @unique
+  /// Name as published on the official product list.
+  name       String
+  kind       ProductKind
+  /// English release date.
+  releasedAt DateTime?   @db.Date
+  /// Suggested retail price as published, e.g. "USD 9.99".
+  price      String?
+  /// What the box holds, in French: "2 boosters OP-04, 1 carte DON!!".
+  contents   String
+  /// Official product page.
+  sourceUrl  String
+  /// Sets whose booster packs it holds.
+  sets       CardSet[]
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+}
+
+/// A card sleeve (data/sleeves.json, loaded by npm run sleeves). Its art is
+/// data/images/sleeves/<slug>.webp, served at /images/sleeves/<slug>.webp.
+model Sleeve {
+  id           Int       @id @default(autoincrement())
+  /// "sleeve-15-enel": the sleeve's id here, and the name of its image file.
+  slug         String    @unique
+  name         String
+  /// Who or what the art shows: "Enel", "Alabasta"; null for a plain sleeve.
+  character    String?
+  /// English release date; null if unknown.
+  releasedAt   DateTime? @db.Date
+  /// Where it comes from: the sleeve product, a starter deck, an event…
+  obtainedFrom String[]
+  /// Official product page.
+  sourceUrl    String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
 }

@@ -109,6 +109,7 @@ describe('GET /api/cards', () => {
       'limit=abc',
       'timing=whenever',
       'keyword=Flying',
+      'includeReleased=maybe',
     ]) {
       expect((await fetch(`/api/cards?${query}`)).status).toBe(400)
     }
@@ -123,14 +124,28 @@ describe('GET /api/cards filters and sort', () => {
 
   it.each([
     ['set=OP-02,ST-11', ['OP02-024', 'OP02-068', 'ST11-005']],
+    // set is the set of the card number; includeReleased adds the prints that came out in it.
+    ['set=PRB-01', []],
+    ['set=PRB-01&includeReleased=true', ['OP01-006_r1']],
+    ['set=EB-04&includeReleased=true', ['EB01-023_p1']],
+    [
+      'set=OP-01,EB-04&includeReleased=true&type=Character',
+      ['OP01-006', 'OP01-006_r1', 'OP01-037', 'EB01-023_p1'],
+    ],
+    ['set=PRB-01&includeReleased=false', []],
     ['type=Leader', ['OP01-001', 'OP01-001_p1']],
     ['type=Event&type=Stage', ['OP02-024', 'OP02-068', 'ST11-005']],
     ['rarity=SP CARD,P', ['EB01-023_p1', 'P-001']],
     ['color=Green', ['OP01-037', 'ST11-005']],
-    ['attribute=Special,Strike', ['OP01-006', 'OP01-006_r1', 'P-001']],
+    ['attribute=Special', ['OP01-006', 'OP01-006_r1', 'P-001']],
+    // Every attribute asked for, not any of them.
+    ['attribute=Special,Strike', ['P-001']],
+    ['attribute=Slash,Strike', []],
     ['trait=land of wano', ['OP01-006', 'OP01-006_r1', 'OP01-037']],
     ['trait=WANO', ['OP01-006', 'OP01-006_r1', 'OP01-037']],
     ['trait=Nobody', []],
+    ['artist=test ILLUS', ['P-001']],
+    ['artist=Nobody', []],
     [
       'timing=onPlay',
       ['OP01-006', 'OP01-006_r1', 'EB01-023', 'EB01-023_p1', 'EB01-023_p2'],
@@ -319,16 +334,16 @@ describe('page /cards', () => {
 
   it('pages the results', async () => {
     const html = await page('?limit=5&page=2')
-    expect(html).toContain('Page 2 / 3')
+    expect(html).toContain('Page 2 of 3')
     // By release date, page 1 is the five prints of OP-01 and page 2 opens on OP-02.
     expect(html).toContain('OP02-')
     expect(html).not.toContain('OP01-006_r1')
   })
 
   it('shows an empty state and an invalid filter', async () => {
-    expect(await page('?q=zzzz')).toContain('Aucune carte ne correspond')
+    expect(await page('?q=zzzz')).toContain('No cards match your filters')
     const invalid = await page('?color=Pink')
-    expect(invalid).toContain('Certains filtres ne sont pas valides')
+    expect(invalid).toContain('Some filters aren’t valid')
     expect(invalid).toContain('color.0')
   })
 })
@@ -366,7 +381,7 @@ describe('page /cards/:code', () => {
     ]) {
       const response = await fetch(path)
       expect(response.status).toBe(404)
-      expect(await response.text()).toContain('Carte introuvable')
+      expect(await response.text()).toContain('Card not found')
     }
   })
 })

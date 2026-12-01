@@ -6,7 +6,25 @@ const API_CACHE_SECONDS = 3600
 
 export default defineNuxtConfig({
   // @nuxt/fonts self-hosts the families named in the CSS (no request to Google at runtime).
-  modules: ['@nuxt/eslint', '@nuxt/fonts'],
+  modules: ['@nuxt/eslint', '@nuxt/fonts', '@nuxtjs/i18n'],
+  // Interface text in i18n/locales/<code>.json; card data stays in English (its own
+  // `language` field). URLs carry no locale: the first visit follows the browser, then the
+  // choice is kept in a cookie. Add a language: a file in i18n/locales and an entry here.
+  i18n: {
+    strategy: 'no_prefix',
+    defaultLocale: 'en',
+    locales: [
+      { code: 'en', language: 'en-US', name: 'English', file: 'en.json' },
+      { code: 'fr', language: 'fr-FR', name: 'Français', file: 'fr.json' },
+    ],
+    vueI18n: './i18n.config.ts',
+    detectBrowserLanguage: {
+      useCookie: true,
+      cookieKey: 'i18n_locale',
+      fallbackLocale: 'en',
+      redirectOn: 'root',
+    },
+  },
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
   css: ['~/assets/css/main.css'],
@@ -14,12 +32,11 @@ export default defineNuxtConfig({
   app: {
     pageTransition: { name: 'page', mode: 'out-in' },
     head: {
-      htmlAttrs: { lang: 'fr' },
-      // Pages set their own title and description (app/composables/usePageSeo.ts).
+      // Pages set their own title and description (app/composables/usePageSeo.ts); the
+      // lang attribute and og:locale follow the current locale (app/app.vue).
       meta: [
         { property: 'og:site_name', content: 'Punk-Records' },
         { property: 'og:type', content: 'website' },
-        { property: 'og:locale', content: 'fr_FR' },
       ],
     },
   },
@@ -33,6 +50,10 @@ export default defineNuxtConfig({
     donImagesDir: 'data/images/don',
     // Product image of each set, from npm run set-images; NUXT_SET_IMAGES_DIR.
     setImagesDir: 'data/images/sets',
+    // Images of the products, from npm run products; NUXT_PRODUCT_IMAGES_DIR.
+    productImagesDir: 'data/images/products',
+    // Sleeve art, put by hand (scripts/sleeves.ts); NUXT_SLEEVE_IMAGES_DIR.
+    sleeveImagesDir: 'data/images/sleeves',
     public: {
       // Public address for canonical URLs, link previews and the sitemap, e.g.
       // https://punk-records.example (NUXT_PUBLIC_SITE_URL); empty uses the request's.

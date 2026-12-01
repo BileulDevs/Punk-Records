@@ -32,7 +32,7 @@ const nameParts = computed(() =>
     <ul
       v-if="card.colors.length"
       class="mt-6 flex flex-wrap gap-2"
-      aria-label="Couleurs"
+      :aria-label="$t('card.colors')"
     >
       <li
         v-for="color in card.colors"
@@ -44,7 +44,7 @@ const nameParts = computed(() =>
           :class="COLOR_CLASSES[color]"
           aria-hidden="true"
         />
-        {{ COLOR_LABELS[color] }}
+        {{ $t(`colors.${color}`) }}
       </li>
     </ul>
   </header>

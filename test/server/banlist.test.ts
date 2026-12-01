@@ -1,0 +1,77 @@
+import { fileURLToPath } from 'node:url'
+import { $fetch, fetch, setup } from '@nuxt/test-utils/e2e'
+import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import type { RestrictionResponse } from '../../shared/schemas/banlist'
+import { loadBanlist } from '../../scripts/banlist'
+import { createTestClient, loadFixtures, serverEnv } from '../db/helpers'
+
+await setup({
+  rootDir: fileURLToPath(new URL('../..', import.meta.url)),
+  env: serverEnv(),
+})
+
+const prisma = createTestClient()
+beforeAll(async () => {
+  await loadFixtures(prisma)
+  await loadBanlist(prisma, [
+    {
+      kind: 'BANNED',
+      cardCodes: ['OP02-024'],
+      effectiveFrom: '2023-12-08',
+      liftedAt: '2026-04-01',
+      sourceUrl: 'https://en.onepiece-cardgame.com/topics/029.php',
+    },
+    { kind: 'BANNED', cardCodes: ['OP01-006'], effectiveFrom: '2024-06-21' },
+    {
+      kind: 'PAIR',
+      cardCodes: ['OP01-001', 'ST11-005'],
+      effectiveFrom: '2026-11-27',
+    },
+  ])
+})
+afterAll(() => prisma.$disconnect())
+
+describe('GET /api/banlist', () => {
+  it('lists the restrictions in force, newest first, then the lifted ones', async () => {
+    const list = await $fetch<RestrictionResponse[]>('/api/banlist')
+    expect(list.map((r) => [r.kind, r.cards.map((c) => c.code)])).toEqual([
+      ['PAIR', ['OP01-001', 'ST11-005']],
+      ['BANNED', ['OP01-006']],
+      ['BANNED', ['OP02-024']],
+    ])
+  })
+
+  it('gives each card its name, type and colors, from its base print', async () => {
+    const [pair, banned, lifted] =
+      await $fetch<RestrictionResponse[]>('/api/banlist')
+    expect(pair).toEqual({
+      kind: 'PAIR',
+      cards: [
+        {
+          code: 'OP01-001',
+          name: 'Roronoa Zoro',
+          type: 'Leader',
+          colors: ['Red'],
+        },
+        expect.objectContaining({ code: 'ST11-005', type: 'Event' }),
+      ],
+      maxCopies: null,
+      effectiveFrom: '2026-11-27',
+      liftedAt: null,
+      sourceUrl: null,
+    })
+    expect(banned!.liftedAt).toBeNull()
+    expect(lifted).toMatchObject({
+      effectiveFrom: '2023-12-08',
+      liftedAt: '2026-04-01',
+      sourceUrl: 'https://en.onepiece-cardgame.com/topics/029.php',
+    })
+  })
+
+  it('is cached like the rest of the API', async () => {
+    const response = await fetch('/api/banlist')
+    expect(response.headers.get('cache-control')).toBe(
+      'max-age=0, s-maxage=3600, stale-while-revalidate',
+    )
+  })
+})

@@ -3,18 +3,15 @@ import type { SetResponse } from '#shared/schemas/card'
 
 const { data: sets, error } = await useFetch<SetResponse[]>('/api/sets')
 
+const { t, te } = useI18n()
+const { number } = useFormat()
+
 /** Product families, by the prefix of the set code; unknown prefixes go last. */
-const FAMILIES: Record<string, string> = {
-  OP: 'Boosters',
-  EB: 'Extra boosters',
-  PRB: 'Premium boosters',
-  ST: 'Starter decks',
-  P: 'Cartes promo',
-}
+const FAMILIES = ['OP', 'EB', 'PRB', 'ST', 'P']
 
 const families = computed(() => {
   const byPrefix = Map.groupBy(sets.value ?? [], (s) => s.code.split('-')[0]!)
-  const order = Object.keys(FAMILIES)
+  const order = FAMILIES
   return [...byPrefix]
     .sort(
       ([a], [b]) =>
@@ -23,7 +20,9 @@ const families = computed(() => {
     )
     .map(([prefix, list]) => ({
       prefix,
-      label: FAMILIES[prefix] ?? prefix,
+      label: te(`sets.families.${prefix}`)
+        ? t(`sets.families.${prefix}`)
+        : prefix,
       cards: list.reduce((n, s) => n + s.cardCount, 0),
       sets: list.map((s) => ({ ...s, ...splitSetName(s.name) })),
     }))
@@ -36,35 +35,32 @@ const { active, select } = useScrollSpy(
   140,
 )
 
-usePageSeo({
-  title: 'Sets',
-  description:
-    'Tous les sets du ONE PIECE Card Game : boosters, extra boosters, premium boosters, starter decks et cartes promo.',
-})
+usePageSeo(() => ({
+  title: t('sets.title'),
+  description: t('sets.seo.description'),
+}))
 </script>
 
 <template>
   <div class="shell pt-12 sm:pt-16">
-    <PageHeader eyebrow="Extensions" title="Sets">
+    <PageHeader :eyebrow="$t('sets.eyebrow')" :title="$t('sets.title')">
       <template #aside>
-        <p class="max-w-md text-muted">
-          Chaque carte appartient au set de son numéro, réimpressions comprises.
-        </p>
+        <p class="max-w-md text-muted">{{ $t('sets.intro') }}</p>
       </template>
     </PageHeader>
 
     <StatePanel
       v-if="error"
       tone="error"
-      title="Les sets ne peuvent pas être chargés pour le moment"
+      :title="$t('sets.loadError')"
       class="mt-10"
     >
-      <p>Réessayez dans quelques instants.</p>
+      <p>{{ $t('common.retryLater') }}</p>
     </StatePanel>
 
     <nav
       v-else
-      aria-label="Familles de sets"
+      :aria-label="$t('sets.familiesLabel')"
       class="sticky top-16 z-10 -mx-5 overflow-x-auto border-b border-line bg-page/95 px-5 [scrollbar-width:none] sm:mx-0 sm:px-0"
     >
       <ul class="flex gap-6 py-4 font-mono text-xs whitespace-nowrap">
@@ -81,7 +77,10 @@ usePageSeo({
             @click="select(`family-${family.prefix}`)"
           >
             {{ family.label }}
-            <span class="text-faint">{{ family.sets.length }}</span>
+            <!-- Promos are one set (P), always: a count would say nothing. -->
+            <span v-if="family.prefix !== 'P'" class="text-faint">{{
+              family.sets.length
+            }}</span>
           </a>
         </li>
       </ul>
@@ -99,8 +98,21 @@ usePageSeo({
       >
         <span class="display text-2xl sm:text-3xl">{{ family.label }}</span>
         <span class="font-mono text-xs text-muted">
-          {{ family.sets.length }} sets ·
-          {{ family.cards.toLocaleString('fr-FR') }} cartes
+          {{
+            $t(
+              'common.setCount',
+              { count: family.sets.length },
+              family.sets.length,
+            )
+          }}
+          ·
+          {{
+            $t(
+              'common.cardCount',
+              { count: number(family.cards) },
+              family.cards,
+            )
+          }}
         </span>
       </h2>
       <ul
