@@ -37,7 +37,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
       :class="
         solid
           ? 'border-line bg-page/95'
-          : 'border-transparent bg-gradient-to-b from-page/70 to-transparent'
+          : 'border-transparent bg-gradient-to-b from-page/70 to-transparent bg-origin-border'
       "
     >
       <nav
