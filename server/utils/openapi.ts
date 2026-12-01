@@ -148,6 +148,14 @@ const SET_PARAM = {
   schema: { type: 'string', pattern: '^([A-Z]+-\\d{2}|P)$' },
 }
 
+const SLEEVE_PARAM = {
+  name: 'slug',
+  in: 'path',
+  required: true,
+  description: 'Sleeve id, such as sleeve-15-enel.',
+  schema: { type: 'string', pattern: '^[a-z0-9]+(-[a-z0-9]+)*$' },
+}
+
 const ERRORS = {
   '400': { description: 'Invalid parameter.', ...json(ref('Error')) },
   '429': {
@@ -187,6 +195,7 @@ export function openApiDocument(origin: string): Json {
       { name: 'Cards', description: 'Prints: search, filters and one card.' },
       { name: 'Sets', description: 'Sets and the prints of a set.' },
       { name: 'Banlist', description: 'Banned cards and banned pairs.' },
+      { name: 'Sleeves', description: 'Card sleeves.' },
       {
         name: 'Service',
         description: 'State of the service and this description.',
@@ -303,6 +312,37 @@ export function openApiDocument(origin: string): Json {
             ...ERRORS,
           },
           ...curl(origin, '/api/sets/OP-08/products'),
+        },
+      },
+      '/api/sleeves': {
+        get: {
+          tags: ['Sleeves'],
+          summary: 'List sleeves',
+          operationId: 'listSleeves',
+          description: 'Every card sleeve, newest first (unknown dates last).',
+          responses: {
+            '200': {
+              description: 'The sleeves.',
+              ...json({ type: 'array', items: ref('Sleeve') }),
+            },
+            ...ERRORS,
+          },
+          ...curl(origin, '/api/sleeves'),
+        },
+      },
+      '/api/sleeves/{slug}': {
+        get: {
+          tags: ['Sleeves'],
+          summary: 'Get a sleeve',
+          operationId: 'getSleeve',
+          description: 'One sleeve, by its slug.',
+          parameters: [SLEEVE_PARAM],
+          responses: {
+            '200': { description: 'The sleeve.', ...json(ref('Sleeve')) },
+            '404': NOT_FOUND,
+            ...ERRORS,
+          },
+          ...curl(origin, '/api/sleeves/sleeve-15-enel'),
         },
       },
       '/api/banlist': {
@@ -482,6 +522,50 @@ export function openApiDocument(origin: string): Json {
             'price',
             'contents',
             'sets',
+            'sourceUrl',
+            'image',
+          ],
+        },
+        Sleeve: {
+          type: 'object',
+          properties: {
+            slug: {
+              type: 'string',
+              description: 'Id of the sleeve: "sleeve-15-enel".',
+            },
+            name: { type: 'string' },
+            character: {
+              type: ['string', 'null'],
+              description:
+                'Who or what the art shows, such as "Enel" or "Alabasta"; null for a plain sleeve.',
+            },
+            releasedAt: {
+              type: ['string', 'null'],
+              format: 'date',
+              description: 'English release date; null if unknown.',
+            },
+            obtainedFrom: {
+              type: 'array',
+              items: { type: 'string' },
+              description:
+                'Where it comes from: the sleeve product, a starter deck, an event...',
+            },
+            sourceUrl: {
+              type: ['string', 'null'],
+              description: 'Official product page; null if unknown.',
+            },
+            image: {
+              type: ['string', 'null'],
+              description:
+                'Path of the art, such as /images/sleeves/sleeve-15-enel.webp; null if there is none.',
+            },
+          },
+          required: [
+            'slug',
+            'name',
+            'character',
+            'releasedAt',
+            'obtainedFrom',
             'sourceUrl',
             'image',
           ],
