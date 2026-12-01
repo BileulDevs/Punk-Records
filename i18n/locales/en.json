@@ -25,8 +25,7 @@
     "explore": "Explore",
     "project": "Project",
     "about": "About & terms of use",
-    "source": "Source code ↗",
-    "disclaimer": "A fan project, not affiliated with Bandai, Shueisha or Eiichiro Oda. ONE PIECE Card Game is a trademark of Bandai; card data and images come from the official card list."
+    "source": "Source code ↗"
   },
   "error": {
     "code": "Error {code}",

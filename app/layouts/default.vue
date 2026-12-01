@@ -128,12 +128,6 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
             </ul>
           </div>
         </nav>
-
-        <p
-          class="border-t border-line pt-6 text-xs leading-relaxed text-muted md:col-span-12"
-        >
-          {{ t('footer.disclaimer') }}
-        </p>
       </div>
     </footer>
   </div>
