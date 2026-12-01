@@ -77,7 +77,10 @@ usePageSeo(() => ({
             @click="select(`family-${family.prefix}`)"
           >
             {{ family.label }}
-            <span class="text-faint">{{ family.sets.length }}</span>
+            <!-- Promos are one set (P), always: a count would say nothing. -->
+            <span v-if="family.prefix !== 'P'" class="text-faint">{{
+              family.sets.length
+            }}</span>
           </a>
         </li>
       </ul>
