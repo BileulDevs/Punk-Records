@@ -19,6 +19,7 @@
     "import": "node scripts/import.ts",
     "images": "node scripts/images.ts",
     "set-images": "node scripts/set-images.ts",
+    "banlist": "node scripts/banlist.ts",
     "convert-don": "node scripts/convert-don.ts"
   },
   "dependencies": {

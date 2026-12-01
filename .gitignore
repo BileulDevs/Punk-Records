@@ -30,6 +30,7 @@ data/*
 !data/don-cards.json
 !data/set-releases.json
 !data/set-images.json
+!data/banlist.json
 
 # Local Claude Code app config
 .claude/

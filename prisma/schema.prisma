@@ -90,3 +90,32 @@ model Card {
   @@index([type])
   @@index([name])
 }
+
+enum RestrictionKind {
+  /// The card cannot be in a deck.
+  BANNED
+  /// At most maxCopies copies in a deck (none at the moment, the category exists).
+  RESTRICTED
+  /// The two cards cannot be in the same deck.
+  PAIR
+}
+
+/// An entry of the official banlist (data/banlist.json, loaded by npm run banlist), current
+/// or lifted. It applies to a card number, so to every print of it.
+model Restriction {
+  id            Int             @id @default(autoincrement())
+  kind          RestrictionKind
+  /// Card numbers: one, or the two cards of a PAIR ("EB05-001", "OP13-001").
+  cardCodes     String[]
+  /// RESTRICTED only: the copies allowed.
+  maxCopies     Int?
+  /// English (global) effective date.
+  effectiveFrom DateTime        @db.Date
+  /// Date it was lifted; null while in force.
+  liftedAt      DateTime?       @db.Date
+  /// Official notice of the restriction.
+  sourceUrl     String?
+  createdAt     DateTime        @default(now())
+
+  @@index([kind])
+}
