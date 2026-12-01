@@ -50,16 +50,16 @@ export async function cardWhere(
 }
 
 /**
- * Traits as stored, matched case-insensitively ("straw hat crew" → "Straw Hat Crew"):
- * Prisma array filters are case-sensitive.
+ * Stored traits containing one of the inputs, ignoring case ("wano" → "Land of Wano"):
+ * Prisma array filters are exact and case-sensitive.
  */
 async function canonicalTraits(traits: string[]): Promise<string[]> {
-  const wanted = new Set(traits.map((t) => t.toLowerCase()))
+  const wanted = traits.map((t) => t.toLowerCase())
   const rows = await prisma.$queryRaw<{ trait: string }[]>`
     SELECT DISTINCT unnest(traits) AS trait FROM "Card"`
   const found = rows
     .map((r) => r.trait)
-    .filter((t) => wanted.has(t.toLowerCase()))
+    .filter((t) => wanted.some((w) => t.toLowerCase().includes(w)))
   // No known trait: keep the input so the filter matches nothing.
   return found.length > 0 ? found : traits
 }

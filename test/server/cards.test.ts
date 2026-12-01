@@ -127,6 +127,7 @@ describe('GET /api/cards filters and sort', () => {
     ['color=Green', ['OP01-037', 'ST11-005']],
     ['attribute=Special,Strike', ['OP01-006', 'OP01-006_r1', 'P-001']],
     ['trait=land of wano', ['OP01-006', 'OP01-006_r1', 'OP01-037']],
+    ['trait=WANO', ['OP01-006', 'OP01-006_r1', 'OP01-037']],
     ['trait=Nobody', []],
     ['q=zoro', ['OP01-001', 'OP01-001_p1']],
     ['q=ZÓRO', ['OP01-001', 'OP01-001_p1']],

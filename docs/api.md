@@ -183,7 +183,7 @@ Tous optionnels, combinés entre eux (ET) et avec la pagination ; `meta.total` c
 | `rarity`               | `rarity=SR,SEC`        | Raretés du schéma (`SP CARD` avec son espace)                                                                               |
 | `color`                | `color=Red,Green`      | Au moins une de ces couleurs                                                                                                |
 | `attribute`            | `attribute=Slash`      | Au moins un de ces attributs                                                                                                |
-| `trait`                | `trait=Straw Hat Crew` | Trait exact, insensible à la casse                                                                                          |
+| `trait`                | `trait=Straw Hat Crew` | Trait qui contient ce texte, insensible à la casse                                                                          |
 | `costMin`, `costMax`   | `costMin=3&costMax=5`  | Bornes incluses ; les cartes sans coût (Leaders) sont exclues dès qu'une borne est donnée                                   |
 | `powerMin`, `powerMax` | `powerMin=6000`        | Idem pour la puissance                                                                                                      |
 | `variant`              | `variant=none`         | `none` : impressions de base seulement ; `p1`, `r1`… : cette variante                                                       |

@@ -92,7 +92,11 @@ const CARD_FILTERS = [
     { enum: [...ATTRIBUTES] },
     'Cards with at least one of these attributes.',
   ),
-  listQuery('trait', { type: 'string' }, 'Exact traits, ignoring case.'),
+  listQuery(
+    'trait',
+    { type: 'string' },
+    'Traits containing this text, ignoring case.',
+  ),
   bound('costMin', 'Minimum cost, included; excludes cards without a cost.'),
   bound('costMax', 'Maximum cost, included; excludes cards without a cost.'),
   bound('powerMin', 'Minimum power, included; excludes cards without power.'),
