@@ -1,117 +1,117 @@
 # Punk-Records
 
-L'archive des cartes du **ONE PIECE Card Game** : chaque carte, chaque effet, chaque set, consultables sur un site et par une API publique en JSON.
+The **ONE PIECE Card Game** card archive: every card, every effect, every set, on a website and through a public JSON API.
 
-> Projet de fans, non affilié à Bandai, Shueisha, Toei Animation ni Eiichiro Oda. ONE PIECE Card Game est une marque de Bandai ; les données et les images viennent de la [liste officielle des cartes](https://en.onepiece-cardgame.com/cardlist/).
+> A fan project, not affiliated with Bandai, Shueisha, Toei Animation or Eiichiro Oda. ONE PIECE Card Game is a trademark of Bandai; card data and images come from the [official card list](https://en.onepiece-cardgame.com/cardlist/).
 
-## Ce que fait le projet
+## What it does
 
-**Le site**
+**The website**
 
-- **Catalogue** : toutes les impressions (base, illustrations alternatives, réimpressions, DON!!), avec recherche par nom et filtres par set, couleur, type, rareté, attribut, effet, mot-clé, trait, illustrateur, coût et puissance.
-- **Fiche carte** : visionneuse 3D, caractéristiques, effets structurés, traits, produits d'origine et toutes les versions de la carte.
-- **Sets** : boosters, extra boosters, premium boosters, starter decks et promos, avec leurs cartes et les produits qui les contiennent (double packs, illustration boxes, tins).
-- **Banlist** : cartes bannies, restreintes, paires interdites et historique.
-- **Sleeves** : simulateur qui glisse n'importe quelle carte dans une sleeve officielle, à faire tourner en 3D.
-- **Langues** : interface en anglais et en français. La première visite suit la langue du navigateur (anglais par défaut), le choix est ensuite gardé dans un cookie. Les données des cartes restent en anglais, comme imprimées.
+- **Catalog**: every print (base, alternate art, reprints, DON!!), with name search and filters by set, color, type, rarity, attribute, effect, keyword, trait, illustrator, cost and power.
+- **Card page**: 3D viewer, stats, structured effects, traits, the products a card comes from, and every version of it.
+- **Sets**: boosters, extra boosters, premium boosters, starter decks and promos, with their cards and the products that contain them (double packs, illustration boxes, tins).
+- **Banlist**: banned and restricted cards, banned pairs and their history.
+- **Sleeves**: a simulator that puts any card in an official sleeve and lets you spin it in 3D.
+- **Languages**: English and French interface. The first visit follows the browser language (English otherwise), then the choice is kept in a cookie. Card data stays in English, as printed.
 
-**L'API**
+**The API**
 
-REST, lecture seule, sans clé ni inscription, CORS ouvert, 120 requêtes par minute et par IP. Décrite en OpenAPI 3.1 (`/api/openapi.json`), documentée sur `/api-docs` et testable dans Swagger UI (`/api-docs/swagger`).
+REST, read-only, no key or sign-up, open CORS, 120 requests per minute per IP. Described in OpenAPI 3.1 (`/api/openapi.json`), documented at `/api-docs` and testable in Swagger UI (`/api-docs/swagger`).
 
 ```sh
 curl "http://localhost:3000/api/cards?q=luffy&color=Red&limit=5"
 ```
 
-Routes, paramètres et erreurs : [docs/api.md](docs/api.md).
+Routes, parameters and errors: [docs/api.md](docs/api.md).
 
 ## Stack
 
-- [Nuxt 4](https://nuxt.com) (Vue 3, Nitro) avec [Tailwind CSS 4](https://tailwindcss.com) et [`@nuxtjs/i18n`](https://i18n.nuxtjs.org)
-- [PostgreSQL 17](https://www.postgresql.org) et [Prisma 7](https://www.prisma.io)
-- [Zod](https://zod.dev) : un seul schéma valide les cartes, des scripts d'import jusqu'à l'API
-- [Vitest](https://vitest.dev) et `@nuxt/test-utils` pour les tests, ESLint et Prettier pour le style
+- [Nuxt 4](https://nuxt.com) (Vue 3, Nitro) with [Tailwind CSS 4](https://tailwindcss.com) and [`@nuxtjs/i18n`](https://i18n.nuxtjs.org)
+- [PostgreSQL 17](https://www.postgresql.org) and [Prisma 7](https://www.prisma.io)
+- [Zod](https://zod.dev): a single schema validates cards, from the import scripts to the API
+- [Vitest](https://vitest.dev) and `@nuxt/test-utils` for tests, ESLint and Prettier for style
 
-## Prérequis
+## Requirements
 
 - Node.js 24
-- Docker (pour PostgreSQL), ou un PostgreSQL 17 accessible
-- ffmpeg dans le `PATH`, seulement pour `npm run scrape-sleeves`
+- Docker (for PostgreSQL), or a reachable PostgreSQL 17
+- ffmpeg on the `PATH`, only for `npm run scrape-sleeves`
 
-## Démarrage
+## Getting started
 
 ```sh
 npm install
-cp .env.example .env          # les valeurs par défaut correspondent à docker-compose.yml
-docker compose up -d          # PostgreSQL sur le port 5432
-npx prisma migrate deploy     # crée les tables
+cp .env.example .env          # the defaults match docker-compose.yml
+docker compose up -d          # PostgreSQL on port 5432
+npx prisma migrate deploy     # creates the tables
 ```
 
-Le dossier `data/` n'est pas versionné (sauf les fichiers tenus à la main : corrections, banlist, produits, sleeves…). Pour remplir une base vide, on récupère les cartes depuis la liste officielle puis on les importe :
+The `data/` folder is not versioned, except for the files kept by hand (corrections, banlist, products, sleeves…). To fill an empty database, fetch the cards from the official list and import them:
 
 ```sh
-npm run scrape -- --all       # pages HTML de la liste officielle  → data/raw/scraped/
-npm run parse                 # un JSON par set                    → data/parsed/
-npm run normalize             # validation et corrections          → data/normalized/
-npm run import                # sets et cartes en base (idempotent)
-npm run images                # images des cartes                  → data/images/cards/
+npm run scrape -- --all       # official card list pages      → data/raw/scraped/
+npm run parse                 # one JSON file per set          → data/parsed/
+npm run normalize             # validation and corrections     → data/normalized/
+npm run import                # sets and cards into the database (idempotent)
+npm run images                # card images                    → data/images/cards/
 ```
 
-Puis, selon les pages dont on a besoin :
+Then, depending on the pages you need:
 
 ```sh
-npm run set-images            # visuel de chaque set
-npm run banlist               # data/banlist.json → base
-npm run products              # data/products.json → base, avec les visuels
-npm run scrape-sleeves        # sleeves officielles et leur illustration (ffmpeg)
-npm run sleeves               # data/sleeves.json → base
+npm run set-images            # product image of each set
+npm run banlist               # data/banlist.json → database
+npm run products              # data/products.json → database, with their images
+npm run scrape-sleeves        # official sleeves and their art (ffmpeg)
+npm run sleeves               # data/sleeves.json → database
 ```
 
-Enfin :
+Finally:
 
 ```sh
 npm run dev                   # http://localhost:3000
 ```
 
-Le détail de chaque étape et du format des données est dans [docs/card-data.md](docs/card-data.md).
+Each step and the data format are described in [docs/card-data.md](docs/card-data.md).
 
-> Après un `npm run import` sur un serveur déjà lancé, les réponses de l'API restent en cache jusqu'à une heure : videz-le avec `DELETE /api/admin/cache` (voir [Administration](docs/api.md#administration)). En développement, supprimez `.nuxt/cache/nitro/routes`.
+> After an `npm run import` on a running server, API responses stay cached for up to an hour: clear the cache with `DELETE /api/admin/cache` (see [Administration](docs/api.md#administration)). In development, delete `.nuxt/cache/nitro/routes`.
 
 ## Scripts
 
-| Commande                                                 | Rôle                                                                        |
-| -------------------------------------------------------- | --------------------------------------------------------------------------- |
-| `npm run dev`                                            | Serveur de développement                                                    |
-| `npm run build`, `npm run preview`                       | Build de production et aperçu local                                         |
-| `npm run lint`, `npm run format`                         | ESLint, puis Prettier sur tout le projet                                    |
-| `npm run typecheck`                                      | Vérification des types (`vue-tsc`)                                          |
-| `npm run test`                                           | Tests unitaires, base de données puis serveur                               |
-| `npm run scrape -- --all` / `-- OP-01 ST-01`             | Pages de la liste officielle, toutes ou par set                             |
-| `npm run parse`, `npm run normalize`                     | Pages HTML → JSON par set → JSON validé                                     |
-| `npm run import`                                         | Import en base ; une carte saisie à la main (`MANUAL`) n'est jamais écrasée |
-| `npm run images` / `-- OP-01`                            | Images des cartes, toutes ou par set                                        |
-| `npm run set-images`                                     | Visuel de chaque set                                                        |
-| `npm run banlist`, `npm run products`, `npm run sleeves` | Chargement des fichiers tenus à la main dans `data/`                        |
-| `npm run scrape-sleeves`                                 | Sleeves officielles et leur illustration                                    |
-| `npm run convert-don -- <dossier>`                       | Conversion d'une extraction de cartes DON!! vers `data/don-cards.json`      |
+| Command                                                  | Purpose                                                                 |
+| -------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `npm run dev`                                            | Development server                                                      |
+| `npm run build`, `npm run preview`                       | Production build and local preview                                      |
+| `npm run lint`, `npm run format`                         | ESLint, then Prettier on the whole project                              |
+| `npm run typecheck`                                      | Type checking (`vue-tsc`)                                               |
+| `npm run test`                                           | Unit, database, then server tests                                       |
+| `npm run scrape -- --all` / `-- OP-01 ST-01`             | Official card list pages, all or by set                                 |
+| `npm run parse`, `npm run normalize`                     | HTML pages → JSON per set → validated JSON                              |
+| `npm run import`                                         | Database import; a card entered by hand (`MANUAL`) is never overwritten |
+| `npm run images` / `-- OP-01`                            | Card images, all or by set                                              |
+| `npm run set-images`                                     | Product image of each set                                               |
+| `npm run banlist`, `npm run products`, `npm run sleeves` | Load the hand-kept files from `data/`                                   |
+| `npm run scrape-sleeves`                                 | Official sleeves and their art                                          |
+| `npm run convert-don -- <folder>`                        | Convert a DON!! card extraction into `data/don-cards.json`              |
 
 ## Configuration
 
-Tout se règle par variables d'environnement (voir [.env.example](.env.example)).
+Everything is set through environment variables (see [.env.example](.env.example)).
 
-| Variable                                                                                                             | Rôle                                                                                               |
+| Variable                                                                                                             | Purpose                                                                                            |
 | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| `DATABASE_URL`                                                                                                       | Base PostgreSQL du site                                                                            |
-| `TEST_DATABASE_URL`                                                                                                  | Base dédiée aux tests, vidée et rechargée à chaque lancement                                       |
-| `NUXT_PUBLIC_SITE_URL`                                                                                               | Adresse publique (URL canoniques, aperçus de liens, sitemap) ; vide en local                       |
-| `NUXT_ADMIN_TOKEN`                                                                                                   | Jeton de l'API d'administration (`/api/admin/*`) ; vide, elle reste fermée                         |
-| `NUXT_RATE_LIMIT_MAX`, `NUXT_RATE_LIMIT_ADMIN_MAX`, `NUXT_RATE_LIMIT_WINDOW_SECONDS`                                 | Limitation du débit (120 et 20 requêtes par 60 s par défaut)                                       |
-| `NUXT_RATE_LIMIT_TRUST_PROXY`                                                                                        | `true` derrière un proxy ou un CDN qui renseigne `X-Forwarded-For`                                 |
-| `NUXT_IMAGES_DIR`, `NUXT_DON_IMAGES_DIR`, `NUXT_SET_IMAGES_DIR`, `NUXT_PRODUCT_IMAGES_DIR`, `NUXT_SLEEVE_IMAGES_DIR` | Dossiers des images servies (par défaut sous `data/images/`) ; en production, un volume persistant |
+| `DATABASE_URL`                                                                                                       | The site's PostgreSQL database                                                                     |
+| `TEST_DATABASE_URL`                                                                                                  | Database for the tests, emptied and reloaded on every run                                          |
+| `NUXT_PUBLIC_SITE_URL`                                                                                               | Public address (canonical URLs, link previews, sitemap); leave empty locally                       |
+| `NUXT_ADMIN_TOKEN`                                                                                                   | Token for the admin API (`/api/admin/*`); when empty, the admin API stays closed                   |
+| `NUXT_RATE_LIMIT_MAX`, `NUXT_RATE_LIMIT_ADMIN_MAX`, `NUXT_RATE_LIMIT_WINDOW_SECONDS`                                 | Rate limiting (120 and 20 requests per 60 s by default)                                            |
+| `NUXT_RATE_LIMIT_TRUST_PROXY`                                                                                        | `true` behind a proxy or CDN that sets `X-Forwarded-For`                                           |
+| `NUXT_IMAGES_DIR`, `NUXT_DON_IMAGES_DIR`, `NUXT_SET_IMAGES_DIR`, `NUXT_PRODUCT_IMAGES_DIR`, `NUXT_SLEEVE_IMAGES_DIR` | Folders of the served images (under `data/images/` by default); in production, a persistent volume |
 
-## Langues de l'interface
+## Interface languages
 
-Les textes de l'interface sont dans [`i18n/locales/`](i18n/locales/), un fichier JSON par langue. Pour en ajouter une : créer `i18n/locales/<code>.json` avec les mêmes clés que `en.json`, puis l'ajouter à la liste `i18n.locales` de [`nuxt.config.ts`](nuxt.config.ts). Un test vérifie que chaque langue a toutes les clés et les mêmes variables.
+Interface text lives in [`i18n/locales/`](i18n/locales/), one JSON file per language. To add one, create `i18n/locales/<code>.json` with the same keys as `en.json`, then add it to `i18n.locales` in [`nuxt.config.ts`](nuxt.config.ts). A test checks that every language has all the keys and the same placeholders.
 
 ## Tests
 
@@ -120,32 +120,34 @@ docker compose up -d
 npm run test
 ```
 
-Trois projets Vitest tournent l'un après l'autre : `unit` (fonctions pures), `db` (import de bout en bout) et `server` (le vrai serveur Nuxt appelé en HTTP), sur une base de test distincte. Détails : [docs/testing.md](docs/testing.md). La CI GitHub Actions lance lint, Prettier, typecheck, tests et build à chaque push.
+Three Vitest projects run one after the other: `unit` (pure functions), `db` (end-to-end import) and `server` (the real Nuxt server called over HTTP), against a separate test database. Details: [docs/testing.md](docs/testing.md). GitHub Actions runs lint, Prettier, typecheck, tests and the build on every push.
 
-## Organisation
+## Project layout
 
 ```text
-app/          le site (pages, composants, composables)
-server/       l'API et les routes d'images (Nitro)
-shared/       schémas Zod et listes de valeurs communes au site, à l'API et aux scripts
-prisma/       schéma et migrations
-scripts/      récupération, normalisation et import des données
-i18n/         traductions de l'interface
-data/         données récupérées et fichiers tenus à la main (en partie hors git)
-docs/         documentation détaillée
-test/         tests unitaires, base de données et serveur, avec leurs fixtures
+app/          the website (pages, components, composables)
+server/       the API and the image routes (Nitro)
+shared/       Zod schemas and value lists shared by the site, the API and the scripts
+prisma/       schema and migrations
+scripts/      fetching, normalizing and importing the data
+i18n/         interface translations
+data/         fetched data and hand-kept files (partly outside git)
+docs/         detailed documentation
+test/         unit, database and server tests, with their fixtures
 ```
 
 ## Documentation
 
-- [docs/api.md](docs/api.md) : l'API publique et l'API d'administration
-- [docs/card-data.md](docs/card-data.md) : format des cartes, chaîne de traitement, corrections manuelles
-- [docs/sources.md](docs/sources.md) : sources de données et choix de collecte
-- [docs/site.md](docs/site.md) : le site et son accessibilité
-- [docs/testing.md](docs/testing.md) : organisation des tests
+The detailed docs are in French.
 
-## Contribuer
+- [docs/api.md](docs/api.md): the public API and the admin API
+- [docs/card-data.md](docs/card-data.md): card format, processing pipeline, manual corrections
+- [docs/sources.md](docs/sources.md): data sources and collection choices
+- [docs/site.md](docs/site.md): the website and its accessibility
+- [docs/testing.md](docs/testing.md): how the tests are organized
 
-Le travail se fait sur `dev`, une branche par évolution, mergée dans `dev` ; `dev` part ensuite dans `main` par pull request. Les messages de commit suivent [Conventional Commits](https://www.conventionalcommits.org) (`feat:`, `fix:`, `chore:`…).
+## Contributing
 
-Une erreur dans une carte, un détenteur de droits qui souhaite le retrait d'un contenu, une suggestion : [ouvrez une issue](https://github.com/BileulDevs/Punk-Records/issues).
+Work happens on `dev`: one branch per change, merged into `dev`, then `dev` goes into `main` through a pull request. Commit messages follow [Conventional Commits](https://www.conventionalcommits.org) (`feat:`, `fix:`, `chore:`…).
+
+Found a mistake on a card, want content taken down as a rights holder, or have a suggestion? [Open an issue](https://github.com/BileulDevs/Punk-Records/issues).
