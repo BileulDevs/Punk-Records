@@ -13,6 +13,7 @@ import {
   TIMINGS,
 } from '#shared/schemas/card'
 import { MAX_LIMIT, SORT_FIELDS } from '#shared/schemas/card-list'
+import { RESTRICTION_KINDS } from '#shared/schemas/banlist'
 import { API_ERROR_CODES } from '#shared/schemas/error'
 
 type Json = Record<string, unknown>
@@ -179,6 +180,7 @@ export function openApiDocument(origin: string): Json {
     tags: [
       { name: 'Cards', description: 'Prints: search, filters and one card.' },
       { name: 'Sets', description: 'Sets and the prints of a set.' },
+      { name: 'Banlist', description: 'Banned cards and banned pairs.' },
       {
         name: 'Service',
         description: 'State of the service and this description.',
@@ -278,6 +280,23 @@ export function openApiDocument(origin: string): Json {
           ...curl(origin, '/api/sets/OP-01/cards?sort=power&order=desc'),
         },
       },
+      '/api/banlist': {
+        get: {
+          tags: ['Banlist'],
+          summary: 'List restrictions',
+          operationId: 'listRestrictions',
+          description:
+            'The official banlist: restrictions in force first, newest first, then lifted ones for the history. A restriction applies to every print of its card numbers.',
+          responses: {
+            '200': {
+              description: 'Every restriction, current and lifted.',
+              ...json({ type: 'array', items: ref('Restriction') }),
+            },
+            '429': ERRORS['429'],
+          },
+          ...curl(origin, '/api/banlist'),
+        },
+      },
       '/api/health': {
         get: {
           tags: ['Service'],
@@ -374,6 +393,57 @@ export function openApiDocument(origin: string): Json {
             },
           },
           required: ['code', 'name', 'cardCount', 'releasedAt', 'image'],
+        },
+        Restriction: {
+          type: 'object',
+          properties: {
+            kind: {
+              enum: [...RESTRICTION_KINDS],
+              description:
+                'BANNED: not allowed in a deck; RESTRICTED: at most maxCopies copies; PAIR: the two cards cannot share a deck.',
+            },
+            cards: {
+              type: 'array',
+              description:
+                'The card, or the two cards of a PAIR, described by their base print; name and type are null for a number not in the database.',
+              items: {
+                type: 'object',
+                properties: {
+                  code: { type: 'string' },
+                  name: { type: ['string', 'null'] },
+                  type: { enum: [...CARD_TYPES, null] },
+                  colors: { type: 'array', items: { enum: [...COLORS] } },
+                },
+                required: ['code', 'name', 'type', 'colors'],
+              },
+            },
+            maxCopies: {
+              type: ['integer', 'null'],
+              description: 'RESTRICTED only: the copies allowed.',
+            },
+            effectiveFrom: {
+              type: 'string',
+              format: 'date',
+              description: 'English (global) effective date.',
+            },
+            liftedAt: {
+              type: ['string', 'null'],
+              format: 'date',
+              description: 'Date it was lifted; null while in force.',
+            },
+            sourceUrl: {
+              type: ['string', 'null'],
+              description: 'Official notice.',
+            },
+          },
+          required: [
+            'kind',
+            'cards',
+            'maxCopies',
+            'effectiveFrom',
+            'liftedAt',
+            'sourceUrl',
+          ],
         },
         Health: {
           type: 'object',

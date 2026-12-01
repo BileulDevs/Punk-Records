@@ -164,6 +164,16 @@ Un nouveau set peut apporter une nouvelle rareté, un nouveau mot-clé ou un nou
 - une carte `MANUAL` en base n'est jamais écrasée par une version `SCRAPED` (une correction faite en base est conservée), mais une carte `MANUAL` venue de `data/corrections.json` la met à jour ;
 - aucune carte n'est supprimée.
 
+## Banlist
+
+[`data/banlist.json`](../data/banlist.json) tient la liste officielle des restrictions, à la main, d'après les annonces du site officiel (lien `sourceUrl` sur chaque entrée). `npm run banlist` la valide avec `shared/schemas/banlist.ts` puis remplace toute la table `Restriction` dans une transaction : le fichier fait foi.
+
+- `kind` : `BANNED` (interdite dans un deck), `RESTRICTED` (au plus `maxCopies` exemplaires ; aucune carte aujourd'hui) ou `PAIR` (les deux cartes de `cardCodes` ne peuvent pas être dans le même deck). Une carte liée à plusieurs autres donne une paire par entrée.
+- `cardCodes` : numéros de carte, sans suffixe de variante : la restriction vaut pour toutes les impressions.
+- `effectiveFrom` : date d'entrée en vigueur anglaise (globale) ; `liftedAt` : date de levée, absente tant que la restriction s'applique. Les entrées levées restent pour l'historique.
+
+À chaque nouvelle annonce : ajouter les entrées, renseigner `liftedAt` sur celles qui sont levées, puis relancer `npm run banlist`.
+
 ## Rapport d'import
 
 Chaque `npm run import` se termine par un rapport, affiché dans la console et enregistré dans `data/reports/import-<date>.json` :

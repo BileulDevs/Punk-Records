@@ -3,6 +3,7 @@
 const links = [
   { to: '/cards', label: 'Cartes' },
   { to: '/sets', label: 'Sets' },
+  { to: '/banlist', label: 'Banlist' },
   { to: '/api-docs', label: 'API' },
 ]
 
@@ -51,8 +52,9 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
           <AppLogo
             class="h-6 w-auto transition-transform duration-500 ease-[var(--ease-spring)] group-hover:-rotate-12"
           />
+          <!-- The egg alone on phones: the four links need the width. -->
           <span
-            class="display text-[0.95rem] tracking-[-0.02em] whitespace-nowrap"
+            class="display hidden text-[0.95rem] tracking-[-0.02em] whitespace-nowrap sm:inline"
             >Punk-Records</span
           >
         </NuxtLink>
