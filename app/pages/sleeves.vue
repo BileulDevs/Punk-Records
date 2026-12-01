@@ -210,7 +210,12 @@ usePageSeo({
             Aucune sleeve à ce nom.
           </p>
           <ul class="mt-6 grid grid-cols-3 gap-4 sm:grid-cols-4 xl:grid-cols-5">
-            <li v-for="s in pagedSleeves" :key="s.slug">
+            <li
+              v-for="(s, index) in pagedSleeves"
+              :key="s.slug"
+              class="animate-rise"
+              :style="{ animationDelay: `${Math.min(index, 12) * 35}ms` }"
+            >
               <button
                 type="button"
                 class="group w-full cursor-pointer text-left"
@@ -277,7 +282,12 @@ usePageSeo({
             class="mt-4 grid grid-cols-3 gap-3 transition-opacity sm:grid-cols-4 xl:grid-cols-6"
             :class="resultsStatus === 'pending' && 'opacity-50'"
           >
-            <li v-for="item in results?.data" :key="item.id">
+            <li
+              v-for="(item, index) in results?.data"
+              :key="item.id"
+              class="animate-rise"
+              :style="{ animationDelay: `${Math.min(index, 12) * 35}ms` }"
+            >
               <button
                 type="button"
                 class="group w-full cursor-pointer"
