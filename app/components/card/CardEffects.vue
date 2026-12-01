@@ -1,7 +1,11 @@
 <script setup lang="ts">
+import { KEYWORD_REMINDERS } from '#shared/card-values'
 import type { CardItem } from '#shared/schemas/card'
 
 defineProps<{ card: CardItem }>()
+
+const reminderOf = (keyword: string) =>
+  KEYWORD_REMINDERS[keyword as keyof typeof KEYWORD_REMINDERS]
 </script>
 
 <template>
@@ -17,15 +21,18 @@ defineProps<{ card: CardItem }>()
           : 'Aucun effet (carte vanilla).'
       }}
     </p>
-    <p v-if="card.keywords.length" class="mt-4 flex flex-wrap gap-2">
-      <EffectTag
-        v-for="keyword in card.keywords"
-        :key="keyword"
-        :label="keyword"
-        keyword
-      />
-    </p>
     <ul class="mt-4 divide-y divide-line border-y border-line">
+      <li v-for="keyword in card.keywords" :key="keyword" class="py-5">
+        <p class="text-[1.0625rem] leading-relaxed text-shell/90">
+          <EffectTag
+            :label="keyword"
+            keyword
+            class="mr-1.5 align-[0.12em]"
+          /><span v-if="reminderOf(keyword)" class="text-muted"
+            >({{ reminderOf(keyword) }})</span
+          >
+        </p>
+      </li>
       <li v-for="(effect, index) in card.effects" :key="index" class="py-5">
         <p class="text-[1.0625rem] leading-relaxed text-shell/90">
           <EffectTag

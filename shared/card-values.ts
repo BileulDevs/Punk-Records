@@ -66,6 +66,21 @@ export const KEYWORDS = [
   'Banish',
   'Unblockable',
 ] as const
+/**
+ * Reminder text printed after a keyword, the same on every card: the import drops it, the
+ * card page shows it from here.
+ */
+export const KEYWORD_REMINDERS: Record<(typeof KEYWORDS)[number], string> = {
+  Blocker:
+    'After your opponent declares an attack, you may rest this card to make it the new target of the attack.',
+  Rush: 'This card can attack on the turn in which it is played.',
+  'Rush: Character':
+    'This card can attack Characters on the turn in which it is played.',
+  'Double Attack': 'This card deals 2 damage.',
+  Banish:
+    'When this card deals damage, the target card is trashed without activating its Trigger.',
+  Unblockable: 'This card cannot be blocked.',
+}
 export const TIMINGS = [
   'passive',
   'onPlay',
