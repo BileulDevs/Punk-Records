@@ -397,6 +397,16 @@ describe('page /cards/:code', () => {
     expect(html).not.toMatch(/<img[^>]*onepiece-cardgame/)
   })
 
+  it('links a product to its set only when the set exists', async () => {
+    // "-ONE PIECE CARD THE BEST- [PRB-01]": PRB-01 is no set of the dataset, like a gift
+    // collection [GC-01] on the real list; the product stays text.
+    const html = await $fetch<string>('/cards/OP01-006?variant=r1', {
+      responseType: 'text',
+    })
+    expect(html).toContain('-ONE PIECE CARD THE BEST- [PRB-01]')
+    expect(html).not.toContain('href="/sets/PRB-01"')
+  })
+
   it('shows a variant and marks it among the prints', async () => {
     const html = await $fetch<string>('/cards/OP01-001?variant=p1', {
       responseType: 'text',
