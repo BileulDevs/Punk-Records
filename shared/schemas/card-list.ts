@@ -25,15 +25,19 @@ export const PaginationSchema = z.object({
   limit: z.coerce.number().int().min(1).max(MAX_LIMIT).default(20),
 })
 
-/** "a,b" or a repeated parameter (?a=1&a=2) as a non-empty list. */
-const list = <T extends z.ZodType>(item: T) =>
+/**
+ * "a,b" or a repeated parameter (?a=1&a=2) as a non-empty list. Free text (traits,
+ * illustrators) is only split by repetition: a comma belongs to names such as
+ * "Aidle Co., Ltd.".
+ */
+const list = <T extends z.ZodType>(item: T, { commas = true } = {}) =>
   z.preprocess(
     (value) =>
       value === undefined
         ? undefined
         : [value]
             .flat()
-            .flatMap((v) => String(v).split(','))
+            .flatMap((v) => (commas ? String(v).split(',') : [String(v)]))
             .map((v) => v.trim())
             .filter(Boolean),
     z.array(item).min(1).optional(),
@@ -60,9 +64,9 @@ export const CardListQuerySchema = PaginationSchema.extend({
   rarity: list(z.enum([...RARITIES, ...DON_RARITIES])),
   color: list(z.enum(COLORS)),
   attribute: list(z.enum(ATTRIBUTES)),
-  trait: list(z.string().min(1)),
+  trait: list(z.string().min(1), { commas: false }),
   /** Cards by an illustrator whose name contains one of these texts, ignoring case. */
-  artist: list(z.string().trim().min(1).max(100)),
+  artist: list(z.string().trim().min(1).max(100), { commas: false }),
   /** Cards with an effect of one of these timings ("onPlay"…); "trigger" includes [Trigger]. */
   timing: list(z.enum(TIMINGS)),
   keyword: list(z.enum(KEYWORDS)),

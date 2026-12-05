@@ -166,8 +166,12 @@ describe('GET /api/cards filters and sort', () => {
     ['trait=Nobody', []],
     // Every trait asked for, each matched loosely.
     ['trait=wano&trait=akazaya', ['OP01-037']],
-    ['trait=straw hat,impel', ['OP02-068']],
-    ['trait=straw hat,nobody', []],
+    ['trait=straw hat&trait=impel', ['OP02-068']],
+    ['trait=straw hat&trait=nobody', []],
+    // A comma is part of a trait or an illustrator name: only repetition makes a list.
+    ['trait=straw hat,impel', []],
+    ['artist=Studio Co., Ltd.', ['P-001']],
+    ['artist=Studio Co.&artist=Nobody', ['P-001']],
     ['artist=test ILLUS', ['P-001']],
     // A print with several illustrators is found by any of them.
     ['artist=second', ['P-001']],
@@ -468,7 +472,7 @@ describe('GET /api/traits and /api/artists', () => {
 
   it('lists every illustrator once, sorted', async () => {
     expect(await $fetch<string[]>('/api/artists')).toEqual([
-      'Second Painter',
+      'Second Studio Co., Ltd.',
       'Test Illustrator',
     ])
   })

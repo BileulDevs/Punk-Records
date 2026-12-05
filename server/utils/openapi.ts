@@ -46,11 +46,20 @@ const query = (name: string, schema: Json, description: string): Json => ({
   schema,
 })
 
-/** A list parameter: "a,b" (style form, explode false); repeating it works too. */
-const listQuery = (name: string, items: Json, description: string): Json => ({
+/**
+ * A list parameter: "a,b" (style form, explode false), repeating it works too. Free text,
+ * whose values may hold a comma, is a repeated parameter only: "?trait=a&trait=b"
+ * (explode true).
+ */
+const listQuery = (
+  name: string,
+  items: Json,
+  description: string,
+  { explode = false } = {},
+): Json => ({
   ...query(name, { type: 'array', items }, description),
   style: 'form',
-  explode: false,
+  explode,
 })
 
 const PAGINATION = [
@@ -104,12 +113,14 @@ const CARD_FILTERS = [
   listQuery(
     'trait',
     { type: 'string' },
-    'Cards with all of these traits, each matched as a trait containing the text, ignoring case. Known traits: GET /api/traits.',
+    'Cards with all of these traits, each matched as a trait containing the text, ignoring case. Repeat the parameter for several traits: a comma is part of a name. Known traits: GET /api/traits.',
+    { explode: true },
   ),
   listQuery(
     'artist',
     { type: 'string', maxLength: 100 },
-    'Cards by an illustrator whose name contains one of these texts, ignoring case. Known illustrators: GET /api/artists.',
+    'Cards by an illustrator whose name contains one of these texts, ignoring case. Repeat the parameter for several names: a comma is part of a name ("Aidle Co., Ltd."). Known illustrators: GET /api/artists.',
+    { explode: true },
   ),
   listQuery(
     'timing',

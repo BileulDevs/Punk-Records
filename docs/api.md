@@ -173,7 +173,7 @@ Toutes les impressions (bases et variantes), page par page, du set le plus ancie
 
 ### Filtres
 
-Tous optionnels, combinés entre eux (ET) et avec la pagination ; `meta.total` compte les cartes filtrées. Une liste s'écrit `a,b` ou en répétant le paramètre (`color=Red&color=Green`) : pour `attribute` et `trait`, la carte doit avoir toutes les valeurs (ET) ; pour `color`, toutes avec la rareté `L`, au moins une sinon ; pour les autres, au moins une (OU).
+Tous optionnels, combinés entre eux (ET) et avec la pagination ; `meta.total` compte les cartes filtrées. Une liste s'écrit `a,b` ou en répétant le paramètre (`color=Red&color=Green`) ; pour `trait` et `artist`, seulement en répétant le paramètre, car une virgule fait partie du nom (`artist=Aidle Co., Ltd.`) : pour `attribute` et `trait`, la carte doit avoir toutes les valeurs (ET) ; pour `color`, au moins une, sauf pour les Leaders quand la rareté `L` est demandée (voir `color`) ; pour les autres, au moins une (OU).
 
 | Paramètre              | Exemple                | Règle                                                                                                                                                                                                                                                                                        |
 | ---------------------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
