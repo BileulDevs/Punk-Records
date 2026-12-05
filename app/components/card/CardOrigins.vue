@@ -1,11 +1,23 @@
 <script setup lang="ts">
-import type { CardItem } from '#shared/schemas/card'
+import type { CardItem, SetResponse } from '#shared/schemas/card'
 
 const props = defineProps<{ card: CardItem }>()
 
+// A product name can carry a code that is not a set ("GIFT COLLECTION 2023 [GC-01]",
+// "Set Sail Deck Set [SD-01]"): only the codes of known sets become links.
+const { data: sets } = await useFetch<SetResponse[]>('/api/sets', {
+  key: 'sets',
+})
+const setCodes = computed(() => new Set(sets.value?.map((s) => s.code)))
+
 /** Products the card comes from, linked to their set when the name carries its code. */
 const products = computed(() =>
-  props.card.obtainedFrom.map((text) => ({ text, ...productSet(text) })),
+  props.card.obtainedFrom.map((text) => {
+    const { code, title } = productSet(text)
+    return code && setCodes.value.has(code)
+      ? { text, code, title }
+      : { text, code: null, title }
+  }),
 )
 </script>
 
