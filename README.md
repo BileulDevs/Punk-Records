@@ -47,7 +47,7 @@ docker compose up -d          # PostgreSQL on port 5432
 npx prisma migrate deploy     # creates the tables
 ```
 
-The `data/` folder is not versioned, except for the files kept by hand (corrections, banlist, products, sleeves…). To fill an empty database, fetch the cards from the official list and import them:
+The `data/` folder is not versioned, except for the files kept by hand (corrections, illustrators, banlist, products, sleeves…). To fill an empty database, fetch the cards from the official list and import them:
 
 ```sh
 npm run scrape -- --all       # official card list pages      → data/raw/scraped/

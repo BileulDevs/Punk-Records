@@ -1,12 +1,18 @@
 // Normalize the parsed cards (data/parsed/*.json), apply the manual corrections
-// (data/corrections.json) and validate each card with CardInputSchema.
+// (data/corrections.json) and validate each card with CardInputSchema, then add the
+// illustrators kept by hand (data/artists.json): the official list does not give them.
 // Valid cards go to data/normalized/<set>.json, invalid ones to data/rejects/<set>.json
 // with the detailed Zod issues. Usage: npm run normalize
 import { existsSync } from 'node:fs'
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { z } from 'zod'
-import { type CardInput, CardInputSchema } from '../shared/schemas/card.ts'
+import { cardId } from '../shared/card-data.ts'
+import {
+  type CardInput,
+  CardInputSchema,
+  PRINT_ID,
+} from '../shared/schemas/card.ts'
 import { addDonCards, validateDonCards } from './don-cards.ts'
 
 const ROOT = join(import.meta.dirname, '..')
@@ -15,6 +21,7 @@ const NORMALIZED_DIR = join(ROOT, 'data', 'normalized')
 const REJECTS_DIR = join(ROOT, 'data', 'rejects')
 const CORRECTIONS_FILE = join(ROOT, 'data', 'corrections.json')
 const DON_CARDS_FILE = join(ROOT, 'data', 'don-cards.json')
+const ARTISTS_FILE = join(ROOT, 'data', 'artists.json')
 
 export interface Reject {
   card: unknown
@@ -65,6 +72,35 @@ export function applyCorrections(
     cards: corrected,
     unmatched: corrections.filter((c) => !matched.has(c)),
   }
+}
+
+/** Illustrators of each print, by print id: { "OP01-001_p1": ["Name", "Other name"] }. */
+export const ArtistsSchema = z.record(
+  z
+    .string()
+    .regex(PRINT_ID, 'expected a print id like OP01-001 or OP01-001_p1'),
+  z.array(z.string().trim().min(1)).min(1),
+)
+export type Artists = z.infer<typeof ArtistsSchema>
+
+/**
+ * Give each card the illustrators data/artists.json lists for its print id; a card it
+ * does not list keeps none. Returns the ids it used: the caller reports the others, so a
+ * typo never goes unnoticed. The card stays SCRAPED: its official data is not corrected.
+ */
+export function applyArtists(
+  cards: CardInput[],
+  artists: Artists,
+): { cards: CardInput[]; matched: Set<string> } {
+  const matched = new Set<string>()
+  const withArtists = cards.map((card) => {
+    const id = cardId(card)
+    const names = artists[id]
+    if (!names) return card
+    matched.add(id)
+    return { ...card, artists: names }
+  })
+  return { cards: withArtists, matched }
 }
 
 /** "red" / "RED" -> "Red", "rush: character" -> "Rush: Character" */
@@ -184,6 +220,10 @@ async function main(): Promise<void> {
         .parse(JSON.parse(await readFile(CORRECTIONS_FILE, 'utf8')))
     : []
   const pending = new Set(corrections)
+  const artists = existsSync(ARTISTS_FILE)
+    ? ArtistsSchema.parse(JSON.parse(await readFile(ARTISTS_FILE, 'utf8')))
+    : {}
+  const artistsMatched = new Set<string>()
 
   await rm(NORMALIZED_DIR, { recursive: true, force: true })
   await rm(REJECTS_DIR, { recursive: true, force: true })
@@ -224,12 +264,23 @@ async function main(): Promise<void> {
   for (const error of don.errors) console.log(`invalid DON!!  ${error}`)
   validCount += don.cards.length
   for (const [set, cards] of addDonCards(bySet, don.cards)) {
-    await writeJson(NORMALIZED_DIR, `${set}.json`, cards)
+    const { cards: withArtists, matched } = applyArtists(cards, artists)
+    for (const id of matched) artistsMatched.add(id)
+    await writeJson(NORMALIZED_DIR, `${set}.json`, withArtists)
   }
-  console.log(
-    `${validCount} valid cards in ${NORMALIZED_DIR} (${don.cards.length} DON!!), ${rejectCount} rejected${rejectCount ? ` (see ${REJECTS_DIR})` : ''}, ${corrections.length - pending.size} corrected`,
+  const artistsUnmatched = Object.keys(artists).filter(
+    (id) => !artistsMatched.has(id),
   )
-  if (rejectCount > 0 || pending.size > 0 || don.errors.length > 0) {
+  for (const id of artistsUnmatched) console.log(`unmatched artists  ${id}`)
+  console.log(
+    `${validCount} valid cards in ${NORMALIZED_DIR} (${don.cards.length} DON!!), ${rejectCount} rejected${rejectCount ? ` (see ${REJECTS_DIR})` : ''}, ${corrections.length - pending.size} corrected, ${artistsMatched.size} with illustrators`,
+  )
+  if (
+    rejectCount > 0 ||
+    pending.size > 0 ||
+    don.errors.length > 0 ||
+    artistsUnmatched.length > 0
+  ) {
     process.exitCode = 1
   }
 }

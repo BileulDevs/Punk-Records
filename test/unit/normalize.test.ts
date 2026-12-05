@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import {
+  applyArtists,
   applyCorrections,
+  ArtistsSchema,
   cleanList,
   cleanNumber,
   cleanText,
@@ -205,5 +207,34 @@ describe('corrections', () => {
     expect(CorrectionSchema.safeParse({ ...traits, ...patch }).success).toBe(
       false,
     )
+  })
+})
+
+describe('artists', () => {
+  const [base, variant] = normalizeCards([
+    parsed,
+    { ...parsed, artVariant: 'p1' },
+  ]).valid
+
+  it('gives each listed print its illustrators, in order, and leaves the others empty', () => {
+    const { cards, matched } = applyArtists([base!, variant!], {
+      'OP01-001_p1': ['First Artist', 'Second Artist'],
+      'OP99-001': ['Nobody'],
+    })
+    expect(cards.map((c) => c.artists)).toEqual([
+      [],
+      ['First Artist', 'Second Artist'],
+    ])
+    // The card keeps its source: no official data was corrected.
+    expect(cards[1]!.source).toBe('SCRAPED')
+    // OP99-001 matched nothing: the caller reports it.
+    expect([...matched]).toEqual(['OP01-001_p1'])
+  })
+
+  it('accepts print ids with a non-empty list of names only', () => {
+    expect(ArtistsSchema.safeParse({ 'OP01-001': ['A'] }).success).toBe(true)
+    expect(ArtistsSchema.safeParse({ 'OP01-001': [] }).success).toBe(false)
+    expect(ArtistsSchema.safeParse({ 'OP01-001': [' '] }).success).toBe(false)
+    expect(ArtistsSchema.safeParse({ 'op01 001': ['A'] }).success).toBe(false)
   })
 })
