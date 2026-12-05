@@ -19,7 +19,12 @@ const specs = computed(() => {
       ? { label: t('card.specs.life'), value: dash(c.life), big: true }
       : { label: t('card.specs.cost'), value: dash(c.cost), big: true },
     { label: t('card.specs.power'), value: dash(c.power), big: true },
-    { label: t('card.specs.counter'), value: dash(c.counter), big: true },
+    {
+      label: t('card.specs.counter'),
+      // As printed on the card: "+1000".
+      value: c.counter === null ? '—' : `+${c.counter}`,
+      big: true,
+    },
     {
       label: t('card.specs.attribute'),
       value: c.attribute.join(' / ') || '—',
