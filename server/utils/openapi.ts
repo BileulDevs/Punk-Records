@@ -94,7 +94,7 @@ const CARD_FILTERS = [
   listQuery(
     'color',
     { enum: [...COLORS] },
-    'Cards with at least one of these colors. With rarity L (Leaders, the only cards with several colors), cards with all of them: rarity=L&color=Red,Green gives the red and green Leaders.',
+    'Cards with at least one of these colors. Once a Leader rarity (L) is in rarity, Leaders, the only cards with several colors, must have all of them: rarity=L,SR&color=Red,Green gives the red and green Leaders and the red or green SRs.',
   ),
   listQuery(
     'attribute',

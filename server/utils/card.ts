@@ -1,6 +1,10 @@
 import type { Prisma } from '../generated/prisma/client.ts'
 import type { CardListQuery, CardListResponse } from '#shared/schemas/card-list'
-import { type CardItem, CardInputSchema } from '#shared/schemas/card'
+import {
+  type CardItem,
+  CardInputSchema,
+  LEADER_RARITIES,
+} from '#shared/schemas/card'
 
 /** Relation to load with a card: its set code, which the API returns instead of setId. */
 export const CARD_INCLUDE = {
@@ -50,6 +54,19 @@ export async function cardWhere(
       ...(timing === 'trigger' ? [{ trigger: { not: null } }] : []),
     ]),
   }
+  // Colors are an OR (a card has one color), except for Leaders, the only cards with
+  // several: once a Leader rarity is picked, a Leader must have every color asked for, so
+  // rarity=L,SR&color=Red,Green gives the red and green Leaders and the red or green SRs.
+  // Leaders are told by their type, since some have another rarity (promos, special arts).
+  const leaderColors = query.color &&
+    query.rarity?.some((r) =>
+      (LEADER_RARITIES as readonly string[]).includes(r),
+    ) && {
+      OR: [
+        { type: 'Leader' as const, colors: { hasEvery: query.color } },
+        { type: { not: 'Leader' as const }, colors: { hasSome: query.color } },
+      ],
+    }
   // Every trait asked for, each matched loosely: "wano" and "straw hat" means cards with a
   // trait containing "wano" and one containing "straw hat".
   const traits = query.trait
@@ -59,17 +76,14 @@ export async function cardWhere(
     : []
   return {
     // Each alternative (set, timing, one trait) is its own condition: they combine with AND.
-    AND: [set, timing, ...traits].filter((c) => c !== undefined),
+    AND: [set, timing, leaderColors || undefined, ...traits].filter(
+      (c) => c !== undefined,
+    ),
     searchName: query.q && { contains: query.q },
     type: query.type && { in: query.type },
     rarity: query.rarity && { in: query.rarity },
-    // Only Leaders have several colors: with the Leader rarity, Red and Green means the
-    // cards of both colors; otherwise any of them, as every other card has one color.
-    colors:
-      query.color &&
-      (query.rarity?.includes('L')
-        ? { hasEvery: query.color }
-        : { hasSome: query.color }),
+    // Any of the colors, unless the Leader rule above applies.
+    colors: query.color && !leaderColors ? { hasSome: query.color } : undefined,
     // Every attribute asked for: Slash and Strike means cards with both.
     attribute: query.attribute && { hasEvery: query.attribute },
     keywords: query.keyword && { hasSome: query.keyword },

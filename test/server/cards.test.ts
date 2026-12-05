@@ -151,9 +151,12 @@ describe('GET /api/cards filters and sort', () => {
         'P-001',
       ],
     ],
-    // …and every one of them with the Leader rarity: no Leader of the dataset is both.
+    // …and every one of them for Leaders once the Leader rarity is picked: no Leader of
+    // the dataset is both, while the other rarities keep any of the colors.
     ['rarity=L&color=Red', ['OP01-001', 'OP01-001_p1']],
     ['rarity=L&color=Red,Green', []],
+    ['rarity=L,C&color=Red', ['OP01-001', 'OP01-001_p1', 'OP02-024']],
+    ['rarity=L,C&color=Red,Green', ['OP01-037', 'OP02-024', 'ST11-005']],
     ['attribute=Special', ['OP01-006', 'OP01-006_r1', 'P-001']],
     // Every attribute asked for, not any of them.
     ['attribute=Special,Strike', ['P-001']],
