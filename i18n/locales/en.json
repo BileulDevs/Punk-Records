@@ -301,7 +301,7 @@
     }
   },
   "sleeves": {
-    "eyebrow": "Simulator",
+    "eyebrow": "Accessories",
     "title": "Sleeves",
     "lead": "Slip a card into a sleeve and spin it around to see how it looks, front and back.",
     "loadError": "Sleeves can’t be loaded right now",

@@ -301,7 +301,7 @@
     }
   },
   "sleeves": {
-    "eyebrow": "Simulateur",
+    "eyebrow": "Accessoires",
     "title": "Sleeves",
     "lead": "Glissez une carte dans une sleeve et faites-la tourner pour voir le rendu, face et dos.",
     "loadError": "Les sleeves ne peuvent pas être chargées pour le moment",
