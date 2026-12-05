@@ -127,7 +127,8 @@ watch(
   (values) => (traits.value = values),
   { immediate: true },
 )
-const traitInput = useTemplateRef('traitInput')
+/** What is being typed in the trait field, not a filter until picked. */
+const traitDraft = ref('')
 
 async function setTraits(next: string[]) {
   traits.value = next
@@ -135,23 +136,22 @@ async function setTraits(next: string[]) {
   apply()
 }
 
-/** Adds what the field holds: a suggestion picked, or free text confirmed with Enter. */
-function addTrait() {
-  const input = traitInput.value
-  const value = input?.value.trim()
-  if (!input || !value) return
-  input.value = ''
+/** Adds a trait: a suggestion picked, or free text confirmed with Enter. */
+function addTrait(value: string) {
+  traitDraft.value = ''
   if (!traits.value.includes(value)) setTraits([...traits.value, value])
 }
 
-// A suggestion picked from the list fills the field with one of the known values.
-function onTraitInput() {
-  if (traitOptions.value.includes(traitInput.value?.value ?? '')) addTrait()
-}
-
-function onArtistInput(event: Event) {
-  const value = (event.target as HTMLInputElement).value
-  if (artistOptions.value.includes(value)) apply()
+// The illustrator field is a plain filter (it has a name); picking a suggestion applies it.
+const artist = ref('')
+watch(
+  () => queryValue(props.query, 'artist'),
+  (value) => (artist.value = value),
+  { immediate: true },
+)
+async function pickArtist() {
+  await nextTick()
+  apply()
 }
 </script>
 
@@ -324,43 +324,30 @@ function onArtistInput(event: Event) {
         </li>
       </ul>
       <!-- No name: the trait becomes a filter once picked or confirmed with Enter. -->
-      <input
+      <SuggestInput
         id="filter-trait"
-        ref="traitInput"
-        type="text"
-        list="trait-options"
-        maxlength="100"
-        autocomplete="off"
+        v-model="traitDraft"
+        :options="traitOptions"
+        :exclude="traits"
         :placeholder="$t('filters.traitPlaceholder')"
-        class="field"
-        @input="onTraitInput"
+        free-text
+        @pick="addTrait"
         @change.stop
-        @keydown.enter.prevent="addTrait"
       />
-      <datalist id="trait-options">
-        <option v-for="option in traitOptions" :key="option" :value="option" />
-      </datalist>
     </div>
 
     <div class="py-6">
       <label for="filter-artist" class="eyebrow mb-2 block">{{
         $t('filters.artist')
       }}</label>
-      <input
+      <SuggestInput
         id="filter-artist"
+        v-model="artist"
         name="artist"
-        type="text"
-        maxlength="100"
-        list="artist-options"
-        autocomplete="off"
+        :options="artistOptions"
         :placeholder="$t('filters.artistPlaceholder')"
-        :value="queryValue(query, 'artist')"
-        class="field"
-        @input="onArtistInput"
+        @pick="pickArtist"
       />
-      <datalist id="artist-options">
-        <option v-for="option in artistOptions" :key="option" :value="option" />
-      </datalist>
     </div>
 
     <div class="grid grid-cols-2 gap-2 py-6">
