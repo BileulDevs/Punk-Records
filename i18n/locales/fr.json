@@ -82,6 +82,8 @@
     "min": "min",
     "max": "max",
     "trait": "Trait",
+    "traitPlaceholder": "Ajouter un trait…",
+    "removeTrait": "Retirer le trait {value}",
     "artist": "Illustrateur",
     "artistPlaceholder": "Nom de l'illustrateur",
     "sortBy": "Trier par",

@@ -82,6 +82,8 @@
     "min": "min",
     "max": "max",
     "trait": "Trait",
+    "traitPlaceholder": "Add a trait…",
+    "removeTrait": "Remove the trait {value}",
     "artist": "Illustrator",
     "artistPlaceholder": "Illustrator name",
     "sortBy": "Sort by",

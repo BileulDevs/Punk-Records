@@ -446,3 +446,27 @@ describe('card images', () => {
     expect(page).toMatch(/<img[^>]*src="\/images\/cards\/OP01-001\.png"/)
   })
 })
+
+describe('GET /api/traits and /api/artists', () => {
+  it('lists every trait once, sorted ignoring case', async () => {
+    expect(await $fetch<string[]>('/api/traits')).toEqual([
+      'FILM',
+      'Fish-Man',
+      'Impel Down',
+      'Land of Wano',
+      'Music',
+      'Straw Hat Crew',
+      'Supernovas',
+      'The Akazaya Nine',
+      'The Seven Warlords of the Sea',
+      'Whitebeard Pirates',
+    ])
+  })
+
+  it('lists every illustrator once, sorted', async () => {
+    expect(await $fetch<string[]>('/api/artists')).toEqual([
+      'Second Painter',
+      'Test Illustrator',
+    ])
+  })
+})

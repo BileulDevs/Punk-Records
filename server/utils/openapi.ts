@@ -104,12 +104,12 @@ const CARD_FILTERS = [
   listQuery(
     'trait',
     { type: 'string' },
-    'Cards with all of these traits, each matched as a trait containing the text, ignoring case.',
+    'Cards with all of these traits, each matched as a trait containing the text, ignoring case. Known traits: GET /api/traits.',
   ),
   listQuery(
     'artist',
     { type: 'string', maxLength: 100 },
-    'Cards by an illustrator whose name contains one of these texts, ignoring case.',
+    'Cards by an illustrator whose name contains one of these texts, ignoring case. Known illustrators: GET /api/artists.',
   ),
   listQuery(
     'timing',
@@ -348,6 +348,40 @@ export function openApiDocument(origin: string): Json {
             ...ERRORS,
           },
           ...curl(origin, '/api/sleeves/sleeve-15-enel'),
+        },
+      },
+      '/api/traits': {
+        get: {
+          tags: ['Cards'],
+          summary: 'List traits',
+          operationId: 'listTraits',
+          description:
+            'Every trait printed on a card, sorted, for suggestions in a trait filter.',
+          responses: {
+            '200': {
+              description: 'The traits.',
+              ...json({ type: 'array', items: { type: 'string' } }),
+            },
+            '429': ERRORS['429'],
+          },
+          ...curl(origin, '/api/traits'),
+        },
+      },
+      '/api/artists': {
+        get: {
+          tags: ['Cards'],
+          summary: 'List illustrators',
+          operationId: 'listArtists',
+          description:
+            'Every illustrator credited on a card, sorted, for suggestions in an illustrator filter.',
+          responses: {
+            '200': {
+              description: 'The illustrators.',
+              ...json({ type: 'array', items: { type: 'string' } }),
+            },
+            '429': ERRORS['429'],
+          },
+          ...curl(origin, '/api/artists'),
         },
       },
       '/api/banlist': {
