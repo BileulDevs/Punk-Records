@@ -171,6 +171,9 @@ describe('GET /api/cards filters and sort', () => {
     // A comma is part of a trait or an illustrator name: only repetition makes a list.
     ['trait=straw hat,impel', []],
     ['artist=Studio Co., Ltd.', ['P-001']],
+    // A known name means that name only; a part of one, every name containing it.
+    ['artist=STUDIO', ['OP02-024']],
+    ['artist=studi', ['OP02-024', 'P-001']],
     ['artist=Studio Co.&artist=Nobody', ['P-001']],
     ['artist=test ILLUS', ['P-001']],
     // A print with several illustrators is found by any of them.
@@ -473,6 +476,7 @@ describe('GET /api/traits and /api/artists', () => {
   it('lists every illustrator once, sorted', async () => {
     expect(await $fetch<string[]>('/api/artists')).toEqual([
       'Second Studio Co., Ltd.',
+      'Studio',
       'Test Illustrator',
     ])
   })

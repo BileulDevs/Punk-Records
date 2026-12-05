@@ -126,9 +126,10 @@ export async function distinctValues(
 }
 
 /**
- * For each input, the stored values of a text-array column containing it, ignoring case
- * ("wano" → "Land of Wano", "oda" → "Eiichiro Oda"): Prisma array filters are exact and
- * case-sensitive. One query, whatever the number of inputs.
+ * For each input, the stored values of a text-array column it names, ignoring case: the
+ * value equal to it when there is one (picked from the suggestions), else every value
+ * containing it ("wano" → "Land of Wano", "oda" → "Eiichiro Oda"). Prisma array filters
+ * are exact and case-sensitive. One query, whatever the number of inputs.
  */
 async function canonicalGroups(
   column: SuggestedColumn,
@@ -138,6 +139,10 @@ async function canonicalGroups(
   const values = rows.map((r) => r.value)
   return inputs.map((input) => {
     const wanted = input.toLowerCase()
+    // A known value, as picked from the suggestions, means that value only: "Navy" is not
+    // "Former Navy", "Tanaka" not "Shinnosuke Tanaka".
+    const exact = values.filter((v) => v.toLowerCase() === wanted)
+    if (exact.length > 0) return exact
     const found = values.filter((v) => v.toLowerCase().includes(wanted))
     // No known value: keep the input so the condition matches nothing.
     return found.length > 0 ? found : [input]
