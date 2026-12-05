@@ -4,8 +4,8 @@ const { t } = useI18n()
 const links = computed(() => [
   { to: '/cards', label: t('nav.cards') },
   { to: '/sets', label: t('nav.sets') },
-  { to: '/banlist', label: t('nav.banlist') },
   { to: '/sleeves', label: t('nav.sleeves') },
+  { to: '/banlist', label: t('nav.banlist') },
   { to: '/api-docs', label: t('nav.api') },
 ])
 
