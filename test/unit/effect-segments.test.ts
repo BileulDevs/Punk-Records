@@ -20,6 +20,23 @@ describe('effectSegments', () => {
     ])
   })
 
+  it('boxes the effect timings and turn tags named in the text', () => {
+    expect(effectSegments('Your [On Play] effects are negated.')).toEqual([
+      { text: 'Your ' },
+      { tag: 'On Play', keyword: false },
+      { text: ' effects are negated.' },
+    ])
+    expect(
+      effectSegments("[Counter] [Once Per Turn] on [Opponent's Turn]"),
+    ).toEqual([
+      { tag: 'Counter', keyword: false },
+      { text: ' ' },
+      { tag: 'Once Per Turn', keyword: false },
+      { text: ' on ' },
+      { tag: "Opponent's Turn", keyword: false },
+    ])
+  })
+
   it('keeps text without boxed terms whole', () => {
     expect(effectSegments('Draw 1 card.')).toEqual([{ text: 'Draw 1 card.' }])
   })

@@ -4,29 +4,6 @@ import type { Effect, Timing } from '#shared/schemas/card'
 /** A piece of effect text: plain words, or a bracketed term printed as a colored box. */
 export type EffectSegment = { text: string } | { tag: string; keyword: boolean }
 
-// Bracketed terms boxed inside the text, as on the cards: [Trigger] and the keywords
-// ([Blocker], [Rush]…). Other brackets are card names ("[Uta]") and stay text.
-const BOXED = ['Trigger', ...KEYWORDS]
-const BOXED_PATTERN = new RegExp(
-  `\\[(${BOXED.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})\\]`,
-  'g',
-)
-
-/** Effect text split around its boxed terms: "with a [Trigger] gain" → text, tag, text. */
-export function effectSegments(text: string): EffectSegment[] {
-  const segments: EffectSegment[] = []
-  let last = 0
-  for (const match of text.matchAll(BOXED_PATTERN)) {
-    if (match.index > last)
-      segments.push({ text: text.slice(last, match.index) })
-    const tag = match[1]!
-    segments.push({ tag, keyword: tag !== 'Trigger' })
-    last = match.index + match[0].length
-  }
-  if (last < text.length) segments.push({ text: text.slice(last) })
-  return segments
-}
-
 /** Tags of an effect as printed on the card (the card data is in English). */
 export const TIMING_TAGS: Record<Timing, string | null> = {
   passive: null,
@@ -40,6 +17,35 @@ export const TIMING_TAGS: Record<Timing, string | null> = {
   onYourOpponentsAttack: "On Your Opponent's Attack",
   onBlock: 'On Block',
   trigger: 'Trigger',
+}
+
+// Bracketed terms boxed inside the text, as on the cards: the effect timings ("Your
+// [On Play] effects are negated", "[Main]", "[Counter]"…), the turn tags and the keywords
+// ([Blocker], [Rush]…). Other brackets are card names ("[Uta]") and stay text.
+const KEYWORD_SET = new Set<string>(KEYWORDS)
+const BOXED = [
+  ...Object.values(TIMING_TAGS).filter((tag): tag is string => tag !== null),
+  'Once Per Turn',
+  'Your Turn',
+  "Opponent's Turn",
+  ...KEYWORDS,
+]
+const escape = (term: string) => term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+const BOXED_PATTERN = new RegExp(`\\[(${BOXED.map(escape).join('|')})\\]`, 'g')
+
+/** Effect text split around its boxed terms: "with a [Trigger] gain" → text, tag, text. */
+export function effectSegments(text: string): EffectSegment[] {
+  const segments: EffectSegment[] = []
+  let last = 0
+  for (const match of text.matchAll(BOXED_PATTERN)) {
+    if (match.index > last)
+      segments.push({ text: text.slice(last, match.index) })
+    const tag = match[1]!
+    segments.push({ tag, keyword: KEYWORD_SET.has(tag) })
+    last = match.index + match[0].length
+  }
+  if (last < text.length) segments.push({ text: text.slice(last) })
+  return segments
 }
 
 export function effectTags(effect: Effect): string[] {
