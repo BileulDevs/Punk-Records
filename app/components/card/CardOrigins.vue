@@ -22,14 +22,17 @@ const products = computed(() =>
       </ul>
     </section>
 
-    <section v-if="card.artist" aria-labelledby="artist-title">
-      <h2 id="artist-title" class="eyebrow">{{ $t('card.artist') }}</h2>
-      <NuxtLink
-        :to="{ path: '/cards', query: { artist: card.artist } }"
-        class="chip mt-4"
-      >
-        {{ card.artist }}
-      </NuxtLink>
+    <section v-if="card.artists.length" aria-labelledby="artist-title">
+      <h2 id="artist-title" class="eyebrow">
+        {{ $t('card.artist', card.artists.length) }}
+      </h2>
+      <ul class="mt-4 flex flex-wrap gap-1.5">
+        <li v-for="artist in card.artists" :key="artist">
+          <NuxtLink :to="{ path: '/cards', query: { artist } }" class="chip">
+            {{ artist }}
+          </NuxtLink>
+        </li>
+      </ul>
     </section>
 
     <section v-if="products.length" aria-labelledby="products-title">

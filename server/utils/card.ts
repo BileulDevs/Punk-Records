@@ -59,9 +59,13 @@ export async function cardWhere(
     colors: query.color && { hasSome: query.color },
     // Every attribute asked for: Slash and Strike means cards with both.
     attribute: query.attribute && { hasEvery: query.attribute },
-    traits: query.trait && { hasSome: await canonicalTraits(query.trait) },
+    traits: query.trait && {
+      hasSome: await canonicalValues('traits', query.trait),
+    },
     keywords: query.keyword && { hasSome: query.keyword },
-    artist: query.artist && { contains: query.artist, mode: 'insensitive' },
+    artists: query.artist && {
+      hasSome: await canonicalValues('artists', query.artist),
+    },
     cost: range(query.costMin, query.costMax),
     power: range(query.powerMin, query.powerMax),
     artVariant:
@@ -73,19 +77,32 @@ export async function cardWhere(
   }
 }
 
+/** Every distinct value of a text-array column, one query per column (no raw identifier). */
+const DISTINCT_VALUES = {
+  traits: () =>
+    prisma.$queryRaw<{ value: string }[]>`
+      SELECT DISTINCT unnest(traits) AS value FROM "Card"`,
+  artists: () =>
+    prisma.$queryRaw<{ value: string }[]>`
+      SELECT DISTINCT unnest(artists) AS value FROM "Card"`,
+}
+
 /**
- * Stored traits containing one of the inputs, ignoring case ("wano" → "Land of Wano"):
- * Prisma array filters are exact and case-sensitive.
+ * Stored values of a text-array column containing one of the inputs, ignoring case
+ * ("wano" → "Land of Wano", "oda" → "Eiichiro Oda"): Prisma array filters are exact and
+ * case-sensitive.
  */
-async function canonicalTraits(traits: string[]): Promise<string[]> {
-  const wanted = traits.map((t) => t.toLowerCase())
-  const rows = await prisma.$queryRaw<{ trait: string }[]>`
-    SELECT DISTINCT unnest(traits) AS trait FROM "Card"`
+async function canonicalValues(
+  column: keyof typeof DISTINCT_VALUES,
+  inputs: string[],
+): Promise<string[]> {
+  const wanted = inputs.map((i) => i.toLowerCase())
+  const rows = await DISTINCT_VALUES[column]()
   const found = rows
-    .map((r) => r.trait)
-    .filter((t) => wanted.some((w) => t.toLowerCase().includes(w)))
-  // No known trait: keep the input so the filter matches nothing.
-  return found.length > 0 ? found : traits
+    .map((r) => r.value)
+    .filter((v) => wanted.some((w) => v.toLowerCase().includes(w)))
+  // No known value: keep the input so the filter matches nothing.
+  return found.length > 0 ? found : inputs
 }
 
 /**

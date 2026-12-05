@@ -61,8 +61,8 @@ export const CardListQuerySchema = PaginationSchema.extend({
   color: list(z.enum(COLORS)),
   attribute: list(z.enum(ATTRIBUTES)),
   trait: list(z.string().min(1)),
-  /** Illustrator name containing this text, ignoring case. */
-  artist: z.string().trim().min(1).max(100).optional(),
+  /** Cards by an illustrator whose name contains one of these texts, ignoring case. */
+  artist: list(z.string().trim().min(1).max(100)),
   /** Cards with an effect of one of these timings ("onPlay"…); "trigger" includes [Trigger]. */
   timing: list(z.enum(TIMINGS)),
   keyword: list(z.enum(KEYWORDS)),
