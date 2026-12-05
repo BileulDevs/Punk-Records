@@ -137,6 +137,26 @@ describe('GET /api/cards filters and sort', () => {
     ['type=Event&type=Stage', ['OP02-024', 'OP02-068', 'ST11-005']],
     ['rarity=SP CARD,P', ['EB01-023_p1', 'P-001']],
     ['color=Green', ['OP01-037', 'ST11-005']],
+    // Any color asked for, since only Leaders have several colors…
+    [
+      'color=Red,Green',
+      [
+        'OP01-001',
+        'OP01-001_p1',
+        'OP01-006',
+        'OP01-006_r1',
+        'OP01-037',
+        'OP02-024',
+        'ST11-005',
+        'P-001',
+      ],
+    ],
+    // …and every one of them for Leaders once the Leader rarity is picked: no Leader of
+    // the dataset is both, while the other rarities keep any of the colors.
+    ['rarity=L&color=Red', ['OP01-001', 'OP01-001_p1']],
+    ['rarity=L&color=Red,Green', []],
+    ['rarity=L,C&color=Red', ['OP01-001', 'OP01-001_p1', 'OP02-024']],
+    ['rarity=L,C&color=Red,Green', ['OP01-037', 'OP02-024', 'ST11-005']],
     ['attribute=Special', ['OP01-006', 'OP01-006_r1', 'P-001']],
     // Every attribute asked for, not any of them.
     ['attribute=Special,Strike', ['P-001']],
@@ -144,6 +164,17 @@ describe('GET /api/cards filters and sort', () => {
     ['trait=land of wano', ['OP01-006', 'OP01-006_r1', 'OP01-037']],
     ['trait=WANO', ['OP01-006', 'OP01-006_r1', 'OP01-037']],
     ['trait=Nobody', []],
+    // Every trait asked for, each matched loosely.
+    ['trait=wano&trait=akazaya', ['OP01-037']],
+    ['trait=straw hat&trait=impel', ['OP02-068']],
+    ['trait=straw hat&trait=nobody', []],
+    // A comma is part of a trait or an illustrator name: only repetition makes a list.
+    ['trait=straw hat,impel', []],
+    ['artist=Studio Co., Ltd.', ['P-001']],
+    // A known name means that name only; a part of one, every name containing it.
+    ['artist=STUDIO', ['OP02-024']],
+    ['artist=studi', ['OP02-024', 'P-001']],
+    ['artist=Studio Co.&artist=Nobody', ['P-001']],
     ['artist=test ILLUS', ['P-001']],
     // A print with several illustrators is found by any of them.
     ['artist=second', ['P-001']],
@@ -423,5 +454,30 @@ describe('card images', () => {
       responseType: 'text',
     })
     expect(page).toMatch(/<img[^>]*src="\/images\/cards\/OP01-001\.png"/)
+  })
+})
+
+describe('GET /api/traits and /api/artists', () => {
+  it('lists every trait once, sorted ignoring case', async () => {
+    expect(await $fetch<string[]>('/api/traits')).toEqual([
+      'FILM',
+      'Fish-Man',
+      'Impel Down',
+      'Land of Wano',
+      'Music',
+      'Straw Hat Crew',
+      'Supernovas',
+      'The Akazaya Nine',
+      'The Seven Warlords of the Sea',
+      'Whitebeard Pirates',
+    ])
+  })
+
+  it('lists every illustrator once, sorted', async () => {
+    expect(await $fetch<string[]>('/api/artists')).toEqual([
+      'Second Studio Co., Ltd.',
+      'Studio',
+      'Test Illustrator',
+    ])
   })
 })

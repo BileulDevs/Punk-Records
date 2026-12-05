@@ -46,11 +46,20 @@ const query = (name: string, schema: Json, description: string): Json => ({
   schema,
 })
 
-/** A list parameter: "a,b" (style form, explode false); repeating it works too. */
-const listQuery = (name: string, items: Json, description: string): Json => ({
+/**
+ * A list parameter: "a,b" (style form, explode false), repeating it works too. Free text,
+ * whose values may hold a comma, is a repeated parameter only: "?trait=a&trait=b"
+ * (explode true).
+ */
+const listQuery = (
+  name: string,
+  items: Json,
+  description: string,
+  { explode = false } = {},
+): Json => ({
   ...query(name, { type: 'array', items }, description),
   style: 'form',
-  explode: false,
+  explode,
 })
 
 const PAGINATION = [
@@ -94,7 +103,7 @@ const CARD_FILTERS = [
   listQuery(
     'color',
     { enum: [...COLORS] },
-    'Cards with at least one of these colors.',
+    'Cards with at least one of these colors. Once a Leader rarity (L) is in rarity, Leaders, the only cards with several colors, must have all of them: rarity=L,SR&color=Red,Green gives the red and green Leaders and the red or green SRs.',
   ),
   listQuery(
     'attribute',
@@ -104,12 +113,14 @@ const CARD_FILTERS = [
   listQuery(
     'trait',
     { type: 'string' },
-    'Traits containing this text, ignoring case.',
+    'Cards with all of these traits, each matched as a trait containing the text, ignoring case. Repeat the parameter for several traits: a comma is part of a name. Known traits: GET /api/traits.',
+    { explode: true },
   ),
   listQuery(
     'artist',
     { type: 'string', maxLength: 100 },
-    'Cards by an illustrator whose name contains one of these texts, ignoring case.',
+    'Cards by an illustrator whose name contains one of these texts, ignoring case. Repeat the parameter for several names: a comma is part of a name ("Aidle Co., Ltd."). Known illustrators: GET /api/artists.',
+    { explode: true },
   ),
   listQuery(
     'timing',
@@ -348,6 +359,40 @@ export function openApiDocument(origin: string): Json {
             ...ERRORS,
           },
           ...curl(origin, '/api/sleeves/sleeve-15-enel'),
+        },
+      },
+      '/api/traits': {
+        get: {
+          tags: ['Cards'],
+          summary: 'List traits',
+          operationId: 'listTraits',
+          description:
+            'Every trait printed on a card, sorted, for suggestions in a trait filter.',
+          responses: {
+            '200': {
+              description: 'The traits.',
+              ...json({ type: 'array', items: { type: 'string' } }),
+            },
+            '429': ERRORS['429'],
+          },
+          ...curl(origin, '/api/traits'),
+        },
+      },
+      '/api/artists': {
+        get: {
+          tags: ['Cards'],
+          summary: 'List illustrators',
+          operationId: 'listArtists',
+          description:
+            'Every illustrator credited on a card, sorted, for suggestions in an illustrator filter.',
+          responses: {
+            '200': {
+              description: 'The illustrators.',
+              ...json({ type: 'array', items: { type: 'string' } }),
+            },
+            '429': ERRORS['429'],
+          },
+          ...curl(origin, '/api/artists'),
         },
       },
       '/api/banlist': {

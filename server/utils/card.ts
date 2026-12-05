@@ -1,6 +1,10 @@
 import type { Prisma } from '../generated/prisma/client.ts'
 import type { CardListQuery, CardListResponse } from '#shared/schemas/card-list'
-import { type CardItem, CardInputSchema } from '#shared/schemas/card'
+import {
+  type CardItem,
+  CardInputSchema,
+  LEADER_RARITIES,
+} from '#shared/schemas/card'
 
 /** Relation to load with a card: its set code, which the API returns instead of setId. */
 export const CARD_INCLUDE = {
@@ -50,21 +54,42 @@ export async function cardWhere(
       ...(timing === 'trigger' ? [{ trigger: { not: null } }] : []),
     ]),
   }
+  // Colors are an OR (a card has one color), except for Leaders, the only cards with
+  // several: once a Leader rarity is picked, a Leader must have every color asked for, so
+  // rarity=L,SR&color=Red,Green gives the red and green Leaders and the red or green SRs.
+  // Leaders are told by their type, since some have another rarity (promos, special arts).
+  const leaderColors = query.color &&
+    query.rarity?.some((r) =>
+      (LEADER_RARITIES as readonly string[]).includes(r),
+    ) && {
+      OR: [
+        { type: 'Leader' as const, colors: { hasEvery: query.color } },
+        { type: { not: 'Leader' as const }, colors: { hasSome: query.color } },
+      ],
+    }
+  // Every trait asked for, each matched loosely: "wano" and "straw hat" means cards with a
+  // trait containing "wano" and one containing "straw hat".
+  const traits = query.trait
+    ? (await canonicalGroups('traits', query.trait)).map((group) => ({
+        traits: { hasSome: group },
+      }))
+    : []
   return {
-    // Each alternative (set, timing) is its own OR, so they combine with AND.
-    AND: [set, timing].filter((c) => c !== undefined),
+    // Each alternative (set, timing, one trait) is its own condition: they combine with AND.
+    AND: [set, timing, leaderColors || undefined, ...traits].filter(
+      (c) => c !== undefined,
+    ),
     searchName: query.q && { contains: query.q },
     type: query.type && { in: query.type },
     rarity: query.rarity && { in: query.rarity },
-    colors: query.color && { hasSome: query.color },
+    // Any of the colors, unless the Leader rule above applies.
+    colors: query.color && !leaderColors ? { hasSome: query.color } : undefined,
     // Every attribute asked for: Slash and Strike means cards with both.
     attribute: query.attribute && { hasEvery: query.attribute },
-    traits: query.trait && {
-      hasSome: await canonicalValues('traits', query.trait),
-    },
     keywords: query.keyword && { hasSome: query.keyword },
+    // Any of the illustrators asked for.
     artists: query.artist && {
-      hasSome: await canonicalValues('artists', query.artist),
+      hasSome: (await canonicalGroups('artists', query.artist)).flat(),
     },
     cost: range(query.costMin, query.costMax),
     power: range(query.powerMin, query.powerMax),
@@ -87,22 +112,41 @@ const DISTINCT_VALUES = {
       SELECT DISTINCT unnest(artists) AS value FROM "Card"`,
 }
 
-/**
- * Stored values of a text-array column containing one of the inputs, ignoring case
- * ("wano" → "Land of Wano", "oda" → "Eiichiro Oda"): Prisma array filters are exact and
- * case-sensitive.
- */
-async function canonicalValues(
-  column: keyof typeof DISTINCT_VALUES,
-  inputs: string[],
+/** Columns whose values are suggested to the filters: GET /api/traits and /api/artists. */
+export type SuggestedColumn = keyof typeof DISTINCT_VALUES
+
+/** Every value of a text-array column, sorted as a reader expects ("a" before "B"). */
+export async function distinctValues(
+  column: SuggestedColumn,
 ): Promise<string[]> {
-  const wanted = inputs.map((i) => i.toLowerCase())
   const rows = await DISTINCT_VALUES[column]()
-  const found = rows
+  return rows
     .map((r) => r.value)
-    .filter((v) => wanted.some((w) => v.toLowerCase().includes(w)))
-  // No known value: keep the input so the filter matches nothing.
-  return found.length > 0 ? found : inputs
+    .sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }))
+}
+
+/**
+ * For each input, the stored values of a text-array column it names, ignoring case: the
+ * value equal to it when there is one (picked from the suggestions), else every value
+ * containing it ("wano" → "Land of Wano", "oda" → "Eiichiro Oda"). Prisma array filters
+ * are exact and case-sensitive. One query, whatever the number of inputs.
+ */
+async function canonicalGroups(
+  column: SuggestedColumn,
+  inputs: string[],
+): Promise<string[][]> {
+  const rows = await DISTINCT_VALUES[column]()
+  const values = rows.map((r) => r.value)
+  return inputs.map((input) => {
+    const wanted = input.toLowerCase()
+    // A known value, as picked from the suggestions, means that value only: "Navy" is not
+    // "Former Navy", "Tanaka" not "Shinnosuke Tanaka".
+    const exact = values.filter((v) => v.toLowerCase() === wanted)
+    if (exact.length > 0) return exact
+    const found = values.filter((v) => v.toLowerCase().includes(wanted))
+    // No known value: keep the input so the condition matches nothing.
+    return found.length > 0 ? found : [input]
+  })
 }
 
 /**

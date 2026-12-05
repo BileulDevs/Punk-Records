@@ -49,6 +49,11 @@ export const RARITIES = [
   'SP CARD',
   'TR',
 ] as const
+/**
+ * Rarities of Leader cards: picking one in the filters makes several colors an AND for the
+ * Leaders (the only cards with more than one color). Add a new Leader rarity here.
+ */
+export const LEADER_RARITIES: readonly (typeof RARITIES)[number][] = ['L']
 /** "?" is printed on a few cards (Imu, Saint Gunko). */
 export const ATTRIBUTES = [
   'Slash',
