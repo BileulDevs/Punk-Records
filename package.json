@@ -17,6 +17,7 @@
     "parse": "node scripts/parse.ts",
     "normalize": "node scripts/normalize.ts",
     "import": "node scripts/import.ts",
+    "seed": "node scripts/seed.ts",
     "images": "node scripts/images.ts",
     "set-images": "node scripts/set-images.ts",
     "banlist": "node scripts/banlist.ts",
