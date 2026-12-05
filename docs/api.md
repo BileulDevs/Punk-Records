@@ -173,7 +173,7 @@ Toutes les impressions (bases et variantes), page par page, du set le plus ancie
 
 ### Filtres
 
-Tous optionnels, combinés entre eux (ET) et avec la pagination ; `meta.total` compte les cartes filtrées. Une liste s'écrit `a,b` ou en répétant le paramètre (`color=Red&color=Green`) : la carte doit correspondre à au moins une valeur, sauf pour `attribute`, où elle doit les avoir toutes.
+Tous optionnels, combinés entre eux (ET) et avec la pagination ; `meta.total` compte les cartes filtrées. Une liste s'écrit `a,b` ou en répétant le paramètre (`color=Red&color=Green`) : pour `attribute` et `trait`, la carte doit avoir toutes les valeurs (ET) ; pour `color`, toutes avec la rareté `L`, au moins une sinon ; pour les autres, au moins une (OU).
 
 | Paramètre              | Exemple                | Règle                                                                                                                                                              |
 | ---------------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -182,9 +182,9 @@ Tous optionnels, combinés entre eux (ET) et avec la pagination ; `meta.total` c
 | `includeReleased`      | `includeReleased=true` | Avec `set` : ajoute les impressions d'autres numéros sorties dans ces sets, comme les SP et réimpressions d'un extra ou premium booster (`OP17-109_p1` dans EB-05) |
 | `type`                 | `type=Leader`          | `Leader`, `Character`, `Event`, `Stage`                                                                                                                            |
 | `rarity`               | `rarity=SR,SEC`        | Raretés du schéma (`SP CARD` avec son espace)                                                                                                                      |
-| `color`                | `color=Red,Green`      | Au moins une de ces couleurs                                                                                                                                       |
+| `color`                | `color=Red,Green`      | Au moins une de ces couleurs ; avec `rarity=L` (les Leaders, seules cartes multicolores), toutes : `rarity=L&color=Red,Green` donne les Leaders rouges et verts    |
 | `attribute`            | `attribute=Slash`      | Tous ces attributs (ET) : `Slash,Strike` donne les cartes qui ont les deux                                                                                         |
-| `trait`                | `trait=Straw Hat Crew` | Trait qui contient ce texte, insensible à la casse                                                                                                                 |
+| `trait`                | `trait=Straw Hat Crew` | Tous ces traits, chacun cherché comme un trait qui contient le texte, insensible à la casse                                                                        |
 | `artist`               | `artist=Oda`           | Un illustrateur de la carte dont le nom contient ce texte, insensible à la casse                                                                                   |
 | `timing`               | `timing=onPlay`        | Au moins un effet de ces moments (`onPlay`, `whenAttacking`, `activateMain`, `counter`…) ; `trigger` inclut le [Trigger] de la carte                               |
 | `keyword`              | `keyword=Blocker`      | Au moins un de ces mots-clés permanents (`Blocker`, `Rush`, `Double Attack`…)                                                                                      |

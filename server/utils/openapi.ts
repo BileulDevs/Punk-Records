@@ -94,7 +94,7 @@ const CARD_FILTERS = [
   listQuery(
     'color',
     { enum: [...COLORS] },
-    'Cards with at least one of these colors.',
+    'Cards with at least one of these colors. With rarity L (Leaders, the only cards with several colors), cards with all of them: rarity=L&color=Red,Green gives the red and green Leaders.',
   ),
   listQuery(
     'attribute',
@@ -104,7 +104,7 @@ const CARD_FILTERS = [
   listQuery(
     'trait',
     { type: 'string' },
-    'Traits containing this text, ignoring case.',
+    'Cards with all of these traits, each matched as a trait containing the text, ignoring case.',
   ),
   listQuery(
     'artist',

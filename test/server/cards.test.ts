@@ -137,6 +137,23 @@ describe('GET /api/cards filters and sort', () => {
     ['type=Event&type=Stage', ['OP02-024', 'OP02-068', 'ST11-005']],
     ['rarity=SP CARD,P', ['EB01-023_p1', 'P-001']],
     ['color=Green', ['OP01-037', 'ST11-005']],
+    // Any color asked for, since only Leaders have several colors…
+    [
+      'color=Red,Green',
+      [
+        'OP01-001',
+        'OP01-001_p1',
+        'OP01-006',
+        'OP01-006_r1',
+        'OP01-037',
+        'OP02-024',
+        'ST11-005',
+        'P-001',
+      ],
+    ],
+    // …and every one of them with the Leader rarity: no Leader of the dataset is both.
+    ['rarity=L&color=Red', ['OP01-001', 'OP01-001_p1']],
+    ['rarity=L&color=Red,Green', []],
     ['attribute=Special', ['OP01-006', 'OP01-006_r1', 'P-001']],
     // Every attribute asked for, not any of them.
     ['attribute=Special,Strike', ['P-001']],
@@ -144,6 +161,10 @@ describe('GET /api/cards filters and sort', () => {
     ['trait=land of wano', ['OP01-006', 'OP01-006_r1', 'OP01-037']],
     ['trait=WANO', ['OP01-006', 'OP01-006_r1', 'OP01-037']],
     ['trait=Nobody', []],
+    // Every trait asked for, each matched loosely.
+    ['trait=wano&trait=akazaya', ['OP01-037']],
+    ['trait=straw hat,impel', ['OP02-068']],
+    ['trait=straw hat,nobody', []],
     ['artist=test ILLUS', ['P-001']],
     // A print with several illustrators is found by any of them.
     ['artist=second', ['P-001']],

@@ -50,21 +50,32 @@ export async function cardWhere(
       ...(timing === 'trigger' ? [{ trigger: { not: null } }] : []),
     ]),
   }
+  // Every trait asked for, each matched loosely: "wano" and "straw hat" means cards with a
+  // trait containing "wano" and one containing "straw hat".
+  const traits = query.trait
+    ? (await canonicalGroups('traits', query.trait)).map((group) => ({
+        traits: { hasSome: group },
+      }))
+    : []
   return {
-    // Each alternative (set, timing) is its own OR, so they combine with AND.
-    AND: [set, timing].filter((c) => c !== undefined),
+    // Each alternative (set, timing, one trait) is its own condition: they combine with AND.
+    AND: [set, timing, ...traits].filter((c) => c !== undefined),
     searchName: query.q && { contains: query.q },
     type: query.type && { in: query.type },
     rarity: query.rarity && { in: query.rarity },
-    colors: query.color && { hasSome: query.color },
+    // Only Leaders have several colors: with the Leader rarity, Red and Green means the
+    // cards of both colors; otherwise any of them, as every other card has one color.
+    colors:
+      query.color &&
+      (query.rarity?.includes('L')
+        ? { hasEvery: query.color }
+        : { hasSome: query.color }),
     // Every attribute asked for: Slash and Strike means cards with both.
     attribute: query.attribute && { hasEvery: query.attribute },
-    traits: query.trait && {
-      hasSome: await canonicalValues('traits', query.trait),
-    },
     keywords: query.keyword && { hasSome: query.keyword },
+    // Any of the illustrators asked for.
     artists: query.artist && {
-      hasSome: await canonicalValues('artists', query.artist),
+      hasSome: (await canonicalGroups('artists', query.artist)).flat(),
     },
     cost: range(query.costMin, query.costMax),
     power: range(query.powerMin, query.powerMax),
@@ -87,22 +98,36 @@ const DISTINCT_VALUES = {
       SELECT DISTINCT unnest(artists) AS value FROM "Card"`,
 }
 
-/**
- * Stored values of a text-array column containing one of the inputs, ignoring case
- * ("wano" → "Land of Wano", "oda" → "Eiichiro Oda"): Prisma array filters are exact and
- * case-sensitive.
- */
-async function canonicalValues(
-  column: keyof typeof DISTINCT_VALUES,
-  inputs: string[],
+/** Columns whose values are suggested to the filters: GET /api/traits and /api/artists. */
+export type SuggestedColumn = keyof typeof DISTINCT_VALUES
+
+/** Every value of a text-array column, sorted as a reader expects ("a" before "B"). */
+export async function distinctValues(
+  column: SuggestedColumn,
 ): Promise<string[]> {
-  const wanted = inputs.map((i) => i.toLowerCase())
   const rows = await DISTINCT_VALUES[column]()
-  const found = rows
+  return rows
     .map((r) => r.value)
-    .filter((v) => wanted.some((w) => v.toLowerCase().includes(w)))
-  // No known value: keep the input so the filter matches nothing.
-  return found.length > 0 ? found : inputs
+    .sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }))
+}
+
+/**
+ * For each input, the stored values of a text-array column containing it, ignoring case
+ * ("wano" → "Land of Wano", "oda" → "Eiichiro Oda"): Prisma array filters are exact and
+ * case-sensitive. One query, whatever the number of inputs.
+ */
+async function canonicalGroups(
+  column: SuggestedColumn,
+  inputs: string[],
+): Promise<string[][]> {
+  const rows = await DISTINCT_VALUES[column]()
+  const values = rows.map((r) => r.value)
+  return inputs.map((input) => {
+    const wanted = input.toLowerCase()
+    const found = values.filter((v) => v.toLowerCase().includes(wanted))
+    // No known value: keep the input so the condition matches nothing.
+    return found.length > 0 ? found : [input]
+  })
 }
 
 /**
