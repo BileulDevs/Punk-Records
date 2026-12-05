@@ -6,12 +6,18 @@ import { searchKey } from '#shared/search'
 
 /** Card shown when the URL names none. */
 const DEFAULT_CARD = 'OP01-001'
-/** Versions per page of the card search. */
-const PAGE_SIZE = 16
+/**
+ * Versions per page of the card search, by the columns of its grid (3, 4 then 6, see its
+ * classes), so a page ends on a full row: 5 rows of 3 on a phone, 4 of 4, then 3 of 6.
+ */
+const CARD_PAGE_SIZES = [
+  { media: '(min-width: 1280px)', size: 18 },
+  { media: '(min-width: 640px)', size: 16 },
+  { media: 'all', size: 15 },
+]
 /**
  * Sleeves per page, by the columns of the sleeve grid (3, 4 then 5, see its classes), so
  * a page always ends on a full row: 3 rows of 3 on a phone, 2 rows of 4, then 2 rows of 5.
- * Widest first; the server renders the wide case, the browser corrects it on mount.
  */
 const SLEEVE_PAGE_SIZES = [
   { media: '(min-width: 1280px)', size: 10 },
@@ -37,20 +43,7 @@ const shownSleeves = computed(() => {
     searchKey(`${s.name} ${s.character ?? ''}`).includes(key),
   )
 })
-const sleevesPerPage = ref(SLEEVE_PAGE_SIZES[0]!.size)
-onMounted(() => {
-  const queries = SLEEVE_PAGE_SIZES.map((s) => ({
-    ...s,
-    list: matchMedia(s.media),
-  }))
-  const update = () =>
-    (sleevesPerPage.value = queries.find((q) => q.list.matches)!.size)
-  update()
-  for (const q of queries) q.list.addEventListener('change', update)
-  onBeforeUnmount(() => {
-    for (const q of queries) q.list.removeEventListener('change', update)
-  })
-})
+const sleevesPerPage = useMediaSize(SLEEVE_PAGE_SIZES)
 
 // The list is paged here (?sleevePage=2); a new search starts back on its first page.
 const sleevePage = computed(() => {
@@ -111,12 +104,13 @@ watch(search, (value) => {
 })
 onBeforeUnmount(() => clearTimeout(timer))
 const page = computed(() => Number(queryValue(route.query, 'page')) || 1)
+const cardsPerPage = useMediaSize(CARD_PAGE_SIZES)
 const { data: results, status: resultsStatus } =
   await useFetch<CardListResponse>('/api/cards', {
     query: computed(() => ({
       q: queryValue(route.query, 'q') || undefined,
       page: page.value,
-      limit: PAGE_SIZE,
+      limit: cardsPerPage.value,
     })),
   })
 

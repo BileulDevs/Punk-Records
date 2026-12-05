@@ -64,7 +64,7 @@ describe('CardInputSchema: valid cards', () => {
     expect(CardInputSchema.parse(leader)).toEqual({
       ...leader,
       language: 'EN',
-      artist: null,
+      artists: [],
     })
   })
 

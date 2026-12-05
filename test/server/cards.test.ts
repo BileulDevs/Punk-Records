@@ -145,6 +145,8 @@ describe('GET /api/cards filters and sort', () => {
     ['trait=WANO', ['OP01-006', 'OP01-006_r1', 'OP01-037']],
     ['trait=Nobody', []],
     ['artist=test ILLUS', ['P-001']],
+    // A print with several illustrators is found by any of them.
+    ['artist=second', ['P-001']],
     ['artist=Nobody', []],
     [
       'timing=onPlay',

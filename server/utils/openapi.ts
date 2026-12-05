@@ -106,10 +106,10 @@ const CARD_FILTERS = [
     { type: 'string' },
     'Traits containing this text, ignoring case.',
   ),
-  query(
+  listQuery(
     'artist',
     { type: 'string', maxLength: 100 },
-    'Illustrator name containing this text, ignoring case.',
+    'Cards by an illustrator whose name contains one of these texts, ignoring case.',
   ),
   listQuery(
     'timing',
