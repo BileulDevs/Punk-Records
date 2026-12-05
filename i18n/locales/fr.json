@@ -268,7 +268,7 @@
     "officialPage": "Page officielle ↗"
   },
   "banlist": {
-    "eyebrow": "Règles du jeu",
+    "eyebrow": "Restrictions",
     "title": "Banlist",
     "lead": "Les cartes interdites en tournoi et les paires qui ne peuvent pas partager un deck, d’après la liste officielle. Une restriction vaut pour toutes les versions d’une carte.",
     "inForceSince": "Liste en vigueur depuis le {date}",
