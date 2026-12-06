@@ -8,7 +8,7 @@ import {
   type CardInput,
   CardIdSchema,
   CardInputSchema,
-  RARITIES,
+  SPECIAL_RARITIES,
 } from '../shared/schemas/card.ts'
 
 /** "OP06-118_p2-FR": number, variant and language, as on the site of that language. */
@@ -16,7 +16,8 @@ const FOREIGN_ID = /^(.+)_([pr]\d+-(FR|JP|CN))$/
 
 const ForeignPrintSchema = z.object({
   id: CardIdSchema.regex(FOREIGN_ID, 'expected an id like OP06-118_p2-FR'),
-  rarity: z.enum(RARITIES),
+  /** The rarity is the card's, from its base print. */
+  specialRarities: z.array(z.enum(SPECIAL_RARITIES)).min(1),
   obtainedFrom: z.array(z.string().min(1)).min(1),
   imageUrl: z.url(),
   sourceUrl: z.url(),
@@ -74,7 +75,6 @@ export function foreignPrints(
           ...fields,
           artVariant,
           language,
-          manga: false,
           artists: [],
           source: 'MANUAL',
         }),

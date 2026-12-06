@@ -64,10 +64,10 @@ const specs = computed(() => {
       </dd>
       <dd
         v-else
-        class="mt-2 truncate tabular-nums"
+        class="mt-2 tabular-nums"
         :class="
           spec.big
-            ? 'display text-[clamp(1.25rem,24cqi,2.25rem)]'
+            ? 'display truncate text-[clamp(1.25rem,24cqi,2.25rem)]'
             : 'text-lg font-medium'
         "
         :title="String(spec.value)"

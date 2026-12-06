@@ -10,8 +10,8 @@ import {
   DON_RARITIES,
   KEYWORDS,
   LANGUAGES,
-  MANGA,
   RARITIES,
+  SPECIAL_RARITIES,
   TIMINGS,
 } from '#shared/schemas/card'
 import { MAX_LIMIT, SORT_FIELDS } from '#shared/schemas/card-list'
@@ -99,8 +99,8 @@ const CARD_FILTERS = [
   listQuery('type', { enum: [...CARD_TYPES] }, 'Card types.'),
   listQuery(
     'rarity',
-    { enum: [...RARITIES, ...DON_RARITIES, MANGA] },
-    'Rarities; the DON!! versions (STANDARD, GOLD...) for DON cards; MANGA for the prints with manga art, whatever their rarity.',
+    { enum: [...RARITIES, ...DON_RARITIES, ...SPECIAL_RARITIES] },
+    'Rarities; the DON!! versions (STANDARD, GOLD...) for DON cards; the special rarities (SP, TR, MANGA) a print has on top of the rarity of its card. Ordinary rarities are an OR; the special ones an AND, with each other and with the others: rarity=SR,SP gives the SP prints of the SR cards.',
   ),
   listQuery(
     'color',
@@ -454,17 +454,26 @@ export function openApiDocument(origin: string): Json {
           prints: {
             type: 'array',
             description:
-              'Every print of the card number, base first: id, variant, rarity (version for a DON!!), manga art and language.',
+              'Every print of the card number, base first: id, variant, rarity (version for a DON!!), special rarities and language.',
             items: {
               type: 'object',
               properties: {
                 id: { type: 'string' },
                 artVariant: { type: ['string', 'null'] },
                 rarity: { type: 'string' },
-                manga: { type: 'boolean' },
+                specialRarities: {
+                  type: 'array',
+                  items: { enum: [...SPECIAL_RARITIES] },
+                },
                 language: { enum: [...LANGUAGES] },
               },
-              required: ['id', 'artVariant', 'rarity', 'manga', 'language'],
+              required: [
+                'id',
+                'artVariant',
+                'rarity',
+                'specialRarities',
+                'language',
+              ],
             },
           },
         }),

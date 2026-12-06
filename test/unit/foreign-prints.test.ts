@@ -31,7 +31,7 @@ const bySet = new Map([['OP-06', [base, alt]]])
 
 const entry = (fields: object = {}) => ({
   id: 'OP06-118_p2-FR',
-  rarity: 'TR',
+  specialRarities: ['TR'],
   obtainedFrom: ['-A FIST OF DIVINE SPEED- [OP-11]'],
   imageUrl:
     'https://fr.onepiece-cardgame.com/images/cardlist/card/OP06-118_p2.webp',
@@ -47,7 +47,8 @@ describe('foreignPrints', () => {
       {
         ...base,
         artVariant: 'p2-FR',
-        rarity: 'TR',
+        // The rarity of the card; TR is on top of it.
+        specialRarities: ['TR'],
         language: 'FR',
         obtainedFrom: ['-A FIST OF DIVINE SPEED- [OP-11]'],
         imageUrl: entry().imageUrl,

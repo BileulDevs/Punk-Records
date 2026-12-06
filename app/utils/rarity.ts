@@ -1,6 +1,16 @@
-/** Rarity as shown on the site: "R", or "R / Manga" for a print with manga art. */
-export function rarityLabel(card: { rarity: string; manga: boolean }): string {
-  return card.manga ? `${card.rarity} / Manga` : card.rarity
+import { SPECIAL_RARITY_LABELS } from '#shared/card-values'
+
+type SpecialRarity = keyof typeof SPECIAL_RARITY_LABELS
+
+/** Rarity as shown on the site: "R", or "SR / SP", "SEC / SP / Manga" with special rarities. */
+export function rarityLabel(card: {
+  rarity: string
+  specialRarities: SpecialRarity[]
+}): string {
+  return [
+    card.rarity,
+    ...card.specialRarities.map((r) => SPECIAL_RARITY_LABELS[r]),
+  ].join(' / ')
 }
 
 /**
@@ -9,7 +19,7 @@ export function rarityLabel(card: { rarity: string; manga: boolean }): string {
  */
 export function showsLanguage(card: {
   language: string
-  rarity: string
+  specialRarities: SpecialRarity[]
 }): boolean {
-  return card.language !== 'EN' || card.rarity === 'TR'
+  return card.language !== 'EN' || card.specialRarities.includes('TR')
 }

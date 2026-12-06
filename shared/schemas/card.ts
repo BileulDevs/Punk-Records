@@ -12,6 +12,7 @@ import {
   PRINT_ID,
   RARITIES,
   SOURCES,
+  SPECIAL_RARITIES,
   TIMINGS,
 } from '../card-values.ts'
 
@@ -68,6 +69,7 @@ function donRules(
     attribute: unknown[]
     traits: unknown[]
     keywords: unknown[]
+    specialRarities: unknown[]
   } & Record<
     'cost' | 'life' | 'power' | 'counter' | 'trigger' | 'block',
     unknown
@@ -90,7 +92,13 @@ function donRules(
   ] as const) {
     if (card[field] !== null) issue(field, `a DON!! card has no ${field}`)
   }
-  for (const field of ['colors', 'attribute', 'traits', 'keywords'] as const) {
+  for (const field of [
+    'colors',
+    'attribute',
+    'traits',
+    'keywords',
+    'specialRarities',
+  ] as const) {
     if (card[field].length > 0) issue(field, `a DON!! card has no ${field}`)
   }
 }
@@ -102,7 +110,7 @@ export const CardInputSchema = z
     artVariant: ArtVariantSchema.nullable(),
     name: text,
     type: z.enum(CARD_TYPES),
-    /** Card rarity, or the version of a DON!! card (STANDARD, GOLD…). */
+    /** Rarity of the card (an SP print of an SR card is an SR), or the version of a DON!! card. */
     rarity: z.enum([...RARITIES, ...DON_RARITIES]),
     /** At least one, except for a DON!! card, which has none. */
     colors: z.array(z.enum(COLORS)),
@@ -123,8 +131,19 @@ export const CardInputSchema = z
       .nullable(),
     /** Illustrators credited on the print, in printed order; empty until known. */
     artists: z.array(text).default([]),
-    /** Manga art, on top of the rarity (R / Manga); false when omitted. */
-    manga: z.boolean().default(false),
+    /** SP, TR, MANGA on top of the card's rarity (SR / SP), in SPECIAL_RARITIES order. */
+    specialRarities: z
+      .array(z.enum(SPECIAL_RARITIES))
+      .default([])
+      .refine(
+        (a) =>
+          a.every(
+            (r, i) =>
+              i === 0 ||
+              SPECIAL_RARITIES.indexOf(a[i - 1]!) < SPECIAL_RARITIES.indexOf(r),
+          ),
+        `no duplicates, in the order ${SPECIAL_RARITIES.join(', ')}`,
+      ),
     imageUrl: z.url({ protocol: /^https$/ }).nullable(),
     set: SetCodeSchema,
     obtainedFrom: z.array(text),
@@ -184,7 +203,7 @@ export type CardResponse = CardItem & {
   /** Every print of this card number, base first, with what tells them apart. */
   prints: Pick<
     CardItem,
-    'id' | 'artVariant' | 'rarity' | 'manga' | 'language'
+    'id' | 'artVariant' | 'rarity' | 'specialRarities' | 'language'
   >[]
 }
 

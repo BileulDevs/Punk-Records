@@ -135,7 +135,13 @@ describe('GET /api/cards filters and sort', () => {
     ['set=PRB-01&includeReleased=false', []],
     ['type=Leader', ['OP01-001', 'OP01-001_p1']],
     ['type=Event&type=Stage', ['OP02-024', 'OP02-068', 'ST11-005']],
-    ['rarity=SP CARD,P', ['EB01-023_p1', 'P-001']],
+    // Ordinary rarities are an OR…
+    ['rarity=P,L', ['OP01-001', 'OP01-001_p1', 'P-001']],
+    // …a special one an AND, with the card's rarity (EB01-023 is an R).
+    ['rarity=SP', ['EB01-023_p1']],
+    ['rarity=SP,R', ['EB01-023_p1']],
+    ['rarity=SP,P', []],
+    ['rarity=SP,TR', []],
     ['color=Green', ['OP01-037', 'ST11-005']],
     // Any color asked for, since only Leaders have several colors…
     [
@@ -272,18 +278,25 @@ describe('manga prints', () => {
     // OP01-001_p1 as if it had manga art (data/corrections.json sets the mark).
     await prisma.card.update({
       where: { id: 'OP01-001_p1' },
-      data: { manga: true },
+      data: { specialRarities: ['MANGA'] },
     })
     const list = (query: string) =>
       $fetch<CardListResponse>(`/api/cards?${query}`).then((r) =>
-        r.data.map((c) => [c.id, c.rarity, c.manga]),
+        r.data.map((c) => [c.id, c.rarity, c.specialRarities]),
       )
-    expect(await list('rarity=MANGA')).toEqual([['OP01-001_p1', 'L', true]])
-    // MANGA is an OR with the rarities: manga prints and the commons.
-    expect(await list('rarity=C,MANGA&set=OP-01')).toEqual([
-      ['OP01-001_p1', 'L', true],
-      ['OP01-037', 'C', false],
+    expect(await list('rarity=MANGA')).toEqual([
+      ['OP01-001_p1', 'L', ['MANGA']],
     ])
+    // MANGA is an AND with the rarities: the manga prints of one of them.
+    expect(await list('rarity=L,MANGA')).toEqual([
+      ['OP01-001_p1', 'L', ['MANGA']],
+    ])
+    expect(await list('rarity=SP,MANGA')).toEqual([])
+    expect(await list('rarity=C,MANGA&set=OP-01')).toEqual([])
+    // Between rarities it stays an OR (a print has one).
+    expect(
+      (await list('rarity=L,C&set=OP-01')).map(([, rarity]) => rarity),
+    ).toEqual(expect.arrayContaining(['L', 'C']))
   })
 })
 
