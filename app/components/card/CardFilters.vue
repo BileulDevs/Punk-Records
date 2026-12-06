@@ -15,7 +15,7 @@ import {
 } from '#shared/card-values'
 import type { SetResponse } from '#shared/schemas/card'
 
-defineProps<{
+const props = defineProps<{
   query: LocationQuery
   sets: SetResponse[] | null | undefined
 }>()
@@ -104,6 +104,54 @@ function apply(event?: Event) {
 function submit() {
   apply()
   emit('applied')
+}
+
+// Suggestions for the trait and illustrator fields, loaded in the browser only: the
+// fields work without them (free text, matched loosely by the API).
+const { data: traitOptions } = useFetch<string[]>('/api/traits', {
+  server: false,
+  lazy: true,
+  default: () => [],
+})
+const { data: artistOptions } = useFetch<string[]>('/api/artists', {
+  server: false,
+  lazy: true,
+  default: () => [],
+})
+
+// Traits picked so far, one hidden "trait" input each: a card must have them all. The
+// field itself has no name, so what is being typed is not a filter yet.
+const traits = ref<string[]>([])
+watch(
+  () => queryValues(props.query, 'trait'),
+  (values) => (traits.value = values),
+  { immediate: true },
+)
+/** What is being typed in the trait field, not a filter until picked. */
+const traitDraft = ref('')
+
+async function setTraits(next: string[]) {
+  traits.value = next
+  await nextTick()
+  apply()
+}
+
+/** Adds a trait: a suggestion picked, or free text confirmed with Enter. */
+function addTrait(value: string) {
+  traitDraft.value = ''
+  if (!traits.value.includes(value)) setTraits([...traits.value, value])
+}
+
+// The illustrator field is a plain filter (it has a name); picking a suggestion applies it.
+const artist = ref('')
+watch(
+  () => queryValue(props.query, 'artist'),
+  (value) => (artist.value = value),
+  { immediate: true },
+)
+async function pickArtist() {
+  await nextTick()
+  apply()
 }
 </script>
 
@@ -262,13 +310,29 @@ function submit() {
       <label for="filter-trait" class="eyebrow mb-2 block">{{
         $t('filters.trait')
       }}</label>
-      <input
+      <ul v-if="traits.length" class="mb-2 flex flex-wrap gap-1.5">
+        <li v-for="trait in traits" :key="trait">
+          <input type="hidden" name="trait" :value="trait" />
+          <button
+            type="button"
+            class="chip border-yolk bg-yolk/10 text-yolk"
+            :aria-label="$t('filters.removeTrait', { value: trait })"
+            @click="setTraits(traits.filter((t) => t !== trait))"
+          >
+            {{ trait }} <span aria-hidden="true">×</span>
+          </button>
+        </li>
+      </ul>
+      <!-- No name: the trait becomes a filter once picked or confirmed with Enter. -->
+      <SuggestInput
         id="filter-trait"
-        name="trait"
-        type="text"
-        placeholder="Straw Hat Crew"
-        :value="queryValue(query, 'trait')"
-        class="field"
+        v-model="traitDraft"
+        :options="traitOptions"
+        :exclude="traits"
+        :placeholder="$t('filters.traitPlaceholder')"
+        free-text
+        @pick="addTrait"
+        @change.stop
       />
     </div>
 
@@ -276,14 +340,13 @@ function submit() {
       <label for="filter-artist" class="eyebrow mb-2 block">{{
         $t('filters.artist')
       }}</label>
-      <input
+      <SuggestInput
         id="filter-artist"
+        v-model="artist"
         name="artist"
-        type="text"
-        maxlength="100"
+        :options="artistOptions"
         :placeholder="$t('filters.artistPlaceholder')"
-        :value="queryValue(query, 'artist')"
-        class="field"
+        @pick="pickArtist"
       />
     </div>
 

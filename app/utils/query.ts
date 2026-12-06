@@ -1,10 +1,17 @@
 import type { LocationQuery } from 'vue-router'
 
+/**
+ * Free-text parameters: a comma belongs to the text ("Aidle Co., Ltd."), so only a
+ * repeated parameter makes a list, as the API reads them (shared/schemas/card-list.ts).
+ */
+const FREE_TEXT = new Set(['q', 'trait', 'artist'])
+
 /** Values of a query parameter, whether repeated (?a=1&a=2) or comma-separated (?a=1,2). */
 export function queryValues(query: LocationQuery, key: string): string[] {
+  const split = !FREE_TEXT.has(key)
   return [query[key] ?? []]
     .flat()
-    .flatMap((v) => (v ?? '').split(','))
+    .flatMap((v) => (split ? (v ?? '').split(',') : [v ?? '']))
     .filter(Boolean)
 }
 

@@ -82,6 +82,8 @@
     "min": "min",
     "max": "max",
     "trait": "Trait",
+    "traitPlaceholder": "Ajouter un trait…",
+    "removeTrait": "Retirer le trait {value}",
     "artist": "Illustrateur",
     "artistPlaceholder": "Nom de l'illustrateur",
     "sortBy": "Trier par",
@@ -130,7 +132,7 @@
     "donNoEffect": "Carte DON!! : pas d’effet propre.",
     "vanilla": "Aucun effet (carte vanilla).",
     "traits": "Traits",
-    "artist": "Illustrateur",
+    "artist": "Illustrateur | Illustrateurs",
     "availableIn": "Disponible dans",
     "versions": "Versions de la carte",
     "specs": {
@@ -266,7 +268,7 @@
     "officialPage": "Page officielle ↗"
   },
   "banlist": {
-    "eyebrow": "Règles du jeu",
+    "eyebrow": "Restrictions",
     "title": "Banlist",
     "lead": "Les cartes interdites en tournoi et les paires qui ne peuvent pas partager un deck, d’après la liste officielle. Une restriction vaut pour toutes les versions d’une carte.",
     "inForceSince": "Liste en vigueur depuis le {date}",
@@ -299,7 +301,7 @@
     }
   },
   "sleeves": {
-    "eyebrow": "Simulateur",
+    "eyebrow": "Accessoires",
     "title": "Sleeves",
     "lead": "Glissez une carte dans une sleeve et faites-la tourner pour voir le rendu, face et dos.",
     "loadError": "Les sleeves ne peuvent pas être chargées pour le moment",

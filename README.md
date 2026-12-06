@@ -44,28 +44,26 @@ Routes, parameters and errors: [docs/api.md](docs/api.md).
 npm install
 cp .env.example .env          # the defaults match docker-compose.yml
 docker compose up -d          # PostgreSQL on port 5432
-npx prisma migrate deploy     # creates the tables
 ```
 
-The `data/` folder is not versioned, except for the files kept by hand (corrections, banlist, products, sleeves…). To fill an empty database, fetch the cards from the official list and import them:
+The `data/` folder is not versioned, except for the files kept by hand (corrections, illustrators, banlist, products, sleeves…). First build the card files and fetch the images from the official site:
 
 ```sh
 npm run scrape -- --all       # official card list pages      → data/raw/scraped/
 npm run parse                 # one JSON file per set          → data/parsed/
-npm run normalize             # validation and corrections     → data/normalized/
-npm run import                # sets and cards into the database (idempotent)
+npm run normalize             # validation, corrections, illustrators → data/normalized/
 npm run images                # card images                    → data/images/cards/
+npm run set-images            # product image of each set      → data/images/sets/
+npm run scrape-sleeves        # official sleeves and their art (ffmpeg) → data/sleeves.json
 ```
 
-Then, depending on the pages you need:
+Then fill the database in one go:
 
 ```sh
-npm run set-images            # product image of each set
-npm run banlist               # data/banlist.json → database
-npm run products              # data/products.json → database, with their images
-npm run scrape-sleeves        # official sleeves and their art (ffmpeg)
-npm run sleeves               # data/sleeves.json → database
+npm run seed                  # migrations, cards, banlist, sleeves, products
 ```
+
+The seed applies the migrations, then loads the cards, the banlist, the sleeves and the products (whose images it downloads), and clears the dev API cache. Every step is idempotent, so it can be run again after a new `npm run normalize`; it stops at the first step that fails. Each step also has its own command (see [Scripts](#scripts)).
 
 Finally:
 
@@ -79,21 +77,22 @@ Each step and the data format are described in [docs/card-data.md](docs/card-dat
 
 ## Scripts
 
-| Command                                                  | Purpose                                                                 |
-| -------------------------------------------------------- | ----------------------------------------------------------------------- |
-| `npm run dev`                                            | Development server                                                      |
-| `npm run build`, `npm run preview`                       | Production build and local preview                                      |
-| `npm run lint`, `npm run format`                         | ESLint, then Prettier on the whole project                              |
-| `npm run typecheck`                                      | Type checking (`vue-tsc`)                                               |
-| `npm run test`                                           | Unit, database, then server tests                                       |
-| `npm run scrape -- --all` / `-- OP-01 ST-01`             | Official card list pages, all or by set                                 |
-| `npm run parse`, `npm run normalize`                     | HTML pages → JSON per set → validated JSON                              |
-| `npm run import`                                         | Database import; a card entered by hand (`MANUAL`) is never overwritten |
-| `npm run images` / `-- OP-01`                            | Card images, all or by set                                              |
-| `npm run set-images`                                     | Product image of each set                                               |
-| `npm run banlist`, `npm run products`, `npm run sleeves` | Load the hand-kept files from `data/`                                   |
-| `npm run scrape-sleeves`                                 | Official sleeves and their art                                          |
-| `npm run convert-don -- <folder>`                        | Convert a DON!! card extraction into `data/don-cards.json`              |
+| Command                                                  | Purpose                                                                       |
+| -------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `npm run dev`                                            | Development server                                                            |
+| `npm run build`, `npm run preview`                       | Production build and local preview                                            |
+| `npm run lint`, `npm run format`                         | ESLint, then Prettier on the whole project                                    |
+| `npm run typecheck`                                      | Type checking (`vue-tsc`)                                                     |
+| `npm run test`                                           | Unit, database, then server tests                                             |
+| `npm run scrape -- --all` / `-- OP-01 ST-01`             | Official card list pages, all or by set                                       |
+| `npm run parse`, `npm run normalize`                     | HTML pages → JSON per set → validated JSON                                    |
+| `npm run seed`                                           | Migrations, cards, banlist, sleeves and products into the database, in one go |
+| `npm run import`                                         | Database import; a card entered by hand (`MANUAL`) is never overwritten       |
+| `npm run images` / `-- OP-01`                            | Card images, all or by set                                                    |
+| `npm run set-images`                                     | Product image of each set                                                     |
+| `npm run banlist`, `npm run products`, `npm run sleeves` | Load the hand-kept files from `data/`                                         |
+| `npm run scrape-sleeves`                                 | Official sleeves and their art                                                |
+| `npm run convert-don -- <folder>`                        | Convert a DON!! card extraction into `data/don-cards.json`                    |
 
 ## Configuration
 

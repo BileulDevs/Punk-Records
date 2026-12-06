@@ -1,0 +1,14 @@
+.git
+.github
+.husky
+.claude
+.nuxt
+.output
+node_modules
+server/generated
+data
+test
+.env
+.env.*
+*.log
+TODO.txt

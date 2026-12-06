@@ -27,6 +27,7 @@ logs
 data/*
 !data/.gitkeep
 !data/corrections.json
+!data/artists.json
 !data/don-cards.json
 !data/set-releases.json
 !data/set-images.json

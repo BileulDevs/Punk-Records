@@ -4,8 +4,8 @@ const { t } = useI18n()
 const links = computed(() => [
   { to: '/cards', label: t('nav.cards') },
   { to: '/sets', label: t('nav.sets') },
-  { to: '/banlist', label: t('nav.banlist') },
   { to: '/sleeves', label: t('nav.sleeves') },
+  { to: '/banlist', label: t('nav.banlist') },
   { to: '/api-docs', label: t('nav.api') },
 ])
 
@@ -54,7 +54,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
           <AppLogo
             class="h-6 w-auto transition-transform duration-500 ease-[var(--ease-spring)] group-hover:-rotate-12"
           />
-          <!-- The egg alone on phones: the four links need the width. -->
+          <!-- The logo alone on phones: the four links need the width. -->
           <span
             class="display hidden text-[0.95rem] tracking-[-0.02em] whitespace-nowrap sm:inline"
             >Punk-Records</span

@@ -19,11 +19,18 @@ const specs = computed(() => {
       ? { label: t('card.specs.life'), value: dash(c.life), big: true }
       : { label: t('card.specs.cost'), value: dash(c.cost), big: true },
     { label: t('card.specs.power'), value: dash(c.power), big: true },
-    { label: t('card.specs.counter'), value: dash(c.counter), big: true },
+    {
+      label: t('card.specs.counter'),
+      // As printed on the card: "+1000".
+      value: c.counter === null ? '—' : `+${c.counter}`,
+      big: true,
+    },
     {
       label: t('card.specs.attribute'),
       value: c.attribute.join(' / ') || '—',
       big: false,
+      // The printed icon, as in the filters; a pair has its own split icon.
+      icon: attributesIcon(c.attribute),
     },
     { label: t('card.specs.block'), value: dash(c.block), big: false },
     { label: t('card.specs.rarity'), value: c.rarity, big: false },
@@ -39,7 +46,24 @@ const specs = computed(() => {
       class="@container border-r border-b border-line p-5"
     >
       <dt class="eyebrow">{{ spec.label }}</dt>
+      <!-- With an icon, the text wraps instead of being cut: "Strike / Wisdom" needs the
+           room the icon takes. -->
       <dd
+        v-if="'icon' in spec && spec.icon"
+        class="mt-2 flex items-center gap-2 text-lg leading-snug font-medium"
+      >
+        <!-- Its name follows as text, so no alt. Pair icons are not all square. -->
+        <img
+          :src="spec.icon"
+          alt=""
+          width="24"
+          height="24"
+          class="size-6 shrink-0 object-contain"
+        />
+        <span class="min-w-0">{{ spec.value }}</span>
+      </dd>
+      <dd
+        v-else
         class="mt-2 truncate tabular-nums"
         :class="
           spec.big

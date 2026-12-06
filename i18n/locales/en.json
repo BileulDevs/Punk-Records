@@ -82,6 +82,8 @@
     "min": "min",
     "max": "max",
     "trait": "Trait",
+    "traitPlaceholder": "Add a trait…",
+    "removeTrait": "Remove the trait {value}",
     "artist": "Illustrator",
     "artistPlaceholder": "Illustrator name",
     "sortBy": "Sort by",
@@ -130,7 +132,7 @@
     "donNoEffect": "DON!! card: no effect of its own.",
     "vanilla": "No effect (vanilla card).",
     "traits": "Traits",
-    "artist": "Illustrator",
+    "artist": "Illustrator | Illustrators",
     "availableIn": "Available in",
     "versions": "Versions of this card",
     "specs": {
@@ -266,7 +268,7 @@
     "officialPage": "Official page ↗"
   },
   "banlist": {
-    "eyebrow": "Game rules",
+    "eyebrow": "Restrictions",
     "title": "Banlist",
     "lead": "Cards banned from tournament play and pairs that can’t share a deck, from the official list. A restriction applies to every version of a card.",
     "inForceSince": "In effect since {date}",
@@ -299,7 +301,7 @@
     }
   },
   "sleeves": {
-    "eyebrow": "Simulator",
+    "eyebrow": "Accessories",
     "title": "Sleeves",
     "lead": "Slip a card into a sleeve and spin it around to see how it looks, front and back.",
     "loadError": "Sleeves can’t be loaded right now",

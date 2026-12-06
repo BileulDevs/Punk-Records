@@ -17,13 +17,15 @@
     "parse": "node scripts/parse.ts",
     "normalize": "node scripts/normalize.ts",
     "import": "node scripts/import.ts",
+    "seed": "node scripts/seed.ts",
     "images": "node scripts/images.ts",
     "set-images": "node scripts/set-images.ts",
     "banlist": "node scripts/banlist.ts",
     "products": "node scripts/products.ts",
     "sleeves": "node scripts/sleeves.ts",
     "scrape-sleeves": "node scripts/scrape-sleeves.ts",
-    "convert-don": "node scripts/convert-don.ts"
+    "convert-don": "node scripts/convert-don.ts",
+    "backup-data": "node scripts/backup-data.ts"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",

@@ -1,11 +1,23 @@
 <script setup lang="ts">
-import type { CardItem } from '#shared/schemas/card'
+import type { CardItem, SetResponse } from '#shared/schemas/card'
 
 const props = defineProps<{ card: CardItem }>()
 
+// A product name can carry a code that is not a set ("GIFT COLLECTION 2023 [GC-01]",
+// "Set Sail Deck Set [SD-01]"): only the codes of known sets become links.
+const { data: sets } = await useFetch<SetResponse[]>('/api/sets', {
+  key: 'sets',
+})
+const setCodes = computed(() => new Set(sets.value?.map((s) => s.code)))
+
 /** Products the card comes from, linked to their set when the name carries its code. */
 const products = computed(() =>
-  props.card.obtainedFrom.map((text) => ({ text, ...productSet(text) })),
+  props.card.obtainedFrom.map((text) => {
+    const { code, title } = productSet(text)
+    return code && setCodes.value.has(code)
+      ? { text, code, title }
+      : { text, code: null, title }
+  }),
 )
 </script>
 
@@ -22,14 +34,17 @@ const products = computed(() =>
       </ul>
     </section>
 
-    <section v-if="card.artist" aria-labelledby="artist-title">
-      <h2 id="artist-title" class="eyebrow">{{ $t('card.artist') }}</h2>
-      <NuxtLink
-        :to="{ path: '/cards', query: { artist: card.artist } }"
-        class="chip mt-4"
-      >
-        {{ card.artist }}
-      </NuxtLink>
+    <section v-if="card.artists.length" aria-labelledby="artist-title">
+      <h2 id="artist-title" class="eyebrow">
+        {{ $t('card.artist', card.artists.length) }}
+      </h2>
+      <ul class="mt-4 flex flex-wrap gap-1.5">
+        <li v-for="artist in card.artists" :key="artist">
+          <NuxtLink :to="{ path: '/cards', query: { artist } }" class="chip">
+            {{ artist }}
+          </NuxtLink>
+        </li>
+      </ul>
     </section>
 
     <section v-if="products.length" aria-labelledby="products-title">
