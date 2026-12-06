@@ -16,6 +16,18 @@ export interface RateLimiter {
   size(): number
 }
 
+/**
+ * Client address from an X-Forwarded-For header: its last entry, the one the trusted proxy
+ * appended. The first entries come from the client, which can write anything there.
+ * shortcut: one proxy hop; behind two (CDN + reverse proxy), the last entry is the CDN's
+ * edge, so read the client from the CDN's own header (CF-Connecting-IP…) then.
+ */
+export function forwardedClientIp(
+  header: string | undefined,
+): string | undefined {
+  return header?.split(',').at(-1)?.trim() || undefined
+}
+
 export function createRateLimiter(now: () => number = Date.now): RateLimiter {
   const windows = new Map<string, { count: number; resetAt: number }>()
   let nextPrune = 0
