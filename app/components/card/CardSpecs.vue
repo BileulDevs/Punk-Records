@@ -33,7 +33,7 @@ const specs = computed(() => {
       icon: attributesIcon(c.attribute),
     },
     { label: t('card.specs.block'), value: dash(c.block), big: false },
-    { label: t('card.specs.rarity'), value: c.rarity, big: false },
+    { label: t('card.specs.rarity'), value: rarityLabel(c), big: false },
   ]
 })
 </script>

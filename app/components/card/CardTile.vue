@@ -41,7 +41,7 @@ defineProps<{ card: CardItem }>()
             class="rounded-sm bg-yolk/15 px-1 text-yolk"
             >{{ card.language }}</span
           >
-          {{ card.rarity }}
+          {{ rarityLabel(card) }}
         </span>
       </p>
       <p class="sr-only">

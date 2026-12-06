@@ -120,6 +120,8 @@ export const CardInputSchema = z
       .nullable(),
     /** Illustrators credited on the print, in printed order; empty until known. */
     artists: z.array(text).default([]),
+    /** Manga art, on top of the rarity (R / Manga); false when omitted. */
+    manga: z.boolean().default(false),
     imageUrl: z.url({ protocol: /^https$/ }).nullable(),
     set: SetCodeSchema,
     obtainedFrom: z.array(text),
@@ -177,7 +179,10 @@ export type CardResponse = CardItem & {
   /** Variants of this card number, base print excluded: ["p1", "p2", "r1"]. */
   variants: string[]
   /** Every print of this card number, base first, with what tells them apart. */
-  prints: Pick<CardItem, 'id' | 'artVariant' | 'rarity' | 'language'>[]
+  prints: Pick<
+    CardItem,
+    'id' | 'artVariant' | 'rarity' | 'manga' | 'language'
+  >[]
 }
 
 /** Product name of a set, as written by an admin; null if unknown. */

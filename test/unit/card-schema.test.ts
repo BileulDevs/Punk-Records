@@ -65,6 +65,7 @@ describe('CardInputSchema: valid cards', () => {
       ...leader,
       language: 'EN',
       artists: [],
+      manga: false,
     })
   })
 

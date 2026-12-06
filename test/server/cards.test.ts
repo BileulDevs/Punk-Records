@@ -157,6 +157,9 @@ describe('GET /api/cards filters and sort', () => {
     ['rarity=L&color=Red,Green', []],
     ['rarity=L,C&color=Red', ['OP01-001', 'OP01-001_p1', 'OP02-024']],
     ['rarity=L,C&color=Red,Green', ['OP01-037', 'OP02-024', 'ST11-005']],
+    // The Leader type does the same (the filters offer it, not the L rarity).
+    ['type=Leader&color=Red', ['OP01-001', 'OP01-001_p1']],
+    ['type=Leader&color=Red,Green', []],
     ['attribute=Special', ['OP01-006', 'OP01-006_r1', 'P-001']],
     // Every attribute asked for, not any of them.
     ['attribute=Special,Strike', ['P-001']],
@@ -261,6 +264,26 @@ describe('GET /api/cards filters and sort', () => {
     'q=a&q=b',
   ])('answers 400 for %s', async (query) => {
     expect((await fetch(`/api/cards?${query}`)).status).toBe(400)
+  })
+})
+
+describe('manga prints', () => {
+  it('filters them with rarity=MANGA, keeping their rarity', async () => {
+    // OP01-001_p1 as if it had manga art (data/corrections.json sets the mark).
+    await prisma.card.update({
+      where: { id: 'OP01-001_p1' },
+      data: { manga: true },
+    })
+    const list = (query: string) =>
+      $fetch<CardListResponse>(`/api/cards?${query}`).then((r) =>
+        r.data.map((c) => [c.id, c.rarity, c.manga]),
+      )
+    expect(await list('rarity=MANGA')).toEqual([['OP01-001_p1', 'L', true]])
+    // MANGA is an OR with the rarities: manga prints and the commons.
+    expect(await list('rarity=C,MANGA&set=OP-01')).toEqual([
+      ['OP01-001_p1', 'L', true],
+      ['OP01-037', 'C', false],
+    ])
   })
 })
 

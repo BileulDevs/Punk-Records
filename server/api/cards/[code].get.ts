@@ -41,6 +41,7 @@ export default defineEventHandler(async (event): Promise<CardResponse> => {
       id: p.id,
       artVariant: p.artVariant,
       rarity: p.rarity as CardResponse['rarity'],
+      manga: p.manga,
       language: p.language as CardResponse['language'],
     })),
   }

@@ -50,6 +50,11 @@ export const RARITIES = [
   'TR',
 ] as const
 /**
+ * Filter value for the prints with manga art (Card.manga), offered with the rarities: a manga
+ * print keeps its rarity (R / Manga).
+ */
+export const MANGA = 'MANGA'
+/**
  * Rarities of Leader cards: picking one in the filters makes several colors an AND for the
  * Leaders (the only cards with more than one color). Add a new Leader rarity here.
  */
