@@ -40,10 +40,19 @@ export function imageTargets(
     .filter((card) => sets.length === 0 || sets.includes(card.set))
     .flatMap((card) => {
       const id = cardId(card)
-      return card.imageUrl && IMAGE_ID.test(id) && !existing.has(`${id}.png`)
+      return card.imageUrl &&
+        IMAGE_ID.test(id) &&
+        !existing.has(`${id}.png`) &&
+        !existing.has(`${id}.webp`)
         ? [{ id, url: card.imageUrl }]
         : []
     })
+}
+
+/** File extension of each image type the lists serve. */
+const IMAGE_TYPES: Record<string, string> = {
+  'image/png': 'png',
+  'image/webp': 'webp',
 }
 
 async function download(target: ImageTarget, dir: string): Promise<void> {
@@ -51,11 +60,13 @@ async function download(target: ImageTarget, dir: string): Promise<void> {
     headers: { 'User-Agent': USER_AGENT },
   })
   const type = response.headers.get('content-type') ?? ''
-  if (!response.ok || !type.startsWith('image/png')) {
+  // PNG on the official lists, WebP on the French one (data/foreign-prints.json).
+  const extension = IMAGE_TYPES[type.split(';')[0]!.trim()]
+  if (!response.ok || !extension) {
     throw new Error(`HTTP ${response.status} ${type}`)
   }
   // Written under a temporary name first: an interrupted run never leaves a half image.
-  const file = join(dir, `${target.id}.png`)
+  const file = join(dir, `${target.id}.${extension}`)
   await writeFile(`${file}.part`, Buffer.from(await response.arrayBuffer()))
   await rename(`${file}.part`, file)
 }

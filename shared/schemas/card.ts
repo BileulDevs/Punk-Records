@@ -46,10 +46,13 @@ export const CardIdSchema = z
   .string()
   .regex(PRINT_ID, 'expected a print id like OP01-001 or OP01-001_p1')
 
-/** Official id suffix: "p1" alternate art, "r1" reprint. */
+/**
+ * Official id suffix: "p1" alternate art, "r1" reprint; "p2-FR" for a print of another
+ * language, numbered as on the site of that language.
+ */
 export const ArtVariantSchema = z
   .string()
-  .regex(/^[pr]\d+$/, 'expected a variant like p1 or r1')
+  .regex(/^[pr]\d+(-(FR|JP|CN))?$/, 'expected a variant like p1, r1 or p2-FR')
 
 /**
  * A DON!! card: a DON-numbered code, a DON!! version as rarity, its printed text

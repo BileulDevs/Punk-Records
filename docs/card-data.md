@@ -124,12 +124,31 @@ Règles de la conversion :
 
 - **Seulement les DON!! avec image** : une entrée sans image (les deux d'OP18 dans l'extraction actuelle) est écartée.
 - **Une carte par visuel** : les entrées au même nom (sans « (V.n) ») et au même set sont les impressions d'un même DON!!, numéroté `<set>-DON<nn>` par ordre alphabétique (`OP17-DON01`…). Ses impressions sont des variantes : l'anglaise d'abord, puis les japonaises et chinoises (`PRB01-DON15`, `_p1`, `_p2`). Un visuel qui n'existe qu'en japonais a sa version japonaise pour base.
-- **Langue** (`language`, champ de toutes les cartes, `EN` par défaut) : `JP` pour les sets « -JP » de Cardmarket et les noms « Japan », `CN` pour les noms « Chinese ». La liste montre toutes les impressions, chacune en tuile (badge de langue hors anglais) ; la fiche d'une carte liste ses impressions avec leur version et leur langue.
+- **Langue** (`language`, champ de toutes les cartes, `EN` par défaut) : `JP` pour les sets « -JP » de Cardmarket et les noms « Japan », `CN` pour les noms « Chinese » ; `FR`, `JP` ou `CN` pour les [impressions d'autres langues](#impressions-dautres-langues). La liste montre toutes les impressions, chacune en tuile (badge de langue hors anglais) ; la fiche d'une carte liste ses impressions avec leur version et leur langue.
 - **Version** (`rarity`) : par langue, la première impression est `STANDARD` (`PROMO` pour les promos), la suivante `GOLD` (bord doré) ou `FOIL` dans les premium boosters. Une nouvelle version s'ajoute à `DON_RARITIES` dans [`shared/card-values.ts`](../shared/card-values.ts).
 - **Set** : le code Cardmarket (`OP17` → `OP-17`, `PRB01-JP` → `PRB-01`, promos `OPPR`, `STP`, `UP`, `DEMO` → `P`), sauf quand le nom en cite un (`EB04 - Egghead` → `EB-04`). `/api/cards?set=OP-17` et `/sets/OP-17` incluent donc les DON!! d'OP-17 ; `type=DON` les isole, `rarity=GOLD` filtre une version.
 - **Nom** : `DON!! (<sujet>)`, sans les codes de set (`DON!! (Lucci)`) ; un DON!! de set porte le nom du set (`DON!! (OP-16)`, `DON!! (Promo)`). La recherche `q=lucci` le trouve.
 - **Texte** : « Your Turn +1000 », comme imprimé (`effectText`, et un effet structuré `Your Turn` / `+1000`). **Rien d'autre** : pas de couleur, de stat, d'attribut, de trait, de mot-clé, de trigger ni de bloc ; le schéma le vérifie. Tous les champs restent présents dans l'API, vides (`null` ou `[]`). `source` vaut `MANUAL` : l'import ne les écrase jamais.
 - **Images** : `data/images/don/<id>.<png|jpg>`, au format réel du fichier (l'extraction nomme des PNG `.jpg`), servies par `/images/don/<id>` ([`server/routes/images/don/[id].get.ts`](../server/routes/images/don/%5Bid%5D.get.ts)). Elles font 251 × 351 et viennent de Cardmarket ; certaines montrent une impression française.
+
+## Impressions d'autres langues
+
+Certaines TR ne sortent que dans une langue : le site français, le japonais (repris par les sites Asie) et le chinois en listent qui manquent à la liste anglaise (le coréen n'en a aucune). Elles sont tenues à la main dans [`data/foreign-prints.json`](../data/foreign-prints.json), versionné : une entrée par impression, avec seulement ce qui la distingue.
+
+```json
+{
+  "id": "OP06-118_p2-FR",
+  "rarity": "TR",
+  "obtainedFrom": ["-A FIST OF DIVINE SPEED- [OP-11]"],
+  "imageUrl": "https://fr.onepiece-cardgame.com/images/cardlist/card/OP06-118_p2.webp",
+  "sourceUrl": "https://fr.onepiece-cardgame.com/cardlist/?freewords=OP06-118"
+}
+```
+
+- **Identifiant** : celui du site de la langue, suivi de la langue (`-FR`, `-JP`, `-CN`). Chaque site numérote ses impressions à sa façon : `OP06-118_p2` est le Zoro manga en anglais et une TR en français, d'où le suffixe, qui ne peut pas rencontrer un identifiant anglais. Le site chinois écrit `OP18-092_01` (→ `OP18-092_p1-CN`) ou rien du tout : le numéro est alors celui du nom de son image (`EB02-026_02.png` → `EB02-026_p2-CN`), `p1` sans numéro.
+- **Le reste** (nom anglais, effet, stats, traits…) est copié par `npm run normalize` de l'impression de base du même numéro, corrections comprises ; `language` vient du suffixe, `source` vaut `MANUAL`. L'impression rejoint le set de son numéro, et `obtainedFrom` (le nom anglais du booster où elle sort, `OPC-11` chinois → `OP-11`) donne `releasedIn`.
+- **Images** : PNG pour les sites japonais et chinois, WebP pour le français (seul format qu'il sert), gardées dans ce format (`OP06-118_p2-FR.webp`) ; `/images/cards/<id>.png` sert le WebP quand il n'y a pas de PNG.
+- Une entrée invalide, en double, déjà présente dans la liste ou sans impression de base est signalée (`invalid foreign print`) et fait échouer la commande.
 
 ## Corrections manuelles
 
@@ -232,7 +251,7 @@ Les tests `db` ([`test/db/`](../test/db/)) chargent ce jeu dans une base sépar�
 
 Le site officiel sert ses images avec `Cross-Origin-Resource-Policy: same-site` : les navigateurs refusent de les afficher sur un autre domaine. Punk-Records les télécharge donc et les sert lui-même, sans service externe.
 
-- `npm run images` (ou `npm run images -- OP-01` pour certains sets) télécharge depuis `imageUrl` les images absentes du dossier, une toutes les 2 secondes, sous le nom de l'impression (`OP01-001.png`, `OP01-001_p1.png`). Un passage complet prend un peu moins de 3 heures ; les suivants ne récupèrent que les nouvelles cartes.
+- `npm run images` (ou `npm run images -- OP-01` pour certains sets) télécharge depuis `imageUrl` les images absentes du dossier, une toutes les 2 secondes, sous le nom de l'impression (`OP01-001.png`, `OP01-001_p1.png`), en PNG, ou en WebP pour les impressions du site français. Un passage complet prend un peu moins de 3 heures ; les suivants ne récupèrent que les nouvelles cartes.
 - Le dossier est `NUXT_IMAGES_DIR` (par défaut `data/images/cards`, ignoré par git), environ 1,6 Go pour toutes les impressions (320 Ko en moyenne). En production, c'est un volume persistant ; il n'a pas besoin de sauvegarde, puisque le script peut tout retélécharger.
 - Le site les sert sur `/images/cards/<id>.png` ([`server/routes/images/cards/[file].get.ts`](../server/routes/images/cards/%5Bfile%5D.get.ts)), avec un cache navigateur de 30 jours. Une image absente répond 404 et la page affiche « Image indisponible ».
 - Les images de la liste officielle portent un filigrane « SAMPLE ».

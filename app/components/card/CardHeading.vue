@@ -20,7 +20,7 @@ const nameParts = computed(() =>
       <span class="text-yolk">{{ card.id }}</span>
       <span>{{ TYPE_LABELS[card.type] }}</span>
       <span>{{ rarityLabel(card) }}</span>
-      <span v-if="card.language !== 'EN'">{{ card.language }}</span>
+      <span v-if="showsLanguage(card)">{{ card.language }}</span>
     </p>
     <h1
       class="display mt-4 text-[clamp(2rem,11cqi,4.75rem)] leading-[0.95] break-words"

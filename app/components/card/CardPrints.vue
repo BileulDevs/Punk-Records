@@ -8,11 +8,10 @@ const prints = computed(() => {
   const c = props.card
   return c.prints.map((p) => ({
     id: p.id,
-    // What tells the prints apart: the version, and the language when not English.
-    detail:
-      p.language === 'EN'
-        ? rarityLabel(p)
-        : `${rarityLabel(p)} · ${p.language}`,
+    // What tells the prints apart: the version, and the language when shown.
+    detail: showsLanguage(p)
+      ? `${rarityLabel(p)} · ${p.language}`
+      : rarityLabel(p),
     image: cardImageUrl({ id: p.id, type: c.type }),
     to: {
       path: `/cards/${c.code}`,

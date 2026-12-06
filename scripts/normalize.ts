@@ -14,6 +14,7 @@ import {
   PRINT_ID,
 } from '../shared/schemas/card.ts'
 import { addDonCards, validateDonCards } from './don-cards.ts'
+import { foreignPrints } from './foreign-prints.ts'
 
 const ROOT = join(import.meta.dirname, '..')
 const PARSED_DIR = join(ROOT, 'data', 'parsed')
@@ -21,6 +22,7 @@ const NORMALIZED_DIR = join(ROOT, 'data', 'normalized')
 const REJECTS_DIR = join(ROOT, 'data', 'rejects')
 const CORRECTIONS_FILE = join(ROOT, 'data', 'corrections.json')
 const DON_CARDS_FILE = join(ROOT, 'data', 'don-cards.json')
+const FOREIGN_PRINTS_FILE = join(ROOT, 'data', 'foreign-prints.json')
 const ARTISTS_FILE = join(ROOT, 'data', 'artists.json')
 
 export interface Reject {
@@ -263,7 +265,18 @@ async function main(): Promise<void> {
     : { cards: [], errors: [] }
   for (const error of don.errors) console.log(`invalid DON!!  ${error}`)
   validCount += don.cards.length
-  for (const [set, cards] of addDonCards(bySet, don.cards)) {
+  // Prints of other languages, built on the base print of their number, join their set too.
+  const foreign = existsSync(FOREIGN_PRINTS_FILE)
+    ? foreignPrints(
+        JSON.parse(await readFile(FOREIGN_PRINTS_FILE, 'utf8')),
+        bySet,
+      )
+    : { cards: [], errors: [] }
+  for (const error of foreign.errors)
+    console.log(`invalid foreign print  ${error}`)
+  validCount += foreign.cards.length
+  const merged = addDonCards(addDonCards(bySet, don.cards), foreign.cards)
+  for (const [set, cards] of merged) {
     const { cards: withArtists, matched } = applyArtists(cards, artists)
     for (const id of matched) artistsMatched.add(id)
     await writeJson(NORMALIZED_DIR, `${set}.json`, withArtists)
@@ -273,12 +286,13 @@ async function main(): Promise<void> {
   )
   for (const id of artistsUnmatched) console.log(`unmatched artists  ${id}`)
   console.log(
-    `${validCount} valid cards in ${NORMALIZED_DIR} (${don.cards.length} DON!!), ${rejectCount} rejected${rejectCount ? ` (see ${REJECTS_DIR})` : ''}, ${corrections.length - pending.size} corrected, ${artistsMatched.size} with illustrators`,
+    `${validCount} valid cards in ${NORMALIZED_DIR} (${don.cards.length} DON!!, ${foreign.cards.length} other languages), ${rejectCount} rejected${rejectCount ? ` (see ${REJECTS_DIR})` : ''}, ${corrections.length - pending.size} corrected, ${artistsMatched.size} with illustrators`,
   )
   if (
     rejectCount > 0 ||
     pending.size > 0 ||
     don.errors.length > 0 ||
+    foreign.errors.length > 0 ||
     artistsUnmatched.length > 0
   ) {
     process.exitCode = 1
