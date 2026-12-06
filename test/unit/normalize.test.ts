@@ -126,7 +126,13 @@ describe('normalizeCards', () => {
     const { valid, rejects } = normalizeCards([parsed])
     expect(rejects).toEqual([])
     expect(valid).toEqual([
-      { ...parsed, source: 'SCRAPED', language: 'EN', artists: [] },
+      {
+        ...parsed,
+        source: 'SCRAPED',
+        language: 'EN',
+        artists: [],
+        manga: false,
+      },
     ])
   })
 

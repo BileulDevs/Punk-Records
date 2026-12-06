@@ -9,6 +9,7 @@ import {
   DEFAULT_SORT,
   DON_RARITIES,
   KEYWORDS,
+  MANGA,
   RARITIES,
   TIMINGS,
 } from '#shared/schemas/card'
@@ -97,8 +98,8 @@ const CARD_FILTERS = [
   listQuery('type', { enum: [...CARD_TYPES] }, 'Card types.'),
   listQuery(
     'rarity',
-    { enum: [...RARITIES, ...DON_RARITIES] },
-    'Rarities; the DON!! versions (STANDARD, GOLD...) for DON cards.',
+    { enum: [...RARITIES, ...DON_RARITIES, MANGA] },
+    'Rarities; the DON!! versions (STANDARD, GOLD...) for DON cards; MANGA for the prints with manga art, whatever their rarity.',
   ),
   listQuery(
     'color',
@@ -452,16 +453,17 @@ export function openApiDocument(origin: string): Json {
           prints: {
             type: 'array',
             description:
-              'Every print of the card number, base first: id, variant, rarity (version for a DON!!) and language.',
+              'Every print of the card number, base first: id, variant, rarity (version for a DON!!), manga art and language.',
             items: {
               type: 'object',
               properties: {
                 id: { type: 'string' },
                 artVariant: { type: ['string', 'null'] },
                 rarity: { type: 'string' },
+                manga: { type: 'boolean' },
                 language: { enum: ['EN', 'JP', 'CN'] },
               },
-              required: ['id', 'artVariant', 'rarity', 'language'],
+              required: ['id', 'artVariant', 'rarity', 'manga', 'language'],
             },
           },
         }),

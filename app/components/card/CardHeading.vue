@@ -19,7 +19,7 @@ const nameParts = computed(() =>
     <p class="eyebrow flex flex-wrap items-center gap-x-3 gap-y-1">
       <span class="text-yolk">{{ card.id }}</span>
       <span>{{ TYPE_LABELS[card.type] }}</span>
-      <span>{{ card.rarity }}</span>
+      <span>{{ rarityLabel(card) }}</span>
       <span v-if="card.language !== 'EN'">{{ card.language }}</span>
     </p>
     <h1

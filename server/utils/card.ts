@@ -4,6 +4,7 @@ import {
   type CardItem,
   CardInputSchema,
   LEADER_RARITIES,
+  MANGA,
 } from '#shared/schemas/card'
 
 /** Relation to load with a card: its set code, which the API returns instead of setId. */
@@ -55,13 +56,15 @@ export async function cardWhere(
     ]),
   }
   // Colors are an OR (a card has one color), except for Leaders, the only cards with
-  // several: once a Leader rarity is picked, a Leader must have every color asked for, so
-  // rarity=L,SR&color=Red,Green gives the red and green Leaders and the red or green SRs.
-  // Leaders are told by their type, since some have another rarity (promos, special arts).
+  // several: once the Leader type (or a Leader rarity) is picked, a Leader must have every
+  // color asked for, so type=Leader,Character&color=Red,Green gives the red and green
+  // Leaders and the red or green Characters. Leaders are told by their type, since some
+  // have another rarity (promos).
   const leaderColors = query.color &&
-    query.rarity?.some((r) =>
-      (LEADER_RARITIES as readonly string[]).includes(r),
-    ) && {
+    (query.type?.includes('Leader') ||
+      query.rarity?.some((r) =>
+        (LEADER_RARITIES as readonly string[]).includes(r),
+      )) && {
       OR: [
         { type: 'Leader' as const, colors: { hasEvery: query.color } },
         { type: { not: 'Leader' as const }, colors: { hasSome: query.color } },
@@ -69,6 +72,14 @@ export async function cardWhere(
     }
   // Every trait asked for, each matched loosely: "wano" and "straw hat" means cards with a
   // trait containing "wano" and one containing "straw hat".
+  // The rarities asked for, or a manga print (MANGA, a mark on top of the rarity).
+  const rarities = query.rarity?.filter((r) => r !== MANGA)
+  const rarity = query.rarity && {
+    OR: [
+      ...(rarities?.length ? [{ rarity: { in: rarities } }] : []),
+      ...(query.rarity.includes(MANGA) ? [{ manga: true }] : []),
+    ],
+  }
   const traits = query.trait
     ? (await canonicalGroups('traits', query.trait)).map((group) => ({
         traits: { hasSome: group },
@@ -76,12 +87,11 @@ export async function cardWhere(
     : []
   return {
     // Each alternative (set, timing, one trait) is its own condition: they combine with AND.
-    AND: [set, timing, leaderColors || undefined, ...traits].filter(
+    AND: [set, timing, rarity, leaderColors || undefined, ...traits].filter(
       (c) => c !== undefined,
     ),
     searchName: query.q && { contains: query.q },
     type: query.type && { in: query.type },
-    rarity: query.rarity && { in: query.rarity },
     // Any of the colors, unless the Leader rule above applies.
     colors: query.color && !leaderColors ? { hasSome: query.color } : undefined,
     // Every attribute asked for: Slash and Strike means cards with both.

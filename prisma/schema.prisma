@@ -79,6 +79,9 @@ model Card {
   /// Illustrators credited on the print, in printed order; empty until known. Filtered with
   /// ?artist= (contains, ignoring case).
   artists      String[] @default([])
+  /// Manga art (black and white panels), on top of the rarity (R / Manga). Set by hand in
+  /// data/corrections.json, the official list does not tell. Filtered with ?rarity=MANGA.
+  manga        Boolean    @default(false)
   imageUrl     String?
   obtainedFrom String[]
   /// Sets the print came out in other than the set of its number, read from obtainedFrom by

@@ -8,6 +8,7 @@ import {
   DON_RARITIES,
   COLORS,
   KEYWORDS,
+  MANGA,
   RARITIES,
   TIMINGS,
   TYPE_LABELS,
@@ -46,9 +47,14 @@ const checkboxGroups = computed(() => [
   {
     name: 'rarity',
     label: t('filters.rarity'),
-    // DON!! versions (STANDARD, GOLD…) are the rarities of DON!! cards.
+    // DON!! versions (STANDARD, GOLD…) are the rarities of DON!! cards. MANGA is a mark on
+    // top of the rarity (R / Manga), offered with them. L is left out: the Leader type gives the same
+    // cards, plus the promo Leaders (P).
     subgroups: [
-      { label: t('filters.rarityCards'), values: RARITIES },
+      {
+        label: t('filters.rarityCards'),
+        values: [...RARITIES.filter((r) => r !== 'L'), MANGA],
+      },
       { label: 'DON!!', values: DON_RARITIES },
     ],
   },
