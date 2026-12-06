@@ -77,22 +77,23 @@ Each step and the data format are described in [docs/card-data.md](docs/card-dat
 
 ## Scripts
 
-| Command                                                  | Purpose                                                                       |
-| -------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| `npm run dev`                                            | Development server                                                            |
-| `npm run build`, `npm run preview`                       | Production build and local preview                                            |
-| `npm run lint`, `npm run format`                         | ESLint, then Prettier on the whole project                                    |
-| `npm run typecheck`                                      | Type checking (`vue-tsc`)                                                     |
-| `npm run test`                                           | Unit, database, then server tests                                             |
-| `npm run scrape -- --all` / `-- OP-01 ST-01`             | Official card list pages, all or by set                                       |
-| `npm run parse`, `npm run normalize`                     | HTML pages → JSON per set → validated JSON                                    |
-| `npm run seed`                                           | Migrations, cards, banlist, sleeves and products into the database, in one go |
-| `npm run import`                                         | Database import; a card entered by hand (`MANUAL`) is never overwritten       |
-| `npm run images` / `-- OP-01`                            | Card images, all or by set                                                    |
-| `npm run set-images`                                     | Product image of each set                                                     |
-| `npm run banlist`, `npm run products`, `npm run sleeves` | Load the hand-kept files from `data/`                                         |
-| `npm run scrape-sleeves`                                 | Official sleeves and their art                                                |
-| `npm run convert-don -- <folder>`                        | Convert a DON!! card extraction into `data/don-cards.json`                    |
+| Command                                                  | Purpose                                                                                                          |
+| -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `npm run dev`                                            | Development server                                                                                               |
+| `npm run build`, `npm run preview`                       | Production build and local preview                                                                               |
+| `npm run lint`, `npm run format`                         | ESLint, then Prettier on the whole project                                                                       |
+| `npm run typecheck`                                      | Type checking (`vue-tsc`)                                                                                        |
+| `npm run test`                                           | Unit, database, then server tests                                                                                |
+| `npm run scrape -- --all` / `-- OP-01 ST-01`             | Official card list pages, all or by set                                                                          |
+| `npm run parse`, `npm run normalize`                     | HTML pages → JSON per set → validated JSON                                                                       |
+| `npm run seed`                                           | Migrations, cards, banlist, sleeves and products into the database, in one go                                    |
+| `npm run import`                                         | Database import; a card entered by hand (`MANUAL`) is never overwritten                                          |
+| `npm run images` / `-- OP-01`                            | Card images, all or by set                                                                                       |
+| `npm run set-images`                                     | Product image of each set                                                                                        |
+| `npm run banlist`, `npm run products`, `npm run sleeves` | Load the hand-kept files from `data/`                                                                            |
+| `npm run scrape-sleeves`                                 | Official sleeves and their art                                                                                   |
+| `npm run convert-don -- <folder>`                        | Convert a DON!! card extraction into `data/don-cards.json`                                                       |
+| `npm run export-all` / `-- --images`                     | Database as JSON (one file per set), and a copy of the images with `--images` → `data/exported-data/<yyyymmdd>/` |
 
 ## Configuration
 

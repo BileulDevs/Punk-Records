@@ -255,3 +255,11 @@ Le site officiel sert ses images avec `Cross-Origin-Resource-Policy: same-site` 
 - Le dossier est `NUXT_IMAGES_DIR` (par défaut `data/images/cards`, ignoré par git), environ 1,6 Go pour toutes les impressions (320 Ko en moyenne). En production, c'est un volume persistant ; il n'a pas besoin de sauvegarde, puisque le script peut tout retélécharger.
 - Le site les sert sur `/images/cards/<id>.png` ([`server/routes/images/cards/[file].get.ts`](../server/routes/images/cards/%5Bfile%5D.get.ts)), avec un cache navigateur de 30 jours. Une image absente répond 404 et la page affiche « Image indisponible ».
 - Les images de la liste officielle portent un filigrane « SAMPLE ».
+
+## Export complet
+
+`npm run export-all` ([`scripts/export-all.ts`](../scripts/export-all.ts)) sauvegarde la base, et les images si on le demande, dans `data/exported-data/<aaaammjj>/` (ignoré par git ; `-2`, `-3`… pour un second export le même jour) :
+
+- `cards-data/<SET>.json` : les cartes de la base, une liste par set, au format de `data/normalized` (sans les colonnes propres à la base : `id`, `setId`, `searchName`, `releasedIn`, dates), triées par identifiant. Juste après un import, ces fichiers sont identiques à `data/normalized`.
+- `cards-data/sets.json`, `products.json`, `banlist.json`, `sleeves.json` : les autres tables, dates au format `aaaa-mm-jj`, produits avec les codes de leurs sets.
+- `images/cards`, `don`, `sets`, `products`, `sleeves`, avec `npm run export-all -- --images` seulement : une copie des dossiers d'images du serveur (`NUXT_IMAGES_DIR`… comme dans `nuxt.config.ts`, par défaut `data/images/*`) ; un dossier absent est signalé et sauté. Avec toutes les images, l'export pèse un peu moins de 2 Go.
