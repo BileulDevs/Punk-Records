@@ -4,6 +4,33 @@ import tailwindcss from '@tailwindcss/vite'
 /** How long an API response is served from the cache before being refreshed (seconds). */
 const API_CACHE_SECONDS = 3600
 
+/**
+ * Security headers on every response. The CSP is report-only until the browser console
+ * shows no violation in production: Nuxt's inline payload scripts need 'unsafe-inline'
+ * (or nonces). X-Frame-Options enforces the no-framing rule meanwhile. HSTS is ignored
+ * over plain HTTP, so it is safe locally.
+ */
+const SECURITY_HEADERS = {
+  'Strict-Transport-Security': 'max-age=31536000',
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+  'Content-Security-Policy-Report-Only': [
+    "default-src 'self'",
+    "script-src 'self' 'unsafe-inline'",
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: blob:",
+    "font-src 'self'",
+    "media-src 'self'",
+    "connect-src 'self'",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+  ].join('; '),
+}
+
 export default defineNuxtConfig({
   // @nuxt/fonts self-hosts the families named in the CSS (no request to Google at runtime).
   modules: ['@nuxt/eslint', '@nuxt/fonts', '@nuxtjs/i18n'],
@@ -70,6 +97,7 @@ export default defineNuxtConfig({
     },
   },
   routeRules: {
+    '/**': { headers: SECURITY_HEADERS },
     // Card data only changes on import: cache API responses (ETag, Cache-Control,
     // stale-while-revalidate; errors are never cached) and open them to any origin.
     // A fresh import is visible after at most API_CACHE_SECONDS.
