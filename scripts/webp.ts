@@ -2,7 +2,7 @@
 // Re-encoding strips the EXIF and ICC metadata and checks the file really is an image: a
 // file ffmpeg cannot decode fails the conversion.
 import { execFile } from 'node:child_process'
-import { rename, rm } from 'node:fs/promises'
+import { rename, rm, writeFile } from 'node:fs/promises'
 import { promisify } from 'node:util'
 
 const run = promisify(execFile)
@@ -18,6 +18,8 @@ export interface WebpOptions {
 export const CARD_WEBP: WebpOptions = { width: 600, quality: 80 }
 /** DON!! images: kept at their own size (251 px), smaller than the cards. */
 export const DON_WEBP: WebpOptions = { quality: 80 }
+/** Set and product pictures (670 px squares on the official site). */
+export const PRODUCT_WEBP: WebpOptions = { width: 600, quality: 80 }
 
 /** ffmpeg arguments encoding `input` into `output` as WebP. */
 export function webpArgs(
@@ -49,5 +51,20 @@ export async function toWebp(
   } catch (error) {
     await rm(part, { force: true })
     throw error
+  }
+}
+
+/** Write downloaded image bytes as WebP at `output`, through a temporary source file. */
+export async function saveAsWebp(
+  bytes: Uint8Array,
+  output: string,
+  options: WebpOptions,
+): Promise<void> {
+  const source = `${output}.source`
+  await writeFile(source, bytes)
+  try {
+    await toWebp(source, output, options)
+  } finally {
+    await rm(source, { force: true })
   }
 }
