@@ -5,7 +5,6 @@ import {
   CardInputSchema,
   LEADER_RARITIES,
 } from '#shared/schemas/card'
-import { PROMO_SET } from '#shared/released-in'
 
 /** Relation to load with a card: its set code, which the API returns instead of setId. */
 export const CARD_INCLUDE = {
@@ -36,18 +35,15 @@ export async function cardWhere(
 ): Promise<Prisma.CardWhereInput> {
   const range = (min?: number, max?: number) =>
     min === undefined && max === undefined ? undefined : { gte: min, lte: max }
-  // A set alone is the set of the card number. With includeReleased, the prints that came out
-  // in it (releasedIn), whatever their number: not the prizes of its numbers given elsewhere.
-  // The promo set is no product: every print of its numbers is in it.
+  // A set alone is the set of the card number; with includeReleased, also the prints that
+  // came out in it (releasedIn).
   const set =
     query.set &&
     (query.includeReleased
       ? {
           OR: [
+            { set: { code: { in: query.set } } },
             { releasedIn: { hasSome: query.set } },
-            {
-              set: { code: { in: query.set.filter((c) => c === PROMO_SET) } },
-            },
           ],
         }
       : { set: { code: { in: query.set } } })

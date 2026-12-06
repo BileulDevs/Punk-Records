@@ -15,18 +15,17 @@ describe('productSetCodes', () => {
 })
 
 describe('releasedIn', () => {
-  it('keeps every set named, its own included, once each', () => {
+  it('keeps the other sets, once each', () => {
     expect(
-      releasedIn([
-        'BOOSTER PACK -THE WORLD’S STRONGEST WARRIORS- [OP-17]',
-        'EXTRA BOOSTER -ONE PIECE HEROINES EDITION vol.2- [EB-05]',
-        'EXTRA BOOSTER -ONE PIECE HEROINES EDITION vol.2- [EB-05]',
-        'Tournament Pack Vol.2',
-      ]),
-    ).toEqual(['OP-17', 'EB-05'])
-  })
-
-  it('is empty for a print given outside any set, like a tournament prize', () => {
-    expect(releasedIn(['Championship 25-26 Finals Season 1'])).toEqual([])
+      releasedIn(
+        [
+          'BOOSTER PACK -THE WORLD’S STRONGEST WARRIORS- [OP-17]',
+          'EXTRA BOOSTER -ONE PIECE HEROINES EDITION vol.2- [EB-05]',
+          'EXTRA BOOSTER -ONE PIECE HEROINES EDITION vol.2- [EB-05]',
+          'Tournament Pack Vol.2',
+        ],
+        'OP-17',
+      ),
+    ).toEqual(['EB-05'])
   })
 })

@@ -2,7 +2,6 @@ import { existsSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { z } from 'zod'
 import { SetCodeSchema, type SetResponse } from '#shared/schemas/card'
-import { PROMO_SET } from '#shared/released-in'
 import type { H3Event } from 'h3'
 
 export const SET_SELECT = {
@@ -54,17 +53,15 @@ export function toSetResponse(
 }
 
 /**
- * Prints that came out in each set (releasedIn, whatever their number; every print of its
- * numbers for the promo set), by set code; one set only when a code is given. Same rule as
- * includeReleased in listCards.
+ * Prints that came out in each set: those of its card numbers and those released in it from
+ * another number (releasedIn), by set code; one set only when a code is given.
  */
 async function releasedCounts(code?: string): Promise<Map<string, number>> {
   const only = code ?? null
   const rows = await prisma.$queryRaw<{ code: string; count: number }[]>`
     SELECT s.code, count(c.id)::int AS count
     FROM "CardSet" AS s
-    JOIN "Card" AS c
-      ON s.code = ANY(c."releasedIn") OR (c."setId" = s.id AND s.code = ${PROMO_SET})
+    JOIN "Card" AS c ON c."setId" = s.id OR s.code = ANY(c."releasedIn")
     WHERE ${only}::text IS NULL OR s.code = ${only}
     GROUP BY s.code`
   return new Map(rows.map((r) => [r.code, r.count]))
