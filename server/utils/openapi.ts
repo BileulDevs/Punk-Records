@@ -499,7 +499,7 @@ export function openApiDocument(origin: string): Json {
             releasedCount: {
               type: 'integer',
               description:
-                'Prints that came out in the set: cardCount plus the alternate arts and reprints of other card numbers released in it (what includeReleased=true lists).',
+                'Prints that came out in the set (what includeReleased=true lists): those of its card numbers sold in it plus the alternate arts and reprints of other card numbers released in it, not the prizes of its numbers given elsewhere. Every print of its numbers for the promo set P.',
             },
             productCount: {
               type: 'integer',

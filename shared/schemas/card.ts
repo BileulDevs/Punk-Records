@@ -200,8 +200,9 @@ export interface SetResponse {
   /** Number of prints of the set's card numbers, variants included. */
   cardCount: number
   /**
-   * Prints that came out in the set: those of cardCount plus the alternate arts and reprints
-   * of other card numbers released in it (what ?includeReleased=true lists).
+   * Prints that came out in the set (what ?includeReleased=true lists): those of its numbers
+   * sold in it plus the alternate arts and reprints of other numbers released in it, not the
+   * prizes of its numbers given elsewhere. Every print of its numbers for the promo set P.
    */
   releasedCount: number
   /** Products holding booster packs of the set (double packs, illustration boxes…). */
