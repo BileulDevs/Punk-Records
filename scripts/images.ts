@@ -2,17 +2,19 @@
 // Usage: npm run images                (every normalized card)
 //        npm run images -- OP-01 ST-11 (chosen sets)
 // The folder is NUXT_IMAGES_DIR (default data/images/cards), the one the site serves.
-// Images already on disk are never requested again, so an interrupted run resumes where it
+// Each image is saved as <id>.webp, 600 px (needs ffmpeg, see scripts/webp.ts). Images
+// already on disk are never requested again, so an interrupted run resumes where it
 // stopped; delete a file to fetch it again. The official site forbids showing its images on
 // other sites (Cross-Origin-Resource-Policy: same-site), hence a copy served by Punk-Records.
 import 'dotenv/config'
 import { existsSync } from 'node:fs'
-import { mkdir, readFile, readdir, rename, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, readdir } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { PRINT_ID } from '../shared/card-values.ts'
 import type { CardInput } from '../shared/schemas/card.ts'
 import { cardId } from '../shared/card-data.ts'
 import { MIN_DELAY_MS, normalizeSetCode, USER_AGENT } from './scrape.ts'
+import { CARD_WEBP, saveAsWebp } from './webp.ts'
 
 const ROOT = join(import.meta.dirname, '..')
 const NORMALIZED_DIR = join(ROOT, 'data', 'normalized')
@@ -40,35 +42,29 @@ export function imageTargets(
     .filter((card) => sets.length === 0 || sets.includes(card.set))
     .flatMap((card) => {
       const id = cardId(card)
-      return card.imageUrl &&
-        IMAGE_ID.test(id) &&
-        !existing.has(`${id}.png`) &&
-        !existing.has(`${id}.webp`)
+      return card.imageUrl && IMAGE_ID.test(id) && !existing.has(`${id}.webp`)
         ? [{ id, url: card.imageUrl }]
         : []
     })
 }
 
-/** File extension of each image type the lists serve. */
-const IMAGE_TYPES: Record<string, string> = {
-  'image/png': 'png',
-  'image/webp': 'webp',
-}
+/** Image types the lists serve: PNG, and WebP on the French one (foreign-prints.json). */
+const IMAGE_TYPES = new Set(['image/png', 'image/webp'])
 
 async function download(target: ImageTarget, dir: string): Promise<void> {
   const response = await fetch(target.url, {
     headers: { 'User-Agent': USER_AGENT },
   })
   const type = response.headers.get('content-type') ?? ''
-  // PNG on the official lists, WebP on the French one (data/foreign-prints.json).
-  const extension = IMAGE_TYPES[type.split(';')[0]!.trim()]
-  if (!response.ok || !extension) {
+  if (!response.ok || !IMAGE_TYPES.has(type.split(';')[0]!.trim())) {
     throw new Error(`HTTP ${response.status} ${type}`)
   }
-  // Written under a temporary name first: an interrupted run never leaves a half image.
-  const file = join(dir, `${target.id}.${extension}`)
-  await writeFile(`${file}.part`, Buffer.from(await response.arrayBuffer()))
-  await rename(`${file}.part`, file)
+  // Re-encoded as the 600 px WebP the site serves (scripts/webp.ts).
+  await saveAsWebp(
+    new Uint8Array(await response.arrayBuffer()),
+    join(dir, `${target.id}.webp`),
+    CARD_WEBP,
+  )
 }
 
 async function main(): Promise<void> {

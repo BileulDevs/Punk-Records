@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
 import { webpTasks } from '../../scripts/convert-webp'
-import { toWebp, webpArgs } from '../../scripts/webp'
+import { saveAsWebp, toWebp, webpArgs } from '../../scripts/webp'
 
 describe('webpArgs', () => {
   it('caps the width without enlarging, and drops the metadata', () => {
@@ -91,5 +91,20 @@ describe.skipIf(!hasFfmpeg)('toWebp', async () => {
     expect(
       (await readdir(dir)).filter((f) => f.startsWith('fake.webp')),
     ).toEqual([])
+  })
+
+  it('saves downloaded bytes as WebP, with no temporary file left', async () => {
+    const bytes = execFileSync('ffmpeg', [
+      ...['-v', 'error', '-f', 'lavfi', '-i', 'testsrc=size=670x670'],
+      ...['-frames:v', '1', '-f', 'image2pipe', '-c:v', 'png', '-'],
+    ])
+    await saveAsWebp(bytes, join(dir, 'set.webp'), { width: 600, quality: 80 })
+    expect(width(join(dir, 'set.webp'))).toBe('600')
+    await expect(
+      saveAsWebp(Buffer.from('not an image'), join(dir, 'bad.webp'), {
+        quality: 80,
+      }),
+    ).rejects.toThrow()
+    expect((await readdir(dir)).filter((f) => f.startsWith('bad.'))).toEqual([])
   })
 })

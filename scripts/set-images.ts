@@ -5,11 +5,12 @@
 // Images already on disk are never requested again; delete a file to fetch it again.
 import 'dotenv/config'
 import { existsSync } from 'node:fs'
-import { mkdir, readFile, readdir, rename, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, readdir } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { z } from 'zod'
 import { SetCodeSchema } from '../shared/schemas/card.ts'
 import { MIN_DELAY_MS, USER_AGENT } from './scrape.ts'
+import { PRODUCT_WEBP, saveAsWebp } from './webp.ts'
 
 const ROOT = join(import.meta.dirname, '..')
 const SET_IMAGES_FILE = join(ROOT, 'data', 'set-images.json')
@@ -43,10 +44,12 @@ async function download(
   if (!response.ok || !type.startsWith('image/webp')) {
     throw new Error(`HTTP ${response.status} ${type}`)
   }
-  // Written under a temporary name first: an interrupted run never leaves a half image.
-  const file = join(dir, `${target.code}.webp`)
-  await writeFile(`${file}.part`, Buffer.from(await response.arrayBuffer()))
-  await rename(`${file}.part`, file)
+  // Re-encoded without its metadata, at most 600 px (scripts/webp.ts).
+  await saveAsWebp(
+    new Uint8Array(await response.arrayBuffer()),
+    join(dir, `${target.code}.webp`),
+    PRODUCT_WEBP,
+  )
 }
 
 async function main(): Promise<void> {
