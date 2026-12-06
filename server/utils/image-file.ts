@@ -1,5 +1,6 @@
 import { createReadStream } from 'node:fs'
 import { stat } from 'node:fs/promises'
+import { join, resolve } from 'node:path'
 import type { H3Event } from 'h3'
 
 /** Card images change only with a new extraction: a month in browser caches. */
@@ -25,6 +26,32 @@ export async function sendImageFile(
   })
   return sendStream(event, createReadStream(path))
 }
+
+/**
+ * Serves the WebP named by the route's `file` param from `dir`, or answers 404. `isName`
+ * checks the name without `.webp` first: a name it accepts cannot leave the folder.
+ */
+export async function serveWebp(
+  event: H3Event,
+  dir: string,
+  isName: (name: string) => boolean,
+): Promise<ReturnType<typeof sendStream>> {
+  const file = getRouterParam(event, 'file') ?? ''
+  if (!file.endsWith('.webp') || !isName(file.slice(0, -'.webp'.length))) {
+    throw imageNotFound()
+  }
+  const sent = await sendImageFile(
+    event,
+    join(resolve(dir), file),
+    'image/webp',
+  )
+  if (!sent) throw imageNotFound()
+  return sent
+}
+
+/** Name of a product or sleeve image: "dp01", "sleeve-15-enel". */
+export const isImageSlug = (name: string): boolean =>
+  /^[a-z0-9]+(-[a-z0-9]+)*$/.test(name)
 
 export function imageNotFound(): Error {
   return createError({ statusCode: 404, statusMessage: 'Image not found' })

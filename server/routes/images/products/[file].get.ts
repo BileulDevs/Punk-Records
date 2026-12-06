@@ -1,14 +1,4 @@
 // GET /images/products/dp01.webp: the image of a product (npm run products).
-import { join, resolve } from 'node:path'
-
-/** "<slug>.webp", nothing else: no path can leave the images folder. */
-const PRODUCT_IMAGE_FILE = /^[a-z0-9]+(-[a-z0-9]+)*\.webp$/
-
-export default defineEventHandler(async (event) => {
-  const file = getRouterParam(event, 'file') ?? ''
-  if (!PRODUCT_IMAGE_FILE.test(file)) throw imageNotFound()
-  const dir = resolve(useRuntimeConfig(event).productImagesDir)
-  const sent = await sendImageFile(event, join(dir, file), 'image/webp')
-  if (!sent) throw imageNotFound()
-  return sent
-})
+export default defineEventHandler((event) =>
+  serveWebp(event, useRuntimeConfig(event).productImagesDir, isImageSlug),
+)
