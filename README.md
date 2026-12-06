@@ -53,6 +53,7 @@ npm run scrape -- --all       # official card list pages      → data/raw/scrap
 npm run parse                 # one JSON file per set          → data/parsed/
 npm run normalize             # validation, corrections, illustrators → data/normalized/
 npm run images                # card images                    → data/images/cards/
+npm run convert-webp          # WebP of the images on disk (ffmpeg) → <id>.webp, <id>-300.webp
 npm run set-images            # product image of each set      → data/images/sets/
 npm run scrape-sleeves        # official sleeves and their art (ffmpeg) → data/sleeves.json
 ```
