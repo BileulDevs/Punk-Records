@@ -16,7 +16,7 @@
     "artVariant": "p2",
     "fields": {
       "rarity": "R",
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Event: the official list does not mark manga art, and gives it SP CARD instead of R."
   },
@@ -25,7 +25,7 @@
     "artVariant": "p1",
     "fields": {
       "rarity": "R",
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Event: the official list does not mark manga art, and gives it SP CARD instead of R."
   },
@@ -33,7 +33,7 @@
     "code": "OP10-019",
     "artVariant": "p1",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Event: the official list does not mark manga art."
   },
@@ -41,7 +41,7 @@
     "code": "OP11-018",
     "artVariant": "p1",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Event: the official list does not mark manga art."
   },
@@ -49,7 +49,7 @@
     "code": "OP11-080",
     "artVariant": "p1",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Event: the official list does not mark manga art."
   },
@@ -57,7 +57,7 @@
     "code": "OP11-114",
     "artVariant": "p1",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Event: the official list does not mark manga art."
   },
@@ -65,7 +65,7 @@
     "code": "OP12-037",
     "artVariant": "p1",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Event: the official list does not mark manga art."
   },
@@ -73,7 +73,7 @@
     "code": "OP12-060",
     "artVariant": "p1",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Event: the official list does not mark manga art."
   },
@@ -81,7 +81,7 @@
     "code": "OP13-076",
     "artVariant": "p1",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Event: the official list does not mark manga art."
   },
@@ -89,7 +89,7 @@
     "code": "OP14-096",
     "artVariant": "p1",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Event: the official list does not mark manga art."
   },
@@ -97,7 +97,7 @@
     "code": "OP14-118",
     "artVariant": "p1",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Event: the official list does not mark manga art."
   },
@@ -105,7 +105,7 @@
     "code": "OP15-077",
     "artVariant": "p1",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Event: the official list does not mark manga art."
   },
@@ -113,7 +113,7 @@
     "code": "OP15-116",
     "artVariant": "p1",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Event: the official list does not mark manga art."
   },
@@ -121,7 +121,7 @@
     "code": "OP16-116",
     "artVariant": "p1",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Event: the official list does not mark manga art."
   },
@@ -129,7 +129,7 @@
     "code": "OP17-037",
     "artVariant": "p1",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Event: the official list does not mark manga art."
   },
@@ -137,7 +137,7 @@
     "code": "OP18-096",
     "artVariant": "p1",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Event: the official list does not mark manga art."
   },
@@ -145,7 +145,7 @@
     "code": "EB05-010",
     "artVariant": "p2",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Leader: the official list does not mark manga art."
   },
@@ -153,7 +153,7 @@
     "code": "OP18-060",
     "artVariant": "p2",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Leader: the official list does not mark manga art."
   },
@@ -161,7 +161,7 @@
     "code": "OP17-079",
     "artVariant": "p2",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Leader: the official list does not mark manga art."
   },
@@ -169,7 +169,7 @@
     "code": "EB01-006",
     "artVariant": "p2",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -177,7 +177,7 @@
     "code": "EB01-006",
     "artVariant": "r1",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -185,7 +185,7 @@
     "code": "EB02-061",
     "artVariant": "p2",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -193,7 +193,7 @@
     "code": "EB03-061",
     "artVariant": "p2",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -201,7 +201,7 @@
     "code": "EB04-044",
     "artVariant": "p2",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -209,7 +209,7 @@
     "code": "EB04-061",
     "artVariant": "p2",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -217,7 +217,7 @@
     "code": "EB05-014",
     "artVariant": "p2",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -225,7 +225,7 @@
     "code": "OP01-016",
     "artVariant": "p8",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -233,7 +233,7 @@
     "code": "OP01-120",
     "artVariant": "p2",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -241,7 +241,7 @@
     "code": "OP01-120",
     "artVariant": "r2",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -249,7 +249,7 @@
     "code": "OP02-013",
     "artVariant": "p2",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -257,7 +257,7 @@
     "code": "OP02-013",
     "artVariant": "r1",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -265,7 +265,7 @@
     "code": "OP03-122",
     "artVariant": "p2",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -273,7 +273,7 @@
     "code": "OP03-122",
     "artVariant": "r1",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -281,7 +281,7 @@
     "code": "OP04-083",
     "artVariant": "p2",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -289,7 +289,7 @@
     "code": "OP04-083",
     "artVariant": "r1",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -297,7 +297,7 @@
     "code": "OP05-069",
     "artVariant": "p2",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -305,7 +305,7 @@
     "code": "OP05-069",
     "artVariant": "r1",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -313,7 +313,7 @@
     "code": "OP05-074",
     "artVariant": "p2",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -321,7 +321,7 @@
     "code": "OP05-074",
     "artVariant": "r2",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -329,7 +329,7 @@
     "code": "OP05-119",
     "artVariant": "p2",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -337,7 +337,7 @@
     "code": "OP05-119",
     "artVariant": "r2",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -345,7 +345,7 @@
     "code": "OP06-118",
     "artVariant": "p2",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -353,7 +353,7 @@
     "code": "OP06-118",
     "artVariant": "r1",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -361,7 +361,7 @@
     "code": "OP06-119",
     "artVariant": "p3",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -369,7 +369,7 @@
     "code": "OP07-051",
     "artVariant": "p2",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -377,7 +377,7 @@
     "code": "OP08-118",
     "artVariant": "p2",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -385,7 +385,7 @@
     "code": "OP09-004",
     "artVariant": "p2",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -393,7 +393,7 @@
     "code": "OP09-051",
     "artVariant": "p2",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -401,7 +401,7 @@
     "code": "OP09-093",
     "artVariant": "p2",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -409,7 +409,7 @@
     "code": "OP09-118",
     "artVariant": "p1",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -417,7 +417,7 @@
     "code": "OP09-118",
     "artVariant": "p2",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -425,7 +425,7 @@
     "code": "OP09-119",
     "artVariant": "p2",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -433,7 +433,7 @@
     "code": "OP10-119",
     "artVariant": "p2",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -441,7 +441,7 @@
     "code": "OP11-118",
     "artVariant": "p2",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -449,7 +449,7 @@
     "code": "OP12-118",
     "artVariant": "p2",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -457,7 +457,7 @@
     "code": "OP13-118",
     "artVariant": "p2",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -465,7 +465,7 @@
     "code": "OP13-118",
     "artVariant": "p3",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -473,7 +473,7 @@
     "code": "OP13-119",
     "artVariant": "p2",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -481,7 +481,7 @@
     "code": "OP13-119",
     "artVariant": "p3",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -489,7 +489,7 @@
     "code": "OP13-120",
     "artVariant": "p2",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -497,7 +497,7 @@
     "code": "OP13-120",
     "artVariant": "p3",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -505,7 +505,7 @@
     "code": "OP14-119",
     "artVariant": "p2",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -513,7 +513,7 @@
     "code": "OP15-118",
     "artVariant": "p2",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -521,7 +521,7 @@
     "code": "OP17-005",
     "artVariant": "p2",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -529,7 +529,7 @@
     "code": "OP17-022",
     "artVariant": "p2",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -537,7 +537,7 @@
     "code": "OP17-062",
     "artVariant": "p2",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -545,7 +545,7 @@
     "code": "OP17-112",
     "artVariant": "p2",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -553,7 +553,7 @@
     "code": "OP17-118",
     "artVariant": "p2",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -561,7 +561,7 @@
     "code": "OP18-031",
     "artVariant": "p2",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -569,7 +569,7 @@
     "code": "OP18-065",
     "artVariant": "p2",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -577,7 +577,7 @@
     "code": "OP05-119",
     "artVariant": "p7",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   },
@@ -585,7 +585,7 @@
     "code": "OP05-119",
     "artVariant": "p8",
     "fields": {
-      "manga": true
+      "specialRarities": ["MANGA"]
     },
     "reason": "Manga art Character: the official list does not mark manga art."
   }

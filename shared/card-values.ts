@@ -42,22 +42,19 @@ export const COLORS = [
   'Black',
   'Yellow',
 ] as const
-export const RARITIES = [
-  'L',
-  'C',
-  'UC',
-  'R',
-  'SR',
-  'SEC',
-  'P',
-  'SP CARD',
-  'TR',
-] as const
+export const RARITIES = ['L', 'C', 'UC', 'R', 'SR', 'SEC', 'P'] as const
 /**
- * Filter value for the prints with manga art (Card.manga), offered with the rarities: a manga
- * print keeps its rarity (R / Manga).
+ * Special rarities of a print, on top of the rarity of its card (Card.specialRarities): OP01-047_p2
+ * is an SR printed as an SP CARD, shown "SR / SP". The official list gives SP CARD and TR as
+ * the print's rarity (normalize moves them here); MANGA is set by hand in corrections.json.
+ * A print can have several (OP05-119_p7 is SP and Manga). In the filters they are an AND.
  */
-export const MANGA = 'MANGA'
+export const SPECIAL_RARITIES = ['SP', 'TR', 'MANGA'] as const
+/** How the site shows a special rarity. */
+export const SPECIAL_RARITY_LABELS: Record<
+  (typeof SPECIAL_RARITIES)[number],
+  string
+> = { SP: 'SP', TR: 'TR', MANGA: 'Manga' }
 /**
  * Rarities of Leader cards: picking one in the filters makes several colors an AND for the
  * Leaders (the only cards with more than one color). Add a new Leader rarity here.

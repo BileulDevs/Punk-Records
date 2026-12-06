@@ -12,6 +12,7 @@ import {
   type CardInput,
   CardInputSchema,
   PRINT_ID,
+  SPECIAL_RARITIES,
 } from '../shared/schemas/card.ts'
 import { addDonCards, validateDonCards } from './don-cards.ts'
 import { foreignPrints } from './foreign-prints.ts'
@@ -74,6 +75,37 @@ export function applyCorrections(
     cards: corrected,
     unmatched: corrections.filter((c) => !matched.has(c)),
   }
+}
+
+/** Rarities the official list gives a print instead of the rarity of its card. */
+const LISTED_SPECIALS: Record<string, (typeof SPECIAL_RARITIES)[number]> = {
+  'SP CARD': 'SP',
+  TR: 'TR',
+}
+
+/**
+ * The official list gives an SP or TR print the rarity SP CARD or TR: move it to
+ * specialRarities (after any set by a correction, such as MANGA) and give the print the
+ * rarity of its card, on its base print. Takes every card of every set: a reprint may sit
+ * in another set than its base. Without a base print the rarity stays, for the schema to reject.
+ */
+export function splitSpecialRarities(cards: Raw[]): Raw[] {
+  const base = new Map(
+    cards.filter((c) => c.artVariant == null).map((c) => [c.code, c.rarity]),
+  )
+  return cards.map((card) => {
+    const special = LISTED_SPECIALS[String(card.rarity).trim().toUpperCase()]
+    if (!special) return card
+    const specials = [
+      ...(Array.isArray(card.specialRarities) ? card.specialRarities : []),
+      special,
+    ]
+    return {
+      ...card,
+      rarity: base.get(card.code) ?? card.rarity,
+      specialRarities: SPECIAL_RARITIES.filter((r) => specials.includes(r)),
+    }
+  })
 }
 
 /** Illustrators of each print, by print id: { "OP01-001_p1": ["Name", "Other name"] }. */
@@ -234,12 +266,19 @@ async function main(): Promise<void> {
   let validCount = 0
   let rejectCount = 0
   const bySet = new Map<string, CardInput[]>()
+  const corrected: { file: string; cards: Raw[] }[] = []
   for (const file of files) {
     const parsed = JSON.parse(
       await readFile(join(PARSED_DIR, file), 'utf8'),
     ) as Raw[]
     const { cards, unmatched } = applyCorrections(parsed, corrections)
     for (const c of corrections) if (!unmatched.includes(c)) pending.delete(c)
+    corrected.push({ file, cards })
+  }
+  const split = splitSpecialRarities(corrected.flatMap((f) => f.cards))
+  let offset = 0
+  for (const { file, cards: fileCards } of corrected) {
+    const cards = split.slice(offset, (offset += fileCards.length))
     const { valid, rejects } = normalizeCards(cards)
     validCount += valid.length
     rejectCount += rejects.length

@@ -4,7 +4,7 @@ import {
   type CardItem,
   CardInputSchema,
   LEADER_RARITIES,
-  MANGA,
+  SPECIAL_RARITIES,
 } from '#shared/schemas/card'
 
 /** Relation to load with a card: its set code, which the API returns instead of setId. */
@@ -28,6 +28,21 @@ export function toCardItem(row: CardRow): CardItem {
   } = row
   // Parsed with the shared schema so the response always has the documented shape.
   return { ...CardInputSchema.parse({ ...fields, set: set.code }), id }
+}
+
+/**
+ * The rarity filter. Ordinary rarities are an OR (a print has one). The special ones (SP, TR,
+ * MANGA) are an AND, with each other and with the others: SR + SP gives the SP prints of SR cards.
+ */
+function rarityWhere(rarities: string[]): Prisma.CardWhereInput {
+  const isSpecial = (r: string) =>
+    (SPECIAL_RARITIES as readonly string[]).includes(r)
+  const specials = rarities.filter(isSpecial)
+  const ordinary = rarities.filter((r) => !isSpecial(r))
+  return {
+    rarity: ordinary.length ? { in: ordinary } : undefined,
+    specialRarities: specials.length ? { hasEvery: specials } : undefined,
+  }
 }
 
 /** Prisma filter for the list query; every filter is optional and they combine with AND. */
@@ -70,16 +85,9 @@ export async function cardWhere(
         { type: { not: 'Leader' as const }, colors: { hasSome: query.color } },
       ],
     }
+  const rarity = query.rarity && rarityWhere(query.rarity)
   // Every trait asked for, each matched loosely: "wano" and "straw hat" means cards with a
   // trait containing "wano" and one containing "straw hat".
-  // The rarities asked for, or a manga print (MANGA, a mark on top of the rarity).
-  const rarities = query.rarity?.filter((r) => r !== MANGA)
-  const rarity = query.rarity && {
-    OR: [
-      ...(rarities?.length ? [{ rarity: { in: rarities } }] : []),
-      ...(query.rarity.includes(MANGA) ? [{ manga: true }] : []),
-    ],
-  }
   const traits = query.trait
     ? (await canonicalGroups('traits', query.trait)).map((group) => ({
         traits: { hasSome: group },
