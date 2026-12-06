@@ -1,8 +1,10 @@
 // Download raw official card list pages into data/raw/scraped/.
 // Usage: npm run scrape -- OP-01 ST-01   (chosen sets)
 //        npm run scrape -- --all         (every page of the series select, promos included)
-// Pages are cached: a page already on disk is never requested again (delete the file to
-// refresh), so an interrupted run resumes where it stopped. Each run writes scrape-log.json.
+// Series pages are cached: a page already on disk is never requested again (delete the file
+// to refresh), so an interrupted run resumes where it stopped. The list of series is read
+// again on every run, so a new set shows up as soon as the official list has it (the cached
+// copy is used only when the site cannot be reached). Each run writes scrape-log.json.
 import { existsSync } from 'node:fs'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
@@ -105,15 +107,8 @@ export function countCards(html: string, code?: string): number {
 
 let lastRequestAt = 0
 
-async function fetchCached(
-  url: string,
-  file: string,
-): Promise<{ html: string; fromCache: boolean }> {
-  const path = join(CACHE_DIR, file)
-  if (existsSync(path)) {
-    return { html: await readFile(path, 'utf8'), fromCache: true }
-  }
-
+/** Download a card list page into the cache, politely spaced from the previous request. */
+async function download(url: string, path: string): Promise<string> {
   const wait = lastRequestAt + MIN_DELAY_MS - Date.now()
   if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait))
   lastRequestAt = Date.now()
@@ -129,7 +124,36 @@ async function fetchCached(
   if (countCards(html) === 0) throw new Error(`GET ${url}: no card on the page`)
   await mkdir(CACHE_DIR, { recursive: true })
   await writeFile(path, html)
-  return { html, fromCache: false }
+  return html
+}
+
+async function fetchCached(
+  url: string,
+  file: string,
+): Promise<{ html: string; fromCache: boolean }> {
+  const path = join(CACHE_DIR, file)
+  if (existsSync(path)) {
+    return { html: await readFile(path, 'utf8'), fromCache: true }
+  }
+  return { html: await download(url, path), fromCache: false }
+}
+
+/**
+ * The list of series, read again on every run: a cached copy would hide every set released
+ * since it was saved. Falls back to that copy, with a warning, when the site is unreachable.
+ */
+async function fetchSeriesIndex(): Promise<string> {
+  const path = join(CACHE_DIR, 'index.html')
+  try {
+    return await download(CARDLIST_URL, path)
+  } catch (error) {
+    if (!existsSync(path)) throw error
+    const reason = error instanceof Error ? error.message : String(error)
+    console.warn(
+      `warning  series list not refreshed (${reason}): using the cached copy`,
+    )
+    return readFile(path, 'utf8')
+  }
 }
 
 async function scrapeTarget(target: Target): Promise<LogEntry> {
@@ -159,8 +183,7 @@ async function scrapeTarget(target: Target): Promise<LogEntry> {
 }
 
 async function main(args: string[]): Promise<void> {
-  const index = await fetchCached(CARDLIST_URL, 'index.html')
-  const targets = resolveTargets(parseSeries(index.html), args)
+  const targets = resolveTargets(parseSeries(await fetchSeriesIndex()), args)
 
   // Keep going after a failure: the other sets are still worth downloading.
   const log: LogEntry[] = []
