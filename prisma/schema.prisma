@@ -81,8 +81,8 @@ model Card {
   artists      String[] @default([])
   imageUrl     String?
   obtainedFrom String[]
-  /// Sets the print came out in other than the set of its number, read from obtainedFrom by
-  /// the import: ["EB-05"] for OP17-109_p1. Filtered with ?includeReleased=true.
+  /// Sets the print came out in, read from obtainedFrom by the import, its own set included when
+  /// named: ["EB-05"] for OP17-109_p1, [] for a prize. Filtered with ?includeReleased=true.
   releasedIn   String[]   @default([])
   sourceUrl    String?
   source       CardSource @default(SCRAPED)

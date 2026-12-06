@@ -1,6 +1,10 @@
 // The sets a print came out in, read from the products of its "obtainedFrom": a print
-// belongs to the set of its number (OP17-109_p1 is in OP-17), but an alternate art or a
-// reprint can come out in another set (that one is in EB-05).
+// belongs to the set of its number (OP17-109_p1 is in OP-17), but it does not always come out
+// in it: an alternate art or a reprint can come out in another set (that one is in EB-05), a
+// tournament prize in no set at all (ST21-015_p2).
+
+/** Promotion cards: a set of card numbers, not a product, so every print of it is in it. */
+export const PROMO_SET = 'P'
 
 /** "[OP01]", "[ST-11]", "[PRB-01]", "[OP14-EB04]" at the end of a product name. */
 const SET_CODES = /\[([A-Z]+)-?(\d+)(?:-([A-Z]+)-?(\d+))?\]\s*$/
@@ -22,9 +26,7 @@ export function productSetCodes(product: string): string[] {
     : [setCode(letters!, digits!)]
 }
 
-/** Sets a print came out in other than the set of its number, without duplicates. */
-export function releasedIn(obtainedFrom: string[], ownSet: string): string[] {
-  return [...new Set(obtainedFrom.flatMap(productSetCodes))].filter(
-    (code) => code !== ownSet,
-  )
+/** Sets a print came out in, its own set included when named, without duplicates. */
+export function releasedIn(obtainedFrom: string[]): string[] {
+  return [...new Set(obtainedFrom.flatMap(productSetCodes))]
 }
