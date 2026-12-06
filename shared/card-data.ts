@@ -17,7 +17,7 @@ export function cardId(card: Pick<CardInput, 'code' | 'artVariant'>): string {
 
 /**
  * Database row for a card: the set code becomes a relation to the set row, plus the search
- * key and the sets it came out in (sorted, as the migration backfill writes them).
+ * key and the other sets it came out in (sorted, as the migration backfill writes them).
  */
 export function toCardData(card: CardInput, setId: number): CardData {
   const { set: _set, ...fields } = card
@@ -26,6 +26,6 @@ export function toCardData(card: CardInput, setId: number): CardData {
     ...fields,
     setId,
     searchName: searchKey(card.name),
-    releasedIn: releasedIn(card.obtainedFrom).sort(),
+    releasedIn: releasedIn(card.obtainedFrom, card.set).sort(),
   }
 }

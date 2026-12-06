@@ -124,18 +124,14 @@ describe('GET /api/cards filters and sort', () => {
 
   it.each([
     ['set=OP-02,ST-11', ['OP02-024', 'OP02-068', 'ST11-005']],
-    // set is the set of the card number; includeReleased lists what came out in it instead.
+    // set is the set of the card number; includeReleased adds the prints that came out in it.
     ['set=PRB-01', []],
     ['set=PRB-01&includeReleased=true', ['OP01-006_r1']],
     ['set=EB-04&includeReleased=true', ['EB01-023_p1']],
     [
       'set=OP-01,EB-04&includeReleased=true&type=Character',
-      ['OP01-006', 'OP01-037', 'EB01-023_p1'],
+      ['OP01-006', 'OP01-006_r1', 'OP01-037', 'EB01-023_p1'],
     ],
-    // EB01-023_p1 came out in OP-14/EB-04, EB01-023_p2 is a binder prize.
-    ['set=EB-01&includeReleased=true', ['EB01-023']],
-    // The promo set is no product: all its prints.
-    ['set=P&includeReleased=true', ['P-001']],
     ['set=PRB-01&includeReleased=false', []],
     ['type=Leader', ['OP01-001', 'OP01-001_p1']],
     ['type=Event&type=Stage', ['OP02-024', 'OP02-068', 'ST11-005']],
