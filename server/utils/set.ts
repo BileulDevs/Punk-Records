@@ -23,8 +23,8 @@ function setImage(code: string): string | null {
   const config = useRuntimeConfig()
   const card = SET_IMAGE_CARDS[code]
   if (card) {
-    return existsSync(join(resolve(config.imagesDir), `${card}.png`))
-      ? `/images/cards/${card}.png`
+    return existsSync(join(resolve(config.imagesDir), `${card}.webp`))
+      ? `/images/cards/${card}.webp`
       : null
   }
   return existsSync(join(resolve(config.setImagesDir), `${code}.webp`))

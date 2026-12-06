@@ -466,10 +466,10 @@ describe('page /cards/:code', () => {
 })
 
 describe('card images', () => {
-  it('serves a downloaded image with a long cache', async () => {
-    const response = await fetch('/images/cards/OP01-001.png')
+  it('serves the WebP with a long cache', async () => {
+    const response = await fetch('/images/cards/OP01-001.webp')
     expect(response.status).toBe(200)
-    expect(response.headers.get('content-type')).toBe('image/png')
+    expect(response.headers.get('content-type')).toBe('image/webp')
     expect(response.headers.get('cache-control')).toBe(
       'public, max-age=2592000',
     )
@@ -477,12 +477,12 @@ describe('card images', () => {
 
   it('answers 404 for a missing image or a name outside the id format', async () => {
     for (const file of [
-      'OP01-006.png',
+      'OP01-006.webp',
+      'OP01-001.png',
       '..%2F..%2Fpackage.json',
-      'op01-001.png',
-      'OP01-001.jpg',
+      'op01-001.webp',
     ]) {
-      expect((await fetch(`/images/cards/${file}`)).status).toBe(404)
+      expect((await fetch(`/images/cards/${file}`)).status, file).toBe(404)
     }
   })
 
@@ -490,16 +490,15 @@ describe('card images', () => {
     const list = await $fetch<string>('/cards?set=OP-01', {
       responseType: 'text',
     })
-    expect(list).toContain('src="/images/cards/OP01-001_p1.png"')
-    // Tile images are decorative: the name and number follow as text.
     const tileImage = list.match(
-      /<img[^>]*src="\/images\/cards\/OP01-001_p1\.png"[^>]*>/,
+      /<img[^>]*src="\/images\/cards\/OP01-001_p1\.webp"[^>]*>/,
     )?.[0]
+    // Tile images are decorative: the name and number follow as text.
     expect(tileImage).toContain('alt=""')
     const page = await $fetch<string>('/cards/OP01-001', {
       responseType: 'text',
     })
-    expect(page).toMatch(/<img[^>]*src="\/images\/cards\/OP01-001\.png"/)
+    expect(page).toMatch(/<img[^>]*src="\/images\/cards\/OP01-001\.webp"/)
   })
 })
 

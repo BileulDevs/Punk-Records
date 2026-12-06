@@ -1,7 +1,7 @@
-// Encode the images already on disk as WebP (see scripts/webp.ts): card images at 600 and
-// 300 px, DON!! at their own size. The PNG and JPEG sources stay: delete them once the
-// site is checked. Safe to run again: an image whose WebP exists is skipped, so an
-// interrupted run resumes where it stopped.
+// Encode the images already on disk as WebP (see scripts/webp.ts): card images at 600 px,
+// DON!! at their own size, as <id>.webp next to the source. The PNG and JPEG sources stay:
+// delete them once the site is checked. Safe to run again: an image whose WebP exists is
+// skipped, so an interrupted run resumes where it stopped.
 // Usage: npm run convert-webp
 import 'dotenv/config'
 import { readdir, statfs } from 'node:fs/promises'
@@ -9,61 +9,36 @@ import { availableParallelism } from 'node:os'
 import { join, resolve } from 'node:path'
 import { PRINT_ID } from '../shared/card-values.ts'
 import { imagesDir } from './images.ts'
-import { CARD_VARIANTS, toWebp, type WebpVariant } from './webp.ts'
+import { CARD_WEBP, DON_WEBP, toWebp, type WebpOptions } from './webp.ts'
 
-/** An image file: "<id>.<extension>". */
-const IMAGE_FILE = /^(.+)\.(png|jpe?g|webp)$/
-/** Sources by preference: the WebP is the source only when nothing else is there. */
-const SOURCE_ORDER = ['png', 'jpg', 'jpeg', 'webp']
+/** A source image: "<print id>.png", ".jpg" or ".jpeg". */
+const SOURCE_FILE = /^(.+)\.(png|jpe?g)$/
 /** Upper bound of one encoded image, for the free space check (600 px cards: ~120 KB). */
-const BYTES_PER_TASK = 200 * 1024
+const BYTES_PER_IMAGE = 200 * 1024
 
 export interface WebpTask {
   input: string
   output: string
-  variant: WebpVariant
 }
 
-/** The print id a file name belongs to, or undefined for a variant or a stranger. */
-function sourceId(base: string, variants: WebpVariant[]): string | undefined {
-  // "OP01-001-300" is a variant, but "P-300" is a print: only a valid id counts.
-  const isVariant = variants.some(
-    ({ suffix }) =>
-      suffix &&
-      base.endsWith(suffix) &&
-      PRINT_ID.test(base.slice(0, -suffix.length)),
-  )
-  return !isVariant && PRINT_ID.test(base) ? base : undefined
-}
-
-/** WebP files to write in a folder of images, from the names of its files. */
-export function webpTasks(
-  files: string[],
-  variants: WebpVariant[],
-): WebpTask[] {
-  const sources = new Map<string, string>()
+/**
+ * WebP files to write in a folder of images, from the names of its files: one per print
+ * with a PNG or JPEG and no WebP yet. A print that only has a WebP (the French list) is
+ * already done.
+ */
+export function webpTasks(files: string[]): WebpTask[] {
+  const existing = new Set(files)
+  const tasks = new Map<string, WebpTask>()
   for (const file of files) {
-    const [, base = '', extension = ''] = IMAGE_FILE.exec(file) ?? []
-    const id = sourceId(base, variants)
-    if (!id) continue
-    const current = sources.get(id)?.split('.').at(-1) ?? ''
-    if (
-      !current ||
-      SOURCE_ORDER.indexOf(extension) < SOURCE_ORDER.indexOf(current)
-    ) {
-      sources.set(id, file)
+    const id = SOURCE_FILE.exec(file)?.[1]
+    const output = `${id}.webp`
+    if (!id || !PRINT_ID.test(id) || existing.has(output)) continue
+    // A print with both: the PNG (lossless) is the better source.
+    if (!tasks.has(id) || file.endsWith('.png')) {
+      tasks.set(id, { input: file, output })
     }
   }
-  const existing = new Set(files)
-  return [...sources].flatMap(([id, input]) =>
-    variants
-      .map((variant) => ({
-        input,
-        output: `${id}${variant.suffix}.webp`,
-        variant,
-      }))
-      .filter(({ output }) => output !== input && !existing.has(output)),
-  )
+  return [...tasks.values()]
 }
 
 /** Run `work` on every item, `limit` at a time. */
@@ -81,16 +56,16 @@ async function inPool<T>(
 
 async function convertFolder(
   dir: string,
-  variants: WebpVariant[],
+  options: WebpOptions,
 ): Promise<number> {
   const files = await readdir(dir).catch(() => null)
   if (!files) {
     console.log(`${dir}: missing, skipped`)
     return 0
   }
-  const tasks = webpTasks(files, variants)
+  const tasks = webpTasks(files)
   const { bavail, bsize } = await statfs(dir)
-  if (bavail * bsize < tasks.length * BYTES_PER_TASK) {
+  if (bavail * bsize < tasks.length * BYTES_PER_IMAGE) {
     throw new Error(`${dir}: not enough free space for ${tasks.length} images`)
   }
   console.log(`${dir}: ${tasks.length} images to encode`)
@@ -98,9 +73,9 @@ async function convertFolder(
   await inPool(
     tasks,
     Math.max(1, availableParallelism() - 1),
-    async ({ input, output, variant }) => {
+    async ({ input, output }) => {
       try {
-        await toWebp(join(dir, input), join(dir, output), variant)
+        await toWebp(join(dir, input), join(dir, output), options)
       } catch (error) {
         failed++
         console.error(
@@ -118,8 +93,8 @@ async function main(): Promise<void> {
     process.env.NUXT_DON_IMAGES_DIR || join('data', 'images', 'don'),
   )
   const failed =
-    (await convertFolder(imagesDir(), CARD_VARIANTS)) +
-    (await convertFolder(donDir, [{ suffix: '', quality: 80 }]))
+    (await convertFolder(imagesDir(), CARD_WEBP)) +
+    (await convertFolder(donDir, DON_WEBP))
   // The sources are kept: replace a broken one, then run again for the missing WebP.
   if (failed) throw new Error(`${failed} images could not be encoded`)
 }

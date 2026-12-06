@@ -7,26 +7,23 @@ import { promisify } from 'node:util'
 
 const run = promisify(execFile)
 
-/** One encoded size of an image: written as `<id><suffix>.webp`. */
-export interface WebpVariant {
-  suffix: string
+export interface WebpOptions {
   /** Maximum width in pixels; a smaller image keeps its own. Undefined: never resized. */
   width?: number
   /** libwebp quality, 0–100. */
   quality: number
 }
 
-/** Card images: 600 px for the card page and the 3D viewer, 300 px for the grids. */
-export const CARD_VARIANTS: WebpVariant[] = [
-  { suffix: '', width: 600, quality: 80 },
-  { suffix: '-300', width: 300, quality: 75 },
-]
+/** Card images: one 600 px size, for the grids, the card page and the 3D viewer. */
+export const CARD_WEBP: WebpOptions = { width: 600, quality: 80 }
+/** DON!! images: kept at their own size (251 px), smaller than the cards. */
+export const DON_WEBP: WebpOptions = { quality: 80 }
 
 /** ffmpeg arguments encoding `input` into `output` as WebP. */
 export function webpArgs(
   input: string,
   output: string,
-  { width, quality }: Omit<WebpVariant, 'suffix'>,
+  { width, quality }: WebpOptions,
 ): string[] {
   return [
     ...['-v', 'error', '-y', '-i', input],
@@ -43,7 +40,7 @@ export function webpArgs(
 export async function toWebp(
   input: string,
   output: string,
-  options: Omit<WebpVariant, 'suffix'>,
+  options: WebpOptions,
 ): Promise<void> {
   const part = `${output}.part`
   try {
