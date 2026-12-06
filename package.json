@@ -25,6 +25,7 @@
     "sleeves": "node scripts/sleeves.ts",
     "scrape-sleeves": "node scripts/scrape-sleeves.ts",
     "convert-don": "node scripts/convert-don.ts",
+    "convert-webp": "node scripts/convert-webp.ts",
     "backup-data": "node scripts/backup-data.ts",
     "export-all": "node scripts/export-all.ts"
   },
