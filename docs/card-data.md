@@ -255,6 +255,7 @@ Le site officiel sert ses images avec `Cross-Origin-Resource-Policy: same-site` 
 - Le dossier est `NUXT_IMAGES_DIR` (par défaut `data/images/cards`, ignoré par git), environ 1,6 Go pour toutes les impressions (320 Ko en moyenne). En production, c'est un volume persistant ; il n'a pas besoin de sauvegarde, puisque le script peut tout retélécharger.
 - Le site les sert sur `/images/cards/<id>.png` ([`server/routes/images/cards/[file].get.ts`](../server/routes/images/cards/%5Bfile%5D.get.ts)), avec un cache navigateur de 30 jours. Une image absente répond 404 et la page affiche « Image indisponible ».
 - Les images de la liste officielle portent un filigrane « SAMPLE ».
+- Les sleeves (`npm run scrape-sleeves`, dossier `data/images/sleeves`, 600×838 en WebP, recadrées et redressées si elles sont couchées) : les pages récentes montrent chaque design à part (`img_item02`…, ou `img.webp` / `img_item01` pour une sleeve vendue seule). Les pages anciennes (sleeve001 à 027) n'ont qu'une bannière où chaque sleeve fait 200 px de large, trop petite : leurs images viennent de [`data/sleeve-art.json`](../data/sleeve-art.json) (slug → adresse d'une photo produit relevée à la main chez un revendeur : TCGplayer, Japan Figure, Totalcards, Jumpichiban). Une sleeve encore sans image est listée dans `data/reports/sleeves-missing-art.json`.
 
 ## Export complet
 

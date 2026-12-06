@@ -2,21 +2,39 @@
 // old products/other/sleeveNNN.php or the new products/sleeveNNN.html format), write
 // data/sleeves.json and the art of each design into data/images/sleeves/<slug>.webp, cropped to
 // the sleeve and resized to 600×838 like the card images. Then npm run sleeves loads the file.
-// Only the newer pages show each design on its own (img_item02…): older ones have a single
-// banner, so their sleeves come without art. Needs ffmpeg on the PATH for the images.
+// Only the newer pages show each design on its own (img_item02…): the older ones have a single
+// banner, too small to cut out, so their art comes from data/sleeve-art.json (slug → address
+// of a product picture found by hand on a shop). Needs ffmpeg on the PATH for the images.
 // Usage: npm run scrape-sleeves
 import { execFile } from 'node:child_process'
 import { existsSync } from 'node:fs'
-import { mkdir, rename, rm, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { promisify } from 'node:util'
+import { z } from 'zod'
 import { type SleeveInput, SleevesSchema } from '../shared/schemas/sleeve.ts'
 import { searchKey } from '../shared/search.ts'
 import { MIN_DELAY_MS, USER_AGENT } from './scrape.ts'
 import { SLEEVES_FILE } from './sleeves.ts'
 
 const run = promisify(execFile)
+const SLEEVE_ART_FILE = join(
+  import.meta.dirname,
+  '..',
+  'data',
+  'sleeve-art.json',
+)
+
+/** data/sleeve-art.json: slug of a sleeve without art on its page → https address of a picture. */
+export const SleeveArtSchema = z.record(
+  z
+    .string()
+    .regex(/^sleeve\d{3}/, 'expected a sleeve slug like sleeve001-kaido'),
+  z.url({ protocol: /^https$/ }),
+)
 const SITE = 'https://en.onepiece-cardgame.com'
+/** Pixels of the picture's edge left out when looking for the sleeve. */
+const EDGE = 6
 /** Numbers are not contiguous (034–038 do not exist): stop after this many misses in a row. */
 const MAX_MISSES = 10
 const MONTHS = [
@@ -139,12 +157,15 @@ export function parseSleevePage(
   for (const [, src, n] of own.matchAll(
     /(?:data-)?src="([^"]*img_item(\d+)\.webp[^"]*)"/g,
   )) {
-    if (+n! >= 2 && !images.has(+n!)) images.set(+n!, absolute(src!))
+    if (!images.has(+n!)) images.set(+n!, absolute(src!))
   }
-  const art = [...images.entries()].sort(([a], [b]) => a - b).map(([, u]) => u)
+  const art = [...images.entries()]
+    .filter(([n]) => n >= 2)
+    .sort(([a], [b]) => a - b)
+    .map(([, u]) => u)
 
   // A sleeve sold alone lists no design: the product is the design, and on the newer pages
-  // its picture is img.webp (the older ones show it on a busy banner, not usable).
+  // its picture is img.webp, or img_item01 when there is no img.webp.
   const count = Math.max(characters.length, art.length, typeCount, 1)
   if (count === 1 && !characters.length) {
     const main = /(?:data-)?src="([^"]*\/img\.webp[^"]*)"/.exec(own)?.[1]
@@ -155,7 +176,7 @@ export function parseSleevePage(
         ...(releasedAt && { releasedAt }),
         obtainedFrom: [product],
         sourceUrl: url,
-        imageUrl: art[0] ?? (main ? absolute(main) : null),
+        imageUrl: art[0] ?? (main ? absolute(main) : (images.get(1) ?? null)),
       },
     ]
   }
@@ -221,13 +242,20 @@ async function saveArt(url: string, file: string): Promise<void> {
     await run('ffmpeg', ['-v', 'error', '-y', '-i', source, png])
     // The sleeve is what is not background: transparent on the newer pictures (alpha),
     // white on others (negated, it turns black). skip=0: a still has a single frame.
+    // The edge is left out: some shop photos draw a thin frame around their white margin.
     const detect = async (filter: string) => {
       const { stderr } = await run('ffmpeg', [
         ...['-hide_banner', '-i', png],
-        ...['-vf', `${filter},cropdetect=limit=0.1:round=2:reset=0:skip=0`],
+        ...[
+          '-vf',
+          `crop=iw-${2 * EDGE}:ih-${2 * EDGE}:${EDGE}:${EDGE},${filter},cropdetect=limit=0.1:round=2:reset=0:skip=0`,
+        ],
         ...['-f', 'null', '-'],
       ])
-      return [...stderr.matchAll(/crop=(\d+:\d+:\d+:\d+)/g)].at(-1)?.[1]
+      const found = [...stderr.matchAll(/crop=(\d+):(\d+):(\d+):(\d+)/g)].at(-1)
+      if (!found) return undefined
+      const [, w, h, x, y] = found.map(Number)
+      return `${w}:${h}:${x! + EDGE}:${y! + EDGE}`
     }
     const crop =
       (await detect('alphaextract').catch(() => undefined)) ??
@@ -274,11 +302,20 @@ async function main(): Promise<void> {
   )
   await writeFile(SLEEVES_FILE, `${JSON.stringify(entries, null, 2)}\n`)
 
+  // The page's own art first; otherwise the picture listed by hand.
+  const manual = SleeveArtSchema.parse(
+    JSON.parse(await readFile(SLEEVE_ART_FILE, 'utf8')),
+  )
+  for (const slug of Object.keys(manual)) {
+    if (!entries.some((s) => s.slug === slug)) {
+      console.warn(`${SLEEVE_ART_FILE}: ${slug} is not a sleeve of the site`)
+    }
+  }
   const dir = sleeveImagesDir()
   await mkdir(dir, { recursive: true })
-  const targets = sleeves.filter(
-    (s) => s.imageUrl && !existsSync(join(dir, `${s.slug}.webp`)),
-  )
+  const targets = sleeves
+    .map((s) => ({ ...s, imageUrl: s.imageUrl ?? manual[s.slug] ?? null }))
+    .filter((s) => s.imageUrl && !existsSync(join(dir, `${s.slug}.webp`)))
   const failed: string[] = []
   for (const sleeve of targets) {
     try {
