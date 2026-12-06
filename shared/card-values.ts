@@ -12,15 +12,19 @@ export const CARD_TYPES = [
 
 /**
  * Print id: card number ("OP01-001", "P-001", or "OP17-DON01" for a DON!! card) and an
- * optional variant suffix ("_p1", "_r1"). Also the file name of a card image.
+ * optional variant suffix ("_p1", "_r1"), with the language of a print the English list
+ * lacks ("_p2-FR", see data/foreign-prints.json). Also the file name of a card image.
  */
-export const PRINT_ID = /^[A-Z]+\d*-(\d{3}|DON\d{2})(_[pr]\d+)?$/
+export const PRINT_ID = /^[A-Z]+\d*-(\d{3}|DON\d{2})(_[pr]\d+(-(FR|JP|CN))?)?$/
 
 /** Versions of a DON!! card, used as its rarity; extend the list for a new version. */
 export const DON_RARITIES = ['STANDARD', 'GOLD', 'FOIL', 'PROMO'] as const
 
-/** Language of a print: the official English list, or a Japanese or Chinese DON!! print. */
-export const LANGUAGES = ['EN', 'JP', 'CN'] as const
+/**
+ * Language of a print: the official English list, or a print of another language (Japanese
+ * or Chinese DON!!, the prints of data/foreign-prints.json).
+ */
+export const LANGUAGES = ['EN', 'FR', 'JP', 'CN'] as const
 
 /** How DON!! cards show their type on the site. */
 export const TYPE_LABELS: Record<(typeof CARD_TYPES)[number], string> = {

@@ -37,7 +37,7 @@ defineProps<{ card: CardItem }>()
         </span>
         <span class="flex shrink-0 items-center gap-1.5">
           <span
-            v-if="card.language !== 'EN'"
+            v-if="showsLanguage(card)"
             class="rounded-sm bg-yolk/15 px-1 text-yolk"
             >{{ card.language }}</span
           >
