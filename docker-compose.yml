@@ -15,5 +15,23 @@ services:
       timeout: 5s
       retries: 10
 
+  # The app, behind a profile so `docker compose up` still starts only the db for npm run dev.
+  # Run: docker compose --profile app up --build (then http://localhost:3000).
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://punk:punk@db:5432/punk_records
+      NUXT_ADMIN_TOKEN: ${NUXT_ADMIN_TOKEN:-}
+      NUXT_PUBLIC_SITE_URL: ${NUXT_PUBLIC_SITE_URL:-}
+    ports:
+      - '3000:3000'
+    volumes:
+      # Images downloaded by the scripts (not in the image: too big, refreshed by hand).
+      - ./data/images:/app/data/images:ro
+    profiles: [app]
+
 volumes:
   db-data:
