@@ -147,7 +147,7 @@ Certaines TR ne sortent que dans une langue : le site français, le japonais (re
 
 - **Identifiant** : celui du site de la langue, suivi de la langue (`-FR`, `-JP`, `-CN`). Chaque site numérote ses impressions à sa façon : `OP06-118_p2` est le Zoro manga en anglais et une TR en français, d'où le suffixe, qui ne peut pas rencontrer un identifiant anglais. Le site chinois écrit `OP18-092_01` (→ `OP18-092_p1-CN`) ou rien du tout : le numéro est alors celui du nom de son image (`EB02-026_02.png` → `EB02-026_p2-CN`), `p1` sans numéro.
 - **Le reste** (nom anglais, effet, stats, traits…) est copié par `npm run normalize` de l'impression de base du même numéro, corrections comprises ; `language` vient du suffixe, `source` vaut `MANUAL`. L'impression rejoint le set de son numéro, et `obtainedFrom` (le nom anglais du booster où elle sort, `OPC-11` chinois → `OP-11`) donne `releasedIn`.
-- **Images** : PNG pour les sites japonais et chinois, WebP pour le français (seul format qu'il sert), gardées dans ce format (`OP06-118_p2-FR.webp`), déjà celui que sert le site.
+- **Images** : PNG pour les sites japonais et chinois, WebP pour le français, toutes réencodées en WebP de 600 px comme les autres (`OP06-118_p2-FR.webp`).
 - Une entrée invalide, en double, déjà présente dans la liste ou sans impression de base est signalée (`invalid foreign print`) et fait échouer la commande.
 
 ## Corrections manuelles
