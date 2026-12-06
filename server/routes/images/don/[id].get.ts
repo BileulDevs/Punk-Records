@@ -1,9 +1,10 @@
 // GET /images/don/OP17-DON01: a DON!! image from data/images/don (see
-// scripts/convert-don.ts), served in its own format: the extraction mixes PNG and JPEG.
+// scripts/convert-don.ts): the WebP of npm run convert-webp, else the extraction's own
+// PNG or JPEG.
 import { join, resolve } from 'node:path'
 import { PRINT_ID } from '#shared/card-values'
 
-const TYPES = { png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp' }
+const TYPES = { webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg' }
 
 export default defineEventHandler(async (event) => {
   const id = getRouterParam(event, 'id') ?? ''

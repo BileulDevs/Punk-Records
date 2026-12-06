@@ -5,9 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
 import { webpTasks } from '../../scripts/convert-webp'
-import { CARD_VARIANTS, toWebp, webpArgs } from '../../scripts/webp'
-
-const DON_VARIANTS = [{ suffix: '', quality: 80 }]
+import { toWebp, webpArgs } from '../../scripts/webp'
 
 describe('webpArgs', () => {
   it('caps the width without enlarging, and drops the metadata', () => {
@@ -24,46 +22,30 @@ describe('webpArgs', () => {
 })
 
 describe('webpTasks', () => {
-  const outputs = (files: string[], variants = CARD_VARIANTS) =>
-    webpTasks(files, variants).map(({ input, output }) => `${input}>${output}`)
+  const outputs = (files: string[]) =>
+    webpTasks(files).map(({ input, output }) => `${input}>${output}`)
 
-  it('encodes every size of a PNG card', () => {
-    expect(outputs(['OP01-001.png'])).toEqual([
+  it('encodes each PNG or JPEG print next to its source', () => {
+    expect(outputs(['OP01-001.png', 'OP17-DON01.jpg'])).toEqual([
       'OP01-001.png>OP01-001.webp',
-      'OP01-001.png>OP01-001-300.webp',
+      'OP17-DON01.jpg>OP17-DON01.webp',
     ])
   })
 
   it('skips what exists, so a run can resume', () => {
-    expect(outputs(['OP01-001.png', 'OP01-001.webp'])).toEqual([
-      'OP01-001.png>OP01-001-300.webp',
-    ])
-    expect(
-      outputs(['OP01-001.png', 'OP01-001.webp', 'OP01-001-300.webp']),
-    ).toEqual([])
+    expect(outputs(['OP01-001.png', 'OP01-001.webp'])).toEqual([])
+    // The French list is downloaded as WebP: nothing to do.
+    expect(outputs(['OP06-118_p2-FR.webp'])).toEqual([])
   })
 
-  it('takes a WebP original as the source of the small size only', () => {
-    expect(outputs(['OP06-118_p2-FR.webp'])).toEqual([
-      'OP06-118_p2-FR.webp>OP06-118_p2-FR-300.webp',
-    ])
-  })
-
-  it('tells a variant from a print whose number ends the same', () => {
-    expect(outputs(['P-300.png'])).toEqual([
-      'P-300.png>P-300.webp',
-      'P-300.png>P-300-300.webp',
+  it('prefers the PNG when a print has a JPEG too', () => {
+    expect(outputs(['P-033.jpg', 'P-033.png', 'P-033.jpeg'])).toEqual([
+      'P-033.png>P-033.webp',
     ])
   })
 
   it('leaves out files that are not print images', () => {
     expect(outputs(['notes.txt', '../x.png', 'OP01-001.png.part'])).toEqual([])
-  })
-
-  it('encodes the DON!! at their own size', () => {
-    expect(outputs(['EB02-DON01.png', 'OP17-DON01.jpg'], DON_VARIANTS)).toEqual(
-      ['EB02-DON01.png>EB02-DON01.webp', 'OP17-DON01.jpg>OP17-DON01.webp'],
-    )
   })
 })
 
@@ -95,8 +77,8 @@ describe.skipIf(!hasFfmpeg)('toWebp', async () => {
       ...['-v', 'error', '-f', 'lavfi', '-i', 'testsrc=size=600x838'],
       ...['-frames:v', '1', png],
     ])
-    await toWebp(png, join(dir, 'card-300.webp'), { width: 300, quality: 75 })
-    expect(width(join(dir, 'card-300.webp'))).toBe('300')
+    await toWebp(png, join(dir, 'small.webp'), { width: 300, quality: 75 })
+    expect(width(join(dir, 'small.webp'))).toBe('300')
     expect(existsSync(png)).toBe(true)
   })
 
