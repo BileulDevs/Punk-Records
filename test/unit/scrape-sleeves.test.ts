@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { isoDate, parseSleevePage } from '../../scripts/scrape-sleeves'
+import {
+  isoDate,
+  parseSleevePage,
+  SleeveArtSchema,
+} from '../../scripts/scrape-sleeves'
 
 const OLD_PAGE = `<title>GOODS Official Sleeves 1 − PRODUCTS｜ONE PIECE CARD GAME</title>
 <dl><dt>Product Name</dt><dd><ul>
@@ -95,6 +99,33 @@ describe('parseSleevePage, a sleeve sold alone', () => {
         imageUrl: 'https://x.test/onepiececg/bccard/jp/product/x/img.webp',
       },
     ])
+  })
+
+  it('takes img_item01 when the page has no img.webp', () => {
+    const html = `<title>Limited Card Sleeve - Luffy | ONE PIECE CARD GAME</title>
+<dl><dt>Release Date</dt><dd>September 4, 2026</dd><dt>Contents</dt><dd>1 set</dd></dl>
+<img data-src="/a/img_item01.webp"><h2>RELATED</h2><img data-src="/b/img_item01.webp">`
+    const [sleeve] = parseSleevePage(
+      html,
+      'https://x.test/products/sleeve045.html',
+      '045',
+    )
+    expect(sleeve!.imageUrl).toBe('https://x.test/a/img_item01.webp')
+  })
+})
+
+describe('SleeveArtSchema', () => {
+  it('accepts a sleeve slug with an https picture, and nothing else', () => {
+    const url =
+      'https://tcgplayer-cdn.tcgplayer.com/product/454688_in_1000x1000.jpg'
+    expect(SleeveArtSchema.safeParse({ 'sleeve001-kaido': url }).success).toBe(
+      true,
+    )
+    expect(SleeveArtSchema.safeParse({ kaido: url }).success).toBe(false)
+    expect(
+      SleeveArtSchema.safeParse({ 'sleeve001-kaido': 'http://x.test/a.jpg' })
+        .success,
+    ).toBe(false)
   })
 })
 
