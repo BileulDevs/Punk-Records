@@ -1,7 +1,6 @@
 <script setup lang="ts">
 // The image has an empty alt: the name and number follow as text, a screen reader
 // would read them twice.
-import { TYPE_LABELS } from '#shared/card-values'
 import type { CardItem } from '#shared/schemas/card'
 
 defineProps<{ card: CardItem; eager?: boolean }>()
@@ -46,7 +45,7 @@ defineProps<{ card: CardItem; eager?: boolean }>()
         </span>
       </p>
       <p class="sr-only">
-        {{ TYPE_LABELS[card.type] }}
+        {{ cardValueLabel($t, 'type', card.type) }}
       </p>
     </div>
   </NuxtLink>
