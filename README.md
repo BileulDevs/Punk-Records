@@ -112,6 +112,24 @@ Everything is set through environment variables (see [.env.example](.env.example
 
 In production, the server serves the built JS, CSS and `public/` files already compressed (gzip and brotli). Pages and API responses are not: put a reverse proxy that compresses them (Caddy `encode zstd gzip`, nginx `gzip on`) in front of it.
 
+## Deployment
+
+The [Dockerfile](Dockerfile) builds an image that holds only the built server (`.output`), run as a non-root user on port 3000. It does not apply the migrations nor load the data: both run from a checkout of the repository, before the new image starts.
+
+1. **Build the image**: `docker build -t punk-records .`
+2. **Update the database**, from a checkout holding the `data/` folder (see [Getting started](#getting-started)), pointed at the production database:
+
+   ```sh
+   DATABASE_URL="postgresql://…" npm run seed   # migrations, then cards, banlist, sleeves, products
+   ```
+
+   Only the migrations, for a release that changes the schema but not the data: `DATABASE_URL="postgresql://…" npx prisma migrate deploy`. They are not run when the container starts: several instances starting together would run them at the same time.
+
+3. **Start the container** with `DATABASE_URL`, `NUXT_PUBLIC_SITE_URL`, `NUXT_ADMIN_TOKEN` and, behind a proxy or CDN, `NUXT_RATE_LIMIT_TRUST_PROXY=true` (see [Configuration](#configuration)). Mount the `data/images/` folder of the checkout (cards, sets, products, sleeves) as a persistent volume on `/app/data/images`, as [docker-compose.yml](docker-compose.yml) does (`docker compose --profile app up --build` runs the whole stack locally).
+4. **Clear the API cache** if the server was already running during the import: `DELETE /api/admin/cache` (see [Administration](docs/api.md#administration)).
+
+A card already in the database as `MANUAL` is never overwritten by the import. When a correction is removed from `data/corrections.json`, set its print back to `SCRAPED` in the database before importing (for example `OP09-118_p1`, no longer marked as manga art).
+
 ## Interface languages
 
 Interface text lives in [`i18n/locales/`](i18n/locales/), one JSON file per language. To add one, create `i18n/locales/<code>.json` with the same keys as `en.json`, then add it to `i18n.locales` in [`nuxt.config.ts`](nuxt.config.ts). A test checks that every language has all the keys and the same placeholders.
