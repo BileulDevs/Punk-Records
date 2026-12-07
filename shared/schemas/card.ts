@@ -105,13 +105,16 @@ function donRules(
 
 export const CardInputSchema = z
   .strictObject({
+    // In this order in the API and the data files: which print, the card, its text, the
+    // print itself, where the data comes from.
     code: CardCodeSchema,
     /** null for the base print. */
     artVariant: ArtVariantSchema.nullable(),
+    set: SetCodeSchema,
+    /** Language printed on the card; EN when omitted (the official list is English). */
+    language: z.enum(LANGUAGES).default('EN'),
     name: text,
     type: z.enum(CARD_TYPES),
-    /** Rarity of the card (an SP print of an SR card is an SR), or the version of a DON!! card. */
-    rarity: z.enum([...RARITIES, ...DON_RARITIES]),
     /** At least one, except for a DON!! card, which has none. */
     colors: z.array(z.enum(COLORS)),
     cost: amount,
@@ -120,17 +123,12 @@ export const CardInputSchema = z
     counter: amount,
     attribute: z.array(z.enum(ATTRIBUTES)),
     traits: z.array(text),
-    keywords: z.array(z.enum(KEYWORDS)),
-    effects: z.array(EffectSchema),
-    trigger: text.nullable(),
     effectText: text.nullable(),
-    /** Block icon as printed: "1"…"9", or "X". */
-    block: z
-      .string()
-      .regex(/^([1-9]|X)$/)
-      .nullable(),
-    /** Illustrators credited on the print, in printed order; empty until known. */
-    artists: z.array(text).default([]),
+    effects: z.array(EffectSchema),
+    keywords: z.array(z.enum(KEYWORDS)),
+    trigger: text.nullable(),
+    /** Rarity of the card (an SP print of an SR card is an SR), or the version of a DON!! card. */
+    rarity: z.enum([...RARITIES, ...DON_RARITIES]),
     /** SP, TR, MANGA on top of the card's rarity (SR / SP), in SPECIAL_RARITIES order. */
     specialRarities: z
       .array(z.enum(SPECIAL_RARITIES))
@@ -144,14 +142,18 @@ export const CardInputSchema = z
           ),
         `no duplicates, in the order ${SPECIAL_RARITIES.join(', ')}`,
       ),
-    imageUrl: z.url({ protocol: /^https$/ }).nullable(),
-    set: SetCodeSchema,
+    /** Block icon as printed: "1"…"9", or "X". */
+    block: z
+      .string()
+      .regex(/^([1-9]|X)$/)
+      .nullable(),
+    /** Illustrators credited on the print, in printed order; empty until known. */
+    artists: z.array(text).default([]),
     obtainedFrom: z.array(text),
+    source: z.enum(SOURCES),
     /** Where the card is on the official list; null for a card entered by hand that it lacks. */
     sourceUrl: z.url({ protocol: /^https$/ }).nullable(),
-    source: z.enum(SOURCES),
-    /** Language printed on the card; EN when omitted (the official list is English). */
-    language: z.enum(LANGUAGES).default('EN'),
+    imageUrl: z.url({ protocol: /^https$/ }).nullable(),
   })
   .superRefine((card, ctx) => {
     const issue = (path: string, message: string) =>

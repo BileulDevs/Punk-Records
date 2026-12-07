@@ -191,12 +191,19 @@ const curl = (origin: string, path: string): Json => ({
 })
 
 export function openApiDocument(origin: string): Json {
-  const card = withProperties(cardFieldsSchema(), {
-    id: {
-      type: 'string',
-      description: 'Official print id: "OP01-001", "OP01-001_p1".',
+  // id first, as the API returns it.
+  const fields = cardFieldsSchema()
+  const card = {
+    ...fields,
+    properties: {
+      id: {
+        type: 'string',
+        description: 'Official print id: "OP01-001", "OP01-001_p1".',
+      },
+      ...(fields.properties as Json),
     },
-  })
+    required: ['id', ...(fields.required as string[])],
+  }
   return {
     openapi: '3.1.0',
     info: {
@@ -211,6 +218,8 @@ export function openApiDocument(origin: string): Json {
     // Groups of routes, in this order in Swagger UI.
     tags: [
       { name: 'Cards', description: 'Prints: search, filters and one card.' },
+      { name: 'Traits', description: 'Traits printed on the cards.' },
+      { name: 'Artists', description: 'Illustrators of the cards.' },
       { name: 'Sets', description: 'Sets and the prints of a set.' },
       { name: 'Banlist', description: 'Banned cards and banned pairs.' },
       { name: 'Sleeves', description: 'Card sleeves.' },
@@ -365,7 +374,7 @@ export function openApiDocument(origin: string): Json {
       },
       '/api/traits': {
         get: {
-          tags: ['Cards'],
+          tags: ['Traits'],
           summary: 'List traits',
           operationId: 'listTraits',
           description:
@@ -382,7 +391,7 @@ export function openApiDocument(origin: string): Json {
       },
       '/api/artists': {
         get: {
-          tags: ['Cards'],
+          tags: ['Artists'],
           summary: 'List illustrators',
           operationId: 'listArtists',
           description:

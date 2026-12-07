@@ -27,7 +27,7 @@ export function toCardItem(row: CardRow): CardItem {
     ...fields
   } = row
   // Parsed with the shared schema so the response always has the documented shape.
-  return { ...CardInputSchema.parse({ ...fields, set: set.code }), id }
+  return { id, ...CardInputSchema.parse({ ...fields, set: set.code }) }
 }
 
 /**
