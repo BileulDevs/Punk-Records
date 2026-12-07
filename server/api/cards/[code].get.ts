@@ -37,12 +37,11 @@ export default defineEventHandler(async (event): Promise<CardResponse> => {
   return {
     ...toCardItem(print),
     variants: ordered.flatMap((p) => (p.artVariant ? [p.artVariant] : [])),
-    prints: ordered.map((p) => ({
-      id: p.id,
-      artVariant: p.artVariant,
-      rarity: p.rarity as CardResponse['rarity'],
-      specialRarities: p.specialRarities as CardResponse['specialRarities'],
-      language: p.language as CardResponse['language'],
-    })),
+    // Through toCardItem, like the print shown: checked by the schema, not cast.
+    prints: ordered.map((p) => {
+      const { id, artVariant, rarity, specialRarities, language } =
+        toCardItem(p)
+      return { id, artVariant, rarity, specialRarities, language }
+    }),
   }
 })
