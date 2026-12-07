@@ -25,6 +25,22 @@ describe('GET /api/cards/:code', () => {
       set: 'EB-01',
       variants: ['p1', 'p2'],
     })
+    const print = (
+      id: string,
+      artVariant: string | null,
+      specials: string[],
+    ) => ({
+      id,
+      artVariant,
+      rarity: 'R',
+      specialRarities: specials,
+      language: 'EN',
+    })
+    expect(card.prints).toEqual([
+      print('EB01-023', null, []),
+      print('EB01-023_p1', 'p1', ['SP']),
+      print('EB01-023_p2', 'p2', []),
+    ])
     expect(card).not.toHaveProperty('setId')
     expect(card).not.toHaveProperty('createdAt')
   })
