@@ -394,7 +394,7 @@ async function pickArtist() {
       <button type="submit" class="btn btn-primary flex-1">
         {{ $t('filters.apply') }}
       </button>
-      <NuxtLink to="/cards" class="btn btn-ghost">{{
+      <NuxtLink to="/cards" class="btn btn-ghost" aria-current="false">{{
         $t('filters.reset')
       }}</NuxtLink>
     </div>
