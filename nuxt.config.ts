@@ -96,6 +96,11 @@ export default defineNuxtConfig({
       trustProxy: false,
     },
   },
+  nitro: {
+    // Gzip and brotli copies of _nuxt/ and public/ files, built once and served by Nitro.
+    // Pages and API responses are dynamic: the reverse proxy compresses them.
+    compressPublicAssets: true,
+  },
   routeRules: {
     '/**': { headers: SECURITY_HEADERS },
     // Card data only changes on import: cache API responses (ETag, Cache-Control,
