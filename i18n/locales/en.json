@@ -53,6 +53,41 @@
     "Black": "Black",
     "Yellow": "Yellow"
   },
+  "cardValues": {
+    "type": {
+      "Leader": "Leader",
+      "Character": "Character",
+      "Event": "Event",
+      "Stage": "Stage"
+    },
+    "attribute": {
+      "Slash": "Slash",
+      "Strike": "Strike",
+      "Special": "Special",
+      "Wisdom": "Wisdom",
+      "Ranged": "Ranged"
+    },
+    "keyword": {
+      "Blocker": "Blocker",
+      "Rush": "Rush",
+      "RushCharacter": "Rush: Character",
+      "DoubleAttack": "Double Attack",
+      "Banish": "Banish",
+      "Unblockable": "Unblockable"
+    },
+    "timing": {
+      "onPlay": "On Play",
+      "whenAttacking": "When Attacking",
+      "activateMain": "Activate: Main",
+      "main": "Main",
+      "counter": "Counter",
+      "onKO": "On K.O.",
+      "endOfYourTurn": "End of Your Turn",
+      "onYourOpponentsAttack": "On Your Opponent's Attack",
+      "onBlock": "On Block",
+      "trigger": "Trigger"
+    }
+  },
   "search": {
     "label": "Search for a card",
     "submit": "Search"
