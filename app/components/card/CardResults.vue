@@ -35,7 +35,7 @@ const details = computed(() => props.error?.data?.error.details ?? [])
       </ul>
       <p v-else>{{ $t('common.retryLater') }}</p>
       <template v-if="resetTo" #action>
-        <NuxtLink :to="resetTo" class="btn btn-ghost">{{
+        <NuxtLink :to="resetTo" class="btn btn-ghost" aria-current="false">{{
           $t('common.resetFilters')
         }}</NuxtLink>
       </template>
@@ -47,7 +47,7 @@ const details = computed(() => props.error?.data?.error.details ?? [])
     >
       <p>{{ $t('results.emptyHint') }}</p>
       <template v-if="resetTo" #action>
-        <NuxtLink :to="resetTo" class="btn btn-ghost">{{
+        <NuxtLink :to="resetTo" class="btn btn-ghost" aria-current="false">{{
           $t('common.resetFilters')
         }}</NuxtLink>
       </template>

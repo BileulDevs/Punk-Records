@@ -6,6 +6,8 @@ const props = withDefaults(
 )
 const route = useRoute()
 const pages = computed(() => Math.ceil(props.total / props.limit))
+// The router marks a link to the same path as the current page whatever its query: these
+// links lead to another page of the list, so aria-current is forced off.
 </script>
 
 <template>
@@ -19,12 +21,13 @@ const pages = computed(() => Math.ceil(props.total / props.limit))
       :to="{ query: { ...route.query, [param]: page - 1 } }"
       class="btn btn-ghost"
       rel="prev"
+      aria-current="false"
     >
       <span aria-hidden="true">←</span> {{ $t('pagination.previous') }}
     </NuxtLink>
     <span v-else />
 
-    <span class="font-mono text-xs text-muted tabular-nums" aria-current="page">
+    <span class="font-mono text-xs text-muted tabular-nums">
       {{ $t('pagination.page', { page, pages }) }}
     </span>
 
@@ -33,6 +36,7 @@ const pages = computed(() => Math.ceil(props.total / props.limit))
       :to="{ query: { ...route.query, [param]: page + 1 } }"
       class="btn btn-ghost"
       rel="next"
+      aria-current="false"
     >
       {{ $t('pagination.next') }} <span aria-hidden="true">→</span>
     </NuxtLink>
