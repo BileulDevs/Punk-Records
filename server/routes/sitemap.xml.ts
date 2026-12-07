@@ -1,14 +1,7 @@
 // GET /sitemap.xml: the site pages, every set and every print (about 5,200 URLs, well under
-// the 50,000 a sitemap may hold). Built from the database on each request (a few ms).
-const PAGES = [
-  '/',
-  '/cards',
-  '/sets',
-  '/banlist',
-  '/api-docs',
-  '/api-docs/swagger',
-  '/about',
-]
+// the 50,000 a sitemap may hold). Built from the database, then cached (nuxt.config.ts).
+// Not /api-docs/swagger: its content is only rendered in the browser.
+const PAGES = ['/', '/cards', '/sets', '/banlist', '/api-docs', '/about']
 
 const escape = (text: string) =>
   text.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
