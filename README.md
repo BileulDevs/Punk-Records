@@ -84,7 +84,7 @@ Each step and the data format are described in [docs/card-data.md](docs/card-dat
 | `npm run build`, `npm run preview`                       | Production build and local preview                                                                               |
 | `npm run lint`, `npm run format`                         | ESLint, then Prettier on the whole project                                                                       |
 | `npm run typecheck`                                      | Type checking (`vue-tsc`)                                                                                        |
-| `npm run test`                                           | Unit, database, then server tests                                                                                |
+| `npm run test`                                           | Unit, database, server, then e2e tests                                                                           |
 | `npm run scrape -- --all` / `-- OP-01 ST-01`             | Official card list pages, all or by set                                                                          |
 | `npm run parse`, `npm run normalize`                     | HTML pages → JSON per set → validated JSON                                                                       |
 | `npm run seed`                                           | Migrations, cards, banlist, sleeves and products into the database, in one go                                    |
@@ -120,10 +120,11 @@ Interface text lives in [`i18n/locales/`](i18n/locales/), one JSON file per lang
 
 ```sh
 docker compose up -d
+npx playwright-core install chromium   # once, for the e2e tests
 npm run test
 ```
 
-Three Vitest projects run one after the other: `unit` (pure functions), `db` (end-to-end import) and `server` (the real Nuxt server called over HTTP), against a separate test database. Details: [docs/testing.md](docs/testing.md). GitHub Actions runs lint, Prettier, typecheck, tests and the build on every push.
+Four Vitest projects run one after the other: `unit` (pure functions), `db` (end-to-end import), `server` (the real Nuxt server called over HTTP) and `e2e` (smoke journeys in Chromium, each page checked with axe), against a separate test database. Details: [docs/testing.md](docs/testing.md). GitHub Actions runs lint, Prettier, typecheck, tests and the build on every push.
 
 ## Project layout
 
