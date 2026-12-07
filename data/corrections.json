@@ -407,14 +407,6 @@
   },
   {
     "code": "OP09-118",
-    "artVariant": "p1",
-    "fields": {
-      "specialRarities": ["MANGA"]
-    },
-    "reason": "Manga art Character: the official list does not mark manga art."
-  },
-  {
-    "code": "OP09-118",
     "artVariant": "p2",
     "fields": {
       "specialRarities": ["MANGA"]
