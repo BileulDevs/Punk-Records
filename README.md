@@ -110,6 +110,8 @@ Everything is set through environment variables (see [.env.example](.env.example
 | `NUXT_RATE_LIMIT_TRUST_PROXY`                                                                                        | `true` behind a proxy or CDN that sets `X-Forwarded-For`                                           |
 | `NUXT_IMAGES_DIR`, `NUXT_DON_IMAGES_DIR`, `NUXT_SET_IMAGES_DIR`, `NUXT_PRODUCT_IMAGES_DIR`, `NUXT_SLEEVE_IMAGES_DIR` | Folders of the served images (under `data/images/` by default); in production, a persistent volume |
 
+In production, the server serves the built JS, CSS and `public/` files already compressed (gzip and brotli). Pages and API responses are not: put a reverse proxy that compresses them (Caddy `encode zstd gzip`, nginx `gzip on`) in front of it.
+
 ## Interface languages
 
 Interface text lives in [`i18n/locales/`](i18n/locales/), one JSON file per language. To add one, create `i18n/locales/<code>.json` with the same keys as `en.json`, then add it to `i18n.locales` in [`nuxt.config.ts`](nuxt.config.ts). A test checks that every language has all the keys and the same placeholders.

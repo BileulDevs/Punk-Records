@@ -249,7 +249,23 @@ function tick(now: number) {
   }
   const lifted = hovering && !dragging && !reduced ? HOVER_SCALE : 1
   scale += (lifted - scale) * Math.min(dt / 120, 1)
+  if (Math.abs(lifted - scale) < 0.0005) scale = lifted
   render()
+  // At rest (settled face up, no pointer, no glide): stop until the next interaction.
+  const resting =
+    !dragging &&
+    !hovering &&
+    now - lastTouch >= FREE_TIME &&
+    vx === 0 &&
+    vy === 0 &&
+    scale === 1
+  frame = resting ? 0 : requestAnimationFrame(tick)
+}
+
+/** Restarts the animation loop after a rest. */
+function wake() {
+  if (frame) return
+  previous = performance.now()
   frame = requestAnimationFrame(tick)
 }
 
@@ -260,6 +276,7 @@ function normalize(angle: number): number {
 
 function onPointerDown(event: PointerEvent) {
   if (event.button !== 0) return
+  wake()
   dragging = true
   vx = vy = 0
   rx = normalize(rx)
@@ -282,6 +299,7 @@ function onPointerMove(event: PointerEvent) {
     px = Math.min(Math.max((event.clientX - box.left) / box.width, 0), 1)
     py = Math.min(Math.max((event.clientY - box.top) / box.height, 0), 1)
     hovering = true
+    wake()
     return
   }
   const dx = event.clientX - lastX
@@ -308,6 +326,7 @@ function onPointerUp(event: PointerEvent) {
 
 function onPointerLeave() {
   hovering = false
+  wake()
 }
 
 function onKey(event: KeyboardEvent) {
@@ -323,14 +342,17 @@ function onKey(event: KeyboardEvent) {
   rx += turn[0]
   ry += turn[1]
   lastTouch = performance.now()
+  wake()
 }
+
+// Flipping to the back (or front) is a move too.
+watch(() => props.showBack, wake)
 
 onMounted(() => {
   reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   // Arrival: one full turn to the left, ending face up.
   if (!reduced) ry = 360
-  previous = performance.now()
-  frame = requestAnimationFrame(tick)
+  wake()
 })
 onBeforeUnmount(() => cancelAnimationFrame(frame))
 </script>
