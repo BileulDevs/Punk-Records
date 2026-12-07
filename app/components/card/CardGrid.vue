@@ -9,7 +9,7 @@ withDefaults(
 
 <template>
   <ul
-    class="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-4 2xl:grid-cols-5"
+    class="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-4 sm:gap-x-6 lg:grid-cols-4 2xl:grid-cols-5"
   >
     <template v-if="cards">
       <li
