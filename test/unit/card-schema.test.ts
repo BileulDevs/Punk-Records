@@ -65,7 +65,17 @@ describe('CardInputSchema: valid cards', () => {
       ...leader,
       language: 'EN',
       artists: [],
+      specialRarities: [],
     })
+  })
+
+  it('takes special rarities without duplicates, in their order', () => {
+    const parse = (specialRarities: string[]) =>
+      CardInputSchema.safeParse({ ...leader, specialRarities }).success
+    expect(parse(['SP', 'MANGA'])).toBe(true)
+    expect(parse(['MANGA', 'SP'])).toBe(false)
+    expect(parse(['SP', 'SP'])).toBe(false)
+    expect(parse(['SP CARD'])).toBe(false)
   })
 
   it('accepts a variant, a vanilla Character and a promo', () => {

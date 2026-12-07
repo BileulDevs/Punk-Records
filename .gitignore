@@ -31,6 +31,8 @@ data/*
 !data/don-cards.json
 !data/set-releases.json
 !data/set-images.json
+!data/foreign-prints.json
+!data/sleeve-art.json
 !data/banlist.json
 !data/products.json
 !data/sleeves.json

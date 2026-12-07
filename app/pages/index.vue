@@ -26,6 +26,22 @@ usePageSeo(() => ({
   title: 'Punk-Records',
   description: t('home.seo.description'),
 }))
+
+// The site and its card search, for search engines (WebSite).
+const site = useSiteUrl()
+useJsonLd({
+  '@type': 'WebSite',
+  name: 'Punk-Records',
+  url: `${site}/`,
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: {
+      '@type': 'EntryPoint',
+      urlTemplate: `${site}/cards?q={search_term_string}`,
+    },
+    'query-input': 'required name=search_term_string',
+  },
+})
 </script>
 
 <template>

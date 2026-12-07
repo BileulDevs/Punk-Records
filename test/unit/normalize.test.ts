@@ -9,6 +9,7 @@ import {
   CorrectionSchema,
   normalizeCard,
   normalizeCards,
+  splitSpecialRarities,
   titleCase,
 } from '../../scripts/normalize'
 
@@ -121,12 +122,44 @@ describe('text', () => {
   })
 })
 
+describe('splitSpecialRarities', () => {
+  it('moves SP CARD and TR to specialRarities, the print taking the rarity of its card', () => {
+    const cards = splitSpecialRarities([
+      { code: 'OP01-047', artVariant: null, rarity: 'SR' },
+      { code: 'OP01-047', artVariant: 'p2', rarity: 'SP CARD' },
+      { code: 'OP05-119', artVariant: null, rarity: 'SEC' },
+      // A manga print set by a correction keeps MANGA, after SP.
+      {
+        code: 'OP05-119',
+        artVariant: 'p7',
+        rarity: 'SP CARD',
+        specialRarities: ['MANGA'],
+      },
+      { code: 'OP09-001', artVariant: 'p1', rarity: 'TR' },
+    ])
+    expect(cards.map((c) => [c.rarity, c.specialRarities])).toEqual([
+      ['SR', undefined],
+      ['SR', ['SP']],
+      ['SEC', undefined],
+      ['SEC', ['SP', 'MANGA']],
+      // No base print: the rarity stays, for the schema to reject.
+      ['TR', ['TR']],
+    ])
+  })
+})
+
 describe('normalizeCards', () => {
   it('adds the SCRAPED source and validates a parsed card unchanged', () => {
     const { valid, rejects } = normalizeCards([parsed])
     expect(rejects).toEqual([])
     expect(valid).toEqual([
-      { ...parsed, source: 'SCRAPED', language: 'EN', artists: [] },
+      {
+        ...parsed,
+        source: 'SCRAPED',
+        language: 'EN',
+        artists: [],
+        specialRarities: [],
+      },
     ])
   })
 

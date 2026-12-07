@@ -9,6 +9,7 @@ import {
   DON_RARITIES,
   KEYWORDS,
   RARITIES,
+  SPECIAL_RARITIES,
   TIMINGS,
   DEFAULT_SORT,
   MAX_LIMIT,
@@ -61,7 +62,7 @@ export const CardListQuerySchema = PaginationSchema.extend({
     .transform((value) => value === 'true')
     .optional(),
   type: list(z.enum(CARD_TYPES)),
-  rarity: list(z.enum([...RARITIES, ...DON_RARITIES])),
+  rarity: list(z.enum([...RARITIES, ...DON_RARITIES, ...SPECIAL_RARITIES])),
   color: list(z.enum(COLORS)),
   attribute: list(z.enum(ATTRIBUTES)),
   trait: list(z.string().min(1), { commas: false }),

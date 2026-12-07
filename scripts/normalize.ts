@@ -12,8 +12,10 @@ import {
   type CardInput,
   CardInputSchema,
   PRINT_ID,
+  SPECIAL_RARITIES,
 } from '../shared/schemas/card.ts'
 import { addDonCards, validateDonCards } from './don-cards.ts'
+import { foreignPrints } from './foreign-prints.ts'
 
 const ROOT = join(import.meta.dirname, '..')
 const PARSED_DIR = join(ROOT, 'data', 'parsed')
@@ -21,6 +23,7 @@ const NORMALIZED_DIR = join(ROOT, 'data', 'normalized')
 const REJECTS_DIR = join(ROOT, 'data', 'rejects')
 const CORRECTIONS_FILE = join(ROOT, 'data', 'corrections.json')
 const DON_CARDS_FILE = join(ROOT, 'data', 'don-cards.json')
+const FOREIGN_PRINTS_FILE = join(ROOT, 'data', 'foreign-prints.json')
 const ARTISTS_FILE = join(ROOT, 'data', 'artists.json')
 
 export interface Reject {
@@ -72,6 +75,37 @@ export function applyCorrections(
     cards: corrected,
     unmatched: corrections.filter((c) => !matched.has(c)),
   }
+}
+
+/** Rarities the official list gives a print instead of the rarity of its card. */
+const LISTED_SPECIALS: Record<string, (typeof SPECIAL_RARITIES)[number]> = {
+  'SP CARD': 'SP',
+  TR: 'TR',
+}
+
+/**
+ * The official list gives an SP or TR print the rarity SP CARD or TR: move it to
+ * specialRarities (after any set by a correction, such as MANGA) and give the print the
+ * rarity of its card, on its base print. Takes every card of every set: a reprint may sit
+ * in another set than its base. Without a base print the rarity stays, for the schema to reject.
+ */
+export function splitSpecialRarities(cards: Raw[]): Raw[] {
+  const base = new Map(
+    cards.filter((c) => c.artVariant == null).map((c) => [c.code, c.rarity]),
+  )
+  return cards.map((card) => {
+    const special = LISTED_SPECIALS[String(card.rarity).trim().toUpperCase()]
+    if (!special) return card
+    const specials = [
+      ...(Array.isArray(card.specialRarities) ? card.specialRarities : []),
+      special,
+    ]
+    return {
+      ...card,
+      rarity: base.get(card.code) ?? card.rarity,
+      specialRarities: SPECIAL_RARITIES.filter((r) => specials.includes(r)),
+    }
+  })
 }
 
 /** Illustrators of each print, by print id: { "OP01-001_p1": ["Name", "Other name"] }. */
@@ -232,12 +266,19 @@ async function main(): Promise<void> {
   let validCount = 0
   let rejectCount = 0
   const bySet = new Map<string, CardInput[]>()
+  const corrected: { file: string; cards: Raw[] }[] = []
   for (const file of files) {
     const parsed = JSON.parse(
       await readFile(join(PARSED_DIR, file), 'utf8'),
     ) as Raw[]
     const { cards, unmatched } = applyCorrections(parsed, corrections)
     for (const c of corrections) if (!unmatched.includes(c)) pending.delete(c)
+    corrected.push({ file, cards })
+  }
+  const split = splitSpecialRarities(corrected.flatMap((f) => f.cards))
+  let offset = 0
+  for (const { file, cards: fileCards } of corrected) {
+    const cards = split.slice(offset, (offset += fileCards.length))
     const { valid, rejects } = normalizeCards(cards)
     validCount += valid.length
     rejectCount += rejects.length
@@ -263,7 +304,18 @@ async function main(): Promise<void> {
     : { cards: [], errors: [] }
   for (const error of don.errors) console.log(`invalid DON!!  ${error}`)
   validCount += don.cards.length
-  for (const [set, cards] of addDonCards(bySet, don.cards)) {
+  // Prints of other languages, built on the base print of their number, join their set too.
+  const foreign = existsSync(FOREIGN_PRINTS_FILE)
+    ? foreignPrints(
+        JSON.parse(await readFile(FOREIGN_PRINTS_FILE, 'utf8')),
+        bySet,
+      )
+    : { cards: [], errors: [] }
+  for (const error of foreign.errors)
+    console.log(`invalid foreign print  ${error}`)
+  validCount += foreign.cards.length
+  const merged = addDonCards(addDonCards(bySet, don.cards), foreign.cards)
+  for (const [set, cards] of merged) {
     const { cards: withArtists, matched } = applyArtists(cards, artists)
     for (const id of matched) artistsMatched.add(id)
     await writeJson(NORMALIZED_DIR, `${set}.json`, withArtists)
@@ -273,12 +325,13 @@ async function main(): Promise<void> {
   )
   for (const id of artistsUnmatched) console.log(`unmatched artists  ${id}`)
   console.log(
-    `${validCount} valid cards in ${NORMALIZED_DIR} (${don.cards.length} DON!!), ${rejectCount} rejected${rejectCount ? ` (see ${REJECTS_DIR})` : ''}, ${corrections.length - pending.size} corrected, ${artistsMatched.size} with illustrators`,
+    `${validCount} valid cards in ${NORMALIZED_DIR} (${don.cards.length} DON!!, ${foreign.cards.length} other languages), ${rejectCount} rejected${rejectCount ? ` (see ${REJECTS_DIR})` : ''}, ${corrections.length - pending.size} corrected, ${artistsMatched.size} with illustrators`,
   )
   if (
     rejectCount > 0 ||
     pending.size > 0 ||
     don.errors.length > 0 ||
+    foreign.errors.length > 0 ||
     artistsUnmatched.length > 0
   ) {
     process.exitCode = 1

@@ -4,6 +4,7 @@ import {
   type CardItem,
   CardInputSchema,
   LEADER_RARITIES,
+  SPECIAL_RARITIES,
 } from '#shared/schemas/card'
 
 /** Relation to load with a card: its set code, which the API returns instead of setId. */
@@ -27,6 +28,21 @@ export function toCardItem(row: CardRow): CardItem {
   } = row
   // Parsed with the shared schema so the response always has the documented shape.
   return { ...CardInputSchema.parse({ ...fields, set: set.code }), id }
+}
+
+/**
+ * The rarity filter. Ordinary rarities are an OR (a print has one). The special ones (SP, TR,
+ * MANGA) are an AND, with each other and with the others: SR + SP gives the SP prints of SR cards.
+ */
+function rarityWhere(rarities: string[]): Prisma.CardWhereInput {
+  const isSpecial = (r: string) =>
+    (SPECIAL_RARITIES as readonly string[]).includes(r)
+  const specials = rarities.filter(isSpecial)
+  const ordinary = rarities.filter((r) => !isSpecial(r))
+  return {
+    rarity: ordinary.length ? { in: ordinary } : undefined,
+    specialRarities: specials.length ? { hasEvery: specials } : undefined,
+  }
 }
 
 /** Prisma filter for the list query; every filter is optional and they combine with AND. */
@@ -55,18 +71,21 @@ export async function cardWhere(
     ]),
   }
   // Colors are an OR (a card has one color), except for Leaders, the only cards with
-  // several: once a Leader rarity is picked, a Leader must have every color asked for, so
-  // rarity=L,SR&color=Red,Green gives the red and green Leaders and the red or green SRs.
-  // Leaders are told by their type, since some have another rarity (promos, special arts).
+  // several: once the Leader type (or a Leader rarity) is picked, a Leader must have every
+  // color asked for, so type=Leader,Character&color=Red,Green gives the red and green
+  // Leaders and the red or green Characters. Leaders are told by their type, since some
+  // have another rarity (promos).
   const leaderColors = query.color &&
-    query.rarity?.some((r) =>
-      (LEADER_RARITIES as readonly string[]).includes(r),
-    ) && {
+    (query.type?.includes('Leader') ||
+      query.rarity?.some((r) =>
+        (LEADER_RARITIES as readonly string[]).includes(r),
+      )) && {
       OR: [
         { type: 'Leader' as const, colors: { hasEvery: query.color } },
         { type: { not: 'Leader' as const }, colors: { hasSome: query.color } },
       ],
     }
+  const rarity = query.rarity && rarityWhere(query.rarity)
   // Every trait asked for, each matched loosely: "wano" and "straw hat" means cards with a
   // trait containing "wano" and one containing "straw hat".
   const traits = query.trait
@@ -76,12 +95,11 @@ export async function cardWhere(
     : []
   return {
     // Each alternative (set, timing, one trait) is its own condition: they combine with AND.
-    AND: [set, timing, leaderColors || undefined, ...traits].filter(
+    AND: [set, timing, rarity, leaderColors || undefined, ...traits].filter(
       (c) => c !== undefined,
     ),
     searchName: query.q && { contains: query.q },
     type: query.type && { in: query.type },
-    rarity: query.rarity && { in: query.rarity },
     // Any of the colors, unless the Leader rule above applies.
     colors: query.color && !leaderColors ? { hasSome: query.color } : undefined,
     // Every attribute asked for: Slash and Strike means cards with both.

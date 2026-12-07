@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { TYPE_LABELS } from '#shared/card-values'
 import type { CardItem } from '#shared/schemas/card'
 
 const props = defineProps<{ card: CardItem }>()
@@ -18,9 +17,9 @@ const nameParts = computed(() =>
   <header class="@container">
     <p class="eyebrow flex flex-wrap items-center gap-x-3 gap-y-1">
       <span class="text-yolk">{{ card.id }}</span>
-      <span>{{ TYPE_LABELS[card.type] }}</span>
-      <span>{{ card.rarity }}</span>
-      <span v-if="card.language !== 'EN'">{{ card.language }}</span>
+      <span>{{ cardValueLabel($t, 'type', card.type) }}</span>
+      <span>{{ rarityLabel(card) }}</span>
+      <span v-if="showsLanguage(card)">{{ card.language }}</span>
     </p>
     <h1
       class="display mt-4 text-[clamp(2rem,11cqi,4.75rem)] leading-[0.95] break-words"

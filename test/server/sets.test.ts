@@ -56,7 +56,7 @@ describe('GET /api/sets', () => {
         releasedCount: 1,
         productCount: 0,
         releasedAt: null,
-        image: '/images/cards/P-033.png',
+        image: '/images/cards/P-033.webp',
       },
       {
         code: 'ST-11',
@@ -240,12 +240,52 @@ describe('SEO', () => {
     )
     expect(meta(page, 'og:title')).toBe('Roronoa Zoro (OP01-001_p1)')
     expect(meta(page, 'og:image')).toMatch(
-      /^http:\/\/[^"]+\/images\/cards\/OP01-001_p1\.png$/,
+      /^http:\/\/[^"]+\/images\/cards\/OP01-001_p1\.webp$/,
     )
+    // The default image's size must not be claimed for the card image.
+    expect(meta(page, 'og:image:width')).toBeUndefined()
     expect(meta(page, 'twitter:card')).toBe('summary_large_image')
     expect(page).toMatch(
       /<link rel="canonical" href="http:\/\/[^"]+\/cards\/OP01-001\?variant=p1">/,
     )
+  })
+
+  it('gives the pages without an image of their own the default link preview', async () => {
+    const page = await html('/')
+    expect(meta(page, 'og:image')).toMatch(/^http:\/\/[^"]+\/og\.jpg$/)
+    expect(meta(page, 'og:image:width')).toBe('1200')
+    expect(meta(page, 'og:image:height')).toBe('630')
+    expect(meta(page, 'og:image:alt')).toMatch(/^Punk-Records: /)
+    expect(meta(page, 'twitter:card')).toBe('summary_large_image')
+    const image = await fetch('/og.jpg')
+    expect(image.status).toBe(200)
+    expect(image.headers.get('content-type')).toBe('image/jpeg')
+  })
+
+  it('describes the site and the breadcrumb trails as JSON-LD', async () => {
+    const jsonLd = (page: string) =>
+      [
+        ...page.matchAll(
+          /<script type="application\/ld\+json"[^>]*>([^<]*)<\/script>/g,
+        ),
+      ].map((m) => JSON.parse(m[1]!))
+
+    const [site] = jsonLd(await html('/'))
+    expect(site['@type']).toBe('WebSite')
+    expect(site.potentialAction.target.urlTemplate).toMatch(
+      /^http:\/\/[^"]+\/cards\?q=\{search_term_string\}$/,
+    )
+
+    const [trail] = jsonLd(await html('/cards/OP01-001?variant=p1'))
+    expect(trail['@type']).toBe('BreadcrumbList')
+    expect(trail.itemListElement.map((i: { name: string }) => i.name)).toEqual([
+      'Catalog',
+      'OP-01',
+      'OP01-001_p1',
+    ])
+    expect(trail.itemListElement[1].item).toMatch(/\/sets\/OP-01$/)
+    // The current page is the last item and carries no link.
+    expect(trail.itemListElement[2].item).toBeUndefined()
   })
 
   it('gives every page a title and a description', async () => {
@@ -265,8 +305,9 @@ describe('SEO', () => {
   it('lists the pages, sets and prints in the sitemap', async () => {
     const xml = await html('/sitemap.xml')
     expect(xml).toMatch(/^<\?xml/)
-    // 7 site pages (with Swagger UI and the banlist), 5 sets, 12 prints.
-    expect(xml.match(/<url>/g)).toHaveLength(7 + 5 + 12)
+    // 6 site pages (with the banlist, without Swagger UI), 5 sets, 12 prints.
+    expect(xml.match(/<url>/g)).toHaveLength(6 + 5 + 12)
+    expect(xml).not.toContain('/api-docs/swagger')
     expect(xml).toMatch(/<loc>http:\/\/[^<]+\/banlist<\/loc>/)
     expect(xml).toMatch(
       /<loc>http:\/\/[^<]+\/cards\/OP01-006\?variant=r1<\/loc>/,

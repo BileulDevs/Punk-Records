@@ -5,11 +5,14 @@ withDefaults(
   defineProps<{ cards?: CardItem[] | null; placeholders?: number }>(),
   { cards: null, placeholders: 12 },
 )
+
+// The first row (two on mobile) is on screen at once: fetch it before layout, first.
+const EAGER_TILES = 4
 </script>
 
 <template>
   <ul
-    class="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-4 2xl:grid-cols-5"
+    class="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-4 sm:gap-x-6 lg:grid-cols-4 2xl:grid-cols-5"
   >
     <template v-if="cards">
       <li
@@ -18,7 +21,7 @@ withDefaults(
         class="animate-rise"
         :style="{ animationDelay: `${Math.min(index, 12) * 35}ms` }"
       >
-        <CardTile :card="card" />
+        <CardTile :card="card" :eager="index < EAGER_TILES" />
       </li>
     </template>
     <template v-else>

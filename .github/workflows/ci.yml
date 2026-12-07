@@ -36,5 +36,7 @@ jobs:
       - run: npm run lint
       - run: npx prettier --check .
       - run: npm run typecheck
+      # Chromium and its system libraries, for the browser tests of test/e2e/.
+      - run: npx playwright-core install --with-deps chromium
       - run: npm run test
       - run: npm run build

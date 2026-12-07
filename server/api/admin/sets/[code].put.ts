@@ -5,18 +5,14 @@ import { type SetResponse, SetUpdateSchema } from '#shared/schemas/card'
 export default defineEventHandler(async (event): Promise<SetResponse> => {
   const code = await readSetCode(event)
   const { name } = await readValidatedBody(event, SetUpdateSchema.parse)
-  const { count } = await prisma.cardSet.updateMany({
-    where: { code },
-    data: { name },
-  })
-  if (count === 0) {
-    throw setNotFound(code)
-  }
-  await clearApiCache()
-  return describeSet(
-    await prisma.cardSet.findUniqueOrThrow({
+  const row = await onPrismaError(
+    prisma.cardSet.update({
       where: { code },
+      data: { name },
       select: SET_SELECT,
     }),
+    { P2025: () => setNotFound(code) },
   )
+  await clearApiCache()
+  return describeSet(row)
 })

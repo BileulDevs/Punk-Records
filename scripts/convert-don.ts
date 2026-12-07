@@ -9,18 +9,12 @@
 //   premium boosters);
 // - the set comes from the name when it cites one (EB04 - Egghead), else from Cardmarket's.
 import { existsSync } from 'node:fs'
-import {
-  copyFile,
-  mkdir,
-  readFile,
-  readdir,
-  rm,
-  writeFile,
-} from 'node:fs/promises'
+import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import type { CardInput } from '../shared/schemas/card.ts'
 import { parseSeries } from './scrape.ts'
 import { setNames } from './import.ts'
+import { DON_WEBP, toWebp } from './webp.ts'
 
 const ROOT = join(import.meta.dirname, '..')
 const OUTPUT_FILE = join(ROOT, 'data', 'don-cards.json')
@@ -203,10 +197,12 @@ async function main(): Promise<void> {
     if (!image) continue
     const from = join(resolve(source), image)
     const bytes = await readFile(from)
-    const extension = imageExtension(bytes)
-    if (!extension) throw new Error(`${image}: not a PNG, JPEG or WebP image`)
+    if (!imageExtension(bytes)) {
+      throw new Error(`${image}: not a PNG, JPEG or WebP image`)
+    }
     const id = card.artVariant ? `${card.code}_${card.artVariant}` : card.code
-    await copyFile(from, join(IMAGES_DIR, `${id}.${extension}`))
+    // Re-encoded as WebP at its own size, whatever the extraction's format (scripts/webp.ts).
+    await toWebp(from, join(IMAGES_DIR, `${id}.webp`), DON_WEBP)
     images++
   }
   await writeFile(

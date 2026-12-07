@@ -17,8 +17,11 @@ describe('imageTargets', () => {
     { ...card('P-001', null, 'P'), imageUrl: null },
   ]
 
-  it('lists the images not on disk yet, named by print id', () => {
-    expect(imageTargets(cards, new Set(['OP01-001.png']))).toEqual([
+  it('lists the images not on disk yet as WebP, named by print id', () => {
+    // A PNG left from before the WebP switch does not count: the site serves the WebP.
+    expect(
+      imageTargets(cards, new Set(['OP01-001.webp', 'OP01-001_p1.png'])),
+    ).toEqual([
       {
         id: 'OP01-001_p1',
         url: 'https://en.onepiece-cardgame.com/images/cardlist/card/OP01-001_p1.png',

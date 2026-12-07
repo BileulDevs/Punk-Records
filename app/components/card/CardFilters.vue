@@ -9,8 +9,9 @@ import {
   COLORS,
   KEYWORDS,
   RARITIES,
+  SPECIAL_RARITIES,
+  SPECIAL_RARITY_LABELS,
   TIMINGS,
-  TYPE_LABELS,
   type SORT_FIELDS,
 } from '#shared/card-values'
 import type { SetResponse } from '#shared/schemas/card'
@@ -25,11 +26,19 @@ const { t } = useI18n()
 
 const setTitle = (set: SetResponse) => splitSetName(set.name).title
 
-// Card values (types, rarities, effect tags…) stay as printed on the cards, in English;
-// only the color names are interface words.
+// Colors, types, attributes, effect tags and keywords read in the interface language (the
+// URL keeps the English values); rarities stay as printed.
 const colorLabels = computed(() =>
   Object.fromEntries(COLORS.map((c) => [c, t(`colors.${c}`)])),
 )
+function translated(
+  group: Parameters<typeof cardValueLabel>[1],
+  values: readonly string[],
+) {
+  return Object.fromEntries(
+    values.map((value) => [value, cardValueLabel(t, group, value)]),
+  )
+}
 const checkboxGroups = computed(() => [
   {
     name: 'color',
@@ -41,26 +50,42 @@ const checkboxGroups = computed(() => [
     name: 'type',
     label: t('filters.type'),
     values: CARD_TYPES,
-    labels: TYPE_LABELS,
+    labels: translated('type', CARD_TYPES),
   },
   {
     name: 'rarity',
     label: t('filters.rarity'),
-    // DON!! versions (STANDARD, GOLD…) are the rarities of DON!! cards.
+    // DON!! versions (STANDARD, GOLD…) are the rarities of DON!! cards. SP, TR and MANGA are
+    // on top of the rarity (SR / SP), offered with them: the API makes them an AND. L is left out: the Leader type gives the same
+    // cards, plus the promo Leaders (P).
     subgroups: [
-      { label: t('filters.rarityCards'), values: RARITIES },
+      {
+        label: t('filters.rarityCards'),
+        values: [...RARITIES.filter((r) => r !== 'L'), ...SPECIAL_RARITIES],
+      },
       { label: 'DON!!', values: DON_RARITIES },
     ],
+    labels: SPECIAL_RARITY_LABELS,
   },
-  { name: 'attribute', label: t('filters.attribute'), values: ATTRIBUTES },
+  {
+    name: 'attribute',
+    label: t('filters.attribute'),
+    values: ATTRIBUTES,
+    labels: translated('attribute', ATTRIBUTES),
+  },
   {
     name: 'timing',
     label: t('filters.timing'),
     // "passive" has no printed tag: it is no moment to look for.
     values: TIMINGS.filter((timing) => TIMING_TAGS[timing]),
-    labels: TIMING_TAGS as Record<string, string>,
+    labels: translated('timing', TIMINGS),
   },
-  { name: 'keyword', label: t('filters.keyword'), values: KEYWORDS },
+  {
+    name: 'keyword',
+    label: t('filters.keyword'),
+    values: KEYWORDS,
+    labels: translated('keyword', KEYWORDS),
+  },
 ])
 /** A value as shown on its chip: "Rouge" for Red, "DON!!" for the DON type. */
 function labelOf(
@@ -386,7 +411,7 @@ async function pickArtist() {
       <button type="submit" class="btn btn-primary flex-1">
         {{ $t('filters.apply') }}
       </button>
-      <NuxtLink to="/cards" class="btn btn-ghost">{{
+      <NuxtLink to="/cards" class="btn btn-ghost" aria-current="false">{{
         $t('filters.reset')
       }}</NuxtLink>
     </div>

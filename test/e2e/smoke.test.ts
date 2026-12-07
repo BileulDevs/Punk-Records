@@ -1,0 +1,99 @@
+// Smoke journeys in a real browser on the test dataset, each page checked with axe.
+import { fileURLToPath } from 'node:url'
+import AxeBuilder from '@axe-core/playwright'
+import { createPage, setup, url, type NuxtPage } from '@nuxt/test-utils/e2e'
+import type { Page } from 'playwright-core'
+import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { loadProducts } from '../../scripts/products'
+import { createTestClient, loadFixtures, serverEnv } from '../db/helpers'
+
+await setup({
+  rootDir: fileURLToPath(new URL('../..', import.meta.url)),
+  env: serverEnv(),
+  browser: true,
+})
+
+const prisma = createTestClient()
+beforeAll(async () => {
+  await loadFixtures(prisma)
+  await loadProducts(prisma, [
+    {
+      slug: 'dp01',
+      name: 'Double Pack Set Vol.1 [DP-01]',
+      kind: 'DOUBLE_PACK',
+      releasedAt: '2023-09-22',
+      price: 'USD 9.99',
+      contents: '2 boosters OP-02, 1 carte DON!!',
+      sets: ['OP-02'],
+      sourceUrl: 'https://en.onepiece-cardgame.com/products/other/dp01.php',
+    },
+  ])
+})
+afterAll(() => prisma.$disconnect())
+
+/** The serious and critical WCAG A/AA violations of the page, as "rule: target" lines. */
+async function axeViolations(page: NuxtPage): Promise<string[]> {
+  const { violations } = await new AxeBuilder({ page: page as Page })
+    .setLegacyMode(true) // shortcut: no cross-origin iframe check; createPage's default context cannot open the extra page axe needs
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+    .analyze()
+  return violations
+    .filter((v) => v.impact === 'serious' || v.impact === 'critical')
+    .flatMap((v) =>
+      v.nodes.map((n) => `${v.id}: ${n.target.join(' ')} ${n.failureSummary}`),
+    )
+}
+
+const english = { locale: 'en-US', reducedMotion: 'reduce' as const }
+
+describe('smoke journeys', () => {
+  it('home page', async () => {
+    const page = await createPage('/', english)
+    await expect(page.getByRole('heading', { level: 1 }).count()).resolves.toBe(
+      1,
+    )
+    expect(await axeViolations(page)).toEqual([])
+  })
+
+  it('filters the cards by color and rarity', async () => {
+    const page = await createPage('/cards', english)
+    await page.getByRole('checkbox', { name: 'Red' }).check({ force: true })
+    await page.waitForURL(/color=Red/)
+    // The green card leaving the grid: the form is re-rendered from the new query.
+    await page.getByText('Kawamatsu').waitFor({ state: 'detached' })
+    await page
+      .getByRole('checkbox', { name: 'UC', exact: true })
+      .check({ force: true })
+    await page.waitForURL(/rarity=UC/)
+    await page.getByText('Roronoa Zoro').first().waitFor({ state: 'detached' })
+    await page.getByText('Otama').first().waitFor()
+    expect(await axeViolations(page)).toEqual([])
+  })
+
+  it('shows a card and switches to another print', async () => {
+    const page = await createPage('/cards/OP01-001', english)
+    const prints = page.locator('section[aria-labelledby="variants-title"]')
+    await prints.getByRole('link', { name: /OP01-001_p1/ }).click()
+    await page.waitForURL(/variant=p1/)
+    await prints
+      .locator('a[aria-current="page"]', { hasText: 'OP01-001_p1' })
+      .waitFor()
+    expect(await axeViolations(page)).toEqual([])
+  })
+
+  it('opens the products tab of a set', async () => {
+    const page = await createPage('/sets/OP-02', english)
+    await page.getByRole('link', { name: /^Products/ }).click()
+    await page.waitForURL(/\/sets\/OP-02\/products$/)
+    await page.getByText('Double Pack Set Vol.1').first().waitFor()
+    expect(await axeViolations(page)).toEqual([])
+  })
+
+  it('answers an unknown page with the 404 page', async () => {
+    const page = await createPage(undefined, english)
+    const response = await page.goto(url('/nope'))
+    expect(response?.status()).toBe(404)
+    await page.getByRole('heading', { name: 'Page not found' }).waitFor()
+    expect(await axeViolations(page)).toEqual([])
+  })
+})

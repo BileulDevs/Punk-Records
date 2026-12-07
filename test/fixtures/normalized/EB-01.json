@@ -41,7 +41,8 @@
     "artVariant": "p1",
     "name": "Edward Weevil",
     "type": "Character",
-    "rarity": "SP CARD",
+    "rarity": "R",
+    "specialRarities": ["SP"],
     "colors": [
       "Blue"
     ],

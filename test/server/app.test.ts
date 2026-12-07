@@ -1,5 +1,5 @@
 import { fileURLToPath } from 'node:url'
-import { $fetch, setup } from '@nuxt/test-utils/e2e'
+import { $fetch, fetch, setup } from '@nuxt/test-utils/e2e'
 import { describe, expect, it } from 'vitest'
 
 await setup({ rootDir: fileURLToPath(new URL('../..', import.meta.url)) })
@@ -16,6 +16,26 @@ describe('server setup', () => {
     expect(html).toMatch(/<form[^>]*action="\/cards"[^>]*method="get"/)
     expect(html).toMatch(/<input[^>]*name="q"/)
   })
+})
+
+describe('security headers', () => {
+  it.each(['/', '/cards', '/api/sets', '/robots.txt', '/nope'])(
+    'are sent on %s',
+    async (path) => {
+      const { headers } = await fetch(path)
+      expect(headers.get('x-content-type-options')).toBe('nosniff')
+      expect(headers.get('x-frame-options')).toBe('DENY')
+      // Nitro's error handler sends the stricter no-referrer on error pages.
+      expect(headers.get('referrer-policy')).toMatch(
+        /^(strict-origin-when-cross-origin|no-referrer)$/,
+      )
+      expect(headers.get('strict-transport-security')).toBe('max-age=31536000')
+      expect(headers.get('permissions-policy')).toContain('camera=()')
+      expect(headers.get('content-security-policy-report-only')).toContain(
+        "frame-ancestors 'none'",
+      )
+    },
+  )
 })
 
 describe('accessibility basics', () => {

@@ -7,7 +7,8 @@
     "cardCount": "{count} card | {count} cards",
     "setCount": "{count} set | {count} sets",
     "versionCount": "{count} version | {count} versions",
-    "language": "Language"
+    "language": "Language",
+    "ogImageAlt": "Punk-Records: every ONE PIECE Card Game card, set and effect, with a public API"
   },
   "nav": {
     "label": "Main navigation",
@@ -51,6 +52,41 @@
     "Purple": "Purple",
     "Black": "Black",
     "Yellow": "Yellow"
+  },
+  "cardValues": {
+    "type": {
+      "Leader": "Leader",
+      "Character": "Character",
+      "Event": "Event",
+      "Stage": "Stage"
+    },
+    "attribute": {
+      "Slash": "Slash",
+      "Strike": "Strike",
+      "Special": "Special",
+      "Wisdom": "Wisdom",
+      "Ranged": "Ranged"
+    },
+    "keyword": {
+      "Blocker": "Blocker",
+      "Rush": "Rush",
+      "RushCharacter": "Rush: Character",
+      "DoubleAttack": "Double Attack",
+      "Banish": "Banish",
+      "Unblockable": "Unblockable"
+    },
+    "timing": {
+      "onPlay": "On Play",
+      "whenAttacking": "When Attacking",
+      "activateMain": "Activate: Main",
+      "main": "Main",
+      "counter": "Counter",
+      "onKO": "On K.O.",
+      "endOfYourTurn": "End of Your Turn",
+      "onYourOpponentsAttack": "On Your Opponent's Attack",
+      "onBlock": "On Block",
+      "trigger": "Trigger"
+    }
   },
   "search": {
     "label": "Search for a card",

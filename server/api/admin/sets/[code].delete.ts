@@ -14,7 +14,16 @@ export default defineEventHandler(async (event): Promise<null> => {
       message: `Set ${code} still has ${set._count.cards} cards: delete them first`,
     })
   }
-  await prisma.cardSet.delete({ where: { id: set.id } })
+  // The count above only words the usual 409: a card added or the set deleted since then
+  // is caught by the database itself.
+  await onPrismaError(prisma.cardSet.delete({ where: { id: set.id } }), {
+    P2003: () =>
+      createError({
+        statusCode: 409,
+        message: `Set ${code} still has cards: delete them first`,
+      }),
+    P2025: () => setNotFound(code),
+  })
   await clearApiCache()
   setResponseStatus(event, 204)
   return null

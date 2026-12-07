@@ -53,50 +53,57 @@ model Card {
   /// Official print id, code + "_" + artVariant ("OP01-001", "OP01-001_p1"): the primary key, so
   /// a print is unique without a (code, artVariant) constraint, which would let two base prints in
   /// since artVariant is null for them.
-  id           String     @id
-  code         String
+  id              String     @id
+  code            String
   /// Official id suffix: "p1" alternate art, "r1" reprint; null for the base print.
-  artVariant   String?
-  name         String
+  artVariant      String?
+  name            String
   /// Name for search (q): lower case, no accents, punctuation as spaces. Set by the import.
-  searchName   String
-  type         CardType
-  rarity       String
-  colors       Color[]
-  cost         Int?
-  life         Int?
-  power        Int?
-  counter      Int?
-  attribute    String[]
-  traits       String[]
-  keywords     String[]
+  searchName      String
+  type            CardType
+  /// Rarity of the card, the same on all its prints but the alternate arts of another rarity.
+  rarity          String
+  colors          Color[]
+  cost            Int?
+  life            Int?
+  power           Int?
+  counter         Int?
+  attribute       String[]
+  traits          String[]
+  keywords        String[]
   /// Structured effects: [{ timing, don?, turn?, oncePerTurn?, text }].
-  effects      Json
-  trigger      String?
-  effectText   String?
+  effects         Json
+  trigger         String?
+  effectText      String?
   /// Block icon as printed: "1"…"9", or "X".
-  block        String?
+  block           String?
   /// Illustrators credited on the print, in printed order; empty until known. Filtered with
   /// ?artist= (contains, ignoring case).
-  artists      String[] @default([])
-  imageUrl     String?
-  obtainedFrom String[]
+  artists         String[]   @default([])
+  /// SP, TR, MANGA on top of the card's rarity: OP01-047_p2 is an SR printed as an SP (rarity
+  /// SR, specialRarities [SP]); OP05-119_p7 is both SP and MANGA. SP and TR come from the
+  /// official list, MANGA from data/corrections.json. Filtered with ?rarity=SP (AND).
+  specialRarities String[]   @default([])
+  imageUrl        String?
+  obtainedFrom    String[]
   /// Sets the print came out in other than the set of its number, read from obtainedFrom by
   /// the import: ["EB-05"] for OP17-109_p1. Filtered with ?includeReleased=true.
-  releasedIn   String[]   @default([])
-  sourceUrl    String?
-  source       CardSource @default(SCRAPED)
+  releasedIn      String[]   @default([])
+  sourceUrl       String?
+  source          CardSource @default(SCRAPED)
   /// Language printed on the card: EN (the official list), JP or CN (some DON!! prints).
-  language     String     @default("EN")
-  set          CardSet    @relation(fields: [setId], references: [id])
-  setId        Int
-  createdAt    DateTime   @default(now())
-  updatedAt    DateTime   @updatedAt
+  language        String     @default("EN")
+  set             CardSet    @relation(fields: [setId], references: [id])
+  setId           Int
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
 
   @@index([code])
   @@index([setId])
   @@index([type])
   @@index([name])
+  @@index([rarity])
+  @@index([specialRarities], type: Gin)
 }
 
 enum RestrictionKind {

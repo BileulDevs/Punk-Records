@@ -27,13 +27,15 @@ const specs = computed(() => {
     },
     {
       label: t('card.specs.attribute'),
-      value: c.attribute.join(' / ') || '—',
+      value:
+        c.attribute.map((a) => cardValueLabel(t, 'attribute', a)).join(' / ') ||
+        '—',
       big: false,
       // The printed icon, as in the filters; a pair has its own split icon.
       icon: attributesIcon(c.attribute),
     },
     { label: t('card.specs.block'), value: dash(c.block), big: false },
-    { label: t('card.specs.rarity'), value: c.rarity, big: false },
+    { label: t('card.specs.rarity'), value: rarityLabel(c), big: false },
   ]
 })
 </script>
@@ -64,10 +66,10 @@ const specs = computed(() => {
       </dd>
       <dd
         v-else
-        class="mt-2 truncate tabular-nums"
+        class="mt-2 tabular-nums"
         :class="
           spec.big
-            ? 'display text-[clamp(1.25rem,24cqi,2.25rem)]'
+            ? 'display truncate text-[clamp(1.25rem,24cqi,2.25rem)]'
             : 'text-lg font-medium'
         "
         :title="String(spec.value)"

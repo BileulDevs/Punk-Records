@@ -25,6 +25,22 @@ describe('GET /api/cards/:code', () => {
       set: 'EB-01',
       variants: ['p1', 'p2'],
     })
+    const print = (
+      id: string,
+      artVariant: string | null,
+      specials: string[],
+    ) => ({
+      id,
+      artVariant,
+      rarity: 'R',
+      specialRarities: specials,
+      language: 'EN',
+    })
+    expect(card.prints).toEqual([
+      print('EB01-023', null, []),
+      print('EB01-023_p1', 'p1', ['SP']),
+      print('EB01-023_p2', 'p2', []),
+    ])
     expect(card).not.toHaveProperty('setId')
     expect(card).not.toHaveProperty('createdAt')
   })
@@ -135,7 +151,13 @@ describe('GET /api/cards filters and sort', () => {
     ['set=PRB-01&includeReleased=false', []],
     ['type=Leader', ['OP01-001', 'OP01-001_p1']],
     ['type=Event&type=Stage', ['OP02-024', 'OP02-068', 'ST11-005']],
-    ['rarity=SP CARD,P', ['EB01-023_p1', 'P-001']],
+    // Ordinary rarities are an OR…
+    ['rarity=P,L', ['OP01-001', 'OP01-001_p1', 'P-001']],
+    // …a special one an AND, with the card's rarity (EB01-023 is an R).
+    ['rarity=SP', ['EB01-023_p1']],
+    ['rarity=SP,R', ['EB01-023_p1']],
+    ['rarity=SP,P', []],
+    ['rarity=SP,TR', []],
     ['color=Green', ['OP01-037', 'ST11-005']],
     // Any color asked for, since only Leaders have several colors…
     [
@@ -157,6 +179,9 @@ describe('GET /api/cards filters and sort', () => {
     ['rarity=L&color=Red,Green', []],
     ['rarity=L,C&color=Red', ['OP01-001', 'OP01-001_p1', 'OP02-024']],
     ['rarity=L,C&color=Red,Green', ['OP01-037', 'OP02-024', 'ST11-005']],
+    // The Leader type does the same (the filters offer it, not the L rarity).
+    ['type=Leader&color=Red', ['OP01-001', 'OP01-001_p1']],
+    ['type=Leader&color=Red,Green', []],
     ['attribute=Special', ['OP01-006', 'OP01-006_r1', 'P-001']],
     // Every attribute asked for, not any of them.
     ['attribute=Special,Strike', ['P-001']],
@@ -261,6 +286,33 @@ describe('GET /api/cards filters and sort', () => {
     'q=a&q=b',
   ])('answers 400 for %s', async (query) => {
     expect((await fetch(`/api/cards?${query}`)).status).toBe(400)
+  })
+})
+
+describe('manga prints', () => {
+  it('filters them with rarity=MANGA, keeping their rarity', async () => {
+    // OP01-001_p1 as if it had manga art (data/corrections.json sets the mark).
+    await prisma.card.update({
+      where: { id: 'OP01-001_p1' },
+      data: { specialRarities: ['MANGA'] },
+    })
+    const list = (query: string) =>
+      $fetch<CardListResponse>(`/api/cards?${query}`).then((r) =>
+        r.data.map((c) => [c.id, c.rarity, c.specialRarities]),
+      )
+    expect(await list('rarity=MANGA')).toEqual([
+      ['OP01-001_p1', 'L', ['MANGA']],
+    ])
+    // MANGA is an AND with the rarities: the manga prints of one of them.
+    expect(await list('rarity=L,MANGA')).toEqual([
+      ['OP01-001_p1', 'L', ['MANGA']],
+    ])
+    expect(await list('rarity=SP,MANGA')).toEqual([])
+    expect(await list('rarity=C,MANGA&set=OP-01')).toEqual([])
+    // Between rarities it stays an OR (a print has one).
+    expect(
+      (await list('rarity=L,C&set=OP-01')).map(([, rarity]) => rarity),
+    ).toEqual(expect.arrayContaining(['L', 'C']))
   })
 })
 
@@ -430,10 +482,10 @@ describe('page /cards/:code', () => {
 })
 
 describe('card images', () => {
-  it('serves a downloaded image with a long cache', async () => {
-    const response = await fetch('/images/cards/OP01-001.png')
+  it('serves the WebP with a long cache', async () => {
+    const response = await fetch('/images/cards/OP01-001.webp')
     expect(response.status).toBe(200)
-    expect(response.headers.get('content-type')).toBe('image/png')
+    expect(response.headers.get('content-type')).toBe('image/webp')
     expect(response.headers.get('cache-control')).toBe(
       'public, max-age=2592000',
     )
@@ -441,12 +493,12 @@ describe('card images', () => {
 
   it('answers 404 for a missing image or a name outside the id format', async () => {
     for (const file of [
-      'OP01-006.png',
+      'OP01-006.webp',
+      'OP01-001.png',
       '..%2F..%2Fpackage.json',
-      'op01-001.png',
-      'OP01-001.jpg',
+      'op01-001.webp',
     ]) {
-      expect((await fetch(`/images/cards/${file}`)).status).toBe(404)
+      expect((await fetch(`/images/cards/${file}`)).status, file).toBe(404)
     }
   })
 
@@ -454,16 +506,15 @@ describe('card images', () => {
     const list = await $fetch<string>('/cards?set=OP-01', {
       responseType: 'text',
     })
-    expect(list).toContain('src="/images/cards/OP01-001_p1.png"')
-    // Tile images are decorative: the name and number follow as text.
     const tileImage = list.match(
-      /<img[^>]*src="\/images\/cards\/OP01-001_p1\.png"[^>]*>/,
+      /<img[^>]*src="\/images\/cards\/OP01-001_p1\.webp"[^>]*>/,
     )?.[0]
+    // Tile images are decorative: the name and number follow as text.
     expect(tileImage).toContain('alt=""')
     const page = await $fetch<string>('/cards/OP01-001', {
       responseType: 'text',
     })
-    expect(page).toMatch(/<img[^>]*src="\/images\/cards\/OP01-001\.png"/)
+    expect(page).toMatch(/<img[^>]*src="\/images\/cards\/OP01-001\.webp"/)
   })
 })
 

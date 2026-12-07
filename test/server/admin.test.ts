@@ -366,10 +366,10 @@ describe('DON!! cards', () => {
     expect(page).toContain('src="/images/don/OP01-DON01"')
   })
 
-  it('have their images served in their own format', async () => {
+  it('have their images served as WebP', async () => {
     const image = await fetch('/images/don/OP01-DON01')
     expect(image.status).toBe(200)
-    expect(image.headers.get('content-type')).toBe('image/jpeg')
+    expect(image.headers.get('content-type')).toBe('image/webp')
     for (const id of ['OP01-DON02', 'OP01-001', '..%2Fpackage.json']) {
       expect((await fetch(`/images/don/${id}`)).status, id).toBe(404)
     }

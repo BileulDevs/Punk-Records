@@ -1,11 +1,11 @@
 import { describe, expect, it, vi } from 'vitest'
 import { queryValues } from '../../app/utils/query'
-import { TIMING_TAGS } from '../../app/utils/effects'
+import { cardValueLabel } from '../../app/utils/card-value-labels'
 import { translator } from './translate'
 
 // Nuxt auto-imports these in the app; the unit test provides them.
 vi.stubGlobal('queryValues', queryValues)
-vi.stubGlobal('TIMING_TAGS', TIMING_TAGS)
+vi.stubGlobal('cardValueLabel', cardValueLabel)
 const { activeFilters } = await import('../../app/utils/active-filters')
 const t = translator('fr')
 
@@ -15,7 +15,8 @@ describe('activeFilters', () => {
       {
         q: 'luffy',
         color: ['Red', 'Blue'],
-        type: 'DON',
+        type: ['DON', 'Character'],
+        attribute: 'Slash',
         costMin: '3',
         timing: 'onPlay',
         keyword: 'Blocker',
@@ -30,9 +31,11 @@ describe('activeFilters', () => {
       'Rouge',
       'Bleu',
       'DON!!',
+      'Personnage',
+      'Tranche',
       'Coût ≥ 3',
-      'On Play',
-      'Blocker',
+      'Jouée',
+      'Bloqueur',
       'Illustrateur : Oda',
     ])
   })

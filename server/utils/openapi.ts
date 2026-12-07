@@ -9,7 +9,9 @@ import {
   DEFAULT_SORT,
   DON_RARITIES,
   KEYWORDS,
+  LANGUAGES,
   RARITIES,
+  SPECIAL_RARITIES,
   TIMINGS,
 } from '#shared/schemas/card'
 import { MAX_LIMIT, SORT_FIELDS } from '#shared/schemas/card-list'
@@ -97,8 +99,8 @@ const CARD_FILTERS = [
   listQuery('type', { enum: [...CARD_TYPES] }, 'Card types.'),
   listQuery(
     'rarity',
-    { enum: [...RARITIES, ...DON_RARITIES] },
-    'Rarities; the DON!! versions (STANDARD, GOLD...) for DON cards.',
+    { enum: [...RARITIES, ...DON_RARITIES, ...SPECIAL_RARITIES] },
+    'Rarities; the DON!! versions (STANDARD, GOLD...) for DON cards; the special rarities (SP, TR, MANGA) a print has on top of the rarity of its card. Ordinary rarities are an OR; the special ones an AND, with each other and with the others: rarity=SR,SP gives the SP prints of the SR cards.',
   ),
   listQuery(
     'color',
@@ -452,16 +454,26 @@ export function openApiDocument(origin: string): Json {
           prints: {
             type: 'array',
             description:
-              'Every print of the card number, base first: id, variant, rarity (version for a DON!!) and language.',
+              'Every print of the card number, base first: id, variant, rarity (version for a DON!!), special rarities and language.',
             items: {
               type: 'object',
               properties: {
                 id: { type: 'string' },
                 artVariant: { type: ['string', 'null'] },
                 rarity: { type: 'string' },
-                language: { enum: ['EN', 'JP', 'CN'] },
+                specialRarities: {
+                  type: 'array',
+                  items: { enum: [...SPECIAL_RARITIES] },
+                },
+                language: { enum: [...LANGUAGES] },
               },
-              required: ['id', 'artVariant', 'rarity', 'language'],
+              required: [
+                'id',
+                'artVariant',
+                'rarity',
+                'specialRarities',
+                'language',
+              ],
             },
           },
         }),
@@ -514,7 +526,7 @@ export function openApiDocument(origin: string): Json {
             image: {
               type: ['string', 'null'],
               description:
-                'Path of the product image, such as /images/sets/OP-01.webp, or of a card for the promos (/images/cards/P-033.png); null if there is none.',
+                'Path of the product image, such as /images/sets/OP-01.webp, or of a card for the promos (/images/cards/P-033.webp); null if there is none.',
             },
           },
           required: [
