@@ -4,7 +4,7 @@
 import { TYPE_LABELS } from '#shared/card-values'
 import type { CardItem } from '#shared/schemas/card'
 
-defineProps<{ card: CardItem }>()
+defineProps<{ card: CardItem; eager?: boolean }>()
 </script>
 
 <template>
@@ -19,6 +19,7 @@ defineProps<{ card: CardItem }>()
       <CardImage
         :src="cardImageUrl(card)"
         alt=""
+        :eager="eager"
         class="shadow-[0_1px_0_rgb(255_255_255/0.04),0_12px_30px_-12px_rgb(0_0_0/0.8)] transition-shadow duration-500 group-hover:shadow-[0_1px_0_rgb(255_255_255/0.06),0_24px_50px_-16px_rgb(0_0_0/0.9)]"
       />
     </TiltCard>
