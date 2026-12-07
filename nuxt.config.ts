@@ -5,6 +5,13 @@ import tailwindcss from '@tailwindcss/vite'
 const API_CACHE_SECONDS = 3600
 
 /**
+ * Browser cache of the fixed files in public/ (logo, card backs, attribute icons, hero
+ * video). Their names never change: a replaced file can take up to 7 days to show for a
+ * returning visitor, unless it gets a new name.
+ */
+const STATIC_CACHE = { 'Cache-Control': 'public, max-age=604800' }
+
+/**
  * Security headers on every response. The CSP is report-only until the browser console
  * shows no violation in production: Nuxt's inline payload scripts need 'unsafe-inline'
  * (or nonces). X-Frame-Options enforces the no-framing rule meanwhile. HSTS is ignored
@@ -103,6 +110,11 @@ export default defineNuxtConfig({
   },
   routeRules: {
     '/**': { headers: SECURITY_HEADERS },
+    '/app-logo.webp': { headers: STATIC_CACHE },
+    '/favicon.ico': { headers: STATIC_CACHE },
+    '/images/backs/**': { headers: STATIC_CACHE },
+    '/images/attributes/**': { headers: STATIC_CACHE },
+    '/videos/**': { headers: STATIC_CACHE },
     // Card data only changes on import: cache API responses (ETag, Cache-Control,
     // stale-while-revalidate; errors are never cached) and open them to any origin.
     // A fresh import is visible after at most API_CACHE_SECONDS.
