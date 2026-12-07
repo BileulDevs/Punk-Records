@@ -7,7 +7,8 @@
     "cardCount": "{count} card | {count} cards",
     "setCount": "{count} set | {count} sets",
     "versionCount": "{count} version | {count} versions",
-    "language": "Language"
+    "language": "Language",
+    "ogImageAlt": "Punk-Records: every ONE PIECE Card Game card, set and effect, with a public API"
   },
   "nav": {
     "label": "Main navigation",

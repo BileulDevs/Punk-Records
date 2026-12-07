@@ -242,10 +242,24 @@ describe('SEO', () => {
     expect(meta(page, 'og:image')).toMatch(
       /^http:\/\/[^"]+\/images\/cards\/OP01-001_p1\.webp$/,
     )
+    // The default image's size must not be claimed for the card image.
+    expect(meta(page, 'og:image:width')).toBeUndefined()
     expect(meta(page, 'twitter:card')).toBe('summary_large_image')
     expect(page).toMatch(
       /<link rel="canonical" href="http:\/\/[^"]+\/cards\/OP01-001\?variant=p1">/,
     )
+  })
+
+  it('gives the pages without an image of their own the default link preview', async () => {
+    const page = await html('/')
+    expect(meta(page, 'og:image')).toMatch(/^http:\/\/[^"]+\/og\.jpg$/)
+    expect(meta(page, 'og:image:width')).toBe('1200')
+    expect(meta(page, 'og:image:height')).toBe('630')
+    expect(meta(page, 'og:image:alt')).toMatch(/^Punk-Records: /)
+    expect(meta(page, 'twitter:card')).toBe('summary_large_image')
+    const image = await fetch('/og.jpg')
+    expect(image.status).toBe(200)
+    expect(image.headers.get('content-type')).toBe('image/jpeg')
   })
 
   it('gives every page a title and a description', async () => {
