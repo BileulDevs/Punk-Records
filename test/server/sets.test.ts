@@ -262,6 +262,32 @@ describe('SEO', () => {
     expect(image.headers.get('content-type')).toBe('image/jpeg')
   })
 
+  it('describes the site and the breadcrumb trails as JSON-LD', async () => {
+    const jsonLd = (page: string) =>
+      [
+        ...page.matchAll(
+          /<script type="application\/ld\+json"[^>]*>([^<]*)<\/script>/g,
+        ),
+      ].map((m) => JSON.parse(m[1]!))
+
+    const [site] = jsonLd(await html('/'))
+    expect(site['@type']).toBe('WebSite')
+    expect(site.potentialAction.target.urlTemplate).toMatch(
+      /^http:\/\/[^"]+\/cards\?q=\{search_term_string\}$/,
+    )
+
+    const [trail] = jsonLd(await html('/cards/OP01-001?variant=p1'))
+    expect(trail['@type']).toBe('BreadcrumbList')
+    expect(trail.itemListElement.map((i: { name: string }) => i.name)).toEqual([
+      'Catalog',
+      'OP-01',
+      'OP01-001_p1',
+    ])
+    expect(trail.itemListElement[1].item).toMatch(/\/sets\/OP-01$/)
+    // The current page is the last item and carries no link.
+    expect(trail.itemListElement[2].item).toBeUndefined()
+  })
+
   it('gives every page a title and a description', async () => {
     for (const [path, title] of [
       ['/', 'Punk-Records'],
