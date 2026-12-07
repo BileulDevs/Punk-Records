@@ -9,6 +9,7 @@ defineProps<{ filters: ActiveFilter[] }>()
     <li v-for="filter in filters" :key="filter.key">
       <NuxtLink
         :to="{ path: '/cards', query: filter.query }"
+        aria-current="false"
         class="group inline-flex items-center gap-2 rounded-full border border-line-strong py-1 pr-2 pl-3 text-xs text-shell transition-colors hover:border-yolk"
       >
         {{ filter.label }}
@@ -21,9 +22,12 @@ defineProps<{ filters: ActiveFilter[] }>()
       </NuxtLink>
     </li>
     <li>
-      <NuxtLink to="/cards" class="link ml-1 text-xs text-muted">{{
-        $t('filters.active.clearAll')
-      }}</NuxtLink>
+      <NuxtLink
+        to="/cards"
+        class="link ml-1 text-xs text-muted"
+        aria-current="false"
+        >{{ $t('filters.active.clearAll') }}</NuxtLink
+      >
     </li>
   </ul>
 </template>
