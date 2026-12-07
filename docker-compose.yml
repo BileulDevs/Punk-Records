@@ -6,7 +6,8 @@ services:
       POSTGRES_PASSWORD: punk
       POSTGRES_DB: punk_records
     ports:
-      - '5432:5432'
+      # Loopback only: the dev password must not open the database to the network.
+      - '127.0.0.1:5432:5432'
     volumes:
       - db-data:/var/lib/postgresql/data
     healthcheck:

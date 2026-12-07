@@ -8,20 +8,7 @@ useHead({
   meta: [{ name: 'theme-color', content: '#0b0c10' }],
 })
 
-// lang and og:locale follow the interface language ("fr-FR" → lang="fr-FR", og fr_FR).
-const { locale, locales } = useI18n()
-const language = computed(
-  () => locales.value.find((l) => l.code === locale.value)?.language ?? 'en-US',
-)
-useHead({
-  htmlAttrs: { lang: language },
-  meta: [
-    {
-      property: 'og:locale',
-      content: computed(() => language.value.replace('-', '_')),
-    },
-  ],
-})
+useLanguageHead()
 </script>
 
 <template>

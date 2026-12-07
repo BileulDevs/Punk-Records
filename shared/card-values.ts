@@ -26,14 +26,6 @@ export const DON_RARITIES = ['STANDARD', 'GOLD', 'FOIL', 'PROMO'] as const
  */
 export const LANGUAGES = ['EN', 'FR', 'JP', 'CN'] as const
 
-/** How DON!! cards show their type on the site. */
-export const TYPE_LABELS: Record<(typeof CARD_TYPES)[number], string> = {
-  Leader: 'Leader',
-  Character: 'Character',
-  Event: 'Event',
-  Stage: 'Stage',
-  DON: 'DON!!',
-}
 export const COLORS = [
   'Red',
   'Green',

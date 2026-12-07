@@ -7,7 +7,8 @@
     "cardCount": "{count} carte | {count} cartes",
     "setCount": "{count} set | {count} sets",
     "versionCount": "{count} version | {count} versions",
-    "language": "Langue"
+    "language": "Langue",
+    "ogImageAlt": "Punk-Records : toutes les cartes, sets et effets du ONE PIECE Card Game, avec une API publique"
   },
   "nav": {
     "label": "Navigation principale",
@@ -51,6 +52,41 @@
     "Purple": "Violet",
     "Black": "Noir",
     "Yellow": "Jaune"
+  },
+  "cardValues": {
+    "type": {
+      "Leader": "Leader",
+      "Character": "Personnage",
+      "Event": "Event",
+      "Stage": "Lieu"
+    },
+    "attribute": {
+      "Slash": "Tranche",
+      "Strike": "Frappe",
+      "Special": "Spécial",
+      "Wisdom": "Sagesse",
+      "Ranged": "Distance"
+    },
+    "keyword": {
+      "Blocker": "Bloqueur",
+      "Rush": "Initiative",
+      "RushCharacter": "Initiative : Personnage",
+      "DoubleAttack": "Double attaque",
+      "Banish": "Exil",
+      "Unblockable": "Imblocable"
+    },
+    "timing": {
+      "onPlay": "Jouée",
+      "whenAttacking": "En attaquant",
+      "activateMain": "Activation : Principale",
+      "main": "Principale",
+      "counter": "Contre",
+      "onKO": "En cas de KO",
+      "endOfYourTurn": "Fin de votre tour",
+      "onYourOpponentsAttack": "Attaque adverse",
+      "onBlock": "En bloquant",
+      "trigger": "Déclenchement"
+    }
   },
   "search": {
     "label": "Rechercher une carte",

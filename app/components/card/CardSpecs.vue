@@ -27,7 +27,9 @@ const specs = computed(() => {
     },
     {
       label: t('card.specs.attribute'),
-      value: c.attribute.join(' / ') || '—',
+      value:
+        c.attribute.map((a) => cardValueLabel(t, 'attribute', a)).join(' / ') ||
+        '—',
       big: false,
       // The printed icon, as in the filters; a pair has its own split icon.
       icon: attributesIcon(c.attribute),

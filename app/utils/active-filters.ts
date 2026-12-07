@@ -1,5 +1,5 @@
 import type { LocationQuery } from 'vue-router'
-import { COLORS, TYPE_LABELS } from '#shared/card-values'
+import { COLORS } from '#shared/card-values'
 
 /** vue-i18n's t(), passed in so this stays a plain function. */
 export type Translate = (key: string, named?: Record<string, unknown>) => string
@@ -24,17 +24,17 @@ const LABELLED = new Set([
   'powerMax',
 ])
 
-// Card values (types, effect tags, rarities…) stay as printed, in English.
+/** Card values translated in the interface language; rarities stay as printed. */
+const TRANSLATED = new Set(['type', 'attribute', 'keyword', 'timing'] as const)
+
 function labelOf(t: Translate, key: string, value: string): string {
   if (key === 'q') return t('filters.active.search', { value })
   if (key === 'color' && (COLORS as readonly string[]).includes(value))
     return t(`colors.${value}`)
-  if (key === 'type')
-    return TYPE_LABELS[value as keyof typeof TYPE_LABELS] ?? value
+  if (TRANSLATED.has(key as 'type'))
+    return cardValueLabel(t, key as 'type', value)
   if (key === 'variant' && value === 'none') return t('filters.active.baseOnly')
   if (key === 'includeReleased') return t('filters.active.includeReleased')
-  if (key === 'timing')
-    return TIMING_TAGS[value as keyof typeof TIMING_TAGS] ?? value
   if (LABELLED.has(key)) return t(`filters.active.${key}`, { value })
   return value
 }

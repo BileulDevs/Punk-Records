@@ -53,6 +53,7 @@ npm run scrape -- --all       # official card list pages      → data/raw/scrap
 npm run parse                 # one JSON file per set          → data/parsed/
 npm run normalize             # validation, corrections, illustrators → data/normalized/
 npm run images                # card images                    → data/images/cards/
+npm run convert-webp          # WebP of the images on disk (ffmpeg) → <id>.webp, 600 px
 npm run set-images            # product image of each set      → data/images/sets/
 npm run scrape-sleeves        # official sleeves and their art (ffmpeg) → data/sleeves.json
 ```
@@ -83,7 +84,7 @@ Each step and the data format are described in [docs/card-data.md](docs/card-dat
 | `npm run build`, `npm run preview`                       | Production build and local preview                                                                               |
 | `npm run lint`, `npm run format`                         | ESLint, then Prettier on the whole project                                                                       |
 | `npm run typecheck`                                      | Type checking (`vue-tsc`)                                                                                        |
-| `npm run test`                                           | Unit, database, then server tests                                                                                |
+| `npm run test`                                           | Unit, database, server, then e2e tests                                                                           |
 | `npm run scrape -- --all` / `-- OP-01 ST-01`             | Official card list pages, all or by set                                                                          |
 | `npm run parse`, `npm run normalize`                     | HTML pages → JSON per set → validated JSON                                                                       |
 | `npm run seed`                                           | Migrations, cards, banlist, sleeves and products into the database, in one go                                    |
@@ -109,6 +110,26 @@ Everything is set through environment variables (see [.env.example](.env.example
 | `NUXT_RATE_LIMIT_TRUST_PROXY`                                                                                        | `true` behind a proxy or CDN that sets `X-Forwarded-For`                                           |
 | `NUXT_IMAGES_DIR`, `NUXT_DON_IMAGES_DIR`, `NUXT_SET_IMAGES_DIR`, `NUXT_PRODUCT_IMAGES_DIR`, `NUXT_SLEEVE_IMAGES_DIR` | Folders of the served images (under `data/images/` by default); in production, a persistent volume |
 
+In production, the server serves the built JS, CSS and `public/` files already compressed (gzip and brotli). Pages and API responses are not: put a reverse proxy that compresses them (Caddy `encode zstd gzip`, nginx `gzip on`) in front of it.
+
+## Deployment
+
+The [Dockerfile](Dockerfile) builds an image that holds only the built server (`.output`), run as a non-root user on port 3000. It does not apply the migrations nor load the data: both run from a checkout of the repository, before the new image starts.
+
+1. **Build the image**: `docker build -t punk-records .`
+2. **Update the database**, from a checkout holding the `data/` folder (see [Getting started](#getting-started)), pointed at the production database:
+
+   ```sh
+   DATABASE_URL="postgresql://…" npm run seed   # migrations, then cards, banlist, sleeves, products
+   ```
+
+   Only the migrations, for a release that changes the schema but not the data: `DATABASE_URL="postgresql://…" npx prisma migrate deploy`. They are not run when the container starts: several instances starting together would run them at the same time.
+
+3. **Start the container** with `DATABASE_URL`, `NUXT_PUBLIC_SITE_URL`, `NUXT_ADMIN_TOKEN` and, behind a proxy or CDN, `NUXT_RATE_LIMIT_TRUST_PROXY=true` (see [Configuration](#configuration)). Mount the `data/images/` folder of the checkout (cards, sets, products, sleeves) as a persistent volume on `/app/data/images`, as [docker-compose.yml](docker-compose.yml) does (`docker compose --profile app up --build` runs the whole stack locally).
+4. **Clear the API cache** if the server was already running during the import: `DELETE /api/admin/cache` (see [Administration](docs/api.md#administration)).
+
+A card already in the database as `MANUAL` is never overwritten by the import. When a correction is removed from `data/corrections.json`, set its print back to `SCRAPED` in the database before importing (for example `OP09-118_p1`, no longer marked as manga art).
+
 ## Interface languages
 
 Interface text lives in [`i18n/locales/`](i18n/locales/), one JSON file per language. To add one, create `i18n/locales/<code>.json` with the same keys as `en.json`, then add it to `i18n.locales` in [`nuxt.config.ts`](nuxt.config.ts). A test checks that every language has all the keys and the same placeholders.
@@ -117,10 +138,11 @@ Interface text lives in [`i18n/locales/`](i18n/locales/), one JSON file per lang
 
 ```sh
 docker compose up -d
+npx playwright-core install chromium   # once, for the e2e tests
 npm run test
 ```
 
-Three Vitest projects run one after the other: `unit` (pure functions), `db` (end-to-end import) and `server` (the real Nuxt server called over HTTP), against a separate test database. Details: [docs/testing.md](docs/testing.md). GitHub Actions runs lint, Prettier, typecheck, tests and the build on every push.
+Four Vitest projects run one after the other: `unit` (pure functions), `db` (end-to-end import), `server` (the real Nuxt server called over HTTP) and `e2e` (smoke journeys in Chromium, each page checked with axe), against a separate test database. Details: [docs/testing.md](docs/testing.md). GitHub Actions runs lint, Prettier, typecheck, tests and the build on every push.
 
 ## Project layout
 

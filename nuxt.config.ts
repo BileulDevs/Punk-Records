@@ -4,6 +4,40 @@ import tailwindcss from '@tailwindcss/vite'
 /** How long an API response is served from the cache before being refreshed (seconds). */
 const API_CACHE_SECONDS = 3600
 
+/**
+ * Browser cache of the fixed files in public/ (logo, link preview image, card backs,
+ * attribute icons, hero video). Their names never change: a replaced file can take up to 7 days to show for a
+ * returning visitor, unless it gets a new name.
+ */
+const STATIC_CACHE = { 'Cache-Control': 'public, max-age=604800' }
+
+/**
+ * Security headers on every response. The CSP is report-only until the browser console
+ * shows no violation in production: Nuxt's inline payload scripts need 'unsafe-inline'
+ * (or nonces). X-Frame-Options enforces the no-framing rule meanwhile. HSTS is ignored
+ * over plain HTTP, so it is safe locally.
+ */
+const SECURITY_HEADERS = {
+  'Strict-Transport-Security': 'max-age=31536000',
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+  'Content-Security-Policy-Report-Only': [
+    "default-src 'self'",
+    "script-src 'self' 'unsafe-inline'",
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: blob:",
+    "font-src 'self'",
+    "media-src 'self'",
+    "connect-src 'self'",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+  ].join('; '),
+}
+
 export default defineNuxtConfig({
   // @nuxt/fonts self-hosts the families named in the CSS (no request to Google at runtime).
   modules: ['@nuxt/eslint', '@nuxt/fonts', '@nuxtjs/i18n'],
@@ -69,7 +103,19 @@ export default defineNuxtConfig({
       trustProxy: false,
     },
   },
+  nitro: {
+    // Gzip and brotli copies of _nuxt/ and public/ files, built once and served by Nitro.
+    // Pages and API responses are dynamic: the reverse proxy compresses them.
+    compressPublicAssets: true,
+  },
   routeRules: {
+    '/**': { headers: SECURITY_HEADERS },
+    '/app-logo.webp': { headers: STATIC_CACHE },
+    '/favicon.ico': { headers: STATIC_CACHE },
+    '/og.jpg': { headers: STATIC_CACHE },
+    '/images/backs/**': { headers: STATIC_CACHE },
+    '/images/attributes/**': { headers: STATIC_CACHE },
+    '/videos/**': { headers: STATIC_CACHE },
     // Card data only changes on import: cache API responses (ETag, Cache-Control,
     // stale-while-revalidate; errors are never cached) and open them to any origin.
     // A fresh import is visible after at most API_CACHE_SECONDS.
@@ -77,6 +123,9 @@ export default defineNuxtConfig({
     '/api/**': { swr: API_CACHE_SECONDS, cors: true },
     // Built from the request host for its curl examples; the route cache hides that header.
     '/api/openapi.json': { cache: false },
+    // About 5,200 URLs rebuilt from the database: refreshed like the API. Its URLs come from
+    // NUXT_PUBLIC_SITE_URL, which production must set (else the first request's host is kept).
+    '/sitemap.xml': { cache: { maxAge: API_CACHE_SECONDS } },
     // Must reflect the current state for monitoring.
     '/api/health': { cache: false },
     // Admin answers depend on the token and must reflect writes at once.

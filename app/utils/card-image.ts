@@ -7,9 +7,15 @@ export function cardBackUrl(type: CardItem['type']): string {
   return '/images/backs/deck.webp'
 }
 
-/** Address of a print's image: DON!! images keep their own folder and format. */
-export function cardImageUrl(card: Pick<CardItem, 'id' | 'type'>): string {
+/**
+ * Address of a print's image. The type is null for a banlist card missing from the
+ * catalogue. DON!! images keep their own folder.
+ */
+export function cardImageUrl(card: {
+  id: string
+  type: CardItem['type'] | null
+}): string {
   return card.type === 'DON'
     ? `/images/don/${card.id}`
-    : `/images/cards/${card.id}.png`
+    : `/images/cards/${card.id}.webp`
 }

@@ -45,12 +45,12 @@ onMounted(() => {
   if (!element) return
   // Moving images are motion: honor the setting, the visitor can still press play.
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    element.pause()
     playing.value = false
-  } else {
-    play(element)
+    return
   }
-  if (element.readyState >= 3) ready.value = true
+  // preload="none": the file only downloads once the page itself has loaded.
+  if (document.readyState === 'complete') play(element)
+  else addEventListener('load', () => play(element), { once: true })
 })
 </script>
 
@@ -62,11 +62,10 @@ onMounted(() => {
       ref="video"
       class="absolute inset-0 h-full w-full object-cover transition-opacity duration-[1200ms]"
       :class="ready ? 'opacity-100' : 'opacity-0'"
-      autoplay
       muted
       loop
       playsinline
-      preload="auto"
+      preload="none"
       disablepictureinpicture
       @canplay="ready = true"
       @error="failed = true"

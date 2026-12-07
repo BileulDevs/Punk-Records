@@ -25,6 +25,7 @@
     "sleeves": "node scripts/sleeves.ts",
     "scrape-sleeves": "node scripts/scrape-sleeves.ts",
     "convert-don": "node scripts/convert-don.ts",
+    "convert-webp": "node scripts/convert-webp.ts",
     "backup-data": "node scripts/backup-data.ts",
     "export-all": "node scripts/export-all.ts"
   },
@@ -38,6 +39,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@nuxt/eslint": "^1.17.0",
     "@nuxt/fonts": "^1.2.0",
     "@nuxt/test-utils": "^4.4.0",
@@ -48,6 +50,7 @@
     "eslint-config-prettier": "^10.1.9",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.3",
+    "playwright-core": "^1.65.2",
     "prettier": "^3.10.1",
     "prisma": "^7.10.1",
     "tailwindcss": "^4.3.5",

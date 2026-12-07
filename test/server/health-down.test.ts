@@ -23,3 +23,15 @@ describe('GET /api/health without a database', () => {
     expect(text).not.toMatch(/127\.0\.0\.1|punk|ECONNREFUSED/)
   })
 })
+
+describe('pages without a database', () => {
+  // A failed fetch is not a missing card: a 404 would make search engines drop the page.
+  it.each(['/cards/OP01-001', '/sets/OP-01'])(
+    '%s answers 5xx, not the not-found page',
+    async (path) => {
+      const response = await fetch(path)
+      expect(response.status).toBeGreaterThanOrEqual(500)
+      expect(await response.text()).not.toMatch(/Card not found|Set not found/)
+    },
+  )
+})

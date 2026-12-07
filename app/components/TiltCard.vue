@@ -41,7 +41,8 @@ function reset() {
     @pointerleave="reset"
   >
     <div
-      class="relative transition-transform duration-500 ease-[var(--ease-out-expo)] will-change-transform [transform-style:preserve-3d]"
+      class="relative transition-transform duration-500 ease-[var(--ease-out-expo)] [transform-style:preserve-3d]"
+      :class="{ 'will-change-transform': tilt.active }"
       :style="{
         transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg) scale(${tilt.active ? scale : 1})`,
       }"

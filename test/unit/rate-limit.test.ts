@@ -1,5 +1,22 @@
 import { describe, expect, it } from 'vitest'
-import { createRateLimiter } from '../../server/utils/rate-limit'
+import {
+  createRateLimiter,
+  forwardedClientIp,
+} from '../../server/utils/rate-limit'
+
+describe('forwardedClientIp', () => {
+  it('takes the address the proxy appended, not the one the client sent', () => {
+    // The client wrote 6.6.6.6 itself; the proxy appended the real address.
+    expect(forwardedClientIp('6.6.6.6, 203.0.113.7')).toBe('203.0.113.7')
+    expect(forwardedClientIp('203.0.113.7')).toBe('203.0.113.7')
+  })
+
+  it('gives nothing without a usable header', () => {
+    expect(forwardedClientIp(undefined)).toBeUndefined()
+    expect(forwardedClientIp('')).toBeUndefined()
+    expect(forwardedClientIp('6.6.6.6, ')).toBeUndefined()
+  })
+})
 
 describe('createRateLimiter', () => {
   it('allows the limit per window, then blocks until it resets', () => {

@@ -4,11 +4,12 @@
 // Usage: npm run products
 import 'dotenv/config'
 import { existsSync } from 'node:fs'
-import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
+import { mkdir, readFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import type { PrismaClient } from '../server/generated/prisma/client.ts'
 import { type ProductInput, ProductsSchema } from '../shared/schemas/product.ts'
 import { MIN_DELAY_MS, USER_AGENT } from './scrape.ts'
+import { PRODUCT_WEBP, saveAsWebp } from './webp.ts'
 
 export const PRODUCTS_FILE = join(
   import.meta.dirname,
@@ -77,10 +78,12 @@ async function download(
   if (!response.ok || !type.startsWith('image/webp')) {
     throw new Error(`HTTP ${response.status} ${type}`)
   }
-  // Written under a temporary name first: an interrupted run never leaves a half image.
-  const file = join(dir, `${target.slug}.webp`)
-  await writeFile(`${file}.part`, Buffer.from(await response.arrayBuffer()))
-  await rename(`${file}.part`, file)
+  // Re-encoded without its metadata, at most 600 px (scripts/webp.ts).
+  await saveAsWebp(
+    new Uint8Array(await response.arrayBuffer()),
+    join(dir, `${target.slug}.webp`),
+    PRODUCT_WEBP,
+  )
 }
 
 async function main(): Promise<void> {

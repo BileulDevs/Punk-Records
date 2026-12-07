@@ -49,7 +49,7 @@ Les requêtes sont comptées par adresse IP, sur une fenêtre fixe d'une minute 
 - Les appels que le serveur se fait à lui-même pendant le rendu d'une page (`useFetch` en SSR) ne sont pas comptés : ils n'ont pas d'adresse IP. Sous `nuxt dev`, aucune requête n'en a (le proxy de développement les masque) : la limite ne s'applique qu'aux builds.
 - Les compteurs sont en mémoire : ils valent pour un seul processus serveur et repartent à zéro au redémarrage. Avec plusieurs instances, il faudra un stockage partagé ; le CDN ajoutera ses propres limites (US-44).
 
-Réglages (`runtimeConfig.rateLimit`) : `NUXT_RATE_LIMIT_MAX`, `NUXT_RATE_LIMIT_ADMIN_MAX`, `NUXT_RATE_LIMIT_WINDOW_SECONDS`. Par défaut l'IP est celle de la connexion ; `NUXT_RATE_LIMIT_TRUST_PROXY=true` la lit dans `X-Forwarded-For`, à n'activer que derrière un proxy ou un CDN qui remplit cet en-tête (sinon un client peut changer d'IP à volonté).
+Réglages (`runtimeConfig.rateLimit`) : `NUXT_RATE_LIMIT_MAX`, `NUXT_RATE_LIMIT_ADMIN_MAX`, `NUXT_RATE_LIMIT_WINDOW_SECONDS`. Par défaut l'IP est celle de la connexion ; `NUXT_RATE_LIMIT_TRUST_PROXY=true` la lit dans `X-Forwarded-For`, à n'activer que derrière un proxy ou un CDN qui remplit cet en-tête (sinon un client peut changer d'IP à volonté). Seule la dernière entrée compte, celle que le proxy ajoute : les précédentes viennent du client. Cela suppose un seul proxy devant l'application.
 
 ## Administration
 
@@ -223,7 +223,7 @@ Tous les sets (62), triés par code, sans pagination :
 - `releasedCount` : impressions sorties dans le set : celles de `cardCount` plus les nouvelles illustrations et réimpressions d'autres numéros sorties dedans (ce que liste `includeReleased=true`). PRB-01 a 66 impressions de son numéro et 383 sorties dedans ;
 - `productCount` : nombre de produits qui contiennent des boosters du set (double packs, illustration boxes…), listés par `GET /api/sets/:code/products` ;
 - `releasedAt` : date de sortie anglaise (`AAAA-MM-JJ`), relevée sur la liste des produits du site officiel et tenue dans `data/set-releases.json` ; `null` si elle est inconnue (promos) ;
-- `image` : chemin de l'image du produit (`/images/sets/EB-01.webp`), téléchargée par `npm run set-images` depuis la liste des produits du site officiel. Les promos, sans produit, prennent l'image de la carte P-033 (`/images/cards/P-033.png`) ; `null` s'il n'y en a pas.
+- `image` : chemin de l'image du produit (`/images/sets/EB-01.webp`), téléchargée par `npm run set-images` depuis la liste des produits du site officiel. Les promos, sans produit, prennent l'image de la carte P-033 (`/images/cards/P-033.webp`) ; `null` s'il n'y en a pas.
 
 ## `GET /api/sets/:code`
 

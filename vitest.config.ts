@@ -47,6 +47,19 @@ export default defineConfig({
           hookTimeout: 120_000,
         },
       },
+      // Smoke journeys in a real browser (Chromium via playwright-core), with an axe check per page.
+      {
+        test: {
+          name: 'e2e',
+          fileParallelism: false,
+          sequence: { groupOrder: 3 },
+          globalSetup: ['test/db/setup.ts'],
+          include: ['test/e2e/**/*.test.ts'],
+          environment: 'node',
+          testTimeout: 60_000,
+          hookTimeout: 180_000,
+        },
+      },
     ],
   },
 })

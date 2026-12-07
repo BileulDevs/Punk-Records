@@ -12,16 +12,14 @@ export default defineEventHandler(async (event): Promise<CardItem> => {
       `code and artVariant give ${cardId(card)}, not the ${id} of the URL`,
     )
   }
-  if (
-    !(await prisma.card.findUnique({ where: { id }, select: { id: true } }))
-  ) {
-    throw cardNotFound(id)
-  }
-  const row = await prisma.card.update({
-    where: { id },
-    data: toCardData(card, await setIdOf(card)),
-    include: CARD_INCLUDE,
-  })
+  const row = await onPrismaError(
+    prisma.card.update({
+      where: { id },
+      data: toCardData(card, await setIdOf(card)),
+      include: CARD_INCLUDE,
+    }),
+    { P2025: () => cardNotFound(id) },
+  )
   await clearApiCache()
   return toCardItem(row)
 })
