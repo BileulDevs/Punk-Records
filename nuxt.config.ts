@@ -5,8 +5,8 @@ import tailwindcss from '@tailwindcss/vite'
 const API_CACHE_SECONDS = 3600
 
 /**
- * Browser cache of the fixed files in public/ (logo, card backs, attribute icons, hero
- * video). Their names never change: a replaced file can take up to 7 days to show for a
+ * Browser cache of the fixed files in public/ (logo, link preview image, card backs,
+ * attribute icons, hero video). Their names never change: a replaced file can take up to 7 days to show for a
  * returning visitor, unless it gets a new name.
  */
 const STATIC_CACHE = { 'Cache-Control': 'public, max-age=604800' }
@@ -112,6 +112,7 @@ export default defineNuxtConfig({
     '/**': { headers: SECURITY_HEADERS },
     '/app-logo.webp': { headers: STATIC_CACHE },
     '/favicon.ico': { headers: STATIC_CACHE },
+    '/og.jpg': { headers: STATIC_CACHE },
     '/images/backs/**': { headers: STATIC_CACHE },
     '/images/attributes/**': { headers: STATIC_CACHE },
     '/videos/**': { headers: STATIC_CACHE },
