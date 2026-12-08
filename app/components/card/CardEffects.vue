@@ -15,7 +15,13 @@ const reminderOf = (keyword: string) =>
       v-if="!card.effects.length && !card.keywords.length"
       class="mt-4 text-muted"
     >
-      {{ card.type === 'DON' ? $t('card.donNoEffect') : $t('card.vanilla') }}
+      {{
+        card.type === 'DON'
+          ? $t('card.donNoEffect')
+          : card.type === 'Trophy'
+            ? $t('card.trophyNoEffect')
+            : $t('card.vanilla')
+      }}
     </p>
     <ul class="mt-4 divide-y divide-line border-y border-line">
       <li v-for="keyword in card.keywords" :key="keyword" class="py-5">

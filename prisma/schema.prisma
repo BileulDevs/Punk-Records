@@ -17,6 +17,7 @@ enum CardType {
   Event
   Stage
   DON
+  Trophy
 }
 
 enum Color {

@@ -27,6 +27,7 @@ const NORMALIZED_DIR = join(ROOT, 'data', 'normalized')
 const REJECTS_DIR = join(ROOT, 'data', 'rejects')
 const CORRECTIONS_FILE = join(ROOT, 'data', 'corrections.json')
 const DON_CARDS_FILE = join(ROOT, 'data', 'don-cards.json')
+const TROPHY_CARDS_FILE = join(ROOT, 'data', 'trophy-cards.json')
 const FOREIGN_PRINTS_FILE = join(ROOT, 'data', 'foreign-prints.json')
 const EXTRA_PRINTS_FILE = join(ROOT, 'data', 'extra-prints.json')
 const EXTRA_CARDS_FILE = join(ROOT, 'data', 'extra-cards.json')
@@ -336,6 +337,16 @@ async function main(): Promise<void> {
     : { cards: [], errors: [] }
   for (const error of don.errors) console.log(`invalid DON!!  ${error}`)
   validCount += don.cards.length
+  // Trophy cards too, in their own set TR.
+  const trophies = existsSync(TROPHY_CARDS_FILE)
+    ? validateDonCards(
+        JSON.parse(await readFile(TROPHY_CARDS_FILE, 'utf8')),
+        'Trophy',
+        'data/trophy-cards.json',
+      )
+    : { cards: [], errors: [] }
+  for (const error of trophies.errors) console.log(`invalid trophy  ${error}`)
+  validCount += trophies.cards.length
   // Prints of other languages, built on the base print of their number, join their set too.
   const foreign = existsSync(FOREIGN_PRINTS_FILE)
     ? foreignPrints(
@@ -353,7 +364,10 @@ async function main(): Promise<void> {
   for (const error of extra.errors) console.log(`invalid extra print  ${error}`)
   validCount += extra.cards.length
   const merged = addDonCards(
-    addDonCards(addDonCards(bySet, don.cards), foreign.cards),
+    addDonCards(
+      addDonCards(bySet, [...don.cards, ...trophies.cards]),
+      foreign.cards,
+    ),
     extra.cards,
   )
   const withArtists = new Map<string, CardInput[]>()

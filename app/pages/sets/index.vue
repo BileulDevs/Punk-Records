@@ -13,7 +13,10 @@ const { number } = useFormat()
 const FAMILIES = ['OP', 'EB', 'PRB', 'ST', 'P']
 
 const families = computed(() => {
-  const byPrefix = Map.groupBy(sets.value ?? [], (s) => s.code.split('-')[0]!)
+  // The trophy cards (set TR) sit with the promos.
+  const byPrefix = Map.groupBy(sets.value ?? [], (s) =>
+    s.code === 'TR' ? 'P' : s.code.split('-')[0]!,
+  )
   const order = FAMILIES
   const setFamilies = [...byPrefix]
     .sort(
@@ -119,10 +122,7 @@ usePageSeo(() => ({
             @click="select(`family-${family.prefix}`)"
           >
             {{ family.label }}
-            <!-- Promos are one set (P), always: a count would say nothing. -->
-            <span v-if="family.prefix !== 'P'" class="text-faint">{{
-              family.sets.length
-            }}</span>
+            <span class="text-faint">{{ family.sets.length }}</span>
           </a>
         </li>
       </ul>

@@ -59,7 +59,8 @@
       "Leader": "Leader",
       "Character": "Character",
       "Event": "Event",
-      "Stage": "Stage"
+      "Stage": "Stage",
+      "Trophy": "Trophy"
     },
     "attribute": {
       "Slash": "Slash",
@@ -168,6 +169,7 @@
     "colors": "Colors",
     "effect": "Effect",
     "donNoEffect": "DON!! card: no effect of its own.",
+    "trophyNoEffect": "Trophy card: no effect.",
     "vanilla": "No effect (vanilla card).",
     "traits": "Traits",
     "artist": "Illustrator | Illustrators",
@@ -263,7 +265,7 @@
       "EB": "Extra Boosters",
       "PRB": "Premium Boosters",
       "ST": "Starter Decks",
-      "P": "Promo Cards",
+      "P": "Promos & trophies",
       "CS": "Championships & tournaments"
     },
     "productCount": "{count} product | {count} products",

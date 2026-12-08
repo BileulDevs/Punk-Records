@@ -59,7 +59,8 @@
       "Leader": "Leader",
       "Character": "Personnage",
       "Event": "Event",
-      "Stage": "Lieu"
+      "Stage": "Lieu",
+      "Trophy": "Trophée"
     },
     "attribute": {
       "Slash": "Tranche",
@@ -168,6 +169,7 @@
     "colors": "Couleurs",
     "effect": "Effet",
     "donNoEffect": "Carte DON!! : pas d’effet propre.",
+    "trophyNoEffect": "Carte trophée : pas d’effet.",
     "vanilla": "Aucun effet (carte vanilla).",
     "traits": "Traits",
     "artist": "Illustrateur | Illustrateurs",
@@ -263,7 +265,7 @@
       "EB": "Extra boosters",
       "PRB": "Premium boosters",
       "ST": "Starter decks",
-      "P": "Cartes promo",
+      "P": "Promos & trophées",
       "CS": "Championnats & tournois"
     },
     "productCount": "{count} produit | {count} produits",

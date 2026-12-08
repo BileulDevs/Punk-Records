@@ -39,6 +39,7 @@ data/*
 !data/sleeves.json
 !data/events.json
 !data/extra-cards.json
+!data/trophy-cards.json
 
 # Local Claude Code app config
 .claude/

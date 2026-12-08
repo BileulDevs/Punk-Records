@@ -180,7 +180,9 @@ export async function importCards(
     // One transaction per set: a set is imported entirely or not at all.
     const counts = await prisma.$transaction(
       async (tx) => {
-        const name = names.get(setCode) ?? null
+        // The trophy cards (data/trophy-cards.json) are no series of the list.
+        const name =
+          names.get(setCode) ?? (setCode === 'TR' ? 'Trophy Cards' : null)
         const releasedAt = releases.get(setCode) ?? null
         const set = await tx.cardSet.upsert({
           where: { code: setCode },

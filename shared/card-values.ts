@@ -1,13 +1,18 @@
 // Closed lists of card values, without Zod so pages can import them cheaply.
 // They come from the official card list (scraped 2026-11-28); extend them when a new set
 // brings a new value.
-/** "DON" is a DON!! card: entered by hand (data/don-cards.json), no stats and no effect. */
+/**
+ * "DON" is a DON!! card: entered by hand (data/don-cards.json), no stats and no effect.
+ * "Trophy" is a trophy card given to a tournament winner: entered by hand
+ * (data/trophy-cards.json) in its own set TR, numbered apart from the promos.
+ */
 export const CARD_TYPES = [
   'Leader',
   'Character',
   'Event',
   'Stage',
   'DON',
+  'Trophy',
 ] as const
 
 /**

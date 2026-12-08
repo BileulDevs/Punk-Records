@@ -12,7 +12,10 @@ export const SET_SELECT = {
 } as const
 
 /** Sets without a product image, shown with one of their cards instead. */
-const SET_IMAGE_CARDS: Record<string, string> = { P: 'P-033' }
+const SET_IMAGE_CARDS: Record<string, string> = {
+  P: 'P-033',
+  TR: 'TR-001',
+}
 
 /**
  * Address of the image of a set: its product image (npm run set-images), or the card

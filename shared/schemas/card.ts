@@ -41,7 +41,7 @@ export const CardCodeSchema = z
 
 export const SetCodeSchema = z
   .string()
-  .regex(/^([A-Z]+-\d{2}|P)$/, 'expected a set code like OP-01 or P')
+  .regex(/^([A-Z]+-\d{2}|P|TR)$/, 'expected a set code like OP-01, P or TR')
 
 /** Event code (data/events.json): a championship season ("CS-2024", "CS-25-26-S1") or a
  *  tournament series ("TP", "AT-1"). */
@@ -64,6 +64,16 @@ export const CardIdSchema = z
 export const ArtVariantSchema = z
   .string()
   .regex(/^[pr]\d+(-(FR|JP|CN))?$/, 'expected a variant like p1, r1 or p2-FR')
+
+/** What a card has only to be played: null on a DON!! or a trophy card. */
+const STAT_FIELDS = [
+  'cost',
+  'life',
+  'power',
+  'counter',
+  'trigger',
+  'block',
+] as const
 
 /**
  * A DON!! card: a DON-numbered code, a DON!! version as rarity, its printed text
@@ -92,14 +102,7 @@ function donRules(
   if (!(DON_RARITIES as readonly string[]).includes(card.rarity)) {
     issue('rarity', `a DON!! card has a version: ${DON_RARITIES.join(', ')}`)
   }
-  for (const field of [
-    'cost',
-    'life',
-    'power',
-    'counter',
-    'trigger',
-    'block',
-  ] as const) {
+  for (const field of STAT_FIELDS) {
     if (card[field] !== null) issue(field, `a DON!! card has no ${field}`)
   }
   for (const field of [
@@ -177,6 +180,13 @@ export const CardInputSchema = z
     }
     if (!(RARITIES as readonly string[]).includes(card.rarity)) {
       issue('rarity', `${card.rarity} is a DON!! version, not a card rarity`)
+    }
+    // A trophy card is not played: no stat, no trigger, no block.
+    if (card.type === 'Trophy') {
+      for (const field of STAT_FIELDS) {
+        if (card[field] !== null) issue(field, `a trophy card has no ${field}`)
+      }
+      return
     }
     if (card.colors.length === 0) issue('colors', 'a card has a color')
     if (card.type === 'Leader') {
