@@ -107,6 +107,14 @@ describe('extraPrints', () => {
     ])
   })
 
+  it('keeps its own events, never those of its base print', () => {
+    const tagged = new Map([['OP-06', [{ ...base, events: ['CS-2023'] }]]])
+    expect(extraPrints([extra()], tagged).cards[0]!.events).toEqual([])
+    expect(
+      extraPrints([extra({ events: ['CS-2024'] })], tagged).cards[0]!.events,
+    ).toEqual(['CS-2024'])
+  })
+
   it('rejects a language suffix and a print of the list', () => {
     const { cards, errors } = extraPrints(
       [extra({ id: 'OP06-118_p3-FR' }), extra({ id: 'OP06-118_p2' })],

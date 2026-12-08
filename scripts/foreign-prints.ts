@@ -10,6 +10,7 @@ import {
   type CardInput,
   CardIdSchema,
   CardInputSchema,
+  EventCodeSchema,
   SPECIAL_RARITIES,
 } from '../shared/schemas/card.ts'
 
@@ -24,6 +25,8 @@ const PrintFields = {
   obtainedFrom: z.array(z.string().min(1)).min(1),
   imageUrl: z.url(),
   sourceUrl: z.url(),
+  /** Events the print is a prize of (data/events.json); never those of its base print. */
+  events: z.array(EventCodeSchema).default([]),
 }
 
 const ForeignPrintSchema = z.object({

@@ -1,7 +1,10 @@
 <script setup lang="ts">
-import type { SetResponse } from '#shared/schemas/card'
+import type { EventResponse, SetResponse } from '#shared/schemas/card'
 
-const { data: sets, error } = await useFetch<SetResponse[]>('/api/sets')
+const [{ data: sets, error }, { data: events }] = await Promise.all([
+  useFetch<SetResponse[]>('/api/sets'),
+  useFetch<EventResponse[]>('/api/events'),
+])
 
 const { t, te } = useI18n()
 const { number } = useFormat()
@@ -12,7 +15,7 @@ const FAMILIES = ['OP', 'EB', 'PRB', 'ST', 'P']
 const families = computed(() => {
   const byPrefix = Map.groupBy(sets.value ?? [], (s) => s.code.split('-')[0]!)
   const order = FAMILIES
-  return [...byPrefix]
+  const setFamilies = [...byPrefix]
     .sort(
       ([a], [b]) =>
         (order.indexOf(a) + 1 || order.length + 1) -
@@ -24,8 +27,37 @@ const families = computed(() => {
         ? t(`sets.families.${prefix}`)
         : prefix,
       cards: list.reduce((n, s) => n + s.cardCount, 0),
-      sets: list.map((s) => ({ ...s, ...splitSetName(s.name) })),
+      sets: list.map((s) => ({
+        ...s,
+        ...splitSetName(s.name),
+        heading: undefined,
+        to: undefined,
+      })),
     }))
+  if (!events.value?.length) return setFamilies
+  // The championships are events, not sets: their tiles lead to the event page.
+  return [
+    ...setFamilies,
+    {
+      prefix: 'CS',
+      label: t('sets.families.CS'),
+      cards: events.value.reduce((n, e) => n + e.cardCount, 0),
+      sets: events.value.map((e) => {
+        // Years as the big text, the season under: "2025-2026", "Season 1".
+        const { years, season } = eventLabel(e.code)
+        return {
+          ...e,
+          kind: splitSetName(e.name).kind,
+          title: season ? t('event.season', { n: season }) : '',
+          heading: years,
+          releasedCount: e.cardCount,
+          productCount: 0,
+          releasedAt: null,
+          to: `/events/${e.code}`,
+        }
+      }),
+    },
+  ]
 })
 
 // The family being read, highlighted in the bar. Reading line: under the header and the
@@ -123,7 +155,13 @@ usePageSeo(() => ({
           :key="set.code"
           class="border-r border-b border-line"
         >
-          <SetTile :set="set" />
+          <!-- A championship shows its poster, a landscape image, and leads to its event. -->
+          <SetTile
+            :set="set"
+            :poster="family.prefix === 'CS'"
+            :heading="set.heading"
+            :to="set.to"
+          />
         </li>
       </ul>
     </section>

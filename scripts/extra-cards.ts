@@ -2,7 +2,7 @@
 // by hand in data/extra-cards.json from TCGplayer. npm run normalize adds them to the parsed
 // cards of their set, so they go through the same normalization and validation as the list.
 import { z } from 'zod'
-import { SetCodeSchema } from '../shared/schemas/card.ts'
+import { EventCodeSchema, SetCodeSchema } from '../shared/schemas/card.ts'
 import { parseEffects } from './effects.ts'
 
 /** A card as parse.ts reads it from the list, without what is derived from its text. */
@@ -25,6 +25,8 @@ const ExtraCardSchema = z.object({
   set: SetCodeSchema,
   obtainedFrom: z.array(z.string().min(1)).min(1),
   artists: z.array(z.string().min(1)).default([]),
+  /** Events the card is a prize or a pack of (data/events.json). */
+  events: z.array(EventCodeSchema).default([]),
   imageUrl: z.url(),
   sourceUrl: z.url(),
 })

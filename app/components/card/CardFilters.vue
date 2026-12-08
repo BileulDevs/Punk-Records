@@ -331,6 +331,15 @@ async function pickArtist() {
       </div>
     </fieldset>
 
+    <!-- No field for the event (an event page link sets it): kept as the form is applied. -->
+    <input
+      v-for="code in queryValues(query, 'event')"
+      :key="code"
+      type="hidden"
+      name="event"
+      :value="code"
+    />
+
     <div class="py-6">
       <label for="filter-trait" class="eyebrow mb-2 block">{{
         $t('filters.trait')

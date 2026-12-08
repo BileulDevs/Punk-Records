@@ -1,0 +1,54 @@
+[
+  {
+    "code": "CS-2023",
+    "name": "Championship -2023-",
+    "image": {
+      "url": "https://en.onepiece-cardgame.com/images/events/2023/championship/index/img_mv.png",
+      "crop": "997:588:96:79"
+    }
+  },
+  {
+    "code": "CS-2024",
+    "name": "Championship -2024-",
+    "image": {
+      "url": "https://en.onepiece-cardgame.com/images/events/2024/championship/index/img_mv.png",
+      "crop": "997:707:96:85"
+    }
+  },
+  {
+    "code": "CS-25-26-S1",
+    "name": "Championship -25-26 Season 1-",
+    "image": {
+      "url": "https://en.onepiece-cardgame.com/images/events/2025/championship/offline_regional_season1/img_mv.png",
+      "crop": "987:600:106:78"
+    }
+  },
+  {
+    "code": "CS-25-26-S2",
+    "name": "Championship -25-26 Season 2-",
+    "image": {
+      "url": "https://en.onepiece-cardgame.com/images/events/2025/championship/offline_regional_season2/img_mv.png",
+      "crop": "987:600:106:78"
+    }
+  },
+  {
+    "code": "CS-26-27-S1",
+    "name": "Championship -26-27 Season 1-",
+    "startDate": "2026-03-21",
+    "endDate": "2026-09-19",
+    "image": {
+      "url": "https://en.onepiece-cardgame.com/onepiececg/bccard/en/news/2026/03/23/FtWY3ceQ6aPwvCS6/img_mv.webp",
+      "crop": "987:600:106:78"
+    }
+  },
+  {
+    "code": "CS-26-27-S2",
+    "name": "Championship -26-27 Season 2-",
+    "startDate": "2026-08-01",
+    "endDate": "2027-01-31",
+    "image": {
+      "url": "https://en.onepiece-cardgame.com/onepiececg/bccard/en/news/2026/08/25/UuLZljW9rVPgbHFH/img_mv_en.webp",
+      "crop": "988:600:106:78"
+    }
+  }
+]

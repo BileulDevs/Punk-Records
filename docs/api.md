@@ -180,6 +180,7 @@ Tous optionnels, combinés entre eux (ET) et avec la pagination ; `meta.total` c
 | `q`                    | `q=monkey d luffy`     | Recherche dans le nom, sans tenir compte de la casse, des accents ni de la ponctuation (`Monkey.D.Luffy`, `Don’t` → `dont`), ou le début de l’identifiant (`q=OP01-006` : la carte et ses variantes, `q=op01` : tout le set)                                                                                                                    |
 | `set`                  | `set=OP-01,ST-11`      | Codes de set du numéro de la carte (`OP17-109_p1` est dans OP-17)                                                                                                                                                                                                                                                                               |
 | `includeReleased`      | `includeReleased=true` | Avec `set` : ajoute les impressions d'autres numéros sorties dans ces sets, comme les SP et réimpressions d'un extra ou premium booster (`OP17-109_p1` dans EB-05)                                                                                                                                                                              |
+| `event`                | `event=CS-2024`        | Codes d'événement : récompenses et packs d'une saison de championnat ; liste des événements : [`GET /api/events`](#get-apievents)                                                                                                                                                                                                               |
 | `type`                 | `type=Leader`          | `Leader`, `Character`, `Event`, `Stage`                                                                                                                                                                                                                                                                                                         |
 | `rarity`               | `rarity=SR,SEC`        | Raretés du schéma, et raretés spéciales (`SP`, `TR`, `MANGA`) qu'une impression a en plus de celle de sa carte. Les raretés ordinaires sont un OU ; les spéciales un ET, entre elles et avec les autres : `rarity=SR,SP` donne les SP des cartes SR                                                                                             |
 | `color`                | `color=Red,Green`      | Au moins une de ces couleurs. Avec le type `Leader` dans `type` (ou la rareté `L` dans `rarity`), les Leaders, seules cartes multicolores, doivent les avoir toutes : `type=Leader,Character&color=Red,Green` donne les Leaders rouges et verts, et les Characters rouges ou verts. Un Leader est reconnu à son type, quelle que soit sa rareté |
@@ -260,6 +261,33 @@ Les produits qui contiennent des boosters du set, du plus récent au plus ancien
 - `image` : chemin de l'image (`/images/products/ib03.webp`), téléchargée par `npm run products` ; `null` si la page officielle n'en a pas encore.
 
 La liste est tenue dans `data/products.json` (voir [card-data.md](card-data.md#produits)).
+
+## `GET /api/events`
+
+Les événements (saisons de championnat), triés par code, sans pagination :
+
+```json
+[
+  {
+    "code": "CS-2024",
+    "name": "Championship -26-27 Season 2-",
+    "startDate": "2026-08-01",
+    "endDate": "2027-01-31",
+    "state": "ongoing",
+    "location": null,
+    "cardCount": 19,
+    "image": "/images/events/CS-26-27-S2.webp"
+  }
+]
+```
+
+- `startDate`, `endDate` : premier et dernier jour (`AAAA-MM-JJ`, inclus), finales régionales comprises ; `null` tant qu'ils sont inconnus ;
+- `state` : `upcoming`, `ongoing` (de `startDate` à `endDate` inclus) ou `ended`, calculé au jour de la requête, jamais stocké ; `null` si une date manque ;
+- `location` : lieu de l'événement ; `null` pour une saison jouée en plusieurs lieux ;
+- `cardCount` : impressions liées à l'événement, variantes comprises. Elles restent dans le set de leur numéro (voir [card-data.md](card-data.md#événements)) ;
+- `image` : chemin de l'affiche officielle, téléchargée par `npm run set-images` ; `null` si elle manque.
+
+`GET /api/events/:code` renvoie un événement au même format (404 s'il n'existe pas, 400 si le code est mal formé) ; `GET /api/events/:code/cards` ses impressions, avec la pagination, les filtres, la recherche et le tri de `GET /api/cards` (un paramètre `event` est ignoré).
 
 ## `GET /api/traits` et `GET /api/artists`
 

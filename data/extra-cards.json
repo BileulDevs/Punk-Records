@@ -18,7 +18,8 @@
     "obtainedFrom": ["Event Pack Vol. 9"],
     "artists": ["DAI-XT"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/709539_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/709539"
+    "sourceUrl": "https://www.tcgplayer.com/product/709539",
+    "events": ["CS-26-27-S2"]
   },
   {
     "code": "P-108",
@@ -39,7 +40,8 @@
     "obtainedFrom": ["Event Pack Vol. 9"],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/709561_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/709561"
+    "sourceUrl": "https://www.tcgplayer.com/product/709561",
+    "events": ["CS-26-27-S2"]
   },
   {
     "code": "P-116",
@@ -60,7 +62,8 @@
     "obtainedFrom": ["Event Pack Vol. 9"],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/709566_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/709566"
+    "sourceUrl": "https://www.tcgplayer.com/product/709566",
+    "events": ["CS-26-27-S2"]
   },
   {
     "code": "P-118",
@@ -81,6 +84,7 @@
     "obtainedFrom": ["Event Pack Vol. 9"],
     "artists": ["Sunohara"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/709632_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/709632"
+    "sourceUrl": "https://www.tcgplayer.com/product/709632",
+    "events": ["CS-26-27-S2"]
   }
 ]

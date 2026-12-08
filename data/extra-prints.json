@@ -5,7 +5,8 @@
     "obtainedFrom": ["Online Regional Participation Pack 2025 Vol.2"],
     "artists": ["K Akagishi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/649731_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/649731"
+    "sourceUrl": "https://www.tcgplayer.com/product/649731",
+    "events": ["CS-25-26-S2"]
   },
   {
     "id": "EB01-003_r2",
@@ -13,7 +14,8 @@
     "obtainedFrom": ["Online Regional Finalist Card Set 2025 Vol.2"],
     "artists": ["K Akagishi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/649737_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/649737"
+    "sourceUrl": "https://www.tcgplayer.com/product/649737",
+    "events": ["CS-25-26-S2"]
   },
   {
     "id": "EB01-003_r3",
@@ -21,7 +23,8 @@
     "obtainedFrom": ["Online Regional Champion Card Set 2025 Vol.2"],
     "artists": ["K Akagishi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/649741_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/649741"
+    "sourceUrl": "https://www.tcgplayer.com/product/649741",
+    "events": ["CS-25-26-S2"]
   },
   {
     "id": "EB01-003_p6",
@@ -29,7 +32,8 @@
     "obtainedFrom": ["CS 25-26 Regionals Textured Chase Promo"],
     "artists": ["K Akagishi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/658339_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/658339"
+    "sourceUrl": "https://www.tcgplayer.com/product/658339",
+    "events": ["CS-25-26-S1"]
   },
   {
     "id": "EB01-003_r4",
@@ -381,7 +385,8 @@
     "obtainedFrom": ["CS 26-27 Top Player Pack Vol. 1"],
     "artists": ["otton"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710248_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710248"
+    "sourceUrl": "https://www.tcgplayer.com/product/710248",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "EB04-052_p3",
@@ -389,7 +394,8 @@
     "obtainedFrom": ["CS 26-27 Finalist Card Set Vol. 1"],
     "artists": ["otton"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710268_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710268"
+    "sourceUrl": "https://www.tcgplayer.com/product/710268",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "EB04-052_p4",
@@ -397,7 +403,8 @@
     "obtainedFrom": ["CS 26-27 Winner Card Set Vol. 1"],
     "artists": ["otton"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710269_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710269"
+    "sourceUrl": "https://www.tcgplayer.com/product/710269",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "EB04-053_r1",
@@ -455,7 +462,8 @@
     "obtainedFrom": ["CS 26-27 Regionals Serial Number"],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/675742_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/675742"
+    "sourceUrl": "https://www.tcgplayer.com/product/675742",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "EB05-033_r1",
@@ -513,7 +521,8 @@
     "obtainedFrom": ["Online Regional 2023 – Participant"],
     "artists": ["Koushi Rokushiro"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/514032_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/514032"
+    "sourceUrl": "https://www.tcgplayer.com/product/514032",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP01-006_p7",
@@ -521,7 +530,8 @@
     "obtainedFrom": ["Online Regional 2023 – Finalist"],
     "artists": ["Koushi Rokushiro"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/514033_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/514033"
+    "sourceUrl": "https://www.tcgplayer.com/product/514033",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP01-006_p8",
@@ -529,7 +539,8 @@
     "obtainedFrom": ["Online Regional 2023 – Winner"],
     "artists": ["Koushi Rokushiro"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/514048_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/514048"
+    "sourceUrl": "https://www.tcgplayer.com/product/514048",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP01-006_p9",
@@ -537,7 +548,8 @@
     "obtainedFrom": ["Offline Regional 2023 – Finalist"],
     "artists": ["Koushi Rokushiro"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/514165_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/514165"
+    "sourceUrl": "https://www.tcgplayer.com/product/514165",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP01-006_p10",
@@ -545,7 +557,8 @@
     "obtainedFrom": ["Offline Regional 2023 – Participant"],
     "artists": ["Koushi Rokushiro"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/514167_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/514167"
+    "sourceUrl": "https://www.tcgplayer.com/product/514167",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP01-006_p11",
@@ -553,7 +566,8 @@
     "obtainedFrom": ["Offline Regional 2023 – Winner"],
     "artists": ["Koushi Rokushiro"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/514173_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/514173"
+    "sourceUrl": "https://www.tcgplayer.com/product/514173",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP01-015_r1",
@@ -561,7 +575,8 @@
     "obtainedFrom": ["Offline Regional 2024 Vol. 3 – Finalist"],
     "artists": ["Bashikou"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/583757_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/583757"
+    "sourceUrl": "https://www.tcgplayer.com/product/583757",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP01-015_r2",
@@ -569,7 +584,8 @@
     "obtainedFrom": ["Online Regional 2024 Vol. 3"],
     "artists": ["Bashikou"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/585981_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/585981"
+    "sourceUrl": "https://www.tcgplayer.com/product/585981",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP01-015_r3",
@@ -577,7 +593,8 @@
     "obtainedFrom": ["Online Regional 2024 Vol. 3 – Finalist"],
     "artists": ["Bashikou"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/586017_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/586017"
+    "sourceUrl": "https://www.tcgplayer.com/product/586017",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP01-015_r4",
@@ -585,7 +602,8 @@
     "obtainedFrom": ["Online Regional 2024 Vol. 3 – Winner"],
     "artists": ["Bashikou"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/586018_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/586018"
+    "sourceUrl": "https://www.tcgplayer.com/product/586018",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP01-015_r5",
@@ -593,7 +611,8 @@
     "obtainedFrom": ["Offline Regional 2024 Vol. 3 – Winner"],
     "artists": ["Bashikou"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/586029_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/586029"
+    "sourceUrl": "https://www.tcgplayer.com/product/586029",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP01-017_p3",
@@ -617,7 +636,8 @@
     "obtainedFrom": ["CS 2023 Celebration Pack"],
     "artists": ["DAI-XT."],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525306_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525306"
+    "sourceUrl": "https://www.tcgplayer.com/product/525306",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP01-025_p4",
@@ -657,7 +677,8 @@
     "obtainedFrom": ["CS 2023 Celebration Pack"],
     "artists": ["Yosuke Adachi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525308_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525308"
+    "sourceUrl": "https://www.tcgplayer.com/product/525308",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP01-039_r2",
@@ -673,7 +694,8 @@
     "obtainedFrom": ["CS 2023 Top Players Pack"],
     "artists": ["Nekobayashi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525674_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525674"
+    "sourceUrl": "https://www.tcgplayer.com/product/525674",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP01-039_p3",
@@ -681,7 +703,8 @@
     "obtainedFrom": ["CS 2023 Top Players Pack – Finalist"],
     "artists": ["Nekobayashi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525675_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525675"
+    "sourceUrl": "https://www.tcgplayer.com/product/525675",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP01-039_p4",
@@ -689,7 +712,8 @@
     "obtainedFrom": ["CS 2023 Top Players Pack – Winner"],
     "artists": ["Nekobayashi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525676_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525676"
+    "sourceUrl": "https://www.tcgplayer.com/product/525676",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP01-039_r3",
@@ -713,7 +737,8 @@
     "obtainedFrom": ["CS 2023 Event Pack"],
     "artists": ["Nekobayashi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525295_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525295"
+    "sourceUrl": "https://www.tcgplayer.com/product/525295",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP01-073_r2",
@@ -745,7 +770,8 @@
     "obtainedFrom": ["Championship 2024 Finalist Card Set"],
     "artists": ["Misa Matoki"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/579367_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/579367"
+    "sourceUrl": "https://www.tcgplayer.com/product/579367",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP01-077_p3",
@@ -753,7 +779,8 @@
     "obtainedFrom": ["Championship 2024 Top Player Pack"],
     "artists": ["Misa Matoki"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/579378_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/579378"
+    "sourceUrl": "https://www.tcgplayer.com/product/579378",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP01-077_p4",
@@ -761,7 +788,8 @@
     "obtainedFrom": ["Championship 2024 Top Player Pack Vol. 2"],
     "artists": ["Misa Matoki"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/622719_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/622719"
+    "sourceUrl": "https://www.tcgplayer.com/product/622719",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP01-077_p5",
@@ -769,7 +797,8 @@
     "obtainedFrom": ["Championship 2024 Finalist Card Set Vol. 2"],
     "artists": ["Misa Matoki"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/622732_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/622732"
+    "sourceUrl": "https://www.tcgplayer.com/product/622732",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP01-079_r1",
@@ -817,7 +846,8 @@
     "obtainedFrom": ["CS 2023 Event Pack"],
     "artists": ["Hayaken-sarena"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525296_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525296"
+    "sourceUrl": "https://www.tcgplayer.com/product/525296",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP01-108_p1",
@@ -833,7 +863,8 @@
     "obtainedFrom": ["CS 2023 Top Players Pack"],
     "artists": ["Morechand"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525677_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525677"
+    "sourceUrl": "https://www.tcgplayer.com/product/525677",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP01-114_p2",
@@ -841,7 +872,8 @@
     "obtainedFrom": ["CS 2023 Top Players Pack – Finalist"],
     "artists": ["Morechand"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525678_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525678"
+    "sourceUrl": "https://www.tcgplayer.com/product/525678",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP01-114_p3",
@@ -849,7 +881,8 @@
     "obtainedFrom": ["CS 2023 Top Players Pack – Winner"],
     "artists": ["Morechand"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525679_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525679"
+    "sourceUrl": "https://www.tcgplayer.com/product/525679",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP01-114_p4",
@@ -865,7 +898,8 @@
     "obtainedFrom": ["Championship 2023 – Serial Number"],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/514047_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/514047"
+    "sourceUrl": "https://www.tcgplayer.com/product/514047",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP01-121_p5",
@@ -897,7 +931,8 @@
     "obtainedFrom": ["Championship 2023"],
     "artists": ["tasaka"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/514045_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/514045"
+    "sourceUrl": "https://www.tcgplayer.com/product/514045",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP02-005_r2",
@@ -945,7 +980,8 @@
     "obtainedFrom": ["Championship 2023"],
     "artists": ["Nekobayashi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/514044_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/514044"
+    "sourceUrl": "https://www.tcgplayer.com/product/514044",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP02-009_r1",
@@ -1097,7 +1133,8 @@
     "obtainedFrom": ["Online Regional 2023 – Participant"],
     "artists": ["DAI-XT."],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/482218_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/482218"
+    "sourceUrl": "https://www.tcgplayer.com/product/482218",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP02-035_r2",
@@ -1105,7 +1142,8 @@
     "obtainedFrom": ["Online Regional 2023 – Winner"],
     "artists": ["DAI-XT."],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/482220_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/482220"
+    "sourceUrl": "https://www.tcgplayer.com/product/482220",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP02-035_r3",
@@ -1113,7 +1151,8 @@
     "obtainedFrom": ["Offline Regional 2023 – Participant"],
     "artists": ["DAI-XT."],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/483174_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/483174"
+    "sourceUrl": "https://www.tcgplayer.com/product/483174",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP02-035_r4",
@@ -1121,7 +1160,8 @@
     "obtainedFrom": ["Offline Regional 2023 – Winner"],
     "artists": ["DAI-XT."],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/483177_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/483177"
+    "sourceUrl": "https://www.tcgplayer.com/product/483177",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP02-035_r5",
@@ -1193,7 +1233,8 @@
     "obtainedFrom": ["Online Regional 2023 – Participant"],
     "artists": ["HISASHI HUJIWARA"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/514034_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/514034"
+    "sourceUrl": "https://www.tcgplayer.com/product/514034",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP02-053_p2",
@@ -1201,7 +1242,8 @@
     "obtainedFrom": ["Online Regional 2023 – Finalist"],
     "artists": ["HISASHI HUJIWARA"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/514035_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/514035"
+    "sourceUrl": "https://www.tcgplayer.com/product/514035",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP02-053_p3",
@@ -1209,7 +1251,8 @@
     "obtainedFrom": ["Online Regional 2023 – Winner"],
     "artists": ["HISASHI HUJIWARA"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/514049_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/514049"
+    "sourceUrl": "https://www.tcgplayer.com/product/514049",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP02-053_p4",
@@ -1217,7 +1260,8 @@
     "obtainedFrom": ["Offline Regional 2023 – Finalist"],
     "artists": ["HISASHI HUJIWARA"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/514176_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/514176"
+    "sourceUrl": "https://www.tcgplayer.com/product/514176",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP02-053_p5",
@@ -1225,7 +1269,8 @@
     "obtainedFrom": ["Offline Regional 2023 – Winner"],
     "artists": ["HISASHI HUJIWARA"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/514177_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/514177"
+    "sourceUrl": "https://www.tcgplayer.com/product/514177",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP02-053_p6",
@@ -1233,7 +1278,8 @@
     "obtainedFrom": ["Offline Regional 2023 – Participant"],
     "artists": ["HISASHI HUJIWARA"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/514179_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/514179"
+    "sourceUrl": "https://www.tcgplayer.com/product/514179",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP02-054_r2",
@@ -1313,7 +1359,8 @@
     "obtainedFrom": ["Daz.Bonez – Offline Regional 2024 Vol. 3 – Finalist"],
     "artists": ["TAPIOCA"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/583758_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/583758"
+    "sourceUrl": "https://www.tcgplayer.com/product/583758",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP02-063_r3",
@@ -1321,7 +1368,8 @@
     "obtainedFrom": ["Daz.Bonez – Online Regional 2024 Vol. 3"],
     "artists": ["TAPIOCA"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/585982_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/585982"
+    "sourceUrl": "https://www.tcgplayer.com/product/585982",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP02-063_r4",
@@ -1329,7 +1377,8 @@
     "obtainedFrom": ["Daz.Bonez – Online Regional 2024 Vol. 3 – Finalist"],
     "artists": ["TAPIOCA"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/586016_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/586016"
+    "sourceUrl": "https://www.tcgplayer.com/product/586016",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP02-063_r5",
@@ -1337,7 +1386,8 @@
     "obtainedFrom": ["Daz.Bonez – Online Regional 2024 Vol. 3 – Winner"],
     "artists": ["TAPIOCA"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/586019_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/586019"
+    "sourceUrl": "https://www.tcgplayer.com/product/586019",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP02-063_r6",
@@ -1345,7 +1395,8 @@
     "obtainedFrom": ["Daz.Bonez – Offline Regional 2024 Vol. 3 – Winner"],
     "artists": ["TAPIOCA"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/586025_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/586025"
+    "sourceUrl": "https://www.tcgplayer.com/product/586025",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP02-066_r1",
@@ -1521,7 +1572,8 @@
     "obtainedFrom": ["Championship 2023"],
     "artists": ["BISAI"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/509466_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/509466"
+    "sourceUrl": "https://www.tcgplayer.com/product/509466",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP02-097_r1",
@@ -1537,7 +1589,8 @@
     "obtainedFrom": ["Online Regional 2023 – Participant"],
     "artists": ["Nijihayashi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/482221_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/482221"
+    "sourceUrl": "https://www.tcgplayer.com/product/482221",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP02-098_r3",
@@ -1545,7 +1598,8 @@
     "obtainedFrom": ["Online Regional 2023 – Winner"],
     "artists": ["Nijihayashi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/482223_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/482223"
+    "sourceUrl": "https://www.tcgplayer.com/product/482223",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP02-098_r4",
@@ -1553,7 +1607,8 @@
     "obtainedFrom": ["Offline Regional 2023 – Participant"],
     "artists": ["Nijihayashi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/483178_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/483178"
+    "sourceUrl": "https://www.tcgplayer.com/product/483178",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP02-098_r5",
@@ -1561,7 +1616,8 @@
     "obtainedFrom": ["Offline Regional 2023 – Finalist"],
     "artists": ["Nijihayashi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/483179_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/483179"
+    "sourceUrl": "https://www.tcgplayer.com/product/483179",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP02-098_r6",
@@ -1569,7 +1625,8 @@
     "obtainedFrom": ["Offline Regional 2023 – Winner"],
     "artists": ["Nijihayashi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/483180_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/483180"
+    "sourceUrl": "https://www.tcgplayer.com/product/483180",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP02-098_r7",
@@ -1593,7 +1650,8 @@
     "obtainedFrom": ["Championship 2023"],
     "artists": ["Anderson"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/509467_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/509467"
+    "sourceUrl": "https://www.tcgplayer.com/product/509467",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP02-100_r1",
@@ -1641,7 +1699,8 @@
     "obtainedFrom": ["CS 2023 Event Pack"],
     "artists": ["HISASHI HUJIWARA"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525297_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525297"
+    "sourceUrl": "https://www.tcgplayer.com/product/525297",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP02-107_r1",
@@ -1713,7 +1772,8 @@
     "obtainedFrom": ["Championship 2023"],
     "artists": ["tatsuya"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/509465_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/509465"
+    "sourceUrl": "https://www.tcgplayer.com/product/509465",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP02-116_r2",
@@ -1825,7 +1885,8 @@
     "obtainedFrom": ["Championship 2023"],
     "artists": ["Koushi Rokushiro"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/514046_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/514046"
+    "sourceUrl": "https://www.tcgplayer.com/product/514046",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP03-014_r1",
@@ -1897,7 +1958,8 @@
     "obtainedFrom": ["Online Regional 2023 – Participant"],
     "artists": ["kankurou"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/514036_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/514036"
+    "sourceUrl": "https://www.tcgplayer.com/product/514036",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP03-026_p2",
@@ -1905,7 +1967,8 @@
     "obtainedFrom": ["Online Regional 2023 – Finalist"],
     "artists": ["kankurou"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/514037_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/514037"
+    "sourceUrl": "https://www.tcgplayer.com/product/514037",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP03-026_p3",
@@ -1913,7 +1976,8 @@
     "obtainedFrom": ["Online Regional 2023 – Winner"],
     "artists": ["kankurou"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/514050_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/514050"
+    "sourceUrl": "https://www.tcgplayer.com/product/514050",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP03-026_p4",
@@ -1921,7 +1985,8 @@
     "obtainedFrom": ["Offline Regional 2023 – Finalist"],
     "artists": ["kankurou"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/514183_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/514183"
+    "sourceUrl": "https://www.tcgplayer.com/product/514183",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP03-026_p5",
@@ -1929,7 +1994,8 @@
     "obtainedFrom": ["Offline Regional 2023 – Winner"],
     "artists": ["kankurou"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/514184_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/514184"
+    "sourceUrl": "https://www.tcgplayer.com/product/514184",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP03-026_p6",
@@ -1937,7 +2003,8 @@
     "obtainedFrom": ["Offline Regional 2023 – Participant"],
     "artists": ["kankurou"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/514185_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/514185"
+    "sourceUrl": "https://www.tcgplayer.com/product/514185",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP03-027_r1",
@@ -2009,7 +2076,8 @@
     "obtainedFrom": ["CS 2024 Celebration Pack"],
     "artists": ["KISUKE"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/580043_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/580043"
+    "sourceUrl": "https://www.tcgplayer.com/product/580043",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP03-034_r1",
@@ -2081,7 +2149,8 @@
     "obtainedFrom": ["CS 2024 Celebration Pack"],
     "artists": ["Haru Miyajima"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/580044_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/580044"
+    "sourceUrl": "https://www.tcgplayer.com/product/580044",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP03-045_r1",
@@ -2241,7 +2310,8 @@
     "obtainedFrom": ["Online Regional 2023 – Participant"],
     "artists": ["kankurou"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/514038_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/514038"
+    "sourceUrl": "https://www.tcgplayer.com/product/514038",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP03-069_p2",
@@ -2249,7 +2319,8 @@
     "obtainedFrom": ["Online Regional 2023 – Finalist"],
     "artists": ["kankurou"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/514039_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/514039"
+    "sourceUrl": "https://www.tcgplayer.com/product/514039",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP03-069_p3",
@@ -2257,7 +2328,8 @@
     "obtainedFrom": ["Online Regional 2023 – Winner"],
     "artists": ["kankurou"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/514051_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/514051"
+    "sourceUrl": "https://www.tcgplayer.com/product/514051",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP03-069_p4",
@@ -2265,7 +2337,8 @@
     "obtainedFrom": ["Offline Regional 2023 – Finalist"],
     "artists": ["kankurou"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/514186_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/514186"
+    "sourceUrl": "https://www.tcgplayer.com/product/514186",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP03-069_p5",
@@ -2273,7 +2346,8 @@
     "obtainedFrom": ["Offline Regional 2023 – Winner"],
     "artists": ["kankurou"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/514187_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/514187"
+    "sourceUrl": "https://www.tcgplayer.com/product/514187",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP03-069_p6",
@@ -2281,7 +2355,8 @@
     "obtainedFrom": ["Offline Regional 2023 – Participant"],
     "artists": ["kankurou"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/514188_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/514188"
+    "sourceUrl": "https://www.tcgplayer.com/product/514188",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP03-070_r1",
@@ -2385,7 +2460,8 @@
     "obtainedFrom": ["Online Regional 2023 – Participant"],
     "artists": ["kankurou"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/514040_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/514040"
+    "sourceUrl": "https://www.tcgplayer.com/product/514040",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP03-086_p3",
@@ -2393,7 +2469,8 @@
     "obtainedFrom": ["Online Regional 2023 – Finalist"],
     "artists": ["kankurou"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/514041_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/514041"
+    "sourceUrl": "https://www.tcgplayer.com/product/514041",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP03-086_p4",
@@ -2401,7 +2478,8 @@
     "obtainedFrom": ["Online Regional 2023 – Winner"],
     "artists": ["kankurou"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/514052_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/514052"
+    "sourceUrl": "https://www.tcgplayer.com/product/514052",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP03-086_p5",
@@ -2409,7 +2487,8 @@
     "obtainedFrom": ["Offline Regional 2023 – Finalist"],
     "artists": ["kankurou"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/514189_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/514189"
+    "sourceUrl": "https://www.tcgplayer.com/product/514189",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP03-086_p6",
@@ -2417,7 +2496,8 @@
     "obtainedFrom": ["Offline Regional 2023 – Winner"],
     "artists": ["kankurou"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/514190_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/514190"
+    "sourceUrl": "https://www.tcgplayer.com/product/514190",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP03-086_p7",
@@ -2425,7 +2505,8 @@
     "obtainedFrom": ["Offline Regional 2023 – Participant"],
     "artists": ["kankurou"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/514192_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/514192"
+    "sourceUrl": "https://www.tcgplayer.com/product/514192",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP03-087_r1",
@@ -2457,7 +2538,8 @@
     "obtainedFrom": ["CS 2024 Celebration Pack"],
     "artists": ["KOUTARO SUGI"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/580045_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/580045"
+    "sourceUrl": "https://www.tcgplayer.com/product/580045",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP03-089_r3",
@@ -2465,7 +2547,8 @@
     "obtainedFrom": ["Online Regional 2024 – Participant"],
     "artists": ["DAI-XT."],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/539180_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/539180"
+    "sourceUrl": "https://www.tcgplayer.com/product/539180",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP03-089_r4",
@@ -2473,7 +2556,8 @@
     "obtainedFrom": ["Online Regional 2024 – Finalist"],
     "artists": ["DAI-XT."],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/539181_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/539181"
+    "sourceUrl": "https://www.tcgplayer.com/product/539181",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP03-089_r5",
@@ -2481,7 +2565,8 @@
     "obtainedFrom": ["Online Regional 2024 – Winner"],
     "artists": ["DAI-XT."],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/539182_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/539182"
+    "sourceUrl": "https://www.tcgplayer.com/product/539182",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP03-089_r6",
@@ -2489,7 +2574,8 @@
     "obtainedFrom": ["Offline Regional 2024 – Participant"],
     "artists": ["DAI-XT."],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/539183_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/539183"
+    "sourceUrl": "https://www.tcgplayer.com/product/539183",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP03-089_r7",
@@ -2497,7 +2583,8 @@
     "obtainedFrom": ["Offline Regional 2024 – Winner"],
     "artists": ["DAI-XT."],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/539185_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/539185"
+    "sourceUrl": "https://www.tcgplayer.com/product/539185",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP03-091_r1",
@@ -2577,7 +2664,8 @@
     "obtainedFrom": ["Online Regional 2024 – Participant"],
     "artists": ["Nijihayashi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/539186_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/539186"
+    "sourceUrl": "https://www.tcgplayer.com/product/539186",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP03-102_r2",
@@ -2585,7 +2673,8 @@
     "obtainedFrom": ["Online Regional 2024 – Finalist"],
     "artists": ["Nijihayashi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/539187_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/539187"
+    "sourceUrl": "https://www.tcgplayer.com/product/539187",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP03-102_r3",
@@ -2593,7 +2682,8 @@
     "obtainedFrom": ["Online Regional 2024 – Winner"],
     "artists": ["Nijihayashi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/539188_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/539188"
+    "sourceUrl": "https://www.tcgplayer.com/product/539188",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP03-102_r4",
@@ -2601,7 +2691,8 @@
     "obtainedFrom": ["Offline Regional 2024 – Participant"],
     "artists": ["Nijihayashi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/539189_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/539189"
+    "sourceUrl": "https://www.tcgplayer.com/product/539189",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP03-102_r5",
@@ -2609,7 +2700,8 @@
     "obtainedFrom": ["Offline Regional 2024 – Winner"],
     "artists": ["Nijihayashi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/539191_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/539191"
+    "sourceUrl": "https://www.tcgplayer.com/product/539191",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP03-103_r1",
@@ -2673,7 +2765,8 @@
     "obtainedFrom": ["Online Regional 2023 – Participant"],
     "artists": ["HISASHI HUJIWARA"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/514042_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/514042"
+    "sourceUrl": "https://www.tcgplayer.com/product/514042",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP03-109_p2",
@@ -2681,7 +2774,8 @@
     "obtainedFrom": ["Online Regional 2023 – Finalist"],
     "artists": ["HISASHI HUJIWARA"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/514043_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/514043"
+    "sourceUrl": "https://www.tcgplayer.com/product/514043",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP03-109_p3",
@@ -2689,7 +2783,8 @@
     "obtainedFrom": ["Online Regional 2023 – Winner"],
     "artists": ["HISASHI HUJIWARA"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/514053_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/514053"
+    "sourceUrl": "https://www.tcgplayer.com/product/514053",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP03-109_p4",
@@ -2697,7 +2792,8 @@
     "obtainedFrom": ["Offline Regional 2023 – Finalist"],
     "artists": ["HISASHI HUJIWARA"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/514195_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/514195"
+    "sourceUrl": "https://www.tcgplayer.com/product/514195",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP03-109_p5",
@@ -2705,7 +2801,8 @@
     "obtainedFrom": ["Offline Regional 2023 – Winner"],
     "artists": ["HISASHI HUJIWARA"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/514197_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/514197"
+    "sourceUrl": "https://www.tcgplayer.com/product/514197",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP03-109_p6",
@@ -2713,7 +2810,8 @@
     "obtainedFrom": ["Offline Regional 2023 – Participant"],
     "artists": ["HISASHI HUJIWARA"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/514198_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/514198"
+    "sourceUrl": "https://www.tcgplayer.com/product/514198",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP03-111_r1",
@@ -2769,7 +2867,8 @@
     "obtainedFrom": ["October Championship 2024 Online Regional"],
     "artists": ["ottan"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/584365_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/584365"
+    "sourceUrl": "https://www.tcgplayer.com/product/584365",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP03-116_r4",
@@ -3343,7 +3442,8 @@
     "obtainedFrom": ["CS 2023 Top Players Pack"],
     "artists": ["DAI-XT."],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525680_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525680"
+    "sourceUrl": "https://www.tcgplayer.com/product/525680",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP04-100_p7",
@@ -3351,7 +3451,8 @@
     "obtainedFrom": ["CS 2023 Top Players Pack – Finalist"],
     "artists": ["DAI-XT."],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525681_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525681"
+    "sourceUrl": "https://www.tcgplayer.com/product/525681",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP04-100_p8",
@@ -3359,7 +3460,8 @@
     "obtainedFrom": ["CS 2023 Top Players Pack – Winner"],
     "artists": ["DAI-XT."],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525682_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525682"
+    "sourceUrl": "https://www.tcgplayer.com/product/525682",
+    "events": ["CS-2023"]
   },
   {
     "id": "OP04-101_r1",
@@ -3431,7 +3533,8 @@
     "obtainedFrom": ["Championship 2024 Finals Winner"],
     "artists": ["SHINRA AGENCY Co."],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/579364_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/579364"
+    "sourceUrl": "https://www.tcgplayer.com/product/579364",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP04-112_p5",
@@ -3439,7 +3542,8 @@
     "obtainedFrom": ["Championship 2024 Finals 2nd Place"],
     "artists": ["SHINRA AGENCY Co."],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/579365_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/579365"
+    "sourceUrl": "https://www.tcgplayer.com/product/579365",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP04-112_p6",
@@ -3447,7 +3551,8 @@
     "obtainedFrom": ["Championship 2024 Finals 3rd Place"],
     "artists": ["SHINRA AGENCY Co."],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/579366_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/579366"
+    "sourceUrl": "https://www.tcgplayer.com/product/579366",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP04-113_r1",
@@ -3755,7 +3860,8 @@
     "obtainedFrom": ["CS 2024 Event Pack"],
     "artists": ["Misa Matoki"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/579982_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/579982"
+    "sourceUrl": "https://www.tcgplayer.com/product/579982",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP05-036_r4",
@@ -3763,7 +3869,8 @@
     "obtainedFrom": ["CS 2024 Event Pack Finalist"],
     "artists": ["Misa Matoki"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/580033_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/580033"
+    "sourceUrl": "https://www.tcgplayer.com/product/580033",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP05-037_r2",
@@ -3771,7 +3878,8 @@
     "obtainedFrom": ["CS 26-27 Celebration Pack"],
     "artists": ["tatsuya"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710223_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710223"
+    "sourceUrl": "https://www.tcgplayer.com/product/710223",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "OP05-038_r1",
@@ -4285,7 +4393,8 @@
     "obtainedFrom": ["Championship 2024 Finalist Card Set"],
     "artists": ["kankurou"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/579368_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/579368"
+    "sourceUrl": "https://www.tcgplayer.com/product/579368",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP05-102_p3",
@@ -4293,7 +4402,8 @@
     "obtainedFrom": ["Championship 2024 Top Player Pack"],
     "artists": ["kankurou"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/579377_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/579377"
+    "sourceUrl": "https://www.tcgplayer.com/product/579377",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP05-102_p4",
@@ -4301,7 +4411,8 @@
     "obtainedFrom": ["Championship 2024 Top Player Pack Vol. 2"],
     "artists": ["kankurou"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/622720_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/622720"
+    "sourceUrl": "https://www.tcgplayer.com/product/622720",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP05-102_p5",
@@ -4309,7 +4420,8 @@
     "obtainedFrom": ["Championship 2024 Finalist Card Set Vol. 2"],
     "artists": ["kankurou"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/622733_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/622733"
+    "sourceUrl": "https://www.tcgplayer.com/product/622733",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP05-103_r1",
@@ -4345,7 +4457,8 @@
     "obtainedFrom": ["CS 2024 Celebration Pack"],
     "artists": ["ASAKI KURODA"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/580047_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/580047"
+    "sourceUrl": "https://www.tcgplayer.com/product/580047",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP05-106_r1",
@@ -4589,7 +4702,8 @@
     "obtainedFrom": ["Championship 2024 Finalist Card Set"],
     "artists": ["sacanahen"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/579369_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/579369"
+    "sourceUrl": "https://www.tcgplayer.com/product/579369",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP06-025_p3",
@@ -4597,7 +4711,8 @@
     "obtainedFrom": ["Championship 2024 Top Player Pack"],
     "artists": ["sacanahen"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/579376_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/579376"
+    "sourceUrl": "https://www.tcgplayer.com/product/579376",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP06-025_p4",
@@ -4605,7 +4720,8 @@
     "obtainedFrom": ["Championship 2024 Top Player Pack Vol. 2"],
     "artists": ["sacanahen"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/622721_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/622721"
+    "sourceUrl": "https://www.tcgplayer.com/product/622721",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP06-025_p5",
@@ -4613,7 +4729,8 @@
     "obtainedFrom": ["Championship 2024 Finalist Card Set Vol. 2"],
     "artists": ["sacanahen"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/622736_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/622736"
+    "sourceUrl": "https://www.tcgplayer.com/product/622736",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP06-026_r1",
@@ -4781,7 +4898,8 @@
     "obtainedFrom": ["CS 26-27 Celebration Pack"],
     "artists": ["Haru Miyajima"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710232_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710232"
+    "sourceUrl": "https://www.tcgplayer.com/product/710232",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "OP06-052_r1",
@@ -4997,7 +5115,8 @@
     "obtainedFrom": ["Championship 2024 Finalist Card Set"],
     "artists": ["Misa Matoki"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/579370_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/579370"
+    "sourceUrl": "https://www.tcgplayer.com/product/579370",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP06-092_p2",
@@ -5005,7 +5124,8 @@
     "obtainedFrom": ["Championship 2024 Top Player Pack"],
     "artists": ["Misa Matoki"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/579375_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/579375"
+    "sourceUrl": "https://www.tcgplayer.com/product/579375",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP06-092_p3",
@@ -5013,7 +5133,8 @@
     "obtainedFrom": ["Championship 2024 Top Player Pack Vol. 2"],
     "artists": ["Misa Matoki"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/622722_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/622722"
+    "sourceUrl": "https://www.tcgplayer.com/product/622722",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP06-092_p4",
@@ -5021,7 +5142,8 @@
     "obtainedFrom": ["Championship 2024 Finalist Card Set Vol. 2"],
     "artists": ["Misa Matoki"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/622737_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/622737"
+    "sourceUrl": "https://www.tcgplayer.com/product/622737",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP06-094_r1",
@@ -5151,7 +5273,8 @@
     "obtainedFrom": ["Online Regional 2024 Vol. 3"],
     "artists": ["HISASHI HUJIWARA"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/585983_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/585983"
+    "sourceUrl": "https://www.tcgplayer.com/product/585983",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP06-110_r5",
@@ -5159,7 +5282,8 @@
     "obtainedFrom": ["Online Regional 2024 Vol. 3 – Finalist"],
     "artists": ["HISASHI HUJIWARA"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/586015_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/586015"
+    "sourceUrl": "https://www.tcgplayer.com/product/586015",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP06-110_r6",
@@ -5167,7 +5291,8 @@
     "obtainedFrom": ["Online Regional 2024 Vol. 3 – Winner"],
     "artists": ["HISASHI HUJIWARA"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/586021_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/586021"
+    "sourceUrl": "https://www.tcgplayer.com/product/586021",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP06-110_r7",
@@ -5175,7 +5300,8 @@
     "obtainedFrom": ["Offline Regional 2024 Vol. 3 – Winner"],
     "artists": ["HISASHI HUJIWARA"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/586027_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/586027"
+    "sourceUrl": "https://www.tcgplayer.com/product/586027",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP06-111_r1",
@@ -5295,7 +5421,8 @@
     "obtainedFrom": ["Regional Participation Pack 2026 Vol.2"],
     "artists": ["Katsuo Tadano"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710728_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710728"
+    "sourceUrl": "https://www.tcgplayer.com/product/710728",
+    "events": ["CS-26-27-S2"]
   },
   {
     "id": "OP07-015_p4",
@@ -5303,7 +5430,8 @@
     "obtainedFrom": ["Regionals Finalist Card Set 26-27 Vol.2"],
     "artists": ["Katsuo Tadano"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710733_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710733"
+    "sourceUrl": "https://www.tcgplayer.com/product/710733",
+    "events": ["CS-26-27-S2"]
   },
   {
     "id": "OP07-015_p5",
@@ -5311,7 +5439,8 @@
     "obtainedFrom": ["Regionals Champion Card Set 26-27 Vol.2"],
     "artists": ["Katsuo Tadano"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710738_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710738"
+    "sourceUrl": "https://www.tcgplayer.com/product/710738",
+    "events": ["CS-26-27-S2"]
   },
   {
     "id": "OP07-017_r2",
@@ -5513,7 +5642,8 @@
     "obtainedFrom": ["Online Regional Participation Pack 2025 Vol.2"],
     "artists": ["Bashikou"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/649733_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/649733"
+    "sourceUrl": "https://www.tcgplayer.com/product/649733",
+    "events": ["CS-25-26-S2"]
   },
   {
     "id": "OP07-047_r2",
@@ -5521,7 +5651,8 @@
     "obtainedFrom": ["Online Regional Finalist Card Set 2025 Vol.2"],
     "artists": ["Bashikou"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/649739_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/649739"
+    "sourceUrl": "https://www.tcgplayer.com/product/649739",
+    "events": ["CS-25-26-S2"]
   },
   {
     "id": "OP07-047_r3",
@@ -5529,7 +5660,8 @@
     "obtainedFrom": ["Online Regional Champion Card Set 2025 Vol.2"],
     "artists": ["Bashikou"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/649744_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/649744"
+    "sourceUrl": "https://www.tcgplayer.com/product/649744",
+    "events": ["CS-25-26-S2"]
   },
   {
     "id": "OP07-047_p6",
@@ -5545,7 +5677,8 @@
     "obtainedFrom": ["CS 25-26 Regionals Textured Chase Promo"],
     "artists": ["Bashikou"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/658341_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/658341"
+    "sourceUrl": "https://www.tcgplayer.com/product/658341",
+    "events": ["CS-25-26-S1"]
   },
   {
     "id": "OP07-048_r1",
@@ -5667,7 +5800,8 @@
     "obtainedFrom": ["Championship 2024 Finalist Card Set"],
     "artists": ["KAORU HAGIYA"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/579371_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/579371"
+    "sourceUrl": "https://www.tcgplayer.com/product/579371",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP07-064_p4",
@@ -5675,7 +5809,8 @@
     "obtainedFrom": ["Championship 2024 Top Player Pack"],
     "artists": ["KAORU HAGIYA"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/579374_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/579374"
+    "sourceUrl": "https://www.tcgplayer.com/product/579374",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP07-064_p5",
@@ -5683,7 +5818,8 @@
     "obtainedFrom": ["Championship 2024 Top Player Pack Vol. 2"],
     "artists": ["KAORU HAGIYA"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/622723_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/622723"
+    "sourceUrl": "https://www.tcgplayer.com/product/622723",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP07-064_p6",
@@ -5691,7 +5827,8 @@
     "obtainedFrom": ["Championship 2024 Finalist Card Set Vol. 2"],
     "artists": ["KAORU HAGIYA"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/622738_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/622738"
+    "sourceUrl": "https://www.tcgplayer.com/product/622738",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP07-065_r1",
@@ -5867,7 +6004,8 @@
     "obtainedFrom": ["Offline Regional 2024 Vol. 3 – Finalist"],
     "artists": ["Nijihayashi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/583762_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/583762"
+    "sourceUrl": "https://www.tcgplayer.com/product/583762",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP07-091_r2",
@@ -5875,7 +6013,8 @@
     "obtainedFrom": ["Online Regional 2024 Vol. 3"],
     "artists": ["Nijihayashi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/585986_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/585986"
+    "sourceUrl": "https://www.tcgplayer.com/product/585986",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP07-091_r3",
@@ -5883,7 +6022,8 @@
     "obtainedFrom": ["Online Regional 2024 Vol. 3 – Finalist"],
     "artists": ["Nijihayashi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/586014_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/586014"
+    "sourceUrl": "https://www.tcgplayer.com/product/586014",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP07-091_r4",
@@ -5891,7 +6031,8 @@
     "obtainedFrom": ["Online Regional 2024 Vol. 3 – Winner"],
     "artists": ["Nijihayashi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/586022_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/586022"
+    "sourceUrl": "https://www.tcgplayer.com/product/586022",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP07-091_r5",
@@ -5899,7 +6040,8 @@
     "obtainedFrom": ["Offline Regional 2024 Vol. 3 – Winner"],
     "artists": ["Nijihayashi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/586023_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/586023"
+    "sourceUrl": "https://www.tcgplayer.com/product/586023",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP07-092_r1",
@@ -6027,7 +6169,8 @@
     "obtainedFrom": ["CS 2024 Event Pack"],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/579983_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/579983"
+    "sourceUrl": "https://www.tcgplayer.com/product/579983",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP07-109_p6",
@@ -6035,7 +6178,8 @@
     "obtainedFrom": ["Championship 2024 World Final 3rd Place"],
     "artists": ["K. Akagishi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/619590_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/619590"
+    "sourceUrl": "https://www.tcgplayer.com/product/619590",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP07-109_p7",
@@ -6043,7 +6187,8 @@
     "obtainedFrom": ["Championship 2024 World Final 2nd Place"],
     "artists": ["K. Akagishi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/619591_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/619591"
+    "sourceUrl": "https://www.tcgplayer.com/product/619591",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP07-109_p8",
@@ -6051,7 +6196,8 @@
     "obtainedFrom": ["Championship 2024 World Final 1st Place"],
     "artists": ["K. Akagishi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/619592_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/619592"
+    "sourceUrl": "https://www.tcgplayer.com/product/619592",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP07-109_p9",
@@ -6091,7 +6237,8 @@
     "obtainedFrom": ["Regionals Finalist Card Set 26-27"],
     "artists": ["Takumi Ishikawa"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/683982_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/683982"
+    "sourceUrl": "https://www.tcgplayer.com/product/683982",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "OP07-113_p4",
@@ -6099,7 +6246,8 @@
     "obtainedFrom": ["Regional Participation Pack 2026 Vol.1"],
     "artists": ["Takumi Ishikawa"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/686285_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/686285"
+    "sourceUrl": "https://www.tcgplayer.com/product/686285",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "OP07-113_p5",
@@ -6107,7 +6255,8 @@
     "obtainedFrom": ["Regionals Champion Card Set 26-27"],
     "artists": ["Takumi Ishikawa"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/686286_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/686286"
+    "sourceUrl": "https://www.tcgplayer.com/product/686286",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "OP07-114_r2",
@@ -6235,7 +6384,8 @@
     "obtainedFrom": ["Championship 2024 Finalist Card Set"],
     "artists": ["Miche (BoureiKoubou)"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/579372_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/579372"
+    "sourceUrl": "https://www.tcgplayer.com/product/579372",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP08-020_p2",
@@ -6243,7 +6393,8 @@
     "obtainedFrom": ["Championship 2024 Top Player Pack"],
     "artists": ["Miche (BoureiKoubou)"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/579373_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/579373"
+    "sourceUrl": "https://www.tcgplayer.com/product/579373",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP08-020_p3",
@@ -6251,7 +6402,8 @@
     "obtainedFrom": ["Championship 2024 Top Player Pack Vol. 2"],
     "artists": ["Miche (BoureiKoubou)"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/622725_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/622725"
+    "sourceUrl": "https://www.tcgplayer.com/product/622725",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP08-020_p4",
@@ -6259,7 +6411,8 @@
     "obtainedFrom": ["Championship 2024 Finalist Card Set Vol. 2"],
     "artists": ["Miche (BoureiKoubou)"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/622739_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/622739"
+    "sourceUrl": "https://www.tcgplayer.com/product/622739",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP08-022_r1",
@@ -6411,7 +6564,8 @@
     "obtainedFrom": ["Regional Participation Pack 2026 Vol.2"],
     "artists": ["Katsuo Tadano"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710729_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710729"
+    "sourceUrl": "https://www.tcgplayer.com/product/710729",
+    "events": ["CS-26-27-S2"]
   },
   {
     "id": "OP08-047_p2",
@@ -6419,7 +6573,8 @@
     "obtainedFrom": ["Regionals Finalist Card Set 26-27 Vol.2"],
     "artists": ["Katsuo Tadano"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710734_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710734"
+    "sourceUrl": "https://www.tcgplayer.com/product/710734",
+    "events": ["CS-26-27-S2"]
   },
   {
     "id": "OP08-047_p3",
@@ -6427,7 +6582,8 @@
     "obtainedFrom": ["Regionals Champion Card Set 26-27 Vol.2"],
     "artists": ["Katsuo Tadano"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710739_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710739"
+    "sourceUrl": "https://www.tcgplayer.com/product/710739",
+    "events": ["CS-26-27-S2"]
   },
   {
     "id": "OP08-048_r1",
@@ -6779,7 +6935,8 @@
     "obtainedFrom": ["CS 26-27 Celebration Pack – Serial Numbered"],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710222_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710222"
+    "sourceUrl": "https://www.tcgplayer.com/product/710222",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "OP08-107_r1",
@@ -7693,7 +7850,8 @@
     "obtainedFrom": ["CS 26-27 Celebration Pack"],
     "artists": ["Denim2"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710233_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710233"
+    "sourceUrl": "https://www.tcgplayer.com/product/710233",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "OP09-109_r1",
@@ -7957,7 +8115,8 @@
     "obtainedFrom": ["CS 26-27 Top Player Pack Vol. 1"],
     "artists": ["Haru Miyajima"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710249_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710249"
+    "sourceUrl": "https://www.tcgplayer.com/product/710249",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "OP10-032_p3",
@@ -7965,7 +8124,8 @@
     "obtainedFrom": ["Winner Card Set Vol.1"],
     "artists": ["Haru Miyajima"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710270_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710270"
+    "sourceUrl": "https://www.tcgplayer.com/product/710270",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "OP10-032_p4",
@@ -7973,7 +8133,8 @@
     "obtainedFrom": ["Finalist Card Set Vol.1"],
     "artists": ["Haru Miyajima"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710271_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710271"
+    "sourceUrl": "https://www.tcgplayer.com/product/710271",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "OP10-033_r1",
@@ -8591,7 +8752,8 @@
     "obtainedFrom": ["CS 26-27 Top Player Pack Vol. 1"],
     "artists": ["Katsuo Tadano"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710250_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710250"
+    "sourceUrl": "https://www.tcgplayer.com/product/710250",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "OP11-012_p2",
@@ -8599,7 +8761,8 @@
     "obtainedFrom": ["CS 26-27 Winner Card Set Vol.1"],
     "artists": ["Katsuo Tadano"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710265_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710265"
+    "sourceUrl": "https://www.tcgplayer.com/product/710265",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "OP11-013_r1",
@@ -9399,7 +9562,8 @@
     "obtainedFrom": ["CS 26-27 Celebration Pack"],
     "artists": ["Sunohara"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710234_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710234"
+    "sourceUrl": "https://www.tcgplayer.com/product/710234",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "OP12-029_r1",
@@ -9543,7 +9707,8 @@
     "obtainedFrom": ["CS 26-27 Celebration Pack"],
     "artists": ["kicori"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710235_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710235"
+    "sourceUrl": "https://www.tcgplayer.com/product/710235",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "OP12-064_r1",
@@ -9599,7 +9764,8 @@
     "obtainedFrom": ["Regionals Finalist Card Set 26-27"],
     "artists": ["Naruse Uroko"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/683984_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/683984"
+    "sourceUrl": "https://www.tcgplayer.com/product/683984",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "OP12-071_p2",
@@ -9607,7 +9773,8 @@
     "obtainedFrom": ["Regional Participation Pack 2026 Vol.1"],
     "artists": ["Naruse Uroko"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/686283_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/686283"
+    "sourceUrl": "https://www.tcgplayer.com/product/686283",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "OP12-071_p3",
@@ -9615,7 +9782,8 @@
     "obtainedFrom": ["Regionals Champion Card Set 26-27"],
     "artists": ["Naruse Uroko"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/686287_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/686287"
+    "sourceUrl": "https://www.tcgplayer.com/product/686287",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "OP12-072_r1",
@@ -9727,7 +9895,8 @@
     "obtainedFrom": ["Regionals Finalist Card Set 26-27"],
     "artists": ["Moopic"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/683985_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/683985"
+    "sourceUrl": "https://www.tcgplayer.com/product/683985",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "OP12-089_p2",
@@ -9735,7 +9904,8 @@
     "obtainedFrom": ["Regional Participation Pack 2026 Vol.1"],
     "artists": ["Moopic"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/686284_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/686284"
+    "sourceUrl": "https://www.tcgplayer.com/product/686284",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "OP12-089_p3",
@@ -9743,7 +9913,8 @@
     "obtainedFrom": ["Regionals Champion Card Set 26-27"],
     "artists": ["Moopic"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/686288_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/686288"
+    "sourceUrl": "https://www.tcgplayer.com/product/686288",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "OP12-091_r1",
@@ -9863,7 +10034,8 @@
     "obtainedFrom": ["CS 26-27 Celebration Pack"],
     "artists": ["Naruse Uroko"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710237_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710237"
+    "sourceUrl": "https://www.tcgplayer.com/product/710237",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "OP12-114_r1",
@@ -10281,7 +10453,8 @@
     "obtainedFrom": ["CS 26-27 Top Player Pack Vol. 1"],
     "artists": ["KISUKE"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710251_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710251"
+    "sourceUrl": "https://www.tcgplayer.com/product/710251",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "OP13-046_p2",
@@ -10289,7 +10462,8 @@
     "obtainedFrom": ["CS 26-27 Winner Card Set Vol. 1"],
     "artists": ["KISUKE"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710274_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710274"
+    "sourceUrl": "https://www.tcgplayer.com/product/710274",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "OP13-046_p3",
@@ -10297,7 +10471,8 @@
     "obtainedFrom": ["CS 26-27 Finalist Card Set Vol. 1"],
     "artists": ["KISUKE"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710275_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710275"
+    "sourceUrl": "https://www.tcgplayer.com/product/710275",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "OP13-047_r1",
@@ -10469,7 +10644,8 @@
     "obtainedFrom": ["CS 26-27 Top Player Pack Vol. 1"],
     "artists": ["tasaka"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710252_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710252"
+    "sourceUrl": "https://www.tcgplayer.com/product/710252",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "OP13-067_p2",
@@ -10477,7 +10653,8 @@
     "obtainedFrom": ["CS 26-27 Winner Card Set Vol.1"],
     "artists": ["tasaka"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710273_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710273"
+    "sourceUrl": "https://www.tcgplayer.com/product/710273",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "OP13-068_r1",
@@ -10605,7 +10782,8 @@
     "obtainedFrom": ["CS 26-27 Top Player Pack Vol. 1"],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710253_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710253"
+    "sourceUrl": "https://www.tcgplayer.com/product/710253",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "OP13-087_p2",
@@ -10613,7 +10791,8 @@
     "obtainedFrom": ["Winner Card Set Vol. 1"],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710266_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710266"
+    "sourceUrl": "https://www.tcgplayer.com/product/710266",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "OP13-087_p3",
@@ -10621,7 +10800,8 @@
     "obtainedFrom": ["Finalist Card Set Vol. 1"],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710267_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710267"
+    "sourceUrl": "https://www.tcgplayer.com/product/710267",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "OP13-088_r1",
@@ -11035,7 +11215,8 @@
     "obtainedFrom": ["Regional Participation Pack 2026 Vol.2"],
     "artists": ["nukadokomogera"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710730_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710730"
+    "sourceUrl": "https://www.tcgplayer.com/product/710730",
+    "events": ["CS-26-27-S2"]
   },
   {
     "id": "OP14-026_p2",
@@ -11043,7 +11224,8 @@
     "obtainedFrom": ["Regionals Finalist Card Set 26-27 Vol.2"],
     "artists": ["nukadokomogera"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710735_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710735"
+    "sourceUrl": "https://www.tcgplayer.com/product/710735",
+    "events": ["CS-26-27-S2"]
   },
   {
     "id": "OP14-026_p3",
@@ -11051,7 +11233,8 @@
     "obtainedFrom": ["Regionals Champion Card Set 26-27 Vol.2"],
     "artists": ["nukadokomogera"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710736_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710736"
+    "sourceUrl": "https://www.tcgplayer.com/product/710736",
+    "events": ["CS-26-27-S2"]
   },
   {
     "id": "OP14-027_p2",
@@ -11307,7 +11490,8 @@
     "obtainedFrom": ["CS 26-27 3rd Place Trophy Card"],
     "artists": ["Morechand"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710276_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710276"
+    "sourceUrl": "https://www.tcgplayer.com/product/710276",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "OP14-069_p3",
@@ -11315,7 +11499,8 @@
     "obtainedFrom": ["CS 26-27 2nd Place Trophy Card"],
     "artists": ["Morechand"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710277_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710277"
+    "sourceUrl": "https://www.tcgplayer.com/product/710277",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "OP14-070_r1",
@@ -11575,7 +11760,8 @@
     "obtainedFrom": ["Regional Participation Pack 2026 Vol.2"],
     "artists": ["Hashimoto Q"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710731_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710731"
+    "sourceUrl": "https://www.tcgplayer.com/product/710731",
+    "events": ["CS-26-27-S2"]
   },
   {
     "id": "OP14-107_p3",
@@ -11583,7 +11769,8 @@
     "obtainedFrom": ["Regionals Finalist Card Set 26-27 Vol.2"],
     "artists": ["Hashimoto Q"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710732_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710732"
+    "sourceUrl": "https://www.tcgplayer.com/product/710732",
+    "events": ["CS-26-27-S2"]
   },
   {
     "id": "OP14-107_p4",
@@ -11591,7 +11778,8 @@
     "obtainedFrom": ["Regionals Champion Card Set 26-27 Vol.2"],
     "artists": ["Hashimoto Q"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710737_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710737"
+    "sourceUrl": "https://www.tcgplayer.com/product/710737",
+    "events": ["CS-26-27-S2"]
   },
   {
     "id": "OP14-109_r1",
@@ -11607,7 +11795,8 @@
     "obtainedFrom": ["CS 26-27 Regionals Season 1"],
     "artists": ["otton"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/684105_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/684105"
+    "sourceUrl": "https://www.tcgplayer.com/product/684105",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "OP14-113_r1",
@@ -11655,7 +11844,8 @@
     "obtainedFrom": ["CS 26-27 Regionals Season 1"],
     "artists": ["Akanagumo"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/684110_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/684110"
+    "sourceUrl": "https://www.tcgplayer.com/product/684110",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "OP14-120_p2",
@@ -11663,7 +11853,8 @@
     "obtainedFrom": ["CS26-27 Regionals Season 1"],
     "artists": ["Akanegumo"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/683981_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/683981"
+    "sourceUrl": "https://www.tcgplayer.com/product/683981",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "OP15-002_p2",
@@ -12495,7 +12686,8 @@
     ],
     "artists": ["otton"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710740_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710740"
+    "sourceUrl": "https://www.tcgplayer.com/product/710740",
+    "events": ["CS-26-27-S2"]
   },
   {
     "id": "OP15-108_r1",
@@ -12511,7 +12703,8 @@
     "obtainedFrom": ["CS26-27 Regionals Season 2 Top 16"],
     "artists": ["Akanegumo"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710741_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710741"
+    "sourceUrl": "https://www.tcgplayer.com/product/710741",
+    "events": ["CS-26-27-S2"]
   },
   {
     "id": "OP15-109_r1",
@@ -12609,7 +12802,8 @@
     "obtainedFrom": ["CS26-27 Regionals Season 2 Top 8"],
     "artists": ["Makitoshi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710742_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710742"
+    "sourceUrl": "https://www.tcgplayer.com/product/710742",
+    "events": ["CS-26-27-S2"]
   },
   {
     "id": "OP16-001_p3",
@@ -13475,7 +13669,8 @@
     "obtainedFrom": ["Offline Regional 2024 Vol. 2 – Participant"],
     "artists": ["tasaka"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/544770_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/544770"
+    "sourceUrl": "https://www.tcgplayer.com/product/544770",
+    "events": ["CS-2024"]
   },
   {
     "id": "P-001_r2",
@@ -13483,7 +13678,8 @@
     "obtainedFrom": ["Offline Regional 2024 Vol. 2 – Winner"],
     "artists": ["tasaka"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/544772_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/544772"
+    "sourceUrl": "https://www.tcgplayer.com/product/544772",
+    "events": ["CS-2024"]
   },
   {
     "id": "P-001_r3",
@@ -13491,7 +13687,8 @@
     "obtainedFrom": ["Online Regional 2024 Vol. 2 – Participant"],
     "artists": ["tasaka"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/544773_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/544773"
+    "sourceUrl": "https://www.tcgplayer.com/product/544773",
+    "events": ["CS-2024"]
   },
   {
     "id": "P-001_r4",
@@ -13499,7 +13696,8 @@
     "obtainedFrom": ["Online Regional 2024 Vol. 2 – Finalist"],
     "artists": ["tasaka"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/544774_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/544774"
+    "sourceUrl": "https://www.tcgplayer.com/product/544774",
+    "events": ["CS-2024"]
   },
   {
     "id": "P-001_r5",
@@ -13507,7 +13705,8 @@
     "obtainedFrom": ["Online Regional 2024 Vol. 2 – Winner"],
     "artists": ["tasaka"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/544775_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/544775"
+    "sourceUrl": "https://www.tcgplayer.com/product/544775",
+    "events": ["CS-2024"]
   },
   {
     "id": "P-003_p2",
@@ -13523,7 +13722,8 @@
     "obtainedFrom": ["Offline Regional 2024 Vol. 2 – Participant"],
     "artists": ["tasaka"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/544776_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/544776"
+    "sourceUrl": "https://www.tcgplayer.com/product/544776",
+    "events": ["CS-2024"]
   },
   {
     "id": "P-003_r2",
@@ -13531,7 +13731,8 @@
     "obtainedFrom": ["Online Regional 2024 Vol. 2 – Participant"],
     "artists": ["tasaka"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/544777_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/544777"
+    "sourceUrl": "https://www.tcgplayer.com/product/544777",
+    "events": ["CS-2024"]
   },
   {
     "id": "P-003_r3",
@@ -13539,7 +13740,8 @@
     "obtainedFrom": ["Online Regional 2024 Vol. 2 – Finalist"],
     "artists": ["tasaka"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/544779_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/544779"
+    "sourceUrl": "https://www.tcgplayer.com/product/544779",
+    "events": ["CS-2024"]
   },
   {
     "id": "P-003_r4",
@@ -13547,7 +13749,8 @@
     "obtainedFrom": ["Offline Regional 2024 Vol. 2 – Winner"],
     "artists": ["tasaka"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/544780_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/544780"
+    "sourceUrl": "https://www.tcgplayer.com/product/544780",
+    "events": ["CS-2024"]
   },
   {
     "id": "P-003_r5",
@@ -13555,7 +13758,8 @@
     "obtainedFrom": ["Online Regional 2024 Vol. 2 – Winner"],
     "artists": ["tasaka"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/544781_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/544781"
+    "sourceUrl": "https://www.tcgplayer.com/product/544781",
+    "events": ["CS-2024"]
   },
   {
     "id": "P-006_p1",
@@ -13579,7 +13783,8 @@
     "obtainedFrom": ["CS 2023 Celebration Pack"],
     "artists": ["BISAI"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525310_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525310"
+    "sourceUrl": "https://www.tcgplayer.com/product/525310",
+    "events": ["CS-2023"]
   },
   {
     "id": "P-007_p1",
@@ -13595,7 +13800,8 @@
     "obtainedFrom": ["CS 2023 Celebration Pack"],
     "artists": ["Misa Tsutsui"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525315_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525315"
+    "sourceUrl": "https://www.tcgplayer.com/product/525315",
+    "events": ["CS-2023"]
   },
   {
     "id": "P-008_p1",
@@ -13611,7 +13817,8 @@
     "obtainedFrom": ["CS 2023 Celebration Pack"],
     "artists": ["Yosuke Adachi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525317_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525317"
+    "sourceUrl": "https://www.tcgplayer.com/product/525317",
+    "events": ["CS-2023"]
   },
   {
     "id": "P-009_p1",
@@ -13627,7 +13834,8 @@
     "obtainedFrom": ["CS 2023 Celebration Pack"],
     "artists": ["Nekobayashi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525319_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525319"
+    "sourceUrl": "https://www.tcgplayer.com/product/525319",
+    "events": ["CS-2023"]
   },
   {
     "id": "P-010_p1",
@@ -13643,7 +13851,8 @@
     "obtainedFrom": ["CS 2023 Celebration Pack"],
     "artists": ["BISAI"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525323_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525323"
+    "sourceUrl": "https://www.tcgplayer.com/product/525323",
+    "events": ["CS-2023"]
   },
   {
     "id": "P-011_p1",
@@ -13667,7 +13876,8 @@
     "obtainedFrom": ["CS 2024 Celebration Pack"],
     "artists": ["Tacchan"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/580048_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/580048"
+    "sourceUrl": "https://www.tcgplayer.com/product/580048",
+    "events": ["CS-2024"]
   },
   {
     "id": "P-019_p2",
@@ -13683,7 +13893,8 @@
     "obtainedFrom": ["CS 2024 Celebration Pack"],
     "artists": ["Suzume Muraichi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/580049_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/580049"
+    "sourceUrl": "https://www.tcgplayer.com/product/580049",
+    "events": ["CS-2024"]
   },
   {
     "id": "P-025_r1",
@@ -13699,7 +13910,8 @@
     "obtainedFrom": ["CS 2023 Event Pack"],
     "artists": ["Naochika Morishita"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525298_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525298"
+    "sourceUrl": "https://www.tcgplayer.com/product/525298",
+    "events": ["CS-2023"]
   },
   {
     "id": "P-028_r1",
@@ -13707,7 +13919,8 @@
     "obtainedFrom": ["CS 2023 Event Pack"],
     "artists": ["Sunohara"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525299_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525299"
+    "sourceUrl": "https://www.tcgplayer.com/product/525299",
+    "events": ["CS-2023"]
   },
   {
     "id": "P-029_r3",
@@ -13715,7 +13928,8 @@
     "obtainedFrom": ["CS 2023 Event Pack"],
     "artists": ["TAPIOCA"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525300_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525300"
+    "sourceUrl": "https://www.tcgplayer.com/product/525300",
+    "events": ["CS-2023"]
   },
   {
     "id": "P-030_r2",
@@ -13723,7 +13937,8 @@
     "obtainedFrom": ["CS 2023 Event Pack"],
     "artists": ["SOWSOW"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525301_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525301"
+    "sourceUrl": "https://www.tcgplayer.com/product/525301",
+    "events": ["CS-2023"]
   },
   {
     "id": "P-031_r1",
@@ -13731,7 +13946,8 @@
     "obtainedFrom": ["CS 2023 Event Pack"],
     "artists": ["Sunohara"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525302_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525302"
+    "sourceUrl": "https://www.tcgplayer.com/product/525302",
+    "events": ["CS-2023"]
   },
   {
     "id": "P-031_p1",
@@ -13747,7 +13963,8 @@
     "obtainedFrom": ["CS 2023 Event Pack"],
     "artists": ["tasaka"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525303_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525303"
+    "sourceUrl": "https://www.tcgplayer.com/product/525303",
+    "events": ["CS-2023"]
   },
   {
     "id": "P-033_r1",
@@ -13755,7 +13972,8 @@
     "obtainedFrom": ["CS 2023 Event Pack"],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525304_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525304"
+    "sourceUrl": "https://www.tcgplayer.com/product/525304",
+    "events": ["CS-2023"]
   },
   {
     "id": "P-034_r1",
@@ -13763,7 +13981,8 @@
     "obtainedFrom": ["CS 2023 Event Pack"],
     "artists": ["Hatori Kyoka"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525305_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525305"
+    "sourceUrl": "https://www.tcgplayer.com/product/525305",
+    "events": ["CS-2023"]
   },
   {
     "id": "P-036_p1",
@@ -13811,7 +14030,8 @@
     "obtainedFrom": ["Offline Regional 2024 Vol. 2 – Participant"],
     "artists": ["tasaka"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/544782_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/544782"
+    "sourceUrl": "https://www.tcgplayer.com/product/544782",
+    "events": ["CS-2024"]
   },
   {
     "id": "P-041_r3",
@@ -13819,7 +14039,8 @@
     "obtainedFrom": ["Online Regional 2024 Vol. 2 – Participant"],
     "artists": ["tasaka"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/544783_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/544783"
+    "sourceUrl": "https://www.tcgplayer.com/product/544783",
+    "events": ["CS-2024"]
   },
   {
     "id": "P-041_r4",
@@ -13827,7 +14048,8 @@
     "obtainedFrom": ["Online Regional 2024 Vol. 2 – Finalist"],
     "artists": ["tasaka"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/544785_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/544785"
+    "sourceUrl": "https://www.tcgplayer.com/product/544785",
+    "events": ["CS-2024"]
   },
   {
     "id": "P-041_r5",
@@ -13835,7 +14057,8 @@
     "obtainedFrom": ["Offline Regional 2024 Vol. 2 – Winner"],
     "artists": ["tasaka"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/544786_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/544786"
+    "sourceUrl": "https://www.tcgplayer.com/product/544786",
+    "events": ["CS-2024"]
   },
   {
     "id": "P-041_r6",
@@ -13843,7 +14066,8 @@
     "obtainedFrom": ["Online Regional 2024 Vol. 2 – Winner"],
     "artists": ["tasaka"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/544787_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/544787"
+    "sourceUrl": "https://www.tcgplayer.com/product/544787",
+    "events": ["CS-2024"]
   },
   {
     "id": "P-041_p4",
@@ -13851,7 +14075,8 @@
     "obtainedFrom": ["CS 2024 Participation"],
     "artists": ["Tu Yongce"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/580055_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/580055"
+    "sourceUrl": "https://www.tcgplayer.com/product/580055",
+    "events": ["CS-2024"]
   },
   {
     "id": "P-042_r1",
@@ -13859,7 +14084,8 @@
     "obtainedFrom": ["CS 2024 Event Pack"],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/579985_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/579985"
+    "sourceUrl": "https://www.tcgplayer.com/product/579985",
+    "events": ["CS-2024"]
   },
   {
     "id": "P-042_r2",
@@ -13867,7 +14093,8 @@
     "obtainedFrom": ["CS 2024 Event Pack Finalist"],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/580035_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/580035"
+    "sourceUrl": "https://www.tcgplayer.com/product/580035",
+    "events": ["CS-2024"]
   },
   {
     "id": "P-043_r1",
@@ -13883,7 +14110,8 @@
     "obtainedFrom": ["Event Pack Vol. 4"],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/544795_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/544795"
+    "sourceUrl": "https://www.tcgplayer.com/product/544795",
+    "events": ["CS-2024"]
   },
   {
     "id": "P-044_p2",
@@ -13891,7 +14119,8 @@
     "obtainedFrom": ["CS 2024 Event Pack"],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/579986_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/579986"
+    "sourceUrl": "https://www.tcgplayer.com/product/579986",
+    "events": ["CS-2024"]
   },
   {
     "id": "P-044_p3",
@@ -13899,7 +14128,8 @@
     "obtainedFrom": ["CS 2024 Event Pack Finalist"],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/580036_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/580036"
+    "sourceUrl": "https://www.tcgplayer.com/product/580036",
+    "events": ["CS-2024"]
   },
   {
     "id": "P-045_p2",
@@ -13923,7 +14153,8 @@
     "obtainedFrom": ["CS 2024 Event Pack"],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/579987_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/579987"
+    "sourceUrl": "https://www.tcgplayer.com/product/579987",
+    "events": ["CS-2024"]
   },
   {
     "id": "P-046_r2",
@@ -13931,7 +14162,8 @@
     "obtainedFrom": ["CS 2024 Event Pack Finalist"],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/580037_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/580037"
+    "sourceUrl": "https://www.tcgplayer.com/product/580037",
+    "events": ["CS-2024"]
   },
   {
     "id": "P-055_p5",
@@ -13955,7 +14187,8 @@
     "obtainedFrom": ["Event Pack Vol. 4"],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/544796_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/544796"
+    "sourceUrl": "https://www.tcgplayer.com/product/544796",
+    "events": ["CS-2024"]
   },
   {
     "id": "P-063_p3",
@@ -13963,7 +14196,8 @@
     "obtainedFrom": ["CS 2024 Event Pack"],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/579988_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/579988"
+    "sourceUrl": "https://www.tcgplayer.com/product/579988",
+    "events": ["CS-2024"]
   },
   {
     "id": "P-063_p4",
@@ -13971,7 +14205,8 @@
     "obtainedFrom": ["CS 2024 Event Pack Finalist"],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/580038_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/580038"
+    "sourceUrl": "https://www.tcgplayer.com/product/580038",
+    "events": ["CS-2024"]
   },
   {
     "id": "P-069_r2",
@@ -14035,7 +14270,8 @@
     "obtainedFrom": ["Online Regional Participation Pack 2025 Vol.2"],
     "artists": ["Naruse Uroko"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/649730_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/649730"
+    "sourceUrl": "https://www.tcgplayer.com/product/649730",
+    "events": ["CS-25-26-S2"]
   },
   {
     "id": "P-085_r4",
@@ -14043,7 +14279,8 @@
     "obtainedFrom": ["Online Regional Finalist Card Set 2025 Vol.2"],
     "artists": ["Naruse Uroko"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/649736_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/649736"
+    "sourceUrl": "https://www.tcgplayer.com/product/649736",
+    "events": ["CS-25-26-S2"]
   },
   {
     "id": "P-085_r5",
@@ -14051,7 +14288,8 @@
     "obtainedFrom": ["Online Regional Champion Card Set 2025 Vol.2"],
     "artists": ["Naruse Uroko"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/649740_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/649740"
+    "sourceUrl": "https://www.tcgplayer.com/product/649740",
+    "events": ["CS-25-26-S2"]
   },
   {
     "id": "P-085_p4",
@@ -14059,7 +14297,8 @@
     "obtainedFrom": ["CS 25-26 Regionals Textured Chase Promo"],
     "artists": ["Naruse Uroko"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/658338_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/658338"
+    "sourceUrl": "https://www.tcgplayer.com/product/658338",
+    "events": ["CS-25-26-S1"]
   },
   {
     "id": "P-088_r3",
@@ -14067,7 +14306,8 @@
     "obtainedFrom": ["CS 26-27 Event Pack Finalist Ver."],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710212_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710212"
+    "sourceUrl": "https://www.tcgplayer.com/product/710212",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "P-088_r4",
@@ -14075,7 +14315,8 @@
     "obtainedFrom": ["CS 26-27 Event Pack"],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710262_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710262"
+    "sourceUrl": "https://www.tcgplayer.com/product/710262",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "P-089_r1",
@@ -14083,7 +14324,8 @@
     "obtainedFrom": ["Online Regional Participation Pack 2025 Vol.2"],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/649732_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/649732"
+    "sourceUrl": "https://www.tcgplayer.com/product/649732",
+    "events": ["CS-25-26-S2"]
   },
   {
     "id": "P-089_r2",
@@ -14091,7 +14333,8 @@
     "obtainedFrom": ["Online Regional Finalist Card Set 2025 Vol.2"],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/649738_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/649738"
+    "sourceUrl": "https://www.tcgplayer.com/product/649738",
+    "events": ["CS-25-26-S2"]
   },
   {
     "id": "P-089_r3",
@@ -14099,7 +14342,8 @@
     "obtainedFrom": ["Online Regional Champion Card Set 2025 Vol.2"],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/649742_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/649742"
+    "sourceUrl": "https://www.tcgplayer.com/product/649742",
+    "events": ["CS-25-26-S2"]
   },
   {
     "id": "P-089_p3",
@@ -14107,7 +14351,8 @@
     "obtainedFrom": ["CS 25-26 Regionals Textured Chase Promo"],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/658340_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/658340"
+    "sourceUrl": "https://www.tcgplayer.com/product/658340",
+    "events": ["CS-25-26-S1"]
   },
   {
     "id": "P-090_r2",
@@ -14115,7 +14360,8 @@
     "obtainedFrom": ["CS 26-27 Event Pack Finalist Ver."],
     "artists": ["Haru Miyajima"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710213_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710213"
+    "sourceUrl": "https://www.tcgplayer.com/product/710213",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "P-090_r3",
@@ -14123,7 +14369,8 @@
     "obtainedFrom": ["CS 26-27 Event Pack"],
     "artists": ["Haru Miyajima"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710255_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710255"
+    "sourceUrl": "https://www.tcgplayer.com/product/710255",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "P-091_r1",
@@ -14131,7 +14378,8 @@
     "obtainedFrom": ["CS 26-27 Event Pack Finalist Ver."],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710214_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710214"
+    "sourceUrl": "https://www.tcgplayer.com/product/710214",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "P-091_r2",
@@ -14139,7 +14387,8 @@
     "obtainedFrom": ["CS 26-27 Event Pack"],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710261_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710261"
+    "sourceUrl": "https://www.tcgplayer.com/product/710261",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "P-092_r1",
@@ -14147,7 +14396,8 @@
     "obtainedFrom": ["CS 26-27 Event Pack Finalist Ver."],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710215_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710215"
+    "sourceUrl": "https://www.tcgplayer.com/product/710215",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "P-092_r2",
@@ -14155,7 +14405,8 @@
     "obtainedFrom": ["CS 26-27 Event Pack"],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710257_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710257"
+    "sourceUrl": "https://www.tcgplayer.com/product/710257",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "P-097_r1",
@@ -14163,7 +14414,8 @@
     "obtainedFrom": ["CS 26-27 Event Pack Finalist Ver."],
     "artists": ["tatsuya"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710216_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710216"
+    "sourceUrl": "https://www.tcgplayer.com/product/710216",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "P-097_r2",
@@ -14171,7 +14423,8 @@
     "obtainedFrom": ["CS 26-27 Event Pack"],
     "artists": ["tatsuya"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710260_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710260"
+    "sourceUrl": "https://www.tcgplayer.com/product/710260",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "P-098_r1",
@@ -14179,7 +14432,8 @@
     "obtainedFrom": ["CS 26-27 Event Pack Finalist Ver."],
     "artists": ["Matsumoto Akira"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710218_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710218"
+    "sourceUrl": "https://www.tcgplayer.com/product/710218",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "P-098_r2",
@@ -14187,7 +14441,8 @@
     "obtainedFrom": ["CS 26-27 Event Pack"],
     "artists": ["Matsumoto Akira"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710254_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710254"
+    "sourceUrl": "https://www.tcgplayer.com/product/710254",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "P-099_r1",
@@ -14195,7 +14450,8 @@
     "obtainedFrom": ["CS 26-27 Event Pack Finalist Ver."],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710219_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710219"
+    "sourceUrl": "https://www.tcgplayer.com/product/710219",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "P-099_r2",
@@ -14203,7 +14459,8 @@
     "obtainedFrom": ["CS 26-27 Event Pack"],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710259_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710259"
+    "sourceUrl": "https://www.tcgplayer.com/product/710259",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "P-099_p1",
@@ -14219,7 +14476,8 @@
     "obtainedFrom": ["CS 26-27 Event Pack Finalist Ver."],
     "artists": ["Akanegumo"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710221_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710221"
+    "sourceUrl": "https://www.tcgplayer.com/product/710221",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "P-100_r2",
@@ -14227,7 +14485,8 @@
     "obtainedFrom": ["CS 26-27 Event Pack"],
     "artists": ["Akanegumo"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710258_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710258"
+    "sourceUrl": "https://www.tcgplayer.com/product/710258",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "P-100_p1",
@@ -14243,7 +14502,8 @@
     "obtainedFrom": ["CS 26-27 Celebration Pack"],
     "artists": ["Sunohara"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710240_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710240"
+    "sourceUrl": "https://www.tcgplayer.com/product/710240",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "P-103_p3",
@@ -14251,7 +14511,8 @@
     "obtainedFrom": ["CS 26-27 Celebration Pack"],
     "artists": ["Ryuda"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710241_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710241"
+    "sourceUrl": "https://www.tcgplayer.com/product/710241",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "P-104_p3",
@@ -14259,7 +14520,8 @@
     "obtainedFrom": ["CS 26-27 Celebration Pack"],
     "artists": ["Katsuo Tadano"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710242_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710242"
+    "sourceUrl": "https://www.tcgplayer.com/product/710242",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "P-105_p4",
@@ -14267,7 +14529,8 @@
     "obtainedFrom": ["CS 26-27 Celebration Pack"],
     "artists": ["Katsuo Tadano"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710243_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710243"
+    "sourceUrl": "https://www.tcgplayer.com/product/710243",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "P-106_p3",
@@ -14275,7 +14538,8 @@
     "obtainedFrom": ["CS 26-27 Celebration Pack"],
     "artists": ["Makitoshi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710244_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710244"
+    "sourceUrl": "https://www.tcgplayer.com/product/710244",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "PRB02-005_p2",
@@ -14333,7 +14597,8 @@
     "obtainedFrom": ["Championship 2023 – Serial Number"],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/451393_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/451393"
+    "sourceUrl": "https://www.tcgplayer.com/product/451393",
+    "events": ["CS-2023"]
   },
   {
     "id": "ST01-002_r1",
@@ -14371,7 +14636,8 @@
     "obtainedFrom": ["Online Regional 2023 – Participant"],
     "artists": ["Koushi Rokushiro"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/482224_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/482224"
+    "sourceUrl": "https://www.tcgplayer.com/product/482224",
+    "events": ["CS-2023"]
   },
   {
     "id": "ST01-004_r3",
@@ -14379,7 +14645,8 @@
     "obtainedFrom": ["Online Regional 2023 – Winner"],
     "artists": ["Koushi Rokushiro"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/482226_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/482226"
+    "sourceUrl": "https://www.tcgplayer.com/product/482226",
+    "events": ["CS-2023"]
   },
   {
     "id": "ST01-004_r4",
@@ -14387,7 +14654,8 @@
     "obtainedFrom": ["Offline Regional 2023 – Participant"],
     "artists": ["Koushi Rokushiro"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/483182_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/483182"
+    "sourceUrl": "https://www.tcgplayer.com/product/483182",
+    "events": ["CS-2023"]
   },
   {
     "id": "ST01-004_r5",
@@ -14395,7 +14663,8 @@
     "obtainedFrom": ["Offline Regional 2023 – Finalist"],
     "artists": ["Koushi Rokushiro"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/483183_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/483183"
+    "sourceUrl": "https://www.tcgplayer.com/product/483183",
+    "events": ["CS-2023"]
   },
   {
     "id": "ST01-004_r6",
@@ -14403,7 +14672,8 @@
     "obtainedFrom": ["Offline Regional 2023 – Winner"],
     "artists": ["Koushi Rokushiro"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/483184_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/483184"
+    "sourceUrl": "https://www.tcgplayer.com/product/483184",
+    "events": ["CS-2023"]
   },
   {
     "id": "ST01-005_r1",
@@ -14463,7 +14733,8 @@
     "obtainedFrom": ["CS 2023 Celebration Pack"],
     "artists": ["Koushi Rokushiro"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525324_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525324"
+    "sourceUrl": "https://www.tcgplayer.com/product/525324",
+    "events": ["CS-2023"]
   },
   {
     "id": "ST01-008_r1",
@@ -14527,7 +14798,8 @@
     "obtainedFrom": ["CS 2023 Celebration Pack"],
     "artists": ["Hayaken-sarena"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525325_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525325"
+    "sourceUrl": "https://www.tcgplayer.com/product/525325",
+    "events": ["CS-2023"]
   },
   {
     "id": "ST01-012_p7",
@@ -14543,7 +14815,8 @@
     "obtainedFrom": ["CS 2024 Celebration Pack"],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/580050_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/580050"
+    "sourceUrl": "https://www.tcgplayer.com/product/580050",
+    "events": ["CS-2024"]
   },
   {
     "id": "ST01-012_r1",
@@ -14615,7 +14888,8 @@
     "obtainedFrom": ["Online Regional 2024 – Participant"],
     "artists": ["Makitoshi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/539192_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/539192"
+    "sourceUrl": "https://www.tcgplayer.com/product/539192",
+    "events": ["CS-2024"]
   },
   {
     "id": "ST01-015_r3",
@@ -14623,7 +14897,8 @@
     "obtainedFrom": ["Online Regional 2024 – Finalist"],
     "artists": ["Makitoshi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/539193_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/539193"
+    "sourceUrl": "https://www.tcgplayer.com/product/539193",
+    "events": ["CS-2024"]
   },
   {
     "id": "ST01-015_r4",
@@ -14631,7 +14906,8 @@
     "obtainedFrom": ["Online Regional 2024 – Winner"],
     "artists": ["Makitoshi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/539194_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/539194"
+    "sourceUrl": "https://www.tcgplayer.com/product/539194",
+    "events": ["CS-2024"]
   },
   {
     "id": "ST01-015_r5",
@@ -14639,7 +14915,8 @@
     "obtainedFrom": ["Offline Regional 2024 – Participant"],
     "artists": ["Makitoshi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/539195_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/539195"
+    "sourceUrl": "https://www.tcgplayer.com/product/539195",
+    "events": ["CS-2024"]
   },
   {
     "id": "ST01-015_r6",
@@ -14647,7 +14924,8 @@
     "obtainedFrom": ["Offline Regional 2024 – Winner"],
     "artists": ["Makitoshi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/539197_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/539197"
+    "sourceUrl": "https://www.tcgplayer.com/product/539197",
+    "events": ["CS-2024"]
   },
   {
     "id": "ST01-016_r1",
@@ -14761,7 +15039,8 @@
     "obtainedFrom": ["CS 2023 Celebration Pack"],
     "artists": ["Nijihayashi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525326_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525326"
+    "sourceUrl": "https://www.tcgplayer.com/product/525326",
+    "events": ["CS-2023"]
   },
   {
     "id": "ST02-008_r1",
@@ -14779,7 +15058,8 @@
     "obtainedFrom": ["Online Regional 2024 – Participant"],
     "artists": ["DAI-XT."],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/539198_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/539198"
+    "sourceUrl": "https://www.tcgplayer.com/product/539198",
+    "events": ["CS-2024"]
   },
   {
     "id": "ST02-008_r3",
@@ -14787,7 +15067,8 @@
     "obtainedFrom": ["Online Regional 2024 – Finalist"],
     "artists": ["DAI-XT."],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/539199_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/539199"
+    "sourceUrl": "https://www.tcgplayer.com/product/539199",
+    "events": ["CS-2024"]
   },
   {
     "id": "ST02-008_r4",
@@ -14795,7 +15076,8 @@
     "obtainedFrom": ["Online Regional 2024 – Winner"],
     "artists": ["DAI-XT."],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/539200_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/539200"
+    "sourceUrl": "https://www.tcgplayer.com/product/539200",
+    "events": ["CS-2024"]
   },
   {
     "id": "ST02-008_r5",
@@ -14803,7 +15085,8 @@
     "obtainedFrom": ["Offline Regional 2024 – Participant"],
     "artists": ["DAI-XT."],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/539201_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/539201"
+    "sourceUrl": "https://www.tcgplayer.com/product/539201",
+    "events": ["CS-2024"]
   },
   {
     "id": "ST02-008_r6",
@@ -14811,7 +15094,8 @@
     "obtainedFrom": ["Offline Regional 2024 – Winner"],
     "artists": ["DAI-XT."],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/539203_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/539203"
+    "sourceUrl": "https://www.tcgplayer.com/product/539203",
+    "events": ["CS-2024"]
   },
   {
     "id": "ST02-009_r1",
@@ -14839,7 +15123,8 @@
     "obtainedFrom": ["CS 2023 Top Players Pack"],
     "artists": ["Hayaken-sarena"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525683_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525683"
+    "sourceUrl": "https://www.tcgplayer.com/product/525683",
+    "events": ["CS-2023"]
   },
   {
     "id": "ST02-010_p2",
@@ -14847,7 +15132,8 @@
     "obtainedFrom": ["CS 2023 Top Players Pack – Finalist"],
     "artists": ["Hayaken-sarena"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525684_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525684"
+    "sourceUrl": "https://www.tcgplayer.com/product/525684",
+    "events": ["CS-2023"]
   },
   {
     "id": "ST02-010_p3",
@@ -14855,7 +15141,8 @@
     "obtainedFrom": ["CS 2023 Top Players Pack – Winner"],
     "artists": ["Hayaken-sarena"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525685_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525685"
+    "sourceUrl": "https://www.tcgplayer.com/product/525685",
+    "events": ["CS-2023"]
   },
   {
     "id": "ST02-011_r1",
@@ -14901,7 +15188,8 @@
     "obtainedFrom": ["CS 2024 Celebration Pack"],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/580051_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/580051"
+    "sourceUrl": "https://www.tcgplayer.com/product/580051",
+    "events": ["CS-2024"]
   },
   {
     "id": "ST02-014_r1",
@@ -14993,7 +15281,8 @@
     "obtainedFrom": ["CS 2024 Celebration Pack"],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/580052_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/580052"
+    "sourceUrl": "https://www.tcgplayer.com/product/580052",
+    "events": ["CS-2024"]
   },
   {
     "id": "ST03-004_r2",
@@ -15055,7 +15344,8 @@
     "obtainedFrom": ["CS 2023 Celebration Pack"],
     "artists": ["Kankurou"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525328_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525328"
+    "sourceUrl": "https://www.tcgplayer.com/product/525328",
+    "events": ["CS-2023"]
   },
   {
     "id": "ST03-008_p8",
@@ -15063,7 +15353,8 @@
     "obtainedFrom": ["CS 2023 Top Players Pack"],
     "artists": ["BISAI"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525686_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525686"
+    "sourceUrl": "https://www.tcgplayer.com/product/525686",
+    "events": ["CS-2023"]
   },
   {
     "id": "ST03-008_p9",
@@ -15071,7 +15362,8 @@
     "obtainedFrom": ["CS 2023 Top Players Pack – Finalist"],
     "artists": ["BISAI"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525687_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525687"
+    "sourceUrl": "https://www.tcgplayer.com/product/525687",
+    "events": ["CS-2023"]
   },
   {
     "id": "ST03-008_p10",
@@ -15079,7 +15371,8 @@
     "obtainedFrom": ["CS 2023 Top Players Pack – Winner"],
     "artists": ["BISAI"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525688_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525688"
+    "sourceUrl": "https://www.tcgplayer.com/product/525688",
+    "events": ["CS-2023"]
   },
   {
     "id": "ST03-008_r3",
@@ -15087,7 +15380,8 @@
     "obtainedFrom": ["Offline Regional 2024 Vol. 2 – Participant"],
     "artists": ["tasaka"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/544788_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/544788"
+    "sourceUrl": "https://www.tcgplayer.com/product/544788",
+    "events": ["CS-2024"]
   },
   {
     "id": "ST03-008_r4",
@@ -15095,7 +15389,8 @@
     "obtainedFrom": ["Online Regional 2024 Vol. 2 – Participant"],
     "artists": ["tasaka"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/544789_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/544789"
+    "sourceUrl": "https://www.tcgplayer.com/product/544789",
+    "events": ["CS-2024"]
   },
   {
     "id": "ST03-008_r5",
@@ -15103,7 +15398,8 @@
     "obtainedFrom": ["Online Regional 2024 Vol. 2 – Finalist"],
     "artists": ["tasaka"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/544791_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/544791"
+    "sourceUrl": "https://www.tcgplayer.com/product/544791",
+    "events": ["CS-2024"]
   },
   {
     "id": "ST03-008_r6",
@@ -15111,7 +15407,8 @@
     "obtainedFrom": ["Offline Regional 2024 Vol. 2 – Winner"],
     "artists": ["tasaka"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/544792_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/544792"
+    "sourceUrl": "https://www.tcgplayer.com/product/544792",
+    "events": ["CS-2024"]
   },
   {
     "id": "ST03-008_r7",
@@ -15119,7 +15416,8 @@
     "obtainedFrom": ["Online Regional 2024 Vol. 2 – Winner"],
     "artists": ["tasaka"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/544793_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/544793"
+    "sourceUrl": "https://www.tcgplayer.com/product/544793",
+    "events": ["CS-2024"]
   },
   {
     "id": "ST03-008_r8",
@@ -15127,7 +15425,8 @@
     "obtainedFrom": ["CS 2024 Event Pack Finalist"],
     "artists": ["Nijihayashi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/580040_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/580040"
+    "sourceUrl": "https://www.tcgplayer.com/product/580040",
+    "events": ["CS-2024"]
   },
   {
     "id": "ST03-009_r1",
@@ -15185,7 +15484,8 @@
     "obtainedFrom": ["Online Regional 2023 – Participant"],
     "artists": ["DAI-XT."],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/482227_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/482227"
+    "sourceUrl": "https://www.tcgplayer.com/product/482227",
+    "events": ["CS-2023"]
   },
   {
     "id": "ST03-014_r3",
@@ -15193,7 +15493,8 @@
     "obtainedFrom": ["Online Regional 2023 – Winner"],
     "artists": ["DAI-XT."],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/482229_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/482229"
+    "sourceUrl": "https://www.tcgplayer.com/product/482229",
+    "events": ["CS-2023"]
   },
   {
     "id": "ST03-014_r4",
@@ -15201,7 +15502,8 @@
     "obtainedFrom": ["Offline Regional 2023 – Participant"],
     "artists": ["DAI-XT."],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/483185_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/483185"
+    "sourceUrl": "https://www.tcgplayer.com/product/483185",
+    "events": ["CS-2023"]
   },
   {
     "id": "ST03-014_r5",
@@ -15209,7 +15511,8 @@
     "obtainedFrom": ["Offline Regional 2023 – Finalist"],
     "artists": ["DAI-XT."],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/483186_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/483186"
+    "sourceUrl": "https://www.tcgplayer.com/product/483186",
+    "events": ["CS-2023"]
   },
   {
     "id": "ST03-014_r6",
@@ -15217,7 +15520,8 @@
     "obtainedFrom": ["Offline Regional 2023 – Winner"],
     "artists": ["DAI-XT."],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/483187_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/483187"
+    "sourceUrl": "https://www.tcgplayer.com/product/483187",
+    "events": ["CS-2023"]
   },
   {
     "id": "ST03-014_r7",
@@ -15299,7 +15603,8 @@
     "obtainedFrom": ["CS 2023 Trophy Card – 3rd Place"],
     "artists": ["tatsuya"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525702_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525702"
+    "sourceUrl": "https://www.tcgplayer.com/product/525702",
+    "events": ["CS-2023"]
   },
   {
     "id": "ST04-003_p7",
@@ -15307,7 +15612,8 @@
     "obtainedFrom": ["CS 2023 Trophy Card – 2nd Place"],
     "artists": ["tatsuya"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525703_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525703"
+    "sourceUrl": "https://www.tcgplayer.com/product/525703",
+    "events": ["CS-2023"]
   },
   {
     "id": "ST04-003_p8",
@@ -15315,7 +15621,8 @@
     "obtainedFrom": ["CS 2023 Trophy Card – Winner"],
     "artists": ["tatsuya"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525704_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525704"
+    "sourceUrl": "https://www.tcgplayer.com/product/525704",
+    "events": ["CS-2023"]
   },
   {
     "id": "ST04-003_p9",
@@ -15323,7 +15630,8 @@
     "obtainedFrom": ["CS 2024 Celebration Pack"],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/580053_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/580053"
+    "sourceUrl": "https://www.tcgplayer.com/product/580053",
+    "events": ["CS-2024"]
   },
   {
     "id": "ST04-004_r1",
@@ -15387,7 +15695,8 @@
     "obtainedFrom": ["Online Regional 2023 – Participant"],
     "artists": ["Hayaken-sarena"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/482230_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/482230"
+    "sourceUrl": "https://www.tcgplayer.com/product/482230",
+    "events": ["CS-2023"]
   },
   {
     "id": "ST04-008_r3",
@@ -15395,7 +15704,8 @@
     "obtainedFrom": ["Online Regional 2023 – Winner"],
     "artists": ["Hayaken-sarena"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/482232_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/482232"
+    "sourceUrl": "https://www.tcgplayer.com/product/482232",
+    "events": ["CS-2023"]
   },
   {
     "id": "ST04-008_r4",
@@ -15403,7 +15713,8 @@
     "obtainedFrom": ["Offline Regional 2023 – Participant"],
     "artists": ["Hayaken-sarena"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/483189_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/483189"
+    "sourceUrl": "https://www.tcgplayer.com/product/483189",
+    "events": ["CS-2023"]
   },
   {
     "id": "ST04-008_r5",
@@ -15411,7 +15722,8 @@
     "obtainedFrom": ["Offline Regional 2023 – Finalist"],
     "artists": ["Hayaken-sarena"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/483192_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/483192"
+    "sourceUrl": "https://www.tcgplayer.com/product/483192",
+    "events": ["CS-2023"]
   },
   {
     "id": "ST04-008_r6",
@@ -15419,7 +15731,8 @@
     "obtainedFrom": ["Offline Regional 2023 – Winner"],
     "artists": ["Hayaken-sarena"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/483193_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/483193"
+    "sourceUrl": "https://www.tcgplayer.com/product/483193",
+    "events": ["CS-2023"]
   },
   {
     "id": "ST04-009_r1",
@@ -15455,7 +15768,8 @@
     "obtainedFrom": ["CS 2023 Celebration Pack"],
     "artists": ["Suemi Jun"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525332_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525332"
+    "sourceUrl": "https://www.tcgplayer.com/product/525332",
+    "events": ["CS-2023"]
   },
   {
     "id": "ST04-011_r1",
@@ -15481,7 +15795,8 @@
     "obtainedFrom": ["CS 2023 Celebration Pack"],
     "artists": ["Koushi Rokushiro"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525336_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525336"
+    "sourceUrl": "https://www.tcgplayer.com/product/525336",
+    "events": ["CS-2023"]
   },
   {
     "id": "ST04-012_r1",
@@ -15587,7 +15902,8 @@
     "obtainedFrom": ["CS 2023 Celebration Pack"],
     "artists": ["Nekobayashi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525339_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525339"
+    "sourceUrl": "https://www.tcgplayer.com/product/525339",
+    "events": ["CS-2023"]
   },
   {
     "id": "ST06-006_r2",
@@ -15635,7 +15951,8 @@
     "obtainedFrom": ["Online Regional 2023 – Participant"],
     "artists": ["Nekobayashi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/482233_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/482233"
+    "sourceUrl": "https://www.tcgplayer.com/product/482233",
+    "events": ["CS-2023"]
   },
   {
     "id": "ST07-008_r2",
@@ -15643,7 +15960,8 @@
     "obtainedFrom": ["Online Regional 2023 – Winner"],
     "artists": ["Nekobayashi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/482235_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/482235"
+    "sourceUrl": "https://www.tcgplayer.com/product/482235",
+    "events": ["CS-2023"]
   },
   {
     "id": "ST07-008_r3",
@@ -15651,7 +15969,8 @@
     "obtainedFrom": ["Offline Regional 2023 – Participant"],
     "artists": ["Nekobayashi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/483195_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/483195"
+    "sourceUrl": "https://www.tcgplayer.com/product/483195",
+    "events": ["CS-2023"]
   },
   {
     "id": "ST07-008_r4",
@@ -15659,7 +15978,8 @@
     "obtainedFrom": ["Offline Regional 2023 – Finalist"],
     "artists": ["Nekobayashi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/483197_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/483197"
+    "sourceUrl": "https://www.tcgplayer.com/product/483197",
+    "events": ["CS-2023"]
   },
   {
     "id": "ST07-008_r5",
@@ -15667,7 +15987,8 @@
     "obtainedFrom": ["Offline Regional 2023 – Winner"],
     "artists": ["Nekobayashi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/483198_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/483198"
+    "sourceUrl": "https://www.tcgplayer.com/product/483198",
+    "events": ["CS-2023"]
   },
   {
     "id": "ST07-010_p1",
@@ -15715,7 +16036,8 @@
     "obtainedFrom": ["CS 26-27 Celebration Pack"],
     "artists": ["Bashikou"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/710245_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/710245"
+    "sourceUrl": "https://www.tcgplayer.com/product/710245",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "ST10-013_p2",
@@ -15723,7 +16045,8 @@
     "obtainedFrom": ["CS 2023 Top Players Pack"],
     "artists": ["shosuke"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525689_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525689"
+    "sourceUrl": "https://www.tcgplayer.com/product/525689",
+    "events": ["CS-2023"]
   },
   {
     "id": "ST10-013_p3",
@@ -15731,7 +16054,8 @@
     "obtainedFrom": ["CS 2023 Top Players Pack – Finalist"],
     "artists": ["shosuke"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525690_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525690"
+    "sourceUrl": "https://www.tcgplayer.com/product/525690",
+    "events": ["CS-2023"]
   },
   {
     "id": "ST10-013_p4",
@@ -15739,7 +16063,8 @@
     "obtainedFrom": ["CS 2023 Top Players Pack – Winner"],
     "artists": ["shosuke"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/525691_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/525691"
+    "sourceUrl": "https://www.tcgplayer.com/product/525691",
+    "events": ["CS-2023"]
   },
   {
     "id": "ST11-003_r1",
@@ -15763,7 +16088,8 @@
     "obtainedFrom": ["Regionals Finalist Card Set 26-27"],
     "artists": ["Bashikou"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/683986_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/683986"
+    "sourceUrl": "https://www.tcgplayer.com/product/683986",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "ST12-003_p3",
@@ -15771,7 +16097,8 @@
     "obtainedFrom": ["Regional Participation Pack 2026 Vol.1"],
     "artists": ["Bashikou"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/686282_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/686282"
+    "sourceUrl": "https://www.tcgplayer.com/product/686282",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "ST12-003_p4",
@@ -15779,7 +16106,8 @@
     "obtainedFrom": ["Regionals Champion Card Set 26-27"],
     "artists": ["Bashikou"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/686289_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/686289"
+    "sourceUrl": "https://www.tcgplayer.com/product/686289",
+    "events": ["CS-26-27-S1"]
   },
   {
     "id": "ST13-001_r1",

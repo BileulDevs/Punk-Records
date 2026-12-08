@@ -36,7 +36,8 @@
     "browseCards": "Parcourir les cartes",
     "home": "Accueil",
     "cardNotFound": "Carte introuvable",
-    "setNotFound": "Set introuvable"
+    "setNotFound": "Set introuvable",
+    "eventNotFound": "Championnat introuvable"
   },
   "breadcrumb": "Fil d'Ariane",
   "pagination": {
@@ -147,7 +148,8 @@
       "powerMin": "Puissance ≥ {value}",
       "powerMax": "Puissance ≤ {value}",
       "remove": "(retirer ce filtre)",
-      "clearAll": "Tout effacer"
+      "clearAll": "Tout effacer",
+      "event": "Événement : {value}"
     }
   },
   "results": {
@@ -261,7 +263,8 @@
       "EB": "Extra boosters",
       "PRB": "Premium boosters",
       "ST": "Starter decks",
-      "P": "Cartes promo"
+      "P": "Cartes promo",
+      "CS": "Championnats"
     },
     "productCount": "{count} produit | {count} produits",
     "unnamed": "Nom inconnu",
@@ -449,5 +452,17 @@
     "seo": {
       "description": "Punk-Records, projet de fans non affilié à Bandai : propriété des droits, conditions d'utilisation de l'API et données personnelles."
     }
+  },
+  "event": {
+    "seo": {
+      "description": "Les {count} cartes du {name} : récompenses des tournois et packs de l’événement."
+    },
+    "dates": "Du {start} au {end}",
+    "state": {
+      "upcoming": "À venir",
+      "ongoing": "En cours",
+      "ended": "Terminé"
+    },
+    "season": "Saison {n}"
   }
 }

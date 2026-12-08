@@ -18,6 +18,7 @@ import {
 import { addDonCards, validateDonCards } from './don-cards.ts'
 import { extraCards } from './extra-cards.ts'
 import { extraPrints, foreignPrints } from './foreign-prints.ts'
+import { readEvents } from './events.ts'
 import { renumberPrints } from './renumber.ts'
 
 const ROOT = join(import.meta.dirname, '..')
@@ -238,6 +239,18 @@ export function normalizeCards(cards: Raw[]): {
   return { valid, rejects }
 }
 
+/** One line per print tagged with an event code that data/events.json lacks. */
+export function unknownEvents(
+  cards: Pick<CardInput, 'code' | 'artVariant' | 'events'>[],
+  known: Set<string>,
+): string[] {
+  return cards.flatMap((card) =>
+    card.events
+      .filter((code) => !known.has(code))
+      .map((code) => `${cardId(card)}: unknown event ${code}`),
+  )
+}
+
 async function writeJson(
   dir: string,
   file: string,
@@ -354,6 +367,11 @@ async function main(): Promise<void> {
     withArtists,
     new Set(extra.cards.map(cardId)),
   )
+  const eventErrors = unknownEvents(
+    [...renumbered.bySet.values()].flat(),
+    new Set((await readEvents()).map((e) => e.code)),
+  )
+  for (const error of eventErrors) console.log(`invalid event  ${error}`)
   for (const [set, cards] of renumbered.bySet) {
     await writeJson(NORMALIZED_DIR, `${set}.json`, cards)
   }
@@ -371,6 +389,7 @@ async function main(): Promise<void> {
     foreign.errors.length > 0 ||
     added.errors.length > 0 ||
     extra.errors.length > 0 ||
+    eventErrors.length > 0 ||
     artistsUnmatched.length > 0
   ) {
     process.exitCode = 1

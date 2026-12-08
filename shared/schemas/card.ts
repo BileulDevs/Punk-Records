@@ -2,6 +2,7 @@
 // database and by the admin API routes. The closed lists of values are in
 // shared/card-values.ts.
 import { z } from 'zod'
+import type { EventState } from '../event-state.ts'
 import {
   ATTRIBUTES,
   CARD_TYPES,
@@ -41,6 +42,14 @@ export const CardCodeSchema = z
 export const SetCodeSchema = z
   .string()
   .regex(/^([A-Z]+-\d{2}|P)$/, 'expected a set code like OP-01 or P')
+
+/** Event code (data/events.json): a championship season, "CS-2024", "CS-25-26-S1". */
+export const EventCodeSchema = z
+  .string()
+  .regex(
+    /^[A-Z]+(-[A-Z0-9]+)+$/,
+    'expected an event code like CS-2024 or CS-25-26-S1',
+  )
 
 /** Print id: "OP01-001", "OP01-001_p1", "OP17-DON01_p1". */
 export const CardIdSchema = z
@@ -150,6 +159,8 @@ export const CardInputSchema = z
     /** Illustrators credited on the print, in printed order; empty until known. */
     artists: z.array(text).default([]),
     obtainedFrom: z.array(text),
+    /** Events the print is a prize or a pack of (data/events.json), by code; most have none. */
+    events: z.array(EventCodeSchema).default([]),
     source: z.enum(SOURCES),
     /** Where the card is on the official list; null for a card entered by hand that it lacks. */
     sourceUrl: z.url({ protocol: /^https$/ }).nullable(),
@@ -220,6 +231,25 @@ export const SetInputSchema = z.strictObject({
 
 /** Body of PUT /api/admin/sets/:code: the code is the set's identity and stays. */
 export const SetUpdateSchema = z.strictObject({ name: SetNameSchema })
+
+/** An event as the API returns it: GET /api/events and /api/events/:code. */
+export interface EventResponse {
+  /** "CS-2024", "CS-25-26-S1". */
+  code: string
+  /** As the official sets are named: "Championship -25-26 Season 1-". */
+  name: string
+  /** First and last day, "2026-08-01", both included; null while unknown. */
+  startDate: string | null
+  endDate: string | null
+  /** Computed from the dates on the day of the request; null while a date is unknown. */
+  state: EventState | null
+  /** Where it takes place; null for a season played in many places. */
+  location: string | null
+  /** Prints that are prizes or packs of the event, variants included. */
+  cardCount: number
+  /** Official poster, "/images/events/CS-2024.webp"; null if not downloaded. */
+  image: string | null
+}
 
 /** A set as the API returns it: GET /api/sets and /api/sets/:code. */
 export interface SetResponse {

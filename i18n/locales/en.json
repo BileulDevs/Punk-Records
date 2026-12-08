@@ -36,7 +36,8 @@
     "browseCards": "Browse cards",
     "home": "Home",
     "cardNotFound": "Card not found",
-    "setNotFound": "Set not found"
+    "setNotFound": "Set not found",
+    "eventNotFound": "Championship not found"
   },
   "breadcrumb": "Breadcrumb",
   "pagination": {
@@ -147,7 +148,8 @@
       "powerMin": "Power ≥ {value}",
       "powerMax": "Power ≤ {value}",
       "remove": "(remove this filter)",
-      "clearAll": "Clear all"
+      "clearAll": "Clear all",
+      "event": "Event: {value}"
     }
   },
   "results": {
@@ -261,7 +263,8 @@
       "EB": "Extra Boosters",
       "PRB": "Premium Boosters",
       "ST": "Starter Decks",
-      "P": "Promo Cards"
+      "P": "Promo Cards",
+      "CS": "Championships"
     },
     "productCount": "{count} product | {count} products",
     "unnamed": "Unknown name",
@@ -449,5 +452,17 @@
     "seo": {
       "description": "Punk-Records, a fan project not affiliated with Bandai: rights, API terms of use and personal data."
     }
+  },
+  "event": {
+    "seo": {
+      "description": "The {count} cards of the {name}: tournament prizes and event packs."
+    },
+    "dates": "From {start} to {end}",
+    "state": {
+      "upcoming": "Upcoming",
+      "ongoing": "Ongoing",
+      "ended": "Ended"
+    },
+    "season": "Season {n}"
   }
 }
