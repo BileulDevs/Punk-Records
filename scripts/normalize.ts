@@ -2,7 +2,8 @@
 // (data/corrections.json) and validate each card with CardInputSchema, then add the
 // illustrators kept by hand (data/artists.json): the official list does not give them.
 // Valid cards go to data/normalized/<set>.json, invalid ones to data/rejects/<set>.json
-// with the detailed Zod issues. Usage: npm run normalize
+// with the detailed Zod issues. The variants are then renumbered (scripts/renumber.ts).
+// Usage: npm run normalize
 import { existsSync } from 'node:fs'
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
@@ -16,6 +17,7 @@ import {
 } from '../shared/schemas/card.ts'
 import { addDonCards, validateDonCards } from './don-cards.ts'
 import { extraPrints, foreignPrints } from './foreign-prints.ts'
+import { renumberPrints } from './renumber.ts'
 
 const ROOT = join(import.meta.dirname, '..')
 const PARSED_DIR = join(ROOT, 'data', 'parsed')
@@ -325,17 +327,26 @@ async function main(): Promise<void> {
     addDonCards(addDonCards(bySet, don.cards), foreign.cards),
     extra.cards,
   )
+  const withArtists = new Map<string, CardInput[]>()
   for (const [set, cards] of merged) {
-    const { cards: withArtists, matched } = applyArtists(cards, artists)
-    for (const id of matched) artistsMatched.add(id)
-    await writeJson(NORMALIZED_DIR, `${set}.json`, withArtists)
+    const applied = applyArtists(cards, artists)
+    for (const id of applied.matched) artistsMatched.add(id)
+    withArtists.set(set, applied.cards)
+  }
+  // Last: the print files, artists and corrections above go by the ids of their sources.
+  const renumbered = renumberPrints(
+    withArtists,
+    new Set(extra.cards.map(cardId)),
+  )
+  for (const [set, cards] of renumbered.bySet) {
+    await writeJson(NORMALIZED_DIR, `${set}.json`, cards)
   }
   const artistsUnmatched = Object.keys(artists).filter(
     (id) => !artistsMatched.has(id),
   )
   for (const id of artistsUnmatched) console.log(`unmatched artists  ${id}`)
   console.log(
-    `${validCount} valid cards in ${NORMALIZED_DIR} (${don.cards.length} DON!!, ${foreign.cards.length} other languages, ${extra.cards.length} out of the list), ${rejectCount} rejected${rejectCount ? ` (see ${REJECTS_DIR})` : ''}, ${corrections.length - pending.size} corrected, ${artistsMatched.size} with illustrators`,
+    `${validCount} valid cards in ${NORMALIZED_DIR} (${don.cards.length} DON!!, ${foreign.cards.length} other languages, ${extra.cards.length} out of the list), ${rejectCount} rejected${rejectCount ? ` (see ${REJECTS_DIR})` : ''}, ${corrections.length - pending.size} corrected, ${artistsMatched.size} with illustrators, ${renumbered.renamed.size} renumbered`,
   )
   if (
     rejectCount > 0 ||

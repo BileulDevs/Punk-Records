@@ -39,6 +39,18 @@ describe('imageTargets', () => {
       'ST11-005',
     ])
   })
+
+  it('fetches again an image on disk from another URL than its print', () => {
+    const [base, p1] = cards
+    const existing = new Set(['OP01-001.webp', 'OP01-001_p1.webp'])
+    const sources = {
+      'OP01-001': base!.imageUrl!,
+      'OP01-001_p1': 'https://example.com/old.png',
+    }
+    expect(
+      imageTargets([base!, p1!], existing, [], sources).map((t) => t.id),
+    ).toEqual(['OP01-001_p1'])
+  })
 })
 
 describe('imagesDir', () => {
