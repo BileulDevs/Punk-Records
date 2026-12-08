@@ -27,13 +27,16 @@ export const EventsSchema = z
       /** Where it takes place; omitted for a season played in many places. */
       location: z.string().trim().min(1).optional(),
       /** Official poster of the event; crop (ffmpeg w:h:x:y) drops its frame. */
-      image: z.object({
-        url: z.url(),
-        crop: z
-          .string()
-          .regex(/^\d+:\d+:\d+:\d+$/, 'expected w:h:x:y')
-          .optional(),
-      }),
+      /** Omitted while there is none. */
+      image: z
+        .object({
+          url: z.url(),
+          crop: z
+            .string()
+            .regex(/^\d+:\d+:\d+:\d+$/, 'expected w:h:x:y')
+            .optional(),
+        })
+        .optional(),
     }),
   )
   .refine(

@@ -99,8 +99,8 @@ const CARD_FILTERS = [
   ),
   listQuery(
     'event',
-    { type: 'string', pattern: '^[A-Z]+(-[A-Z0-9]+)+$' },
-    'Event codes: the prizes and packs of a championship season (CS-2024). Known events: GET /api/events.',
+    { type: 'string', pattern: '^[A-Z]+(-[A-Z0-9]+)*$' },
+    'Event codes: the prizes and packs of a championship season (CS-2024) or a tournament series (TP). Known events: GET /api/events.',
   ),
   listQuery('type', { enum: [...CARD_TYPES] }, 'Card types.'),
   listQuery(
@@ -176,8 +176,8 @@ const EVENT_PARAM = {
   name: 'code',
   in: 'path',
   required: true,
-  description: 'Event code, such as CS-2024 or CS-25-26-S1.',
-  schema: { type: 'string', pattern: '^[A-Z]+(-[A-Z0-9]+)+$' },
+  description: 'Event code, such as CS-2024, CS-25-26-S1 or TP.',
+  schema: { type: 'string', pattern: '^[A-Z]+(-[A-Z0-9]+)*$' },
 }
 
 const SLEEVE_PARAM = {
@@ -237,7 +237,8 @@ export function openApiDocument(origin: string): Json {
       { name: 'Sets', description: 'Sets and the prints of a set.' },
       {
         name: 'Events',
-        description: 'Championship seasons and their prints.',
+        description:
+          'Championship seasons, tournament series and their prints.',
       },
       { name: 'Banlist', description: 'Banned cards and banned pairs.' },
       { name: 'Sleeves', description: 'Card sleeves.' },

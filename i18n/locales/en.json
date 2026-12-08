@@ -37,7 +37,7 @@
     "home": "Home",
     "cardNotFound": "Card not found",
     "setNotFound": "Set not found",
-    "eventNotFound": "Championship not found"
+    "eventNotFound": "Event not found"
   },
   "breadcrumb": "Breadcrumb",
   "pagination": {
@@ -264,7 +264,7 @@
       "PRB": "Premium Boosters",
       "ST": "Starter Decks",
       "P": "Promo Cards",
-      "CS": "Championships"
+      "CS": "Championships & tournaments"
     },
     "productCount": "{count} product | {count} products",
     "unnamed": "Unknown name",
@@ -455,7 +455,7 @@
   },
   "event": {
     "seo": {
-      "description": "The {count} cards of the {name}: tournament prizes and event packs."
+      "description": "{name}: {count} cards, the prizes and packs of the event."
     },
     "dates": "From {start} to {end}",
     "state": {
@@ -463,6 +463,7 @@
       "ongoing": "Ongoing",
       "ended": "Ended"
     },
-    "season": "Season {n}"
+    "season": "Season {n}",
+    "tournament": "Tournament"
   }
 }

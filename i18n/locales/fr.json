@@ -37,7 +37,7 @@
     "home": "Accueil",
     "cardNotFound": "Carte introuvable",
     "setNotFound": "Set introuvable",
-    "eventNotFound": "Championnat introuvable"
+    "eventNotFound": "Événement introuvable"
   },
   "breadcrumb": "Fil d'Ariane",
   "pagination": {
@@ -264,7 +264,7 @@
       "PRB": "Premium boosters",
       "ST": "Starter decks",
       "P": "Cartes promo",
-      "CS": "Championnats"
+      "CS": "Championnats & tournois"
     },
     "productCount": "{count} produit | {count} produits",
     "unnamed": "Nom inconnu",
@@ -455,7 +455,7 @@
   },
   "event": {
     "seo": {
-      "description": "Les {count} cartes du {name} : récompenses des tournois et packs de l’événement."
+      "description": "{name} : {count} cartes, récompenses et packs de l’événement."
     },
     "dates": "Du {start} au {end}",
     "state": {
@@ -463,6 +463,7 @@
       "ongoing": "En cours",
       "ended": "Terminé"
     },
-    "season": "Saison {n}"
+    "season": "Saison {n}",
+    "tournament": "Tournoi"
   }
 }

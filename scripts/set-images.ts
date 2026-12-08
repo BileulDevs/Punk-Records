@@ -47,14 +47,14 @@ export function setImageTargets(
     .map(([code, url]) => ({ code, url }))
 }
 
-/** Events whose poster is not on disk yet ("CS-2024.webp"), with their crop. */
+/** Events with a poster not on disk yet ("CS-2024.webp"), with their crop. */
 export function eventImageTargets(
   events: Pick<EventInput, 'code' | 'image'>[],
   existing: Set<string>,
 ): ImageTarget[] {
-  return events
-    .filter(({ code }) => !existing.has(`${code}.webp`))
-    .map(({ code, image }) => ({ code, ...image }))
+  return events.flatMap(({ code, image }) =>
+    image && !existing.has(`${code}.webp`) ? [{ code, ...image }] : [],
+  )
 }
 
 async function download(target: ImageTarget, dir: string): Promise<void> {

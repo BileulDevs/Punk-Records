@@ -50,5 +50,37 @@
       "url": "https://en.onepiece-cardgame.com/onepiececg/bccard/en/news/2026/08/25/UuLZljW9rVPgbHFH/img_mv_en.webp",
       "crop": "988:600:106:78"
     }
+  },
+  {
+    "code": "AT-1",
+    "name": "1st Anniversary Tournament"
+  },
+  {
+    "code": "AT-2",
+    "name": "2nd Anniversary Tournament"
+  },
+  {
+    "code": "AT-3",
+    "name": "3rd Anniversary Tournament"
+  },
+  {
+    "code": "FFC",
+    "name": "Flame-Flame Fruit Coliseum"
+  },
+  {
+    "code": "SC",
+    "name": "Store Championships"
+  },
+  {
+    "code": "STT",
+    "name": "Store Tournaments"
+  },
+  {
+    "code": "TC",
+    "name": "Treasure Cups"
+  },
+  {
+    "code": "TP",
+    "name": "Tournament Packs"
   }
 ]

@@ -33,17 +33,24 @@ const STATE_CLASSES = {
 } as const
 
 const name = computed(() => splitSetName(found.value?.name ?? null))
-// Shown as years and season ("2025-2026", "Season 1"), not as its code.
-const label = computed(() => eventLabel(code.value))
+// Shown as years and season ("2025-2026", "Season 1") or by its name, not as its code.
+const label = computed(() =>
+  eventLabel(code.value, found.value?.name ?? code.value),
+)
+const kind = computed(() =>
+  label.value.championship ? name.value.kind : t('event.tournament'),
+)
 const season = computed(() =>
   label.value.season ? t('event.season', { n: label.value.season }) : null,
 )
 const fullLabel = computed(() =>
-  [label.value.years, season.value].filter(Boolean).join(' · '),
+  [label.value.title, season.value].filter(Boolean).join(' · '),
 )
 
 usePageSeo(() => ({
-  title: [name.value.kind, fullLabel.value].filter(Boolean).join(' '),
+  title: label.value.championship
+    ? [kind.value, fullLabel.value].filter(Boolean).join(' ')
+    : fullLabel.value,
   description: t('event.seo.description', {
     count: found.value?.cardCount ?? 0,
     name: found.value?.name ?? code.value,
@@ -72,7 +79,7 @@ usePageSeo(() => ({
         />
         <div class="relative lg:col-span-8">
           <p class="eyebrow flex flex-wrap items-center gap-x-3 gap-y-2">
-            <span v-if="name.kind" class="text-yolk">{{ name.kind }}</span>
+            <span v-if="kind" class="text-yolk">{{ kind }}</span>
             <!-- Computed by the API from the dates: an ongoing event stands out. -->
             <span
               v-if="found.state"
@@ -90,7 +97,7 @@ usePageSeo(() => ({
           <h1
             class="display mt-4 text-[clamp(2.25rem,5vw,4.5rem)] leading-[0.98]"
           >
-            {{ label.years }}
+            {{ label.title }}
           </h1>
           <p v-if="season" class="display mt-2 text-2xl text-muted sm:text-3xl">
             {{ season }}

@@ -34,13 +34,14 @@ describe('set images', () => {
     ).toEqual([{ code: 'OP-02', url: 'https://a.test/2.webp' }])
   })
 
-  it('downloads the event posters not on disk yet, with their crop', () => {
+  it('downloads the event posters not on disk yet, with their crop, skipping events without one', () => {
     const poster = { url: 'https://a.test/cs.png', crop: '10:10:0:0' }
     expect(
       eventImageTargets(
         [
           { code: 'CS-2023', image: poster },
           { code: 'CS-2024', image: poster },
+          { code: 'TP' },
         ],
         new Set(['CS-2023.webp']),
       ),

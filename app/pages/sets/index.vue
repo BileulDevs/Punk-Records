@@ -35,27 +35,37 @@ const families = computed(() => {
       })),
     }))
   if (!events.value?.length) return setFamilies
-  // The championships are events, not sets: their tiles lead to the event page.
+  // Championships and tournaments are events, not sets: their tiles lead to the event
+  // page, the championship seasons first.
   return [
     ...setFamilies,
     {
       prefix: 'CS',
       label: t('sets.families.CS'),
       cards: events.value.reduce((n, e) => n + e.cardCount, 0),
-      sets: events.value.map((e) => {
-        // Years as the big text, the season under: "2025-2026", "Season 1".
-        const { years, season } = eventLabel(e.code)
-        return {
-          ...e,
-          kind: splitSetName(e.name).kind,
-          title: season ? t('event.season', { n: season }) : '',
-          heading: years,
-          releasedCount: e.cardCount,
-          productCount: 0,
-          releasedAt: null,
-          to: `/events/${e.code}`,
-        }
-      }),
+      sets: events.value
+        .toSorted(
+          (a, b) =>
+            Number(!a.code.startsWith('CS-')) -
+            Number(!b.code.startsWith('CS-')),
+        )
+        .map((e) => {
+          // A championship: its years as the big text, its season under ("2025-2026",
+          // "Season 1"). A tournament series: its name.
+          const { title, season, championship } = eventLabel(e.code, e.name)
+          return {
+            ...e,
+            kind: championship
+              ? splitSetName(e.name).kind
+              : t('event.tournament'),
+            title: season ? t('event.season', { n: season }) : '',
+            heading: title,
+            releasedCount: e.cardCount,
+            productCount: 0,
+            releasedAt: null,
+            to: `/events/${e.code}`,
+          }
+        }),
     },
   ]
 })

@@ -43,12 +43,13 @@ export const SetCodeSchema = z
   .string()
   .regex(/^([A-Z]+-\d{2}|P)$/, 'expected a set code like OP-01 or P')
 
-/** Event code (data/events.json): a championship season, "CS-2024", "CS-25-26-S1". */
+/** Event code (data/events.json): a championship season ("CS-2024", "CS-25-26-S1") or a
+ *  tournament series ("TP", "AT-1"). */
 export const EventCodeSchema = z
   .string()
   .regex(
-    /^[A-Z]+(-[A-Z0-9]+)+$/,
-    'expected an event code like CS-2024 or CS-25-26-S1',
+    /^[A-Z]+(-[A-Z0-9]+)*$/,
+    'expected an event code like CS-2024, CS-25-26-S1 or TP',
   )
 
 /** Print id: "OP01-001", "OP01-001_p1", "OP17-DON01_p1". */

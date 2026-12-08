@@ -264,7 +264,7 @@ La liste est tenue dans `data/products.json` (voir [card-data.md](card-data.md#p
 
 ## `GET /api/events`
 
-Les événements (saisons de championnat), triés par code, sans pagination :
+Les événements (saisons de championnat et séries de tournois : `CS-2024`, `TP`), triés par code, sans pagination :
 
 ```json
 [
