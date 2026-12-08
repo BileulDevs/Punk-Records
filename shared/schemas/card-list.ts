@@ -47,7 +47,8 @@ const list = <T extends z.ZodType>(item: T, { commas = true } = {}) =>
 const bound = z.coerce.number().int().min(0).optional()
 
 export const CardListQuerySchema = PaginationSchema.extend({
-  /** Search in the name, ignoring case, accents and punctuation. */
+  /** Search in the name, ignoring case, accents and punctuation, or the start of the id
+   *  ("OP01-006", "op01"). */
   q: z
     .string()
     .max(100)
