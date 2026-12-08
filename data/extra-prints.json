@@ -5825,17 +5825,6 @@
     "sourceUrl": "https://www.tcgplayer.com/product/583739"
   },
   {
-    "id": "OP07-053_r1",
-    "specialRarities": [],
-    "obtainedFrom": [
-      "OP13: Carrying On His Will Release Event Cards (3rd Anniversary Tournament) (3rd Anniversary Tournament 3 Brothers Pack)"
-    ],
-    "artists": ["Shun Saeki"],
-    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/661881_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/661881",
-    "events": ["AT-3"]
-  },
-  {
     "id": "OP07-055_r1",
     "specialRarities": [],
     "obtainedFrom": ["OP07: 500 Years in the Future Release Event Cards"],
@@ -15094,17 +15083,6 @@
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/580050_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/580050",
     "events": ["CS-2024"]
-  },
-  {
-    "id": "ST01-012_r1",
-    "specialRarities": [],
-    "obtainedFrom": [
-      "OP13: Carrying On His Will Release Event Cards (3rd Anniversary Tournament) (3rd Anniversary Tournament 3 Brothers Pack)"
-    ],
-    "artists": ["Yuki Tabata"],
-    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/661882_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/661882",
-    "events": ["AT-3"]
   },
   {
     "id": "ST01-013_r1",

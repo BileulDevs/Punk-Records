@@ -73,7 +73,13 @@
   },
   {
     "code": "AT-3",
-    "name": "3rd Anniversary Tournament"
+    "name": "3rd Anniversary Tournament",
+    "startDate": "2025-10-31",
+    "endDate": "2025-11-20",
+    "image": {
+      "url": "https://en.onepiece-cardgame.com/images/events/2025/store_tournament_op13/img_mv.png",
+      "crop": "987:600:106:78"
+    }
   },
   {
     "code": "FFC",

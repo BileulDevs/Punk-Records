@@ -2044,5 +2044,41 @@
     "artVariant": "p1",
     "fields": { "events": ["TP"] },
     "reason": "Tournament print: event TP."
+  },
+  {
+    "code": "ST01-012",
+    "artVariant": "p5",
+    "fields": { "events": ["AT-3"] },
+    "reason": "Tournament print: event AT-3."
+  },
+  {
+    "code": "ST01-012",
+    "artVariant": "p6",
+    "fields": { "events": ["AT-3"] },
+    "reason": "Tournament print: event AT-3."
+  },
+  {
+    "code": "OP07-053",
+    "artVariant": "p3",
+    "fields": { "events": ["AT-3"] },
+    "reason": "Tournament print: event AT-3."
+  },
+  {
+    "code": "OP07-053",
+    "artVariant": "p4",
+    "fields": { "events": ["AT-3"] },
+    "reason": "Tournament print: event AT-3."
+  },
+  {
+    "code": "OP09-027",
+    "artVariant": "p2",
+    "fields": { "events": ["AT-3"] },
+    "reason": "Tournament print: event AT-3."
+  },
+  {
+    "code": "OP09-027",
+    "artVariant": "p3",
+    "fields": { "events": ["AT-3"] },
+    "reason": "Tournament print: event AT-3."
   }
 ]
