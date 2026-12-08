@@ -36,8 +36,10 @@ const prints = computed(() => {
       class="mt-8 grid grid-cols-3 gap-4 sm:grid-cols-4 md:grid-cols-6 xl:grid-cols-8"
     >
       <li v-for="print in prints" :key="print.id">
+        <!-- replace: switching prints adds no history entry, so "Retour" leaves the card. -->
         <NuxtLink
           :to="print.to"
+          replace
           class="group block"
           :aria-current="print.current ? 'page' : undefined"
         >
