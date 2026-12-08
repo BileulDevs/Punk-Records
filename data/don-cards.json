@@ -2765,11 +2765,14 @@
     "imageUrl": null,
     "set": "P",
     "obtainedFrom": [
-      "Promotion card"
+      "Flame-Flame Fruit Coliseum"
     ],
-    "sourceUrl": null,
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/flameflame_Coliseum.html",
     "source": "MANUAL",
-    "language": "EN"
+    "language": "EN",
+    "events": [
+      "FFC"
+    ]
   },
   {
     "code": "P-DON33",

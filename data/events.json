@@ -83,7 +83,13 @@
   },
   {
     "code": "FFC",
-    "name": "Flame-Flame Fruit Coliseum"
+    "name": "Flame-Flame Fruit Coliseum",
+    "startDate": "2026-09-04",
+    "endDate": "2027-01-31",
+    "image": {
+      "url": "https://en.onepiece-cardgame.com/onepiececg/bccard/en/news/2026/06/16/QtH3QjxgYIOSEMGb/img_mv_Flame-FlameFruitColiseum.webp",
+      "crop": "987:600:106:78"
+    }
   },
   {
     "code": "SC",
