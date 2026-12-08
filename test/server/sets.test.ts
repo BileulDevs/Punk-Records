@@ -184,7 +184,7 @@ describe('pages /sets and /sets/:code', () => {
       'Boosters',
       'Extra Boosters',
       'Starter Decks',
-      'Promo Cards',
+      'Promos &amp; trophies',
     ]
     const positions = families.map((f) => html.indexOf(`>${f}`))
     expect(positions.every((p) => p > 0)).toBe(true)
