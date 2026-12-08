@@ -14373,10 +14373,11 @@
   {
     "id": "P-043_r1",
     "specialRarities": [],
-    "obtainedFrom": ["2nd Anniversary Stamped Promo"],
+    "obtainedFrom": ["2nd Anniversary Tournament"],
     "artists": [],
-    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/603076_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/603076"
+    "imageUrl": "https://en.onepiece-cardgame.com/images/prize/P-043.png?v2",
+    "sourceUrl": "https://www.tcgplayer.com/product/603076",
+    "events": ["AT-2"]
   },
   {
     "id": "P-044_p1",
@@ -16409,7 +16410,7 @@
     "specialRarities": [],
     "obtainedFrom": ["2nd Anniversary Tournament"],
     "artists": ["DAI-XT."],
-    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/600707_in_1000x1000.jpg",
+    "imageUrl": "https://en.onepiece-cardgame.com/images/prize/ST13-001.png?v2",
     "sourceUrl": "https://www.tcgplayer.com/product/600707",
     "events": ["AT-2"]
   },
@@ -16426,7 +16427,7 @@
     "specialRarities": [],
     "obtainedFrom": ["2nd Anniversary Tournament"],
     "artists": ["DAI-XT."],
-    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/600709_in_1000x1000.jpg",
+    "imageUrl": "https://en.onepiece-cardgame.com/images/prize/ST13-002.png?v2",
     "sourceUrl": "https://www.tcgplayer.com/product/600709",
     "events": ["AT-2"]
   },
@@ -16437,6 +16438,15 @@
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/566952_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/566952"
+  },
+  {
+    "id": "ST13-003_p4",
+    "specialRarities": [],
+    "obtainedFrom": ["2nd Anniversary Tournament"],
+    "artists": ["DAI-XT."],
+    "imageUrl": "https://en.onepiece-cardgame.com/images/prize/ST13-003.png?v2",
+    "sourceUrl": "https://www.tcgplayer.com/product/600711",
+    "events": ["AT-2"]
   },
   {
     "id": "ST13-003_r1",

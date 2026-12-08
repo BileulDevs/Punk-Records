@@ -2831,11 +2831,14 @@
     "imageUrl": null,
     "set": "P",
     "obtainedFrom": [
-      "Promotion card"
+      "2nd Anniversary Tournament"
     ],
-    "sourceUrl": null,
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/2024/2nd_anniversary_tournament/",
     "source": "MANUAL",
-    "language": "EN"
+    "language": "EN",
+    "events": [
+      "AT-2"
+    ]
   },
   {
     "code": "P-DON35",

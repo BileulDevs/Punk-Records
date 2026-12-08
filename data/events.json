@@ -63,7 +63,13 @@
   },
   {
     "code": "AT-2",
-    "name": "2nd Anniversary Tournament"
+    "name": "2nd Anniversary Tournament",
+    "startDate": "2024-12-06",
+    "endDate": "2024-12-27",
+    "image": {
+      "url": "https://en.onepiece-cardgame.com/images/events/2024/2nd_anniversary_tournament/img_mv.png",
+      "crop": "987:600:106:78"
+    }
   },
   {
     "code": "AT-3",
