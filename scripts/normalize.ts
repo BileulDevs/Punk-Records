@@ -16,6 +16,7 @@ import {
   SPECIAL_RARITIES,
 } from '../shared/schemas/card.ts'
 import { addDonCards, validateDonCards } from './don-cards.ts'
+import { extraCards } from './extra-cards.ts'
 import { extraPrints, foreignPrints } from './foreign-prints.ts'
 import { renumberPrints } from './renumber.ts'
 
@@ -27,6 +28,7 @@ const CORRECTIONS_FILE = join(ROOT, 'data', 'corrections.json')
 const DON_CARDS_FILE = join(ROOT, 'data', 'don-cards.json')
 const FOREIGN_PRINTS_FILE = join(ROOT, 'data', 'foreign-prints.json')
 const EXTRA_PRINTS_FILE = join(ROOT, 'data', 'extra-prints.json')
+const EXTRA_CARDS_FILE = join(ROOT, 'data', 'extra-cards.json')
 const ARTISTS_FILE = join(ROOT, 'data', 'artists.json')
 
 export interface Reject {
@@ -278,6 +280,20 @@ async function main(): Promise<void> {
     for (const c of corrections) if (!unmatched.includes(c)) pending.delete(c)
     corrected.push({ file, cards })
   }
+  // Cards the list lacks altogether join the parsed cards of their set, before normalization.
+  const added = existsSync(EXTRA_CARDS_FILE)
+    ? extraCards(
+        JSON.parse(await readFile(EXTRA_CARDS_FILE, 'utf8')),
+        new Set(corrected.flatMap((f) => f.cards.map((c) => String(c.code)))),
+      )
+    : { cards: [], errors: [] }
+  for (const card of added.cards) {
+    const target = corrected.find((f) => f.file === `${String(card.set)}.json`)
+    if (target) target.cards.push(card)
+    else
+      added.errors.push(`${String(card.code)}: unknown set ${String(card.set)}`)
+  }
+  for (const error of added.errors) console.log(`invalid extra card  ${error}`)
   const split = splitSpecialRarities(corrected.flatMap((f) => f.cards))
   let offset = 0
   for (const { file, cards: fileCards } of corrected) {
@@ -353,6 +369,7 @@ async function main(): Promise<void> {
     pending.size > 0 ||
     don.errors.length > 0 ||
     foreign.errors.length > 0 ||
+    added.errors.length > 0 ||
     extra.errors.length > 0 ||
     artistsUnmatched.length > 0
   ) {
