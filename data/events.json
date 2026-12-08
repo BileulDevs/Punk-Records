@@ -53,7 +53,13 @@
   },
   {
     "code": "AT-1",
-    "name": "1st Anniversary Tournament"
+    "name": "1st Anniversary Tournament",
+    "startDate": "2023-12-08",
+    "endDate": "2023-12-29",
+    "image": {
+      "url": "https://en.onepiece-cardgame.com/images/events/2023/1st_anniversary_tournament/img_mv.png?1",
+      "crop": "1018:630:107:48"
+    }
   },
   {
     "code": "AT-2",

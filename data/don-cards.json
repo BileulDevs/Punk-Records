@@ -4061,7 +4061,7 @@
   {
     "code": "P-DON70",
     "artVariant": null,
-    "name": "DON!! (Yamato)",
+    "name": "DON!! (Yamato / 1st Anniversary Tournament)",
     "type": "DON",
     "rarity": "PROMO",
     "colors": [],
@@ -4085,11 +4085,14 @@
     "imageUrl": null,
     "set": "P",
     "obtainedFrom": [
-      "Promotion card"
+      "1st Anniversary Tournament"
     ],
-    "sourceUrl": null,
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/2023/1st_anniversary_tournament/",
     "source": "MANUAL",
-    "language": "EN"
+    "language": "EN",
+    "events": [
+      "AT-1"
+    ]
   },
   {
     "code": "P-DON71",
@@ -4156,6 +4159,42 @@
     "sourceUrl": null,
     "source": "MANUAL",
     "language": "EN"
+  },
+  {
+    "code": "P-DON73",
+    "artVariant": null,
+    "name": "DON!! (Luffy / 1st Anniversary Tournament)",
+    "type": "DON",
+    "rarity": "PROMO",
+    "colors": [],
+    "cost": null,
+    "life": null,
+    "power": null,
+    "counter": null,
+    "attribute": [],
+    "traits": [],
+    "keywords": [],
+    "effects": [
+      {
+        "timing": "passive",
+        "turn": "yours",
+        "text": "+1000"
+      }
+    ],
+    "trigger": null,
+    "effectText": "Your Turn +1000",
+    "block": null,
+    "imageUrl": null,
+    "set": "P",
+    "obtainedFrom": [
+      "1st Anniversary Tournament"
+    ],
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/2023/1st_anniversary_tournament/",
+    "source": "MANUAL",
+    "language": "EN",
+    "events": [
+      "AT-1"
+    ]
   },
   {
     "code": "PRB01-DON01",
