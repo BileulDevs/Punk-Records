@@ -2,7 +2,8 @@
 // Usage: npm run images                (every normalized card)
 //        npm run images -- OP-01 ST-11 (chosen sets)
 // The folder is NUXT_IMAGES_DIR (default data/images/cards), the one the site serves.
-// Each image is saved as <id>.webp, 600 px (needs ffmpeg, see scripts/webp.ts). Images
+// Each image is saved as <id>.webp, 600 px (needs ffmpeg, see scripts/webp.ts); the corners
+// TCGplayer fills with white (data/extra-prints.json) are made transparent. Images
 // already on disk are never requested again, so an interrupted run resumes where it
 // stopped; delete a file to fetch it again. The official site forbids showing its images on
 // other sites (Cross-Origin-Resource-Policy: same-site), hence a copy served by Punk-Records.
@@ -14,7 +15,12 @@ import { PRINT_ID } from '../shared/card-values.ts'
 import type { CardInput } from '../shared/schemas/card.ts'
 import { cardId } from '../shared/card-data.ts'
 import { MIN_DELAY_MS, normalizeSetCode, USER_AGENT } from './scrape.ts'
-import { CARD_WEBP, saveAsWebp } from './webp.ts'
+import {
+  CARD_WEBP,
+  saveAsWebp,
+  TCG_CARD_WEBP,
+  type WebpOptions,
+} from './webp.ts'
 
 const ROOT = join(import.meta.dirname, '..')
 const NORMALIZED_DIR = join(ROOT, 'data', 'normalized')
@@ -48,8 +54,15 @@ export function imageTargets(
     })
 }
 
-/** Image types the lists serve: PNG, and WebP on the French one (foreign-prints.json). */
-const IMAGE_TYPES = new Set(['image/png', 'image/webp'])
+/** Image types the lists serve: PNG, WebP on the French one, JPEG on TCGplayer. */
+const IMAGE_TYPES = new Set(['image/png', 'image/webp', 'image/jpeg'])
+
+/** TCGplayer fills the card corners with white: they are made transparent again. */
+export function webpOptionsFor(url: string): WebpOptions {
+  return new URL(url).hostname === 'tcgplayer-cdn.tcgplayer.com'
+    ? TCG_CARD_WEBP
+    : CARD_WEBP
+}
 
 async function download(target: ImageTarget, dir: string): Promise<void> {
   const response = await fetch(target.url, {
@@ -63,7 +76,7 @@ async function download(target: ImageTarget, dir: string): Promise<void> {
   await saveAsWebp(
     new Uint8Array(await response.arrayBuffer()),
     join(dir, `${target.id}.webp`),
-    CARD_WEBP,
+    webpOptionsFor(target.url),
   )
 }
 

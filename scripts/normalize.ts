@@ -15,7 +15,7 @@ import {
   SPECIAL_RARITIES,
 } from '../shared/schemas/card.ts'
 import { addDonCards, validateDonCards } from './don-cards.ts'
-import { foreignPrints } from './foreign-prints.ts'
+import { extraPrints, foreignPrints } from './foreign-prints.ts'
 
 const ROOT = join(import.meta.dirname, '..')
 const PARSED_DIR = join(ROOT, 'data', 'parsed')
@@ -24,6 +24,7 @@ const REJECTS_DIR = join(ROOT, 'data', 'rejects')
 const CORRECTIONS_FILE = join(ROOT, 'data', 'corrections.json')
 const DON_CARDS_FILE = join(ROOT, 'data', 'don-cards.json')
 const FOREIGN_PRINTS_FILE = join(ROOT, 'data', 'foreign-prints.json')
+const EXTRA_PRINTS_FILE = join(ROOT, 'data', 'extra-prints.json')
 const ARTISTS_FILE = join(ROOT, 'data', 'artists.json')
 
 export interface Reject {
@@ -314,7 +315,16 @@ async function main(): Promise<void> {
   for (const error of foreign.errors)
     console.log(`invalid foreign print  ${error}`)
   validCount += foreign.cards.length
-  const merged = addDonCards(addDonCards(bySet, don.cards), foreign.cards)
+  // English prints out of the list (TCGplayer), built the same way.
+  const extra = existsSync(EXTRA_PRINTS_FILE)
+    ? extraPrints(JSON.parse(await readFile(EXTRA_PRINTS_FILE, 'utf8')), bySet)
+    : { cards: [], errors: [] }
+  for (const error of extra.errors) console.log(`invalid extra print  ${error}`)
+  validCount += extra.cards.length
+  const merged = addDonCards(
+    addDonCards(addDonCards(bySet, don.cards), foreign.cards),
+    extra.cards,
+  )
   for (const [set, cards] of merged) {
     const { cards: withArtists, matched } = applyArtists(cards, artists)
     for (const id of matched) artistsMatched.add(id)
@@ -325,13 +335,14 @@ async function main(): Promise<void> {
   )
   for (const id of artistsUnmatched) console.log(`unmatched artists  ${id}`)
   console.log(
-    `${validCount} valid cards in ${NORMALIZED_DIR} (${don.cards.length} DON!!, ${foreign.cards.length} other languages), ${rejectCount} rejected${rejectCount ? ` (see ${REJECTS_DIR})` : ''}, ${corrections.length - pending.size} corrected, ${artistsMatched.size} with illustrators`,
+    `${validCount} valid cards in ${NORMALIZED_DIR} (${don.cards.length} DON!!, ${foreign.cards.length} other languages, ${extra.cards.length} out of the list), ${rejectCount} rejected${rejectCount ? ` (see ${REJECTS_DIR})` : ''}, ${corrections.length - pending.size} corrected, ${artistsMatched.size} with illustrators`,
   )
   if (
     rejectCount > 0 ||
     pending.size > 0 ||
     don.errors.length > 0 ||
     foreign.errors.length > 0 ||
+    extra.errors.length > 0 ||
     artistsUnmatched.length > 0
   ) {
     process.exitCode = 1

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { foreignPrints } from '../../scripts/foreign-prints'
+import { extraPrints, foreignPrints } from '../../scripts/foreign-prints'
 import { type CardInput, CardInputSchema } from '../../shared/schemas/card'
 
 const base = CardInputSchema.parse({
@@ -73,6 +73,49 @@ describe('foreignPrints', () => {
       expect.stringMatching(/^entry 0: id /),
       'OP06-118_p2-FR: listed twice or already a print of the list',
       'OP07-001_p1-JP: no base print OP07-001',
+    ])
+  })
+})
+
+describe('extraPrints', () => {
+  const extra = (fields: object = {}) => ({
+    id: 'OP06-118_r1',
+    specialRarities: [],
+    obtainedFrom: ['Judge Pack Vol. 3'],
+    artists: ['Tanaka Kenichi'],
+    imageUrl:
+      'https://tcgplayer-cdn.tcgplayer.com/product/686406_in_1000x1000.jpg',
+    sourceUrl: 'https://www.tcgplayer.com/product/686406',
+    ...fields,
+  })
+
+  it('builds an English print with its illustrators on its base print', () => {
+    const { cards, errors } = extraPrints([extra()], bySet)
+    expect(errors).toEqual([])
+    expect(cards).toEqual([
+      {
+        ...base,
+        artVariant: 'r1',
+        specialRarities: ['TESTING'],
+        language: 'EN',
+        artists: ['Tanaka Kenichi'],
+        obtainedFrom: ['Judge Pack Vol. 3'],
+        imageUrl: extra().imageUrl,
+        sourceUrl: extra().sourceUrl,
+        source: 'MANUAL',
+      },
+    ])
+  })
+
+  it('rejects a language suffix and a print of the list', () => {
+    const { cards, errors } = extraPrints(
+      [extra({ id: 'OP06-118_p3-FR' }), extra({ id: 'OP06-118_p2' })],
+      bySet,
+    )
+    expect(cards).toEqual([])
+    expect(errors).toEqual([
+      expect.stringMatching(/^entry 0: id /),
+      'OP06-118_p2: listed twice or already a print of the list',
     ])
   })
 })

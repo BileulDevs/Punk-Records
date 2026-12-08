@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
 import { webpTasks } from '../../scripts/convert-webp'
-import { saveAsWebp, toWebp, webpArgs } from '../../scripts/webp'
+import { saveAsWebp, TCG_CARD_WEBP, toWebp, webpArgs } from '../../scripts/webp'
 
 describe('webpArgs', () => {
   it('caps the width without enlarging, and drops the metadata', () => {
@@ -18,6 +18,12 @@ describe('webpArgs', () => {
 
   it('keeps the size without a width', () => {
     expect(webpArgs('a.png', 'a.webp', { quality: 80 })).not.toContain('-vf')
+  })
+
+  it('rounds the corners after the resize, in one filter chain', () => {
+    const args = webpArgs('a.jpg', 'a.webp', TCG_CARD_WEBP)
+    const chain = args[args.indexOf('-vf') + 1]!
+    expect(chain).toMatch(/^scale=w='min\(600,iw\)':h=-1,format=rgba,geq=/)
   })
 })
 
@@ -80,6 +86,24 @@ describe.skipIf(!hasFfmpeg)('toWebp', async () => {
     await toWebp(png, join(dir, 'small.webp'), { width: 300, quality: 75 })
     expect(width(join(dir, 'small.webp'))).toBe('300')
     expect(existsSync(png)).toBe(true)
+  })
+
+  it('makes the corners transparent and keeps the middle opaque', async () => {
+    const jpg = join(dir, 'tcg.jpg')
+    execFileSync('ffmpeg', [
+      ...['-v', 'error', '-f', 'lavfi', '-i', 'color=white:size=600x838'],
+      ...['-frames:v', '1', jpg],
+    ])
+    await toWebp(jpg, join(dir, 'tcg.webp'), TCG_CARD_WEBP)
+    const alpha = execFileSync('ffmpeg', [
+      ...['-v', 'error', '-i', join(dir, 'tcg.webp')],
+      ...['-vf', 'alphaextract', '-f', 'rawvideo', '-pix_fmt', 'gray', '-'],
+    ])
+    const at = (x: number, y: number) => alpha[y * 600 + x]
+    expect([at(0, 0), at(599, 0), at(0, 837), at(599, 837)]).toEqual([
+      0, 0, 0, 0,
+    ])
+    expect([at(300, 0), at(0, 400), at(300, 419)]).toEqual([255, 255, 255])
   })
 
   it('fails on a file that is not an image, leaving nothing behind', async () => {

@@ -152,6 +152,26 @@ Certaines TR ne sortent que dans une langue : le site français, le japonais (re
 - **Images** : PNG pour les sites japonais et chinois, WebP pour le français, toutes réencodées en WebP de 600 px comme les autres (`OP06-118_p2-FR.webp`).
 - Une entrée invalide, en double, déjà présente dans la liste ou sans impression de base est signalée (`invalid foreign print`) et fait échouer la commande.
 
+## Impressions hors liste
+
+La liste anglaise ne contient pas les promos (Judge Packs, Regionals, Championship, Illustration Box…), les cartes à tampon des avant-premières (« Release Event », « Pre-Release ») ni certains decks. Ces impressions sont reprises de TCGplayer dans [`data/extra-prints.json`](../data/extra-prints.json), versionné, sur le modèle des impressions d'autres langues :
+
+```json
+{
+  "id": "OP15-079_r1",
+  "specialRarities": [],
+  "obtainedFrom": ["OP15-EB04: Adventure on Kami's Island Release Event Cards"],
+  "artists": ["Tanaka Kenichi"],
+  "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/686406_in_1000x1000.jpg",
+  "sourceUrl": "https://www.tcgplayer.com/product/686406"
+}
+```
+
+- **Identifiant** : numéro et variante, sans langue (la carte est anglaise) : `_r` pour la même illustration qu'une impression existante avec un tampon ou une autre finition, `_p` pour une autre illustration, numérotés après les variantes de la liste. Un futur identifiant officiel identique ferait échouer `npm run normalize` (`already a print of the list`) : il faudra alors renuméroter l'entrée.
+- **Le reste** est copié de l'impression de base comme pour les autres langues ; `artists` et `obtainedFrom` (le produit TCGplayer) sont propres à l'entrée, `language` vaut `EN`, `source` `MANUAL`.
+- **Images** : `npm run images` les télécharge depuis TCGplayer et rend leurs coins transparents (TCGplayer les remplit de blanc), avec l'arrondi des images officielles. Le lien de la fiche mène à TCGplayer.
+- Le rapprochement avec nos impressions (comparaison des images) et les cas à vérifier à la main sont dans [extra-prints-review.md](extra-prints-review.md).
+
 ## Corrections manuelles
 
 La liste officielle contient quelques erreurs. Elles sont corrigées dans [`data/corrections.json`](../data/corrections.json), versionné, et appliquées par `npm run normalize` :

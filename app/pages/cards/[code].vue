@@ -102,7 +102,13 @@ usePageSeo(() => {
                   rel="noopener noreferrer"
                   class="link text-xs text-muted"
                 >
-                  {{ $t('card.officialList') }}
+                  {{
+                    $t(
+                      card.sourceUrl.startsWith('https://www.tcgplayer.com/')
+                        ? 'card.tcgplayer'
+                        : 'card.officialList',
+                    )
+                  }}
                 </a>
               </p>
             </div>
