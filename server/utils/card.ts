@@ -210,11 +210,16 @@ export function cardOrderBy(
   return sort === 'id' ? [first] : [first, { id: 'asc' }]
 }
 
-/** One page of prints matching the list query: GET /api/cards and /api/sets/:code/cards. */
+/**
+ * One page of prints matching the list query: GET /api/cards and /api/sets/:code/cards;
+ * extra narrows it further (the pack of an event).
+ */
 export async function listCards(
   query: CardListQuery,
+  extra?: Prisma.CardWhereInput,
 ): Promise<CardListResponse> {
-  const where = await cardWhere(query)
+  const base = await cardWhere(query)
+  const where = extra ? { AND: [base, extra] } : base
   const [rows, total] = await prisma.$transaction([
     prisma.card.findMany({
       where,

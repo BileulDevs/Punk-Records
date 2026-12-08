@@ -11,6 +11,8 @@ import type { FetchError } from 'ofetch'
 const route = useRoute()
 const code = computed(() => String(route.params.code))
 const page = computed(() => queryValue(route.query, 'page') || '1')
+// The pack shown, for an event with packs (?pack=Tournament Pack Vol.1); all when none.
+const pack = computed(() => queryValue(route.query, 'pack'))
 const path = computed(() => `/api/events/${encodeURIComponent(code.value)}`)
 
 const [{ data: found, error }, { data: cards, error: cardsError, status }] =
@@ -18,7 +20,12 @@ const [{ data: found, error }, { data: cards, error: cardsError, status }] =
     useFetch<EventResponse>(path),
     useFetch<CardListResponse, FetchError<ApiErrorBody>>(
       () => `${path.value}/cards`,
-      { query: computed(() => ({ page: page.value })) },
+      {
+        query: computed(() => ({
+          page: page.value,
+          ...(pack.value && { pack: pack.value }),
+        })),
+      },
     ),
   ])
 const { t } = useI18n()
@@ -46,6 +53,30 @@ const season = computed(() =>
 const fullLabel = computed(() =>
   [label.value.title, season.value].filter(Boolean).join(' · '),
 )
+
+const packList = useTemplateRef<HTMLElement>('packTabs')
+const tabs = useDragScroll(packList)
+const { grabbing, free, canPrev, canNext } = tabs
+const arrows = computed(() => [
+  {
+    direction: -1 as const,
+    icon: '←',
+    label: t('event.previousPacks'),
+    enabled: canPrev.value,
+  },
+  {
+    direction: 1 as const,
+    icon: '→',
+    label: t('event.nextPacks'),
+    enabled: canNext.value,
+  },
+])
+// Opened on a pack far down the list (a shared link): its tab is scrolled into view.
+onMounted(() => {
+  const list = packList.value
+  const active = list?.querySelector<HTMLElement>('[aria-current="page"]')
+  if (list && active) list.scrollLeft = active.offsetLeft - list.offsetLeft
+})
 
 usePageSeo(() => ({
   title: label.value.championship
@@ -133,6 +164,70 @@ usePageSeo(() => ({
           </NuxtLink>
         </div>
       </header>
+
+      <!-- An event with packs (the store prizes): one tab per pack, all of them first. -->
+      <!-- Grabbed and flung with the mouse, swiped on touch, stepped with the arrows. -->
+      <nav
+        v-if="found.packs.length"
+        :aria-label="$t('event.packsLabel')"
+        class="flex items-center gap-3 border-b border-line"
+      >
+        <button
+          v-for="arrow in arrows"
+          :key="arrow.direction"
+          type="button"
+          class="hidden size-8 shrink-0 items-center justify-center rounded-full border border-line-strong text-xs transition-[border-color,background-color,color,opacity] hover:border-yolk hover:bg-yolk hover:text-on-yolk disabled:pointer-events-none disabled:opacity-30 sm:flex"
+          :class="arrow.direction === 1 && 'order-last'"
+          :disabled="!arrow.enabled"
+          :aria-label="arrow.label"
+          aria-controls="event-packs"
+          @click="tabs.step(arrow.direction)"
+        >
+          <span aria-hidden="true">{{ arrow.icon }}</span>
+        </button>
+        <ul
+          id="event-packs"
+          ref="packTabs"
+          class="flex min-w-0 flex-1 gap-8 overflow-x-auto overflow-y-hidden font-mono text-xs whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          :class="[
+            grabbing ? 'cursor-grabbing select-none' : 'cursor-grab',
+            { 'snap-x snap-mandatory': !free },
+          ]"
+          v-on="tabs.listeners"
+          @click.capture="tabs.onClickCapture"
+        >
+          <li
+            v-for="tab in [
+              {
+                name: null,
+                label: $t('event.allPacks'),
+                count: found.cardCount,
+              },
+              ...found.packs.map((p) => ({
+                ...p,
+                label: p.name,
+                count: p.cardCount,
+              })),
+            ]"
+            :key="tab.name ?? ''"
+            class="shrink-0 snap-start"
+          >
+            <NuxtLink
+              :to="{ query: tab.name ? { pack: tab.name } : {} }"
+              class="flex items-center gap-2 border-b-2 py-4 transition-colors hover:text-shell"
+              :class="
+                (pack || null) === tab.name
+                  ? 'border-yolk text-shell'
+                  : 'border-transparent text-muted'
+              "
+              :aria-current="(pack || null) === tab.name ? 'page' : undefined"
+            >
+              {{ tab.label }}
+              <span class="text-faint">{{ number(tab.count) }}</span>
+            </NuxtLink>
+          </li>
+        </ul>
+      </nav>
 
       <CardResults
         :list="cards"

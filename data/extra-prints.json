@@ -66,7 +66,7 @@
     "artists": ["Hashimoto Q"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/607976_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/607976",
-    "events": ["TP"]
+    "events": ["SP"]
   },
   {
     "id": "EB01-023_r1",
@@ -257,7 +257,7 @@
     "artists": ["KISUKE"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/708448_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/708448",
-    "events": ["TP"]
+    "events": ["SP"]
   },
   {
     "id": "EB04-023_p2",
@@ -624,7 +624,7 @@
     "artists": ["Nijihayashi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/503020_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/503020",
-    "events": ["SC"]
+    "events": ["SP"]
   },
   {
     "id": "OP01-021_p4",
@@ -633,7 +633,7 @@
     "artists": ["DAI-XT."],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/483153_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/483153",
-    "events": ["TP"]
+    "events": ["SP"]
   },
   {
     "id": "OP01-021_p5",
@@ -660,7 +660,7 @@
     "artists": ["touge369"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/483156_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/483156",
-    "events": ["TP"]
+    "events": ["SP"]
   },
   {
     "id": "OP01-035_r1",
@@ -822,7 +822,7 @@
     "artists": ["Misa Matoki"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/510707_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/510707",
-    "events": ["SC"]
+    "events": ["SP"]
   },
   {
     "id": "OP01-093_p2",
@@ -865,7 +865,7 @@
     "artists": ["BISAI"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/503019_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/503019",
-    "events": ["SC"]
+    "events": ["SP"]
   },
   {
     "id": "OP01-114_p1",
@@ -984,7 +984,7 @@
     "artists": ["HISASHI HUJIWARA"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/510712_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/510712",
-    "events": ["SC"]
+    "events": ["SP"]
   },
   {
     "id": "OP02-008_p1",
@@ -1139,7 +1139,7 @@
     "artists": ["kito"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/503018_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/503018",
-    "events": ["SC"]
+    "events": ["SP"]
   },
   {
     "id": "OP02-035_r1",
@@ -1740,7 +1740,7 @@
     "artists": ["Morechand"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/503017_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/503017",
-    "events": ["SC"]
+    "events": ["SP"]
   },
   {
     "id": "OP02-108_r3",
@@ -2053,7 +2053,7 @@
     "artists": ["Koushi Rokushiro"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/510718_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/510718",
-    "events": ["SC"]
+    "events": ["SP"]
   },
   {
     "id": "OP03-032_r1",
@@ -2618,7 +2618,7 @@
     "artists": ["BISAI"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/510722_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/510722",
-    "events": ["SC"]
+    "events": ["SP"]
   },
   {
     "id": "OP03-093_r1",
@@ -2675,7 +2675,7 @@
     "artists": ["Studio Vigor Co.,Ltd"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/510726_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/510726",
-    "events": ["SC"]
+    "events": ["SP"]
   },
   {
     "id": "OP03-102_r1",
@@ -4969,7 +4969,7 @@
     "artists": ["Sunohara"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/607977_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/607977",
-    "events": ["TP"]
+    "events": ["SP"]
   },
   {
     "id": "OP06-048_r1",
@@ -5131,7 +5131,7 @@
     "artists": ["Katsuo Tadano"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/607978_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/607978",
-    "events": ["TP"]
+    "events": ["SP"]
   },
   {
     "id": "OP06-078_r2",
@@ -6011,7 +6011,7 @@
     "artists": ["SHINRA AGENCY Co. Ltd."],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/607979_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/607979",
-    "events": ["TP"]
+    "events": ["SP"]
   },
   {
     "id": "OP07-081_r1",
@@ -7946,7 +7946,7 @@
     "artists": ["KISUKE"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/722631_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/722631",
-    "events": ["TP"]
+    "events": ["SP"]
   },
   {
     "id": "OP09-099_r4",
@@ -10599,7 +10599,7 @@
     "artists": ["otton"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/722640_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/722640",
-    "events": ["TP"]
+    "events": ["SP"]
   },
   {
     "id": "OP13-040_p3",
@@ -11421,7 +11421,7 @@
     "artists": ["Sunohara"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/708450_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/708450",
-    "events": ["TP"]
+    "events": ["SP"]
   },
   {
     "id": "OP14-023_p2",
@@ -11857,7 +11857,7 @@
     "artists": ["NAKAJIMA"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/708452_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/708452",
-    "events": ["TP"]
+    "events": ["SP"]
   },
   {
     "id": "OP14-087_p2",
@@ -11866,7 +11866,7 @@
     "artists": ["NAKAJIMA"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/708453_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/708453",
-    "events": ["TP"]
+    "events": ["SP"]
   },
   {
     "id": "OP14-088_r1",
@@ -11979,7 +11979,7 @@
     "artists": ["SHIE NANAHARA"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/708457_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/708457",
-    "events": ["TP"]
+    "events": ["SP"]
   },
   {
     "id": "OP14-105_p2",
@@ -12563,7 +12563,7 @@
     "artists": ["COGA"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/722634_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/722634",
-    "events": ["TP"]
+    "events": ["SP"]
   },
   {
     "id": "OP15-066_p2",
@@ -13921,7 +13921,7 @@
     "artists": ["Nijihayashi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/503023_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/503023",
-    "events": ["SC"]
+    "events": ["SP"]
   },
   {
     "id": "P-001_r1",
@@ -13975,7 +13975,7 @@
     "artists": ["Nijihayashi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/510733_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/510733",
-    "events": ["SC"]
+    "events": ["SP"]
   },
   {
     "id": "P-003_r1",
@@ -14991,7 +14991,7 @@
     "artists": ["Koushi Rokushiro"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/497000_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/497000",
-    "events": ["TP"]
+    "events": ["SP"]
   },
   {
     "id": "ST01-007_p7",
@@ -15289,7 +15289,7 @@
     "artists": ["Nijihayashi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/497002_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/497002",
-    "events": ["TP"]
+    "events": ["SP"]
   },
   {
     "id": "ST02-007_p5",
@@ -15559,7 +15559,7 @@
     "artists": ["touge369"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/503022_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/503022",
-    "events": ["SC"]
+    "events": ["SP"]
   },
   {
     "id": "ST03-005_p6",
@@ -15596,7 +15596,7 @@
     "artists": ["kankurou"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/497004_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/497004",
-    "events": ["TP"]
+    "events": ["SP"]
   },
   {
     "id": "ST03-007_r2",
@@ -16022,7 +16022,7 @@
     "artists": ["Suemi Jun"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/497006_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/497006",
-    "events": ["TP"]
+    "events": ["SP"]
   },
   {
     "id": "ST04-010_p3",
@@ -16050,7 +16050,7 @@
     "artists": ["Koushi Rokushiro"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/483160_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/483160",
-    "events": ["TP"]
+    "events": ["SP"]
   },
   {
     "id": "ST04-011_r2",
@@ -16142,7 +16142,7 @@
     "artists": ["BISAI"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/510728_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/510728",
-    "events": ["SC"]
+    "events": ["SP"]
   },
   {
     "id": "ST06-002_r1",
@@ -16481,7 +16481,7 @@
     "artists": ["Studio Vigor Co., Ltd."],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/722637_in_1000x1000.jpg",
     "sourceUrl": "https://www.tcgplayer.com/product/722637",
-    "events": ["TP"]
+    "events": ["SP"]
   },
   {
     "id": "ST15-004_p2",

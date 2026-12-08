@@ -264,7 +264,7 @@ La liste est tenue dans `data/products.json` (voir [card-data.md](card-data.md#p
 
 ## `GET /api/events`
 
-Les événements (saisons de championnat et séries de tournois : `CS-2024`, `TP`), triés par code, sans pagination :
+Les événements (saisons de championnat et séries de tournois : `CS-2024`, `SP`), triés par code, sans pagination :
 
 ```json
 [
@@ -276,7 +276,8 @@ Les événements (saisons de championnat et séries de tournois : `CS-2024`, `TP
     "state": "ongoing",
     "location": null,
     "cardCount": 19,
-    "image": "/images/events/CS-26-27-S2.webp"
+    "image": "/images/events/CS-26-27-S2.webp",
+    "packs": []
   }
 ]
 ```
@@ -285,9 +286,10 @@ Les événements (saisons de championnat et séries de tournois : `CS-2024`, `TP
 - `state` : `upcoming`, `ongoing` (de `startDate` à `endDate` inclus) ou `ended`, calculé au jour de la requête, jamais stocké ; `null` si une date manque ;
 - `location` : lieu de l'événement ; `null` pour une saison jouée en plusieurs lieux ;
 - `cardCount` : impressions liées à l'événement, variantes comprises. Elles restent dans le set de leur numéro (voir [card-data.md](card-data.md#événements)) ;
-- `image` : chemin de l'affiche officielle, téléchargée par `npm run set-images` ; `null` si elle manque.
+- `image` : chemin de l'affiche officielle, téléchargée par `npm run set-images` ; `null` si elle manque ;
+- `packs` : ses packs, affichés en onglets sur sa page (`[{ "name": "Tournament Pack Vol.1", "cardCount": 5 }]`) ; vide pour un événement affiché d'un bloc.
 
-`GET /api/events/:code` renvoie un événement au même format (404 s'il n'existe pas, 400 si le code est mal formé) ; `GET /api/events/:code/cards` ses impressions, avec la pagination, les filtres, la recherche et le tri de `GET /api/cards` (un paramètre `event` est ignoré).
+`GET /api/events/:code` renvoie un événement au même format (404 s'il n'existe pas, 400 si le code est mal formé) ; `GET /api/events/:code/cards` ses impressions, avec la pagination, les filtres, la recherche et le tri de `GET /api/cards` (un paramètre `event` est ignoré) ; `pack=<nom>` n'en garde que les impressions d'un de ses packs (400 pour un pack qu'il n'a pas).
 
 ## `GET /api/traits` et `GET /api/artists`
 

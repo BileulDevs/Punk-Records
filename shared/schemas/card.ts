@@ -260,6 +260,8 @@ export interface EventResponse {
   cardCount: number
   /** Official poster, "/images/events/CS-2024.webp"; null if not downloaded. */
   image: string | null
+  /** Its packs, shown as tabs on its page, with their prints; empty when shown as one list. */
+  packs: { name: string; cardCount: number }[]
 }
 
 /** A set as the API returns it: GET /api/sets and /api/sets/:code. */

@@ -30,6 +30,21 @@ describe('EventsSchema', () => {
     ).toBe(false)
   })
 
+  it('accepts packs, each named once and taken from at least one source', () => {
+    const pack = { name: 'Vol.1', from: ['Tournament Pack Vol.1'] }
+    expect(EventsSchema.safeParse([{ ...event, packs: [pack] }]).success).toBe(
+      true,
+    )
+    expect(
+      EventsSchema.safeParse([{ ...event, packs: [pack, pack] }]).success,
+    ).toBe(false)
+    expect(
+      EventsSchema.safeParse([
+        { ...event, packs: [{ name: 'Vol.1', from: [] }] },
+      ]).success,
+    ).toBe(false)
+  })
+
   it('reads no event from a missing file', async () => {
     const missing = fileURLToPath(new URL('./no-events.json', import.meta.url))
     expect(await readEvents(missing)).toEqual([])

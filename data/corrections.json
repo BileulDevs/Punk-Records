@@ -1550,8 +1550,8 @@
   {
     "code": "EB01-015",
     "artVariant": "p1",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "EB01-048",
@@ -1562,38 +1562,38 @@
   {
     "code": "EB02-019",
     "artVariant": "p1",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "EB02-055",
     "artVariant": "p1",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "OP01-021",
     "artVariant": "p2",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "OP01-033",
     "artVariant": "p1",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "OP01-035",
     "artVariant": "p1",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "OP01-041",
     "artVariant": "p1",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "OP01-070",
@@ -1604,62 +1604,62 @@
   {
     "code": "OP03-033",
     "artVariant": "p1",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "OP03-044",
     "artVariant": "p1",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "OP03-088",
     "artVariant": "p1",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "OP03-112",
     "artVariant": "p3",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "OP03-116",
     "artVariant": "p1",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "OP04-010",
     "artVariant": "p1",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "OP04-092",
     "artVariant": "p1",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "OP05-037",
     "artVariant": "p1",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "OP05-106",
     "artVariant": "p1",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "OP06-051",
     "artVariant": "p1",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "OP06-069",
@@ -1682,20 +1682,20 @@
   {
     "code": "OP07-053",
     "artVariant": "p1",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "OP07-100",
     "artVariant": "p1",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "OP08-062",
     "artVariant": "p1",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "OP08-067",
@@ -1712,8 +1712,8 @@
   {
     "code": "OP08-110",
     "artVariant": "p2",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "OP09-002",
@@ -1724,8 +1724,8 @@
   {
     "code": "OP09-011",
     "artVariant": "p1",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "OP09-069",
@@ -1736,8 +1736,8 @@
   {
     "code": "OP09-108",
     "artVariant": "p1",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "OP10-005",
@@ -1778,8 +1778,8 @@
   {
     "code": "OP12-028",
     "artVariant": "p1",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "OP12-031",
@@ -1790,146 +1790,146 @@
   {
     "code": "OP12-062",
     "artVariant": "p1",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "OP12-093",
     "artVariant": "p1",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "OP12-112",
     "artVariant": "p2",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "P-006",
     "artVariant": null,
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "P-007",
     "artVariant": null,
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "P-008",
     "artVariant": null,
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "P-009",
     "artVariant": null,
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "P-010",
     "artVariant": null,
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "P-017",
     "artVariant": "p1",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "P-019",
     "artVariant": "p1",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "P-101",
     "artVariant": null,
-    "fields": { "events": ["STT"] },
-    "reason": "Tournament print: event STT."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "P-101",
     "artVariant": "p1",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "P-102",
     "artVariant": null,
-    "fields": { "events": ["STT"] },
-    "reason": "Tournament print: event STT."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "P-102",
     "artVariant": "p1",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "P-103",
     "artVariant": null,
-    "fields": { "events": ["STT"] },
-    "reason": "Tournament print: event STT."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "P-103",
     "artVariant": "p1",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "P-104",
     "artVariant": null,
-    "fields": { "events": ["STT"] },
-    "reason": "Tournament print: event STT."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "P-104",
     "artVariant": "p1",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "P-105",
     "artVariant": null,
-    "fields": { "events": ["STT"] },
-    "reason": "Tournament print: event STT."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "P-105",
     "artVariant": "p2",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "P-106",
     "artVariant": null,
-    "fields": { "events": ["STT"] },
-    "reason": "Tournament print: event STT."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "P-106",
     "artVariant": "p1",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "P-107",
     "artVariant": null,
-    "fields": { "events": ["STT"] },
-    "reason": "Tournament print: event STT."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "P-117",
     "artVariant": null,
-    "fields": { "events": ["STT"] },
-    "reason": "Tournament print: event STT."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "P-152",
@@ -1952,80 +1952,80 @@
   {
     "code": "ST01-007",
     "artVariant": "p2",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "ST01-011",
     "artVariant": "p2",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "ST01-012",
     "artVariant": "p4",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "ST02-007",
     "artVariant": "p1",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "ST02-013",
     "artVariant": "p1",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "ST03-003",
     "artVariant": "p1",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "ST03-005",
     "artVariant": "p1",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "ST03-007",
     "artVariant": "p1",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "ST04-003",
     "artVariant": "p2",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "ST04-010",
     "artVariant": "p1",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "ST04-011",
     "artVariant": "p1",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "ST06-006",
     "artVariant": "p1",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "ST10-008",
     "artVariant": "p1",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "ST12-008",
@@ -2042,8 +2042,8 @@
   {
     "code": "ST19-002",
     "artVariant": "p1",
-    "fields": { "events": ["TP"] },
-    "reason": "Tournament print: event TP."
+    "fields": { "events": ["SP"] },
+    "reason": "Store prize: event SP."
   },
   {
     "code": "ST01-012",

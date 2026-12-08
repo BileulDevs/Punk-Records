@@ -42,7 +42,7 @@ Le modèle Prisma ([`prisma/schema.prisma`](../prisma/schema.prisma)) a trois ta
 
 - **`CardSet`** : un set par code (`OP-01`, `P`, `TR`…), avec son nom de produit.
 - **`Card`** : une ligne par impression, rattachée à son set. Les champs reprennent ceux du schéma Zod ci-dessous ; `type`, `colors` et `source` sont des enums PostgreSQL, `effects` est en JSON.
-- **`Event`** : un événement par code (`CS-2024`, `TP`), lié à ses impressions (plusieurs à plusieurs ; voir [Événements](#événements)).
+- **`Event`** : un événement par code (`CS-2024`, `SP`), lié à ses impressions (plusieurs à plusieurs ; voir [Événements](#événements)).
 
 La clé primaire d'une carte est son **identifiant** (`id` = `OP01-001`, `OP01-001_p1`), le numéro suivi de notre variante (voir plus haut). Un identifiant ajouté à la main dans `corrections.json` ou `artists.json` reste celui de la [liste anglaise](https://en.onepiece-cardgame.com/cardlist/), qui peut différer du nôtre : les autres versions du site (française, japonaise) numérotent aussi autrement (le Chopper manga est `EB01-006_p2` en anglais, `EB01-006_p1` en français). Elle est à côté de `code` et `artVariant` : une contrainte unique sur `(code, artVariant)` laisserait passer deux impressions de base, puisque PostgreSQL considère deux `null` comme différents. La colonne `searchName` sert à la recherche `q` : le nom en minuscules, sans accents ni ponctuation (`searchKey` dans [`shared/search.ts`](../shared/search.ts)). L'import la calcule ; elle n'est pas renvoyée par l'API. Il n'y a pas de champ `verified` : il servait à relire les cartes issues de l'OCR, abandonné en v1.
 
@@ -187,16 +187,16 @@ Une carte dont la liste n'a aucune impression (un nouveau numéro, comme les pro
 Une saison de championnat est un **événement**, pas un set : ses récompenses (régionaux, finales, trophées) et ses packs (Event Pack, Celebration Pack…) restent dans le set de leur numéro (`OP07-109_p6` est dans `OP-07`), et sont en plus liés à l'événement. Une série de tournois en est un aussi : ses Tournament Packs, ses récompenses de boutique… Événements actuels :
 
 - saisons de championnat : `CS-2023`, `CS-2024`, `CS-25-26-S1`, `CS-25-26-S2`, `CS-26-27-S1`, `CS-26-27-S2`, affichées par leurs années et leur saison (« 2025-2026 », « Saison 1 ») ;
-- séries de tournois : `TP` (Tournament Packs), `FFC` (Flame-Flame Fruit Coliseum), `AT-1`, `AT-2`, `AT-3` (Anniversary Tournaments), `SC` (Store Championships), `TC` (Treasure Cups), `STT` (Store Tournaments), affichées par leur nom.
+- séries de tournois : `SP` (Store Prizes : Tournament Packs, Store Championships, Store Tournaments), `FFC` (Flame-Flame Fruit Coliseum), `AT-1`, `AT-2`, `AT-3` (Anniversary Tournaments), `TC` (Treasure Cups), affichées par leur nom.
 
 La page des sets les regroupe sous « Championnats & tournois », les saisons d'abord.
 
-- [`data/events.json`](../data/events.json), versionné, donne le code, le nom (`Championship -25-26 Season 1-`, au format des noms officiels), les dates (`startDate`, `endDate`, finales régionales comprises, absentes tant que le site officiel ne les publie pas en texte), le lieu (`location`, absent pour une saison jouée en plusieurs lieux) et l'affiche officielle de chaque événement ; son état (à venir, en cours, terminé) n'est pas stocké : l'API le calcule depuis les dates ; `crop` (`largeur:hauteur:x:y`, ffmpeg) retire son cadre. `npm run set-images` télécharge l'affiche dans `data/images/events/` (`/images/events/CS-2024.webp`).
+- [`data/events.json`](../data/events.json), versionné, donne le code, le nom (`Championship -25-26 Season 1-`, au format des noms officiels), les dates (`startDate`, `endDate`, finales régionales comprises, absentes tant que le site officiel ne les publie pas en texte), le lieu (`location`, absent pour une saison jouée en plusieurs lieux) et l'affiche officielle de chaque événement, et ses `packs` facultatifs : `{ "name", "from" }`, un onglet par pack sur sa page, qui regroupe ses cartes dont `obtainedFrom` cite un des noms de `from` (le pack et son pack de vainqueur) ; son état (à venir, en cours, terminé) n'est pas stocké : l'API le calcule depuis les dates ; `crop` (`largeur:hauteur:x:y`, ffmpeg) retire son cadre. `npm run set-images` télécharge l'affiche dans `data/images/events/` (`/images/events/CS-2024.webp`).
 - **Les événements d'une carte** sont écrits sur la carte : `"events": ["CS-2024"]` dans son entrée de `data/extra-prints.json` ou de `data/extra-cards.json`, et une correction `{ "events": ["CS-2024"] }` dans `data/corrections.json` pour une carte de la liste officielle (les Event Packs). Une impression ajoutée ne reprend jamais les événements de son impression de base.
 - `npm run normalize` échoue sur un code absent de `data/events.json` : une faute de frappe ne crée pas d'événement.
 - `npm run import` écrit les événements du fichier puis les lie aux cartes qui portent leur code : un tag retiré d'un fichier est retiré en base. Un événement retiré du fichier est gardé, comme tout ce que l'import ne supprime pas.
 
-Un nouvel événement s'ajoute dans `data/events.json` (le code suit `CS-AAAA` ou `CS-AA-AA-Sn` pour une saison, des majuscules pour une série : `TP`, `AT-1` ; l'affiche est facultative), puis ses cartes reçoivent son code.
+Un nouvel événement s'ajoute dans `data/events.json` (le code suit `CS-AAAA` ou `CS-AA-AA-Sn` pour une saison, des majuscules pour une série : `SP`, `AT-1` ; l'affiche est facultative), puis ses cartes reçoivent son code.
 
 ## Corrections manuelles
 

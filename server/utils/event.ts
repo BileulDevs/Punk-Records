@@ -11,8 +11,21 @@ const EVENT_SELECT = {
   startDate: true,
   endDate: true,
   location: true,
+  packs: true,
   _count: { select: { cards: true } },
 } as const
+
+/** A pack of an event (Event.packs): its tab name and the "obtainedFrom" of its cards. */
+export interface EventPack {
+  name: string
+  from: string[]
+}
+
+/** The event's own packs and their prints, besides its response. */
+export interface FoundEvent {
+  response: EventResponse
+  packs: EventPack[]
+}
 
 const day = (date: Date | null): string | null =>
   date?.toISOString().slice(0, 10) ?? null
@@ -25,25 +38,48 @@ function eventImage(code: string): string | null {
     : null
 }
 
-function toEventResponse(row: {
+/** Where clause of the prints of a pack of an event. */
+export function packWhere(code: string, pack: EventPack) {
+  return {
+    events: { some: { code } },
+    obtainedFrom: { hasSome: pack.from },
+  }
+}
+
+async function toFoundEvent(row: {
   code: string
   name: string
   startDate: Date | null
   endDate: Date | null
   location: string | null
+  packs: unknown
   _count: { cards: number }
-}): EventResponse {
+}): Promise<FoundEvent> {
   const startDate = day(row.startDate)
   const endDate = day(row.endDate)
+  // Written by npm run import from data/events.json, validated there.
+  const packs = row.packs as EventPack[]
+  const counts = await Promise.all(
+    packs.map((pack) =>
+      prisma.card.count({ where: packWhere(row.code, pack) }),
+    ),
+  )
   return {
-    code: row.code,
-    name: row.name,
-    startDate,
-    endDate,
-    state: eventState(startDate, endDate, day(new Date())!),
-    location: row.location,
-    cardCount: row._count.cards,
-    image: eventImage(row.code),
+    packs,
+    response: {
+      code: row.code,
+      name: row.name,
+      startDate,
+      endDate,
+      state: eventState(startDate, endDate, day(new Date())!),
+      location: row.location,
+      cardCount: row._count.cards,
+      image: eventImage(row.code),
+      packs: packs.map((pack, i) => ({
+        name: pack.name,
+        cardCount: counts[i]!,
+      })),
+    },
   }
 }
 
@@ -53,11 +89,11 @@ export async function listEvents(): Promise<EventResponse[]> {
     select: EVENT_SELECT,
     orderBy: { code: 'asc' },
   })
-  return rows.map(toEventResponse)
+  return (await Promise.all(rows.map(toFoundEvent))).map((e) => e.response)
 }
 
 /** The event named by the :code route parameter (400 if malformed), or a 404. */
-export async function getEventOr404(event: H3Event): Promise<EventResponse> {
+export async function getEventOr404(event: H3Event): Promise<FoundEvent> {
   const { code } = await getValidatedRouterParams(
     event,
     z.object({ code: EventCodeSchema }).parse,
@@ -69,5 +105,5 @@ export async function getEventOr404(event: H3Event): Promise<EventResponse> {
   if (!row) {
     throw createError({ statusCode: 404, message: `Event ${code} not found` })
   }
-  return toEventResponse(row)
+  return toFoundEvent(row)
 }

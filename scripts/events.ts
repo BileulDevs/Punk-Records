@@ -1,6 +1,7 @@
-// The events whose prizes and packs are cards (championship seasons), kept by hand in
-// data/events.json: code, name and poster of each. Their cards carry their code in "events"
-// (data/extra-prints.json, data/extra-cards.json, data/corrections.json); npm run normalize
+// The events whose prizes and packs are cards (championship seasons, tournament series),
+// kept by hand in data/events.json: code, name, dates, poster and packs of each. Their
+// cards carry their code in "events" (data/extra-prints.json, data/extra-cards.json,
+// data/corrections.json); npm run normalize
 // rejects an unknown code, npm run import links the cards to their events.
 import { existsSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
@@ -36,6 +37,22 @@ export const EventsSchema = z
             .regex(/^\d+:\d+:\d+:\d+$/, 'expected w:h:x:y')
             .optional(),
         })
+        .optional(),
+      /**
+       * Its packs, as tabs on its page: each named once, with the "obtainedFrom" values of its
+       * cards (a winner pack goes with its pack). Omitted for an event shown as one list.
+       */
+      packs: z
+        .array(
+          z.object({
+            name: z.string().min(1),
+            from: z.array(z.string().min(1)).min(1),
+          }),
+        )
+        .refine(
+          (packs) => new Set(packs.map((p) => p.name)).size === packs.length,
+          'each pack name once',
+        )
         .optional(),
     }),
   )

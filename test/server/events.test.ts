@@ -34,6 +34,10 @@ const CS_2023: EventResponse = {
   location: 'Tokyo',
   cardCount: 1,
   image: '/images/events/CS-2023.webp',
+  packs: [
+    { name: 'Paramount War', cardCount: 1 },
+    { name: 'Empty', cardCount: 0 },
+  ],
 }
 
 describe('GET /api/events', () => {
@@ -53,6 +57,20 @@ describe('GET /api/events', () => {
       ['OP02-024', 'OP-02', ['CS-2023']],
     ])
     expect((await fetch('/api/events/CS-1999/cards')).status).toBe(404)
+  })
+
+  it('lists the prints of one pack of an event', async () => {
+    const pack = await $fetch<CardListResponse>('/api/events/CS-2023/cards', {
+      query: { pack: 'Paramount War' },
+    })
+    expect(pack.data.map((c) => c.id)).toEqual(['OP02-024'])
+    const empty = await $fetch<CardListResponse>('/api/events/CS-2023/cards', {
+      query: { pack: 'Empty' },
+    })
+    expect(empty.meta.total).toBe(0)
+    expect((await fetch('/api/events/CS-2023/cards?pack=Unknown')).status).toBe(
+      400,
+    )
   })
 
   it('filters the catalog by event', async () => {

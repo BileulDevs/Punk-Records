@@ -466,6 +466,10 @@
       "ended": "Ended"
     },
     "season": "Season {n}",
-    "tournament": "Tournament"
+    "tournament": "Tournament",
+    "packsLabel": "Packs of the event",
+    "allPacks": "All",
+    "previousPacks": "Previous packs",
+    "nextPacks": "Next packs"
   }
 }

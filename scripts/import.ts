@@ -118,12 +118,20 @@ export async function linkEvents(
   }
   await prisma.$transaction(
     async (tx) => {
-      for (const { code, name, startDate, endDate, location } of events) {
+      for (const {
+        code,
+        name,
+        startDate,
+        endDate,
+        location,
+        packs,
+      } of events) {
         const fields = {
           name,
           startDate: startDate ? new Date(startDate) : null,
           endDate: endDate ? new Date(endDate) : null,
           location: location ?? null,
+          packs: packs ?? [],
         }
         const ids = [...tagged]
           .filter(([, codes]) => codes.includes(code))

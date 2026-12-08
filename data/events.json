@@ -92,19 +92,101 @@
     }
   },
   {
-    "code": "SC",
-    "name": "Store Championships"
-  },
-  {
-    "code": "STT",
-    "name": "Store Tournaments"
-  },
-  {
     "code": "TC",
     "name": "Treasure Cups"
   },
   {
-    "code": "TP",
-    "name": "Tournament Packs"
+    "code": "SP",
+    "name": "Store Prizes",
+    "packs": [
+      {
+        "name": "Tournament Pack Vol.1",
+        "from": ["Tournament Pack Vol.1"]
+      },
+      {
+        "name": "Tournament Pack Vol.2",
+        "from": ["Tournament Pack Vol.2", "Tournament Pack Vol. 2 – Winner"]
+      },
+      {
+        "name": "Tournament Pack Vol.3",
+        "from": ["Tournament Pack Vol.3", "Tournament Pack Vol. 3 – Winner"]
+      },
+      {
+        "name": "Store Championship 2023 Participation Pack Vol.1",
+        "from": ["Store Championship 2023 Participation Pack Vol.1"]
+      },
+      {
+        "name": "Tournament Pack Vol.4",
+        "from": ["Tournament Pack Vol.4"]
+      },
+      {
+        "name": "Store Championship Participation Pack Vol. 2",
+        "from": [
+          "Store Championship Participation Pack Vol. 2",
+          "Bentham – Store Championship Participation Pack Vol. 2",
+          "Store Championship Vol. 2 Winner"
+        ]
+      },
+      {
+        "name": "Store Championship Trophy Card",
+        "from": ["Store Championship Trophy Card"]
+      },
+      {
+        "name": "Tournament Pack Vol.5",
+        "from": ["Tournament Pack Vol.5"]
+      },
+      {
+        "name": "Tournament Pack Vol.6",
+        "from": ["Tournament Pack Vol.6"]
+      },
+      {
+        "name": "Tournament Pack Vol.7",
+        "from": ["Tournament Pack Vol.7"]
+      },
+      {
+        "name": "Tournament Pack 2024 Oct.-Dec.",
+        "from": ["Tournament Pack 2024 Oct.-Dec."]
+      },
+      {
+        "name": "Tournament Pack 2025 Vol. 1",
+        "from": ["Tournament Pack 2025 Vol. 1"]
+      },
+      {
+        "name": "Tournament Kit 2025 Vol.2",
+        "from": ["Tournament Kit 2025 Vol.2"]
+      },
+      {
+        "name": "Tournament Pack 2025 Vol. 3",
+        "from": ["Tournament Pack 2025 Vol. 3"]
+      },
+      {
+        "name": "Tournament Pack 2025 Vol. 4",
+        "from": ["Tournament Pack 2025 Vol. 4"]
+      },
+      {
+        "name": "Store Tournament 2025 Vol. 4",
+        "from": ["Store Tournament 2025 Vol. 4"]
+      },
+      {
+        "name": "Tournament Pack 2026 Vol. 1",
+        "from": ["Tournament Pack 2026 Vol. 1"]
+      },
+      {
+        "name": "Tournament Pack 2026 Vol. 2",
+        "from": ["Tournament Pack 2026 Vol. 2"]
+      },
+      {
+        "name": "Tournament Pack 2026 Vol. 3",
+        "from": [
+          "Tournament Pack 2026 Vol. 3",
+          "Mikita – Tournament Pack 2026 Vol. 3",
+          "Mikita – Winner Pack 2026 Vol. 3"
+        ]
+      },
+      {
+        "name": "Tournament Pack 2026 Vol. 4",
+        "from": ["Tournament Pack 2026 Vol. 4"]
+      }
+    ]
   }
 ]

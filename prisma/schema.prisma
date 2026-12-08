@@ -123,6 +123,9 @@ model Event {
   endDate   DateTime? @db.Date
   /// Where it takes place; null for a season played in many places.
   location  String?
+  /// Its packs, shown as tabs: [{ name, from }], from the "obtainedFrom" values of their
+  /// cards; empty for an event shown as one list.
+  packs     Json      @default("[]")
   cards     Card[]
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt

@@ -100,7 +100,7 @@ const CARD_FILTERS = [
   listQuery(
     'event',
     { type: 'string', pattern: '^[A-Z]+(-[A-Z0-9]+)*$' },
-    'Event codes: the prizes and packs of a championship season (CS-2024) or a tournament series (TP). Known events: GET /api/events.',
+    'Event codes: the prizes and packs of a championship season (CS-2024) or a tournament series (SP). Known events: GET /api/events.',
   ),
   listQuery('type', { enum: [...CARD_TYPES] }, 'Card types.'),
   listQuery(
@@ -176,7 +176,7 @@ const EVENT_PARAM = {
   name: 'code',
   in: 'path',
   required: true,
-  description: 'Event code, such as CS-2024, CS-25-26-S1 or TP.',
+  description: 'Event code, such as CS-2024, CS-25-26-S1 or SP.',
   schema: { type: 'string', pattern: '^[A-Z]+(-[A-Z0-9]+)*$' },
 }
 
@@ -400,6 +400,13 @@ export function openApiDocument(origin: string): Json {
             EVENT_PARAM,
             ...PAGINATION,
             ...CARD_FILTERS.filter((p) => p.name !== 'event'),
+            {
+              name: 'pack',
+              in: 'query',
+              description:
+                'Only the prints of this pack of the event (a name from its packs); 400 for a pack it does not have.',
+              schema: { type: 'string' },
+            },
           ],
           responses: {
             '200': {
@@ -658,6 +665,19 @@ export function openApiDocument(origin: string): Json {
               description:
                 'Path of the official poster, such as /images/events/CS-2024.webp; null if there is none.',
             },
+            packs: {
+              type: 'array',
+              description:
+                'Its packs, shown as tabs, with their prints (filter: ?pack=<name> on its cards); empty for an event shown as one list.',
+              items: {
+                type: 'object',
+                properties: {
+                  name: { type: 'string' },
+                  cardCount: { type: 'integer' },
+                },
+                required: ['name', 'cardCount'],
+              },
+            },
           },
           required: [
             'code',
@@ -668,6 +688,7 @@ export function openApiDocument(origin: string): Json {
             'location',
             'cardCount',
             'image',
+            'packs',
           ],
         },
         Product: {
