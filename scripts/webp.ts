@@ -14,6 +14,8 @@ export interface WebpOptions {
   quality: number
   /** Make the square corners transparent, as on the official images (TCGplayer fills them). */
   roundCorners?: boolean
+  /** ffmpeg crop "w:h:x:y", applied first (the frame around the event posters). */
+  crop?: string
 }
 
 /** Card images: one 600 px size, for the grids, the card page and the 3D viewer. */
@@ -38,18 +40,23 @@ const ROUND_CORNERS =
 export function webpArgs(
   input: string,
   output: string,
-  { width, quality, roundCorners }: WebpOptions,
+  { width, quality, roundCorners, crop }: WebpOptions,
 ): string[] {
   return [
     ...['-v', 'error', '-y', '-i', input],
-    ...filters(width, roundCorners),
+    ...filters(width, roundCorners, crop),
     ...['-map_metadata', '-1', '-c:v', 'libwebp', '-quality', String(quality)],
     ...['-f', 'webp', output],
   ]
 }
 
-function filters(width?: number, roundCorners?: boolean): string[] {
+function filters(
+  width?: number,
+  roundCorners?: boolean,
+  crop?: string,
+): string[] {
   const chain = [
+    ...(crop ? [`crop=${crop}`] : []),
     ...(width ? [`scale=w='min(${width},iw)':h=-1`] : []),
     ...(roundCorners ? [ROUND_CORNERS] : []),
   ]

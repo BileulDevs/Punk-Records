@@ -25,6 +25,17 @@ describe('webpArgs', () => {
     const chain = args[args.indexOf('-vf') + 1]!
     expect(chain).toMatch(/^scale=w='min\(600,iw\)':h=-1,format=rgba,geq=/)
   })
+
+  it('crops before the resize', () => {
+    const args = webpArgs('a.png', 'a.webp', {
+      width: 600,
+      quality: 80,
+      crop: '997:588:96:79',
+    })
+    expect(args[args.indexOf('-vf') + 1]).toBe(
+      "crop=997:588:96:79,scale=w='min(600,iw)':h=-1",
+    )
+  })
 })
 
 describe('webpTasks', () => {
