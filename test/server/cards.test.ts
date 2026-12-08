@@ -217,6 +217,9 @@ describe('GET /api/cards filters and sort', () => {
     ['q=gum gum', ['OP02-068']],
     ['q=im invincible', ['ST11-005']],
     ['q=a&type=Character&variant=none', ['OP01-006', 'OP01-037', 'EB01-023']],
+    ['q=OP01-00', ['OP01-001', 'OP01-001_p1', 'OP01-006', 'OP01-006_r1']],
+    ['q=op01-006_r1', ['OP01-006_r1']],
+    ['q=p-001', ['P-001']],
     [
       'costMin=3&costMax=4',
       ['ST11-005', 'EB01-023', 'EB01-023_p1', 'EB01-023_p2'],

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { sep } from 'node:path'
-import { imagesDir, imageTargets } from '../../scripts/images'
+import { imagesDir, imageTargets, webpOptionsFor } from '../../scripts/images'
+import { CARD_WEBP, TCG_CARD_WEBP } from '../../scripts/webp'
 
 const card = (code: string, artVariant: string | null, set: string) => ({
   code,
@@ -38,6 +39,18 @@ describe('imageTargets', () => {
       'ST11-005',
     ])
   })
+
+  it('fetches again an image on disk from another URL than its print', () => {
+    const [base, p1] = cards
+    const existing = new Set(['OP01-001.webp', 'OP01-001_p1.webp'])
+    const sources = {
+      'OP01-001': base!.imageUrl!,
+      'OP01-001_p1': 'https://example.com/old.png',
+    }
+    expect(
+      imageTargets([base!, p1!], existing, [], sources).map((t) => t.id),
+    ).toEqual(['OP01-001_p1'])
+  })
 })
 
 describe('imagesDir', () => {
@@ -47,5 +60,20 @@ describe('imagesDir', () => {
     expect(slash(imagesDir({ NUXT_IMAGES_DIR: '/srv/images' }))).toMatch(
       /\/srv\/images$/,
     )
+  })
+})
+
+describe('webpOptionsFor', () => {
+  it('rounds the corners of the TCGplayer images only', () => {
+    expect(
+      webpOptionsFor(
+        'https://tcgplayer-cdn.tcgplayer.com/product/686406_in_1000x1000.jpg',
+      ),
+    ).toBe(TCG_CARD_WEBP)
+    expect(
+      webpOptionsFor(
+        'https://en.onepiece-cardgame.com/images/cardlist/card/OP01-001.png',
+      ),
+    ).toBe(CARD_WEBP)
   })
 })

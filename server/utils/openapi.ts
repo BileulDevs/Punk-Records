@@ -84,7 +84,7 @@ const CARD_FILTERS = [
   query(
     'q',
     { type: 'string', maxLength: 100 },
-    'Search in the name, ignoring case, accents and punctuation ("monkey d luffy").',
+    'Search in the name, ignoring case, accents and punctuation ("monkey d luffy"), or the start of the card id ("OP01-006", "op01").',
   ),
   listQuery(
     'set',

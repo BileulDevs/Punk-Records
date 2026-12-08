@@ -2,19 +2,27 @@
 // Usage: npm run images                (every normalized card)
 //        npm run images -- OP-01 ST-11 (chosen sets)
 // The folder is NUXT_IMAGES_DIR (default data/images/cards), the one the site serves.
-// Each image is saved as <id>.webp, 600 px (needs ffmpeg, see scripts/webp.ts). Images
+// Each image is saved as <id>.webp, 600 px (needs ffmpeg, see scripts/webp.ts); the corners
+// TCGplayer fills with white (data/extra-prints.json) are made transparent. Images
 // already on disk are never requested again, so an interrupted run resumes where it
-// stopped; delete a file to fetch it again. The official site forbids showing its images on
+// stopped; delete a file to fetch it again. sources.json, next to the images, keeps the URL each
+// one came from: when the renumbering (scripts/renumber.ts) gives an id to another print, its
+// URL changes and the image is fetched again. The official site forbids showing its images on
 // other sites (Cross-Origin-Resource-Policy: same-site), hence a copy served by Punk-Records.
 import 'dotenv/config'
 import { existsSync } from 'node:fs'
-import { mkdir, readFile, readdir } from 'node:fs/promises'
+import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { PRINT_ID } from '../shared/card-values.ts'
 import type { CardInput } from '../shared/schemas/card.ts'
 import { cardId } from '../shared/card-data.ts'
 import { MIN_DELAY_MS, normalizeSetCode, USER_AGENT } from './scrape.ts'
-import { CARD_WEBP, saveAsWebp } from './webp.ts'
+import {
+  CARD_WEBP,
+  saveAsWebp,
+  TCG_CARD_WEBP,
+  type WebpOptions,
+} from './webp.ts'
 
 const ROOT = join(import.meta.dirname, '..')
 const NORMALIZED_DIR = join(ROOT, 'data', 'normalized')
@@ -32,24 +40,44 @@ export function imagesDir(env: NodeJS.ProcessEnv = process.env): string {
   return resolve(env.NUXT_IMAGES_DIR || join('data', 'images', 'cards'))
 }
 
-/** Images to download: cards with an image URL, of the chosen sets, not on disk yet. */
+/** URL each image on disk came from, by print id. */
+export type ImageSources = Record<string, string>
+
+/** File of the ImageSources, in the images folder. */
+export const SOURCES_FILE = 'sources.json'
+
+/**
+ * Images to download: cards with an image URL, of the chosen sets, not on disk yet or on disk
+ * from another URL than theirs (an image with no known URL is kept).
+ */
 export function imageTargets(
   cards: Pick<CardInput, 'code' | 'artVariant' | 'imageUrl' | 'set'>[],
   existing: Set<string>,
   sets: string[] = [],
+  sources: ImageSources = {},
 ): ImageTarget[] {
   return cards
     .filter((card) => sets.length === 0 || sets.includes(card.set))
     .flatMap((card) => {
       const id = cardId(card)
-      return card.imageUrl && IMAGE_ID.test(id) && !existing.has(`${id}.webp`)
+      const stale =
+        !existing.has(`${id}.webp`) ||
+        (id in sources && sources[id] !== card.imageUrl)
+      return card.imageUrl && IMAGE_ID.test(id) && stale
         ? [{ id, url: card.imageUrl }]
         : []
     })
 }
 
-/** Image types the lists serve: PNG, and WebP on the French one (foreign-prints.json). */
-const IMAGE_TYPES = new Set(['image/png', 'image/webp'])
+/** Image types the lists serve: PNG, WebP on the French one, JPEG on TCGplayer. */
+const IMAGE_TYPES = new Set(['image/png', 'image/webp', 'image/jpeg'])
+
+/** TCGplayer fills the card corners with white: they are made transparent again. */
+export function webpOptionsFor(url: string): WebpOptions {
+  return new URL(url).hostname === 'tcgplayer-cdn.tcgplayer.com'
+    ? TCG_CARD_WEBP
+    : CARD_WEBP
+}
 
 async function download(target: ImageTarget, dir: string): Promise<void> {
   const response = await fetch(target.url, {
@@ -63,7 +91,7 @@ async function download(target: ImageTarget, dir: string): Promise<void> {
   await saveAsWebp(
     new Uint8Array(await response.arrayBuffer()),
     join(dir, `${target.id}.webp`),
-    CARD_WEBP,
+    webpOptionsFor(target.url),
   )
 }
 
@@ -89,7 +117,11 @@ async function main(): Promise<void> {
   const dir = imagesDir()
   await mkdir(dir, { recursive: true })
   const existing = new Set(existsSync(dir) ? await readdir(dir) : [])
-  const targets = imageTargets(cards, existing, sets)
+  const sourcesFile = join(dir, SOURCES_FILE)
+  const sources: ImageSources = existsSync(sourcesFile)
+    ? JSON.parse(await readFile(sourcesFile, 'utf8'))
+    : {}
+  const targets = imageTargets(cards, existing, sets, sources)
   console.log(
     `${targets.length} images to download into ${dir} (about ${Math.ceil((targets.length * MIN_DELAY_MS) / 60_000)} min)`,
   )
@@ -99,6 +131,7 @@ async function main(): Promise<void> {
     if (index > 0) await new Promise((r) => setTimeout(r, MIN_DELAY_MS))
     try {
       await download(target, dir)
+      sources[target.id] = target.url
     } catch (error) {
       failed.push(target.id)
       console.error(
@@ -107,6 +140,7 @@ async function main(): Promise<void> {
     }
     if ((index + 1) % 100 === 0) console.log(`${index + 1}/${targets.length}`)
   }
+  await writeFile(sourcesFile, `${JSON.stringify(sources, null, 2)}\n`)
   console.log(
     `${targets.length - failed.length} downloaded, ${failed.length} failed`,
   )

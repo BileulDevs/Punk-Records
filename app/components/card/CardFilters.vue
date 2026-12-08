@@ -200,7 +200,7 @@ async function pickArtist() {
           name="q"
           type="search"
           maxlength="100"
-          placeholder="Luffy, Nami…"
+          placeholder="Luffy, OP01-006…"
           :value="queryValue(query, 'q')"
           class="field"
         />

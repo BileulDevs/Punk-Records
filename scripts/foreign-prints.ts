@@ -1,7 +1,9 @@
-// Prints the English list lacks: the TRs of the French, Japanese and Chinese lists, entered
-// by hand in data/foreign-prints.json. Each entry gives only what tells the print apart; the
-// rest (name, effect, stats…) is copied from the base print of its number, so a correction
-// of the card applies to them too.
+// Prints the English list lacks, entered in two versioned files:
+// - data/foreign-prints.json: the TRs of the French, Japanese and Chinese lists;
+// - data/extra-prints.json: English prints out of the list (promos, event cards, decks…),
+//   taken from TCGplayer with their illustrators.
+// Each entry gives only what tells the print apart; the rest (name, effect, stats…) is copied
+// from the base print of its number, so a correction of the card applies to them too.
 import { z } from 'zod'
 import { cardId } from '../shared/card-data.ts'
 import {
@@ -13,14 +15,27 @@ import {
 
 /** "OP06-118_p2-FR": number, variant and language, as on the site of that language. */
 const FOREIGN_ID = /^(.+)_([pr]\d+-(FR|JP|CN))$/
+/** "OP15-079_r1": number and variant, English like the list. */
+const EXTRA_ID = /^(.+)_([pr]\d+)()$/
 
-const ForeignPrintSchema = z.object({
-  id: CardIdSchema.regex(FOREIGN_ID, 'expected an id like OP06-118_p2-FR'),
+const PrintFields = {
   /** The rarity is the card's, from its base print. */
-  specialRarities: z.array(z.enum(SPECIAL_RARITIES)).min(1),
+  specialRarities: z.array(z.enum(SPECIAL_RARITIES)),
   obtainedFrom: z.array(z.string().min(1)).min(1),
   imageUrl: z.url(),
   sourceUrl: z.url(),
+}
+
+const ForeignPrintSchema = z.object({
+  ...PrintFields,
+  id: CardIdSchema.regex(FOREIGN_ID, 'expected an id like OP06-118_p2-FR'),
+  specialRarities: PrintFields.specialRarities.min(1),
+})
+
+const ExtraPrintSchema = z.object({
+  ...PrintFields,
+  id: CardIdSchema.regex(EXTRA_ID, 'expected an id like OP15-079_r1'),
+  artists: z.array(z.string().min(1)).default([]),
 })
 
 export interface ForeignPrintsResult {
@@ -30,29 +45,28 @@ export interface ForeignPrintsResult {
 }
 
 /**
- * The cards of data/foreign-prints.json, built on the base print of their number found in
- * the normalized sets. An entry is rejected when it is invalid, listed twice, already a
- * print of the list or has no base print.
+ * Cards of one of the files, built on the base print of their number found in the cards
+ * already known. An entry is rejected when it is invalid, listed twice, already a print or
+ * has no base print.
  */
-export function foreignPrints(
+function buildPrints(
   raw: unknown,
-  bySet: Map<string, CardInput[]>,
+  known: CardInput[],
+  schema: typeof ForeignPrintSchema | typeof ExtraPrintSchema,
+  pattern: RegExp,
+  file: string,
 ): ForeignPrintsResult {
   if (!Array.isArray(raw)) {
-    return {
-      cards: [],
-      errors: ['data/foreign-prints.json must hold an array'],
-    }
+    return { cards: [], errors: [`data/${file} must hold an array`] }
   }
-  const all = [...bySet.values()].flat()
-  const known = new Set(all.map(cardId))
+  const ids = new Set(known.map(cardId))
   const bases = new Map(
-    all.filter((c) => c.artVariant === null).map((c) => [c.code, c]),
+    known.filter((c) => c.artVariant === null).map((c) => [c.code, c]),
   )
   const cards: CardInput[] = []
   const errors: string[] = []
   raw.forEach((entry: unknown, index) => {
-    const parsed = ForeignPrintSchema.safeParse(entry)
+    const parsed = schema.safeParse(entry)
     if (!parsed.success) {
       const issues = parsed.error.issues.map(
         (i) => `${i.path.join('.')} ${i.message}`,
@@ -61,25 +75,62 @@ export function foreignPrints(
       return
     }
     const { id, ...fields } = parsed.data
-    const [, code, artVariant, language] = id.match(FOREIGN_ID)!
+    const [, code, artVariant, language] = id.match(pattern)!
     const base = bases.get(code!)
-    if (known.has(id)) {
+    if (ids.has(id)) {
       errors.push(`${id}: listed twice or already a print of the list`)
     } else if (!base) {
       errors.push(`${id}: no base print ${code}`)
     } else {
-      known.add(id)
+      ids.add(id)
       cards.push(
         CardInputSchema.parse({
           ...base,
+          artists: [],
           ...fields,
           artVariant,
-          language,
-          artists: [],
+          language: language || 'EN',
           source: 'MANUAL',
         }),
       )
     }
   })
   return { cards, errors }
+}
+
+/** The cards of data/foreign-prints.json, built on the normalized sets. */
+export function foreignPrints(
+  raw: unknown,
+  bySet: Map<string, CardInput[]>,
+): ForeignPrintsResult {
+  return buildPrints(
+    raw,
+    [...bySet.values()].flat(),
+    ForeignPrintSchema,
+    FOREIGN_ID,
+    'foreign-prints.json',
+  )
+}
+
+/** The cards of data/extra-prints.json, built on the normalized sets. */
+export function extraPrints(
+  raw: unknown,
+  bySet: Map<string, CardInput[]>,
+): ForeignPrintsResult {
+  const result = buildPrints(
+    raw,
+    [...bySet.values()].flat(),
+    ExtraPrintSchema,
+    EXTRA_ID,
+    'extra-prints.json',
+  )
+  // shortcut: TESTING (shared/card-values.ts) lets the catalog list these prints while they are
+  // reviewed; remove it once the review is done.
+  return {
+    ...result,
+    cards: result.cards.map((card) => ({
+      ...card,
+      specialRarities: [...card.specialRarities, 'TESTING'],
+    })),
+  }
 }

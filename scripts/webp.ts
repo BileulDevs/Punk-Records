@@ -12,27 +12,48 @@ export interface WebpOptions {
   width?: number
   /** libwebp quality, 0–100. */
   quality: number
+  /** Make the square corners transparent, as on the official images (TCGplayer fills them). */
+  roundCorners?: boolean
 }
 
 /** Card images: one 600 px size, for the grids, the card page and the 3D viewer. */
 export const CARD_WEBP: WebpOptions = { width: 600, quality: 80 }
+/** TCGplayer card images: square corners filled with white, rounded here. */
+export const TCG_CARD_WEBP: WebpOptions = { ...CARD_WEBP, roundCorners: true }
 /** DON!! images: kept at their own size (251 px), smaller than the cards. */
 export const DON_WEBP: WebpOptions = { quality: 80 }
 /** Set and product pictures (670 px squares on the official site). */
 export const PRODUCT_WEBP: WebpOptions = { width: 600, quality: 80 }
 
+/** Corner radius of the official card images: 29 px at 600 px wide. */
+const CORNER_RATIO = 29 / 600
+// Alpha of a pixel from its distance to the centre of its corner's circle, antialiased.
+const ROUND_CORNERS =
+  `format=rgba,geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':a='` +
+  `st(0,W*${CORNER_RATIO});` +
+  `clip((ld(0)+0.5-hypot(max(0,max(ld(0)-X-0.5,X+0.5-(W-ld(0)))),` +
+  `max(0,max(ld(0)-Y-0.5,Y+0.5-(H-ld(0))))))*255,0,255)'`
+
 /** ffmpeg arguments encoding `input` into `output` as WebP. */
 export function webpArgs(
   input: string,
   output: string,
-  { width, quality }: WebpOptions,
+  { width, quality, roundCorners }: WebpOptions,
 ): string[] {
   return [
     ...['-v', 'error', '-y', '-i', input],
-    ...(width ? ['-vf', `scale=w='min(${width},iw)':h=-1`] : []),
+    ...filters(width, roundCorners),
     ...['-map_metadata', '-1', '-c:v', 'libwebp', '-quality', String(quality)],
     ...['-f', 'webp', output],
   ]
+}
+
+function filters(width?: number, roundCorners?: boolean): string[] {
+  const chain = [
+    ...(width ? [`scale=w='min(${width},iw)':h=-1`] : []),
+    ...(roundCorners ? [ROUND_CORNERS] : []),
+  ]
+  return chain.length > 0 ? ['-vf', chain.join(',')] : []
 }
 
 /**

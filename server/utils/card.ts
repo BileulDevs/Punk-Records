@@ -1,5 +1,6 @@
 import type { Prisma } from '../generated/prisma/client.ts'
 import type { CardListQuery, CardListResponse } from '#shared/schemas/card-list'
+import { idPrefix } from '#shared/search'
 import {
   type CardItem,
   CardInputSchema,
@@ -86,6 +87,14 @@ export async function cardWhere(
       ],
     }
   const rarity = query.rarity && rarityWhere(query.rarity)
+  // The name, or the start of the id when the search looks like one ("OP01-006", "op01").
+  const prefix = query.q && idPrefix(query.q)
+  const search = query.q && {
+    OR: [
+      { searchName: { contains: query.q } },
+      ...(prefix ? [{ id: { startsWith: prefix } }] : []),
+    ],
+  }
   // Every trait asked for, each matched loosely: "wano" and "straw hat" means cards with a
   // trait containing "wano" and one containing "straw hat".
   const traits = query.trait
@@ -95,10 +104,14 @@ export async function cardWhere(
     : []
   return {
     // Each alternative (set, timing, one trait) is its own condition: they combine with AND.
-    AND: [set, timing, rarity, leaderColors || undefined, ...traits].filter(
-      (c) => c !== undefined,
-    ),
-    searchName: query.q && { contains: query.q },
+    AND: [
+      set,
+      timing,
+      rarity,
+      search || undefined,
+      leaderColors || undefined,
+      ...traits,
+    ].filter((c) => c !== undefined),
     type: query.type && { in: query.type },
     // Any of the colors, unless the Leader rule above applies.
     colors: query.color && !leaderColors ? { hasSome: query.color } : undefined,

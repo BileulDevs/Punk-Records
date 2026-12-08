@@ -24,7 +24,9 @@ Une carte est identifiée par `code` + `artVariant`. Le même code (par exemple 
 | `p1` … `p10` | Illustration alternative (parallèle)             |  1 737 |
 | `r1`, `r2`…  | Réimpression dans un autre produit (même numéro) |    412 |
 
-Le suffixe officiel est gardé tel quel : il est lisible, identique au nom des images du site, et sépare les deux familles. Toute variante a son impression de base.
+Les variantes suivent notre propre numérotation : pour chaque numéro, les `p` d'un côté et les `r` de l'autre sont comptés 1, 2, 3… sans trou, d'abord les impressions de la liste officielle dans son ordre, puis celles ajoutées hors liste ([`data/extra-prints.json`](#impressions-hors-liste)) dans le leur. Les impressions d'une autre langue ont leur propre série (`_p1-FR`, `_p2-FR`…). Le site anglais saute des numéros (`p3` puis `p5`) et les images viennent de plusieurs sources : suivre ses numéros n'a plus de sens. Toute variante a son impression de base.
+
+La renumérotation est la dernière étape de `npm run normalize` ([`scripts/renumber.ts`](../scripts/renumber.ts)) : `data/corrections.json`, `data/artists.json` et les fichiers d'impressions gardent les identifiants de leur source (le site anglais, TCGplayer, le site de la langue), et seules les cartes normalisées reçoivent les nôtres. Une impression ajoutée un jour à la liste officielle décale les suivantes du même numéro : l'import met leurs lignes à jour, et `npm run images` retélécharge les images dont la source a changé.
 
 Une impression peut varier de sa base :
 
@@ -41,7 +43,7 @@ Le modèle Prisma ([`prisma/schema.prisma`](../prisma/schema.prisma)) a deux tab
 - **`CardSet`** : un set par code (`OP-01`, `P`…), avec son nom de produit.
 - **`Card`** : une ligne par impression, rattachée à son set. Les champs reprennent ceux du schéma Zod ci-dessous ; `type`, `colors` et `source` sont des enums PostgreSQL, `effects` est en JSON.
 
-La clé primaire d'une carte est son **identifiant officiel** (`id` = `OP01-001`, `OP01-001_p1`), repris tel quel de la [liste anglaise](https://en.onepiece-cardgame.com/cardlist/) : les autres versions du site (française, japonaise) numérotent les impressions autrement (le Chopper manga est `EB01-006_p2` en anglais, `EB01-006_p1` en français), donc tout identifiant ajouté à la main (`corrections.json`, `artists.json`) se lit sur le site anglais. Elle est à côté de `code` et `artVariant` : une contrainte unique sur `(code, artVariant)` laisserait passer deux impressions de base, puisque PostgreSQL considère deux `null` comme différents. La colonne `searchName` sert à la recherche `q` : le nom en minuscules, sans accents ni ponctuation (`searchKey` dans [`shared/search.ts`](../shared/search.ts)). L'import la calcule ; elle n'est pas renvoyée par l'API. Il n'y a pas de champ `verified` : il servait à relire les cartes issues de l'OCR, abandonné en v1.
+La clé primaire d'une carte est son **identifiant** (`id` = `OP01-001`, `OP01-001_p1`), le numéro suivi de notre variante (voir plus haut). Un identifiant ajouté à la main dans `corrections.json` ou `artists.json` reste celui de la [liste anglaise](https://en.onepiece-cardgame.com/cardlist/), qui peut différer du nôtre : les autres versions du site (française, japonaise) numérotent aussi autrement (le Chopper manga est `EB01-006_p2` en anglais, `EB01-006_p1` en français). Elle est à côté de `code` et `artVariant` : une contrainte unique sur `(code, artVariant)` laisserait passer deux impressions de base, puisque PostgreSQL considère deux `null` comme différents. La colonne `searchName` sert à la recherche `q` : le nom en minuscules, sans accents ni ponctuation (`searchKey` dans [`shared/search.ts`](../shared/search.ts)). L'import la calcule ; elle n'est pas renvoyée par l'API. Il n'y a pas de champ `verified` : il servait à relire les cartes issues de l'OCR, abandonné en v1.
 
 ## Champs
 
@@ -147,10 +149,30 @@ Certaines TR ne sortent que dans une langue : le site français, le japonais (re
 }
 ```
 
-- **Identifiant** : celui du site de la langue, suivi de la langue (`-FR`, `-JP`, `-CN`). Chaque site numérote ses impressions à sa façon : `OP06-118_p2` est le Zoro manga en anglais et une TR en français, d'où le suffixe, qui ne peut pas rencontrer un identifiant anglais. Le site chinois écrit `OP18-092_01` (→ `OP18-092_p1-CN`) ou rien du tout : le numéro est alors celui du nom de son image (`EB02-026_02.png` → `EB02-026_p2-CN`), `p1` sans numéro.
+- **Identifiant** : celui du site de la langue, suivi de la langue (`-FR`, `-JP`, `-CN`). Chaque site numérote ses impressions à sa façon : `OP06-118_p2` est le Zoro manga en anglais et une TR en français, d'où le suffixe, qui ne peut pas rencontrer un identifiant anglais. Le site chinois écrit `OP18-092_01` (→ `OP18-092_p1-CN`) ou rien du tout : le numéro est alors celui du nom de son image (`EB02-026_02.png` → `EB02-026_p2-CN`), `p1` sans numéro. Le site affiche ensuite la série de la langue renumérotée (`EB02-026_p1-CN`).
 - **Le reste** (nom anglais, effet, stats, traits…) est copié par `npm run normalize` de l'impression de base du même numéro, corrections comprises ; `language` vient du suffixe, `source` vaut `MANUAL`. L'impression rejoint le set de son numéro, et `obtainedFrom` (le nom anglais du booster où elle sort, `OPC-11` chinois → `OP-11`) donne `releasedIn`.
 - **Images** : PNG pour les sites japonais et chinois, WebP pour le français, toutes réencodées en WebP de 600 px comme les autres (`OP06-118_p2-FR.webp`).
 - Une entrée invalide, en double, déjà présente dans la liste ou sans impression de base est signalée (`invalid foreign print`) et fait échouer la commande.
+
+## Impressions hors liste
+
+La liste anglaise ne contient pas les promos (Judge Packs, Regionals, Championship, Illustration Box…), les cartes à tampon des avant-premières (« Release Event », « Pre-Release ») ni certains decks. Ces impressions sont reprises de TCGplayer dans [`data/extra-prints.json`](../data/extra-prints.json), versionné, sur le modèle des impressions d'autres langues :
+
+```json
+{
+  "id": "OP15-079_r1",
+  "specialRarities": [],
+  "obtainedFrom": ["OP15-EB04: Adventure on Kami's Island Release Event Cards"],
+  "artists": ["Tanaka Kenichi"],
+  "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/686406_in_1000x1000.jpg",
+  "sourceUrl": "https://www.tcgplayer.com/product/686406"
+}
+```
+
+- **Identifiant** : numéro et variante, sans langue (la carte est anglaise) : `_r` pour la même illustration qu'une impression existante avec un tampon ou une autre finition, `_p` pour une autre illustration, numérotés après les variantes de la liste. Ce n'est qu'une clé d'entrée : le site affiche notre numérotation, qui les range après les impressions de la liste. Un futur identifiant officiel identique ferait échouer `npm run normalize` (`already a print of the list`) : il faudra alors changer le numéro de l'entrée.
+- **Le reste** est copié de l'impression de base comme pour les autres langues ; `artists` et `obtainedFrom` (le produit TCGplayer) sont propres à l'entrée, `language` vaut `EN`, `source` `MANUAL`.
+- **Images** : `npm run images` les télécharge depuis TCGplayer et rend leurs coins transparents (TCGplayer les remplit de blanc), avec l'arrondi des images officielles. Le lien de la fiche mène à TCGplayer.
+- Le rapprochement avec nos impressions (comparaison des images) et les cas à vérifier à la main sont dans [extra-prints-review.md](extra-prints-review.md).
 
 ## Corrections manuelles
 
@@ -253,7 +275,7 @@ Les tests `db` ([`test/db/`](../test/db/)) chargent ce jeu dans une base sépar�
 
 Le site officiel sert ses images avec `Cross-Origin-Resource-Policy: same-site` : les navigateurs refusent de les afficher sur un autre domaine. Punk-Records les télécharge donc et les sert lui-même, sans service externe.
 
-- `npm run images` (ou `npm run images -- OP-01` pour certains sets) télécharge depuis `imageUrl` les images absentes du dossier, une toutes les 2 secondes, sous le nom de l'impression (`OP01-001.webp`, `OP01-001_p1.webp`) : le PNG du site officiel, ou le WebP du site français, est réencodé en WebP de 600 px (ffmpeg requis, [`scripts/webp.ts`](../scripts/webp.ts)). Un passage complet prend un peu moins de 3 heures ; les suivants ne récupèrent que les nouvelles cartes.
+- `npm run images` (ou `npm run images -- OP-01` pour certains sets) télécharge depuis `imageUrl` les images absentes du dossier, une toutes les 2 secondes, sous le nom de l'impression (`OP01-001.webp`, `OP01-001_p1.webp`) : le PNG du site officiel, ou le WebP du site français, est réencodé en WebP de 600 px (ffmpeg requis, [`scripts/webp.ts`](../scripts/webp.ts)). L'URL de chaque image est notée dans `sources.json`, à côté des images : une image dont l'impression a changé d'URL (renumérotation) est retéléchargée. Un passage complet prend un peu moins de 3 heures ; les suivants ne récupèrent que les nouvelles cartes.
 - Le dossier est `NUXT_IMAGES_DIR` (par défaut `data/images/cards`, ignoré par git), environ 600 Mo pour toutes les impressions (115 Ko en moyenne). En production, c'est un volume persistant ; il n'a pas besoin de sauvegarde, puisque le script peut tout retélécharger.
 - `npm run convert-webp` encode en WebP les images téléchargées avant le passage au WebP ([`scripts/webp.ts`](../scripts/webp.ts), ffmpeg requis) : une seule taille par carte, `<id>.webp` en 600 px (qualité 80, ~115 Ko au lieu de ~340 Ko en PNG) ; les DON!! gardent leur taille. Une seconde taille pour les grilles a été écartée : sur mobile et sur écran haute densité, le navigateur prendrait de toute façon le 600 px. Le ré-encodage retire les métadonnées (EXIF, ICC) et refuse un fichier qui n'est pas une image. Les PNG et JPEG d'origine sont gardés ; ce qui est déjà converti est sauté, le script peut donc être relancé. Un passage complet prend une à deux minutes.
 - Le site sert uniquement ces WebP, sur `/images/cards/<id>.webp` ([`server/routes/images/cards/[file].get.ts`](../server/routes/images/cards/%5Bfile%5D.get.ts)), avec un cache navigateur de 30 jours. Une image absente répond 404 et la page affiche « Image indisponible ».

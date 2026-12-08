@@ -96,7 +96,7 @@
     "toggle": "Filters & sorting",
     "title": "Filters",
     "close": "Close",
-    "name": "Name",
+    "name": "Name or ID",
     "set": "Set",
     "allSets": "All sets",
     "includeReleased": "All cards released in this set",
@@ -161,6 +161,7 @@
     "back": "Back",
     "catalogue": "Catalog",
     "officialList": "View this card on the official card list ↗",
+    "tcgplayer": "View this card on TCGplayer ↗",
     "viewerLabel": "{alt}. Drag or use the arrow keys to turn the card.",
     "imageUnavailable": "Image unavailable",
     "colors": "Colors",
@@ -251,7 +252,7 @@
     }
   },
   "sets": {
-    "eyebrow": "Expansions",
+    "eyebrow": "Collection",
     "title": "Sets",
     "intro": "Each card belongs to the set of its card number, reprints included.",
     "loadError": "Sets can’t be loaded right now",
