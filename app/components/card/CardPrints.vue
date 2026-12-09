@@ -9,9 +9,8 @@ const prints = computed(() => {
   return c.prints.map((p) => ({
     id: p.id,
     // What tells the prints apart: the version, and the language when shown.
-    detail: showsLanguage(p)
-      ? `${rarityLabel(p)} · ${p.language}`
-      : rarityLabel(p),
+    rarity: rarityLabel(p),
+    language: showsLanguage(p) ? p.language : null,
     image: cardImageUrl({ id: p.id, type: c.type }),
     to: {
       path: `/cards/${c.code}`,
@@ -59,8 +58,16 @@ const prints = computed(() => {
           >
             {{ print.id }}
           </span>
-          <span class="block font-mono text-[0.6875rem] text-faint">
-            {{ print.detail }}
+          <span
+            class="flex items-center gap-1.5 font-mono text-[0.6875rem] text-faint"
+          >
+            {{ print.rarity }}
+            <!-- The same badge as on the card tiles. -->
+            <span
+              v-if="print.language"
+              class="rounded-sm bg-yolk/15 px-1 text-yolk"
+              >{{ print.language }}</span
+            >
           </span>
         </NuxtLink>
       </li>

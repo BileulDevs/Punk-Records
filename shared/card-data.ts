@@ -1,5 +1,6 @@
 // Database row of a card, shared by the import script and the admin API.
 import type { CardInput } from './schemas/card.ts'
+import { LANGUAGES } from './card-values.ts'
 import { releasedIn } from './released-in.ts'
 import { searchKey } from './search.ts'
 
@@ -27,6 +28,26 @@ export function toCardData(card: CardInput, setId: number): CardData {
     ...fields,
     setId,
     searchName: searchKey(card.name),
-    releasedIn: releasedIn(card.obtainedFrom, card.set).sort(),
+    releasedIn: releasedIn(
+      card.obtainedFrom,
+      card.set,
+      card.specialRarities,
+    ).sort(),
   }
+}
+
+/**
+ * Order of the prints of one number: grouped by language (English first, then the order of
+ * LANGUAGES), the base print first, then the variants in their natural order (p2 before p10).
+ */
+export function comparePrints(
+  a: Pick<CardInput, 'artVariant' | 'language'>,
+  b: Pick<CardInput, 'artVariant' | 'language'>,
+): number {
+  return (
+    LANGUAGES.indexOf(a.language) - LANGUAGES.indexOf(b.language) ||
+    (a.artVariant ?? '').localeCompare(b.artVariant ?? '', 'en', {
+      numeric: true,
+    })
+  )
 }

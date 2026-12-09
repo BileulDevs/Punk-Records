@@ -362,7 +362,8 @@ describe('DON!! cards', () => {
     const page = await (await fetch('/cards/OP01-DON01')).text()
     expect(page).toContain('DON!!')
     expect(page).toContain('Version')
-    expect(page).toContain('STANDARD · JP')
+    // The Japanese print shows the language badge of the card tiles.
+    expect(page).toContain('px-1 text-yolk">JP</span>')
     expect(page).toContain('src="/images/don/OP01-DON01"')
   })
 
