@@ -106,6 +106,7 @@
     "type": "Type",
     "rarity": "Rareté",
     "rarityCards": "Cartes",
+    "raritySpecial": "Spéciales",
     "attribute": "Attribut",
     "timing": "Effet",
     "keyword": "Mot-clé",

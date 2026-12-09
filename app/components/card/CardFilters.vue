@@ -55,14 +55,15 @@ const checkboxGroups = computed(() => [
   {
     name: 'rarity',
     label: t('filters.rarity'),
-    // DON!! versions (STANDARD, GOLD…) are the rarities of DON!! cards. SP, TR and MANGA are
-    // on top of the rarity (SR / SP), offered with them: the API makes them an AND. L is left out: the Leader type gives the same
-    // cards, plus the promo Leaders (P).
+    // DON!! versions (STANDARD, GOLD…) are the rarities of DON!! cards. The special rarities
+    // (SP, TR, Manga…) come on top of the rarity (SR / SP): the API makes them an AND. L is
+    // left out: the Leader type gives the same cards, plus the promo Leaders (P).
     subgroups: [
       {
         label: t('filters.rarityCards'),
-        values: [...RARITIES.filter((r) => r !== 'L'), ...SPECIAL_RARITIES],
+        values: RARITIES.filter((r) => r !== 'L'),
       },
+      { label: t('filters.raritySpecial'), values: SPECIAL_RARITIES },
       { label: 'DON!!', values: DON_RARITIES },
     ],
     labels: SPECIAL_RARITY_LABELS,
@@ -113,6 +114,7 @@ const router = useRouter()
 
 // A filter change starts again from page 1; sort and order keep their defaults out of the URL.
 function apply(event?: Event) {
+  clearTimeout(searchTimer)
   if (!form.value) return
   const query = formQuery(form.value)
   // Picking a set also lists the prints released in it (alternate arts, reprints of other
@@ -174,6 +176,15 @@ watch(
   (value) => (artist.value = value),
   { immediate: true },
 )
+// Typing in the name field searches by itself once the visitor pauses.
+const SEARCH_DELAY_MS = 600
+let searchTimer: ReturnType<typeof setTimeout> | undefined
+function searchSoon() {
+  clearTimeout(searchTimer)
+  searchTimer = setTimeout(apply, SEARCH_DELAY_MS)
+}
+onBeforeUnmount(() => clearTimeout(searchTimer))
+
 async function pickArtist() {
   await nextTick()
   apply()
@@ -203,6 +214,7 @@ async function pickArtist() {
           placeholder="Luffy, OP01-006…"
           :value="queryValue(query, 'q')"
           class="field"
+          @input="searchSoon"
         />
       </div>
       <div>

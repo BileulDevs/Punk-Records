@@ -106,6 +106,7 @@
     "type": "Type",
     "rarity": "Rarity",
     "rarityCards": "Cards",
+    "raritySpecial": "Special",
     "attribute": "Attribute",
     "timing": "Effect",
     "keyword": "Keyword",
