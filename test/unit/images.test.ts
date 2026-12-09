@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { sep } from 'node:path'
-import { imagesDir, imageTargets, webpOptionsFor } from '../../scripts/images'
+import {
+  donImagesDir,
+  imagesDir,
+  imageTargets,
+  webpOptionsFor,
+} from '../../scripts/images'
 import { CARD_WEBP, TCG_CARD_WEBP } from '../../scripts/webp'
 
 const card = (code: string, artVariant: string | null, set: string) => ({
@@ -50,6 +55,16 @@ describe('imageTargets', () => {
     expect(
       imageTargets([base!, p1!], existing, [], sources).map((t) => t.id),
     ).toEqual(['OP01-001_p1'])
+  })
+})
+
+describe('donImagesDir', () => {
+  it('defaults to data/images/don and follows NUXT_DON_IMAGES_DIR', () => {
+    const slash = (path: string) => path.split(sep).join('/')
+    expect(slash(donImagesDir({}))).toMatch(/\/data\/images\/don$/)
+    expect(slash(donImagesDir({ NUXT_DON_IMAGES_DIR: '/srv/don' }))).toMatch(
+      /\/srv\/don$/,
+    )
   })
 })
 
