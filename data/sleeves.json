@@ -1016,5 +1016,13 @@
     "releasedAt": "2026-12-18",
     "obtainedFrom": ["OFFICIAL CARD SLEEVES 17"],
     "sourceUrl": "https://en.onepiece-cardgame.com/products/sleeve047.html"
+  },
+  {
+    "slug": "cs2023-world-final",
+    "name": "Championship 2023 World Final Sleeve",
+    "character": "Monkey.D.Luffy",
+    "releasedAt": "2024-03-03",
+    "obtainedFrom": ["CS 2023 World Final"],
+    "sourceUrl": "https://www.onepiece-cardgame.com/events/2023/officialevents/championship/world-final.php"
   }
 ]

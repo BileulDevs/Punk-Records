@@ -1,5 +1,5 @@
 // Prints the English list lacks, entered in two versioned files:
-// - data/foreign-prints.json: the TRs of the French, Japanese and Chinese lists;
+// - data/foreign-prints.json: prints of the French, Japanese and Chinese sites (TRs, event prizes);
 // - data/extra-prints.json: English prints out of the list (promos, event cards, decks…),
 //   taken from TCGplayer with their illustrators.
 // Each entry gives only what tells the print apart; the rest (name, effect, stats…) is copied
@@ -32,7 +32,6 @@ const PrintFields = {
 const ForeignPrintSchema = z.object({
   ...PrintFields,
   id: CardIdSchema.regex(FOREIGN_ID, 'expected an id like OP06-118_p2-FR'),
-  specialRarities: PrintFields.specialRarities.min(1),
 })
 
 const ExtraPrintSchema = z.object({

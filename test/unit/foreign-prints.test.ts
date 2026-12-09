@@ -58,6 +58,26 @@ describe('foreignPrints', () => {
     ])
   })
 
+  it('takes an event prize with no special rarity and keeps its events', () => {
+    const { cards, errors } = foreignPrints(
+      [
+        entry({
+          id: 'OP06-118_p3-JP',
+          specialRarities: [],
+          events: ['CS-2023'],
+        }),
+      ],
+      bySet,
+    )
+    expect(errors).toEqual([])
+    expect(cards[0]).toMatchObject({
+      artVariant: 'p3-JP',
+      language: 'JP',
+      specialRarities: [],
+      events: ['CS-2023'],
+    })
+  })
+
   it('rejects an id without language, a duplicate and a missing base print', () => {
     const { cards, errors } = foreignPrints(
       [
