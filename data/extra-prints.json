@@ -74,7 +74,8 @@
     "obtainedFrom": ["Judge Pack Vol. 4"],
     "artists": ["HISASHI HUJIWARA"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/583745_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/583745"
+    "sourceUrl": "https://www.tcgplayer.com/product/583745",
+    "events": ["CS-2024"]
   },
   {
     "id": "EB01-027_r1",
@@ -730,7 +731,8 @@
     "obtainedFrom": ["Judge Pack Vol. 3"],
     "artists": ["Koushi Rokushiro"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/544613_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/544613"
+    "sourceUrl": "https://www.tcgplayer.com/product/544613",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP01-041_p6",
@@ -764,7 +766,8 @@
     "obtainedFrom": ["Judge Pack Vol. 3"],
     "artists": ["Studio Vigor Co., Ltd"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/544614_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/544614"
+    "sourceUrl": "https://www.tcgplayer.com/product/544614",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP01-077_r1",
@@ -773,7 +776,7 @@
     "artists": ["Ryuda"],
     "imageUrl": "https://en.onepiece-cardgame.com/images/prize/judge_pack_vol2/01.png",
     "sourceUrl": "https://www.tcgplayer.com/product/514055",
-    "events": ["CS-2023"]
+    "events": ["CS-2023", "CS-2024"]
   },
   {
     "id": "OP01-077_p2",
@@ -914,7 +917,7 @@
     "artists": [],
     "imageUrl": "https://en.onepiece-cardgame.com/images/events/2023/championship/prize/ST01-120.png",
     "sourceUrl": "https://www.tcgplayer.com/product/514047",
-    "events": ["CS-2023"]
+    "events": ["CS-2023", "CS-2024"]
   },
   {
     "id": "OP01-121_p5",
@@ -1759,7 +1762,7 @@
     "artists": ["Mitsuaki Matsumoto"],
     "imageUrl": "https://en.onepiece-cardgame.com/images/prize/judge_pack_vol2/03.png",
     "sourceUrl": "https://www.tcgplayer.com/product/514057",
-    "events": ["CS-2023"]
+    "events": ["CS-2023", "CS-2024"]
   },
   {
     "id": "OP02-109_r2",
@@ -1889,7 +1892,7 @@
     "artists": ["akagi"],
     "imageUrl": "https://en.onepiece-cardgame.com/images/prize/judge_pack_vol2/04.png",
     "sourceUrl": "https://www.tcgplayer.com/product/514058",
-    "events": ["CS-2023"]
+    "events": ["CS-2023", "CS-2024"]
   },
   {
     "id": "OP03-010_r2",
@@ -1939,7 +1942,7 @@
     "artists": [],
     "imageUrl": "https://en.onepiece-cardgame.com/images/prize/judge_pack_vol2/05.png",
     "sourceUrl": "https://www.tcgplayer.com/product/514059",
-    "events": ["CS-2023"]
+    "events": ["CS-2023", "CS-2024"]
   },
   {
     "id": "OP03-017_r1",
@@ -2395,7 +2398,7 @@
     "artists": ["Nekobayashi"],
     "imageUrl": "https://en.onepiece-cardgame.com/images/prize/judge_pack_vol2/07.png",
     "sourceUrl": "https://www.tcgplayer.com/product/514061",
-    "events": ["CS-2023"]
+    "events": ["CS-2023", "CS-2024"]
   },
   {
     "id": "OP03-070_p1",
@@ -2444,7 +2447,7 @@
     "artists": ["phima"],
     "imageUrl": "https://en.onepiece-cardgame.com/images/prize/judge_pack_vol2/08.png",
     "sourceUrl": "https://www.tcgplayer.com/product/514062",
-    "events": ["CS-2023"]
+    "events": ["CS-2023", "CS-2024"]
   },
   {
     "id": "OP03-081_p2",
@@ -2759,7 +2762,8 @@
     "obtainedFrom": ["Judge Pack Vol. 3"],
     "artists": ["jugemt"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/544616_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/544616"
+    "sourceUrl": "https://www.tcgplayer.com/product/544616",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP03-105_r1",
@@ -2862,7 +2866,7 @@
     "artists": ["Hashimoto Q"],
     "imageUrl": "https://en.onepiece-cardgame.com/images/prize/judge_pack_vol2/09.png",
     "sourceUrl": "https://www.tcgplayer.com/product/514063",
-    "events": ["CS-2023"]
+    "events": ["CS-2023", "CS-2024"]
   },
   {
     "id": "OP03-112_p7",
@@ -3047,7 +3051,8 @@
     "obtainedFrom": ["Judge Pack Vol. 4"],
     "artists": ["Koushi Rokushiro"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/583746_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/583746"
+    "sourceUrl": "https://www.tcgplayer.com/product/583746",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP04-022_r1",
@@ -3119,7 +3124,8 @@
     "obtainedFrom": ["Judge Pack Vol. 3"],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/544617_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/544617"
+    "sourceUrl": "https://www.tcgplayer.com/product/544617",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP04-037_r1",
@@ -3159,7 +3165,8 @@
     "obtainedFrom": ["Judge Pack Vol. 3"],
     "artists": ["tasaka"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/544618_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/544618"
+    "sourceUrl": "https://www.tcgplayer.com/product/544618",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP04-046_r1",
@@ -3564,7 +3571,7 @@
   },
   {
     "id": "OP04-112_p4",
-    "specialRarities": [],
+    "specialRarities": ["TROPHY"],
     "obtainedFrom": ["Championship 2024 Finals Winner"],
     "artists": ["SHINRA AGENCY Co."],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/579364_in_1000x1000.jpg",
@@ -3573,7 +3580,7 @@
   },
   {
     "id": "OP04-112_p5",
-    "specialRarities": [],
+    "specialRarities": ["TROPHY"],
     "obtainedFrom": ["Championship 2024 Finals 2nd Place"],
     "artists": ["SHINRA AGENCY Co."],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/579365_in_1000x1000.jpg",
@@ -3582,7 +3589,7 @@
   },
   {
     "id": "OP04-112_p6",
-    "specialRarities": [],
+    "specialRarities": ["TROPHY"],
     "obtainedFrom": ["Championship 2024 Finals 3rd Place"],
     "artists": ["SHINRA AGENCY Co."],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/579366_in_1000x1000.jpg",
@@ -3698,7 +3705,8 @@
     "obtainedFrom": ["Judge Pack Vol. 4"],
     "artists": ["Hashimoto Q"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/583747_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/583747"
+    "sourceUrl": "https://www.tcgplayer.com/product/583747",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP05-011_r1",
@@ -3750,7 +3758,8 @@
     "obtainedFrom": ["Judge Pack Vol. 3"],
     "artists": ["Ryuda"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/544620_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/544620"
+    "sourceUrl": "https://www.tcgplayer.com/product/544620",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP05-015_r2",
@@ -3758,7 +3767,8 @@
     "obtainedFrom": ["Judge Pack Vol. 3"],
     "artists": ["Hatori Kyoka"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/544621_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/544621"
+    "sourceUrl": "https://www.tcgplayer.com/product/544621",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP05-018_r1",
@@ -4188,7 +4198,8 @@
     "obtainedFrom": ["Judge Pack Vol. 3"],
     "artists": ["tatsuya"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/544622_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/544622"
+    "sourceUrl": "https://www.tcgplayer.com/product/544622",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP05-068_r2",
@@ -4366,7 +4377,8 @@
     "obtainedFrom": ["Judge Pack Vol. 4"],
     "artists": ["Suzume Muraichi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/583748_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/583748"
+    "sourceUrl": "https://www.tcgplayer.com/product/583748",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP05-089_r1",
@@ -4475,7 +4487,8 @@
     "obtainedFrom": ["Judge Pack Vol. 4"],
     "artists": ["Morechand"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/583749_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/583749"
+    "sourceUrl": "https://www.tcgplayer.com/product/583749",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP05-102_r2",
@@ -4483,7 +4496,8 @@
     "obtainedFrom": ["Judge Pack Vol. 3"],
     "artists": ["Nekobayashi"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/544624_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/544624"
+    "sourceUrl": "https://www.tcgplayer.com/product/544624",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP05-102_p2",
@@ -5171,7 +5185,8 @@
     "obtainedFrom": ["Judge Pack Vol. 4"],
     "artists": ["kankurou"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/583752_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/583752"
+    "sourceUrl": "https://www.tcgplayer.com/product/583752",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP06-083_r1",
@@ -5485,7 +5500,8 @@
     "obtainedFrom": ["Judge Pack Vol. 4"],
     "artists": ["BISAI"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/583753_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/583753"
+    "sourceUrl": "https://www.tcgplayer.com/product/583753",
+    "events": ["CS-2024"]
   },
   {
     "id": "OP07-011_r1",
@@ -6277,29 +6293,29 @@
   },
   {
     "id": "OP07-109_p6",
-    "specialRarities": [],
+    "specialRarities": ["TROPHY"],
     "obtainedFrom": ["Championship 2024 World Final 3rd Place"],
     "artists": ["K. Akagishi"],
-    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/619590_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/619590",
+    "imageUrl": "https://en.onepiece-cardgame.com/images/prize/world-final/WF_EN_03bronze.png",
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/2024/championship/world-final.php",
     "events": ["CS-2024"]
   },
   {
     "id": "OP07-109_p7",
-    "specialRarities": [],
+    "specialRarities": ["TROPHY"],
     "obtainedFrom": ["Championship 2024 World Final 2nd Place"],
     "artists": ["K. Akagishi"],
-    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/619591_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/619591",
+    "imageUrl": "https://en.onepiece-cardgame.com/images/prize/world-final/WF_EN_02silver.png",
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/2024/championship/world-final.php",
     "events": ["CS-2024"]
   },
   {
     "id": "OP07-109_p8",
-    "specialRarities": [],
+    "specialRarities": ["TROPHY"],
     "obtainedFrom": ["Championship 2024 World Final 1st Place"],
     "artists": ["K. Akagishi"],
-    "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/619592_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/619592",
+    "imageUrl": "https://en.onepiece-cardgame.com/images/prize/world-final/WF_EN_01gold.png",
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/2024/championship/world-final.php",
     "events": ["CS-2024"]
   },
   {
@@ -15482,7 +15498,7 @@
     "artists": [],
     "imageUrl": "https://en.onepiece-cardgame.com/images/prize/judge_pack_vol2/11.png",
     "sourceUrl": "https://www.tcgplayer.com/product/514065",
-    "events": ["CS-2023"]
+    "events": ["CS-2023", "CS-2024"]
   },
   {
     "id": "ST02-015_r1",
@@ -15806,7 +15822,8 @@
     "obtainedFrom": ["Judge Pack Vol. 4"],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/583754_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/583754"
+    "sourceUrl": "https://www.tcgplayer.com/product/583754",
+    "events": ["CS-2024"]
   },
   {
     "id": "ST03-015_r1",
@@ -15927,7 +15944,7 @@
     "artists": [],
     "imageUrl": "https://en.onepiece-cardgame.com/images/prize/judge_pack_vol2/12.png",
     "sourceUrl": "https://www.tcgplayer.com/product/514066",
-    "events": ["CS-2023"]
+    "events": ["CS-2023", "CS-2024"]
   },
   {
     "id": "ST04-005_p5",
@@ -16143,7 +16160,8 @@
     "obtainedFrom": ["Judge Pack Vol. 4"],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/583755_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/583755"
+    "sourceUrl": "https://www.tcgplayer.com/product/583755",
+    "events": ["CS-2024"]
   },
   {
     "id": "ST05-004_p1",
@@ -16201,7 +16219,8 @@
     "obtainedFrom": ["Judge Pack Vol. 3"],
     "artists": [],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/544625_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/544625"
+    "sourceUrl": "https://www.tcgplayer.com/product/544625",
+    "events": ["CS-2024"]
   },
   {
     "id": "ST06-008_p2",
@@ -16459,7 +16478,8 @@
     "obtainedFrom": ["Judge Pack Vol. 4"],
     "artists": ["Koushi Rokushiro"],
     "imageUrl": "https://tcgplayer-cdn.tcgplayer.com/product/583756_in_1000x1000.jpg",
-    "sourceUrl": "https://www.tcgplayer.com/product/583756"
+    "sourceUrl": "https://www.tcgplayer.com/product/583756",
+    "events": ["CS-2024"]
   },
   {
     "id": "ST13-016_p2",
@@ -16647,7 +16667,7 @@
     "artists": [],
     "imageUrl": "https://en.onepiece-cardgame.com/images/prize/judge_pack_vol2/02.png",
     "sourceUrl": "https://en.onepiece-cardgame.com/events/2023/championship/offline_regional_wave3.php",
-    "events": ["CS-2023"]
+    "events": ["CS-2023", "CS-2024"]
   },
   {
     "id": "OP03-057_r2",
@@ -16656,7 +16676,7 @@
     "artists": [],
     "imageUrl": "https://en.onepiece-cardgame.com/images/prize/judge_pack_vol2/06.png",
     "sourceUrl": "https://en.onepiece-cardgame.com/events/2023/championship/offline_regional_wave3.php",
-    "events": ["CS-2023"]
+    "events": ["CS-2023", "CS-2024"]
   },
   {
     "id": "OP03-121_r3",
@@ -16665,7 +16685,7 @@
     "artists": [],
     "imageUrl": "https://en.onepiece-cardgame.com/images/prize/judge_pack_vol2/10.png",
     "sourceUrl": "https://en.onepiece-cardgame.com/events/2023/championship/offline_regional_wave3.php",
-    "events": ["CS-2023"]
+    "events": ["CS-2023", "CS-2024"]
   },
   {
     "id": "ST07-007_p4",
@@ -16855,5 +16875,185 @@
     "imageUrl": "https://en.onepiece-cardgame.com/images/prize/cs2023_event_pack_finalist_ver/11.png",
     "sourceUrl": "https://en.onepiece-cardgame.com/events/2023/championship/finals.php",
     "events": ["CS-2023"]
+  },
+  {
+    "id": "P-038_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["CS 2024 Event Pack"],
+    "artists": [],
+    "imageUrl": "https://en.onepiece-cardgame.com/images/prize/cs2024_event_pack/03.png",
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/2024/championship/finals.php",
+    "events": ["CS-2024"]
+  },
+  {
+    "id": "P-038_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["CS 2024 Event Pack Finalist"],
+    "artists": [],
+    "imageUrl": "https://en.onepiece-cardgame.com/images/prize/cs2024_event_pack_finalist_ver/02.png",
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/2024/championship/finals.php",
+    "events": ["CS-2024"]
+  },
+  {
+    "id": "P-064_p1",
+    "specialRarities": [],
+    "obtainedFrom": ["CS 2024 Event Pack"],
+    "artists": [],
+    "imageUrl": "https://en.onepiece-cardgame.com/images/prize/cs2024_event_pack/08.png",
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/2024/championship/finals.php",
+    "events": ["CS-2024"]
+  },
+  {
+    "id": "P-064_p2",
+    "specialRarities": [],
+    "obtainedFrom": ["CS 2024 Event Pack Finalist"],
+    "artists": [],
+    "imageUrl": "https://en.onepiece-cardgame.com/images/prize/cs2024_event_pack_finalist_ver/07.png",
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/2024/championship/finals.php",
+    "events": ["CS-2024"]
+  },
+  {
+    "id": "OP04-089_r2",
+    "specialRarities": [],
+    "obtainedFrom": ["Judge Pack Vol. 3"],
+    "artists": [],
+    "imageUrl": "https://en.onepiece-cardgame.com/images/prize/judge_pack_vol3/06.png",
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/2024/championship/online_regional_wave2.php",
+    "events": ["CS-2024"]
+  },
+  {
+    "id": "OP06-036_r2",
+    "specialRarities": [],
+    "obtainedFrom": ["Judge Pack Vol. 4"],
+    "artists": [],
+    "imageUrl": "https://en.onepiece-cardgame.com/images/prize/judge_pack_vol4/06.png",
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/2024/championship/online_regional_wave3.php",
+    "events": ["CS-2024"]
+  },
+  {
+    "id": "OP01-041_p7",
+    "specialRarities": [],
+    "obtainedFrom": ["CS 2024 Celebration Pack"],
+    "artists": [],
+    "imageUrl": "https://en.onepiece-cardgame.com/images/prize/cs2024_celebration_pack/01.png",
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/2024/championship/finals.php",
+    "events": ["CS-2024"]
+  },
+  {
+    "id": "OP03-116_p10",
+    "specialRarities": [],
+    "obtainedFrom": ["CS 2024 Celebration Pack"],
+    "artists": [],
+    "imageUrl": "https://en.onepiece-cardgame.com/images/prize/cs2024_celebration_pack/05.png",
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/2024/championship/finals.php",
+    "events": ["CS-2024"]
+  },
+  {
+    "id": "OP01-077_p6",
+    "specialRarities": [],
+    "obtainedFrom": ["Championship 2024 Winner Card Set"],
+    "artists": ["Misa Matoki"],
+    "imageUrl": "https://en.onepiece-cardgame.com/images/prize/cs2024_winner_card_set/01.png",
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/2024/championship/finals.php",
+    "events": ["CS-2024"]
+  },
+  {
+    "id": "OP01-077_p7",
+    "specialRarities": [],
+    "obtainedFrom": ["Championship 2024 Winner Card Set Vol. 2"],
+    "artists": ["Misa Matoki"],
+    "imageUrl": "https://en.onepiece-cardgame.com/images/prize/cs2024_winner_card_set/07.png",
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/2024/championship/finals.php",
+    "events": ["CS-2024"]
+  },
+  {
+    "id": "OP05-102_p6",
+    "specialRarities": [],
+    "obtainedFrom": ["Championship 2024 Winner Card Set"],
+    "artists": ["kankurou"],
+    "imageUrl": "https://en.onepiece-cardgame.com/images/prize/cs2024_winner_card_set/02.png",
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/2024/championship/finals.php",
+    "events": ["CS-2024"]
+  },
+  {
+    "id": "OP05-102_p7",
+    "specialRarities": [],
+    "obtainedFrom": ["Championship 2024 Winner Card Set Vol. 2"],
+    "artists": ["kankurou"],
+    "imageUrl": "https://en.onepiece-cardgame.com/images/prize/cs2024_winner_card_set/08.png",
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/2024/championship/finals.php",
+    "events": ["CS-2024"]
+  },
+  {
+    "id": "OP06-025_p6",
+    "specialRarities": [],
+    "obtainedFrom": ["Championship 2024 Winner Card Set"],
+    "artists": ["sacanahen"],
+    "imageUrl": "https://en.onepiece-cardgame.com/images/prize/cs2024_winner_card_set/03.png",
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/2024/championship/finals.php",
+    "events": ["CS-2024"]
+  },
+  {
+    "id": "OP06-025_p7",
+    "specialRarities": [],
+    "obtainedFrom": ["Championship 2024 Winner Card Set Vol. 2"],
+    "artists": ["sacanahen"],
+    "imageUrl": "https://en.onepiece-cardgame.com/images/prize/cs2024_winner_card_set/09.png",
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/2024/championship/finals.php",
+    "events": ["CS-2024"]
+  },
+  {
+    "id": "OP06-092_p5",
+    "specialRarities": [],
+    "obtainedFrom": ["Championship 2024 Winner Card Set"],
+    "artists": ["Misa Matoki"],
+    "imageUrl": "https://en.onepiece-cardgame.com/images/prize/cs2024_winner_card_set/04.png",
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/2024/championship/finals.php",
+    "events": ["CS-2024"]
+  },
+  {
+    "id": "OP06-092_p6",
+    "specialRarities": [],
+    "obtainedFrom": ["Championship 2024 Winner Card Set Vol. 2"],
+    "artists": ["Misa Matoki"],
+    "imageUrl": "https://en.onepiece-cardgame.com/images/prize/cs2024_winner_card_set/10.png",
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/2024/championship/finals.php",
+    "events": ["CS-2024"]
+  },
+  {
+    "id": "OP07-064_p7",
+    "specialRarities": [],
+    "obtainedFrom": ["Championship 2024 Winner Card Set"],
+    "artists": ["KAORU HAGIYA"],
+    "imageUrl": "https://en.onepiece-cardgame.com/images/prize/cs2024_winner_card_set/05.png",
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/2024/championship/finals.php",
+    "events": ["CS-2024"]
+  },
+  {
+    "id": "OP07-064_p8",
+    "specialRarities": [],
+    "obtainedFrom": ["Championship 2024 Winner Card Set Vol. 2"],
+    "artists": ["KAORU HAGIYA"],
+    "imageUrl": "https://en.onepiece-cardgame.com/images/prize/cs2024_winner_card_set/11.png",
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/2024/championship/finals.php",
+    "events": ["CS-2024"]
+  },
+  {
+    "id": "OP08-020_p5",
+    "specialRarities": [],
+    "obtainedFrom": ["Championship 2024 Winner Card Set"],
+    "artists": ["Miche (BoureiKoubou)"],
+    "imageUrl": "https://en.onepiece-cardgame.com/images/prize/cs2024_winner_card_set/06.png",
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/2024/championship/finals.php",
+    "events": ["CS-2024"]
+  },
+  {
+    "id": "OP08-020_p6",
+    "specialRarities": [],
+    "obtainedFrom": ["Championship 2024 Winner Card Set Vol. 2"],
+    "artists": ["Miche (BoureiKoubou)"],
+    "imageUrl": "https://en.onepiece-cardgame.com/images/prize/cs2024_winner_card_set/12.png",
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/2024/championship/finals.php",
+    "events": ["CS-2024"]
   }
 ]

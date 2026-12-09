@@ -2870,14 +2870,17 @@
     "trigger": null,
     "effectText": "Your Turn +1000",
     "block": null,
-    "imageUrl": null,
+    "imageUrl": "https://en.onepiece-cardgame.com/images/prize/doncard_gear5.png",
     "set": "P",
     "obtainedFrom": [
-      "Promotion card"
+      "Regional 2024 – DON!! Card -Gear 5-"
     ],
-    "sourceUrl": null,
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/2024/championship/online_regional_wave1.php",
     "source": "MANUAL",
-    "language": "EN"
+    "language": "EN",
+    "events": [
+      "CS-2024"
+    ]
   },
   {
     "code": "P-DON36",
@@ -8926,6 +8929,42 @@
     "language": "JP",
     "events": [
       "CS-2023"
+    ]
+  },
+  {
+    "code": "P-DON80",
+    "artVariant": null,
+    "name": "DON!! (Luffy - Championship 2024 World Final)",
+    "type": "DON",
+    "rarity": "PROMO",
+    "colors": [],
+    "cost": null,
+    "life": null,
+    "power": null,
+    "counter": null,
+    "attribute": [],
+    "traits": [],
+    "keywords": [],
+    "effects": [
+      {
+        "timing": "passive",
+        "turn": "yours",
+        "text": "+1000"
+      }
+    ],
+    "trigger": null,
+    "effectText": "Your Turn +1000",
+    "block": null,
+    "imageUrl": "https://en.onepiece-cardgame.com/images/prize/world-final/world_2024_EN.png",
+    "set": "P",
+    "obtainedFrom": [
+      "CS 2024 World Final"
+    ],
+    "sourceUrl": "https://en.onepiece-cardgame.com/events/2024/championship/world-final.php",
+    "source": "MANUAL",
+    "language": "EN",
+    "events": [
+      "CS-2024"
     ]
   }
 ]
