@@ -40,12 +40,14 @@ export function toCardData(card: CardInput, setId: number): CardData {
  * Order of the prints of one number: grouped by language (English first, then the order of
  * LANGUAGES), the base print first, then the variants in their natural order (p2 before p10).
  */
-export function comparePrints(
-  a: Pick<CardInput, 'artVariant' | 'language'>,
-  b: Pick<CardInput, 'artVariant' | 'language'>,
-): number {
+// A plain string language, as the database gives it.
+type PrintOrder = { artVariant: string | null; language: string }
+
+export function comparePrints(a: PrintOrder, b: PrintOrder): number {
+  const rank = (language: string) =>
+    (LANGUAGES as readonly string[]).indexOf(language)
   return (
-    LANGUAGES.indexOf(a.language) - LANGUAGES.indexOf(b.language) ||
+    rank(a.language) - rank(b.language) ||
     (a.artVariant ?? '').localeCompare(b.artVariant ?? '', 'en', {
       numeric: true,
     })
