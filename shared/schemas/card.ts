@@ -140,8 +140,11 @@ export const CardInputSchema = z
     effects: z.array(EffectSchema),
     keywords: z.array(z.enum(KEYWORDS)),
     trigger: text.nullable(),
-    /** Rarity of the card (an SP print of an SR card is an SR), or the version of a DON!! card. */
-    rarity: z.enum([...RARITIES, ...DON_RARITIES]),
+    /**
+     * Rarity of the card (an SP print of an SR card is an SR), the version of a DON!! card, or
+     * TROPHY for a trophy card (type Trophy), which has no other.
+     */
+    rarity: z.enum([...RARITIES, ...DON_RARITIES, 'TROPHY']),
     /** SP, TR, MANGA on top of the card's rarity (SR / SP), in SPECIAL_RARITIES order. */
     specialRarities: z
       .array(z.enum(SPECIAL_RARITIES))
@@ -178,15 +181,16 @@ export const CardInputSchema = z
       donRules(card, issue)
       return
     }
-    if (!(RARITIES as readonly string[]).includes(card.rarity)) {
-      issue('rarity', `${card.rarity} is a DON!! version, not a card rarity`)
-    }
-    // A trophy card is not played: no stat, no trigger, no block.
+    // A trophy card is not played: no rarity but TROPHY, no stat, no trigger, no block.
     if (card.type === 'Trophy') {
+      if (card.rarity !== 'TROPHY') issue('rarity', 'a trophy card is TROPHY')
       for (const field of STAT_FIELDS) {
         if (card[field] !== null) issue(field, `a trophy card has no ${field}`)
       }
       return
+    }
+    if (!(RARITIES as readonly string[]).includes(card.rarity)) {
+      issue('rarity', `${card.rarity} is not a card rarity`)
     }
     if (card.colors.length === 0) issue('colors', 'a card has a color')
     if (card.type === 'Leader') {

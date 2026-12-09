@@ -48,12 +48,24 @@ export const RARITIES = ['L', 'C', 'UC', 'R', 'SR', 'SEC', 'P'] as const
  */
 // shortcut: TESTING marks the prints of data/extra-prints.json while they are reviewed; remove it
 // (here, in the labels and in scripts/foreign-prints.ts) once the review is done.
-export const SPECIAL_RARITIES = ['SP', 'TR', 'MANGA', 'TESTING'] as const
+export const SPECIAL_RARITIES = [
+  'SP',
+  'TR',
+  'MANGA',
+  'TROPHY',
+  'TESTING',
+] as const
 /** How the site shows a special rarity. */
 export const SPECIAL_RARITY_LABELS: Record<
   (typeof SPECIAL_RARITIES)[number],
   string
-> = { SP: 'SP', TR: 'TR', MANGA: 'Manga', TESTING: 'TESTING' }
+> = {
+  SP: 'SP',
+  TR: 'TR',
+  MANGA: 'Manga',
+  TROPHY: 'Trophy',
+  TESTING: 'TESTING',
+}
 /**
  * Rarities of Leader cards: picking one in the filters makes several colors an AND for the
  * Leaders (the only cards with more than one color). Add a new Leader rarity here.

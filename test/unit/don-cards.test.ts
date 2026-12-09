@@ -132,7 +132,7 @@ const trophy = (fields: Partial<CardInput> = {}) =>
     code: 'TR-001',
     name: 'Flame-Flame Fruit',
     type: 'Trophy',
-    rarity: 'P',
+    rarity: 'TROPHY',
     colors: ['Red'],
     set: 'TR',
     obtainedFrom: ['Flame-Flame Fruit Coliseum Champion Trophy Card'],
@@ -156,6 +156,10 @@ describe('trophy cards', () => {
   it('refuses stats on a trophy card, and another type in its file', () => {
     expect(issues({ ...trophy({ power: 1000 }), source: 'MANUAL' })).toEqual([
       'power',
+    ])
+    // Its rarity is TROPHY, a rarity no other card has.
+    expect(issues({ ...trophy({ rarity: 'P' }), source: 'MANUAL' })).toEqual([
+      'rarity',
     ])
     expect(
       validateDonCards([don()], 'Trophy', 'data/trophy-cards.json').errors,
